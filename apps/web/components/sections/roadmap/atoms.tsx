@@ -13,7 +13,7 @@ function ArrowIcon() {
 
 export function ExternalTextLink({ action }: { action: RoadmapAction }) {
   if (!action.href) {
-    return <span className="underline underline-offset-2">{action.label}</span>
+    return <span>{action.label}</span>
   }
 
   if (isExternalHref(action.href)) {
