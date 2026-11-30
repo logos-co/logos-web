@@ -30,7 +30,6 @@ function isExternalHref(href: string) {
 
 export function RoadmapRelease({ data }: RoadmapReleaseProps) {
   const [activeTab, setActiveTab] = useState(data.activeTab)
-  const tabListRef = useRef<HTMLDivElement>(null)
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
   const activeRelease =
     data.items.find((item) => item.tab === activeTab) ?? data.items[0]!
@@ -38,20 +37,6 @@ export function RoadmapRelease({ data }: RoadmapReleaseProps) {
     0,
     data.items.findIndex((item) => item.tab === activeRelease.tab)
   )
-
-  useEffect(() => {
-    const tabList = tabListRef.current
-    const tab = tabRefs.current[activeReleaseIndex]
-    if (!tabList || !tab) return
-
-    const listBounds = tabList.getBoundingClientRect()
-    const tabBounds = tab.getBoundingClientRect()
-    if (tabBounds.left < listBounds.left) {
-      tabList.scrollLeft += tabBounds.left - listBounds.left
-    } else if (tabBounds.right > listBounds.right) {
-      tabList.scrollLeft += tabBounds.right - listBounds.right
-    }
-  }, [activeReleaseIndex])
 
   const activateTabAtIndex = (index: number) => {
     const item = data.items[index]
@@ -98,7 +83,6 @@ export function RoadmapRelease({ data }: RoadmapReleaseProps) {
     <section className="relative mt-10 bg-brand-off-white pb-0 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-black/25 before:content-[''] desktop:pb-[100px]">
       <ContentWidth>
         <div
-          ref={tabListRef}
           aria-label={data.tabsAriaLabel}
           role="tablist"
           className="flex h-[40px] w-fit max-w-full divide-x divide-brand-dark-green overflow-x-auto outline outline-1 outline-brand-dark-green [outline-offset:-1px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
