@@ -27,7 +27,7 @@
       },
       "release": {
         "tabsAriaLabel": "Roadmap testnet releases",
-        "activeTab": "TESTNET V0.3",
+        "activeTab": "TESTNET V0.4",
         "feature": {
           "eyebrow": "Build",
           "body": "Operate early. Help harden a private-by-default network that protects civil liberties and strengthens trust in our communities."
@@ -36,10 +36,10 @@
           {
             "tab": "TESTNET V0.1",
             "image": {
-              "src": "/images/roadmap/releases/testnet-v0-1.png",
+              "src": "/images/roadmap/releases/testnet-v0-1.jpg",
               "alt": "",
-              "width": 1916,
-              "height": 821
+              "width": 1672,
+              "height": 941
             },
             "status": "LIVE",
             "dateLabel": "Date Released",
@@ -156,10 +156,10 @@
           {
             "tab": "TESTNET V0.2",
             "image": {
-              "src": "/images/roadmap/releases/testnet-v0-2.png",
+              "src": "/images/roadmap/releases/testnet-v0-2.jpg",
               "alt": "",
-              "width": 1916,
-              "height": 821
+              "width": 1672,
+              "height": 941
             },
             "status": "LIVE",
             "dateLabel": "Date Released",
@@ -276,10 +276,10 @@
           {
             "tab": "TESTNET V0.3",
             "image": {
-              "src": "/images/roadmap/releases/testnet-v0-3.png",
+              "src": "/images/roadmap/releases/testnet-v0-3.jpg",
               "alt": "",
-              "width": 1916,
-              "height": 821
+              "width": 1672,
+              "height": 941
             },
             "status": "LIVE",
             "dateLabel": "Date Released",
@@ -373,6 +373,125 @@
               {
                 "label": "Storage",
                 "body": "Downloads over Mix, and Logos Storage as a backend for the Logos package manager.",
+                "actions": [
+                  {
+                    "label": "Overview",
+                    "variant": "primary",
+                    "href": "https://roadmap.logos.co/storage/"
+                  },
+                  {
+                    "label": "Docs",
+                    "variant": "secondary",
+                    "href": "https://docs.logos.co/storage"
+                  },
+                  {
+                    "label": "Spec",
+                    "variant": "secondary",
+                    "href": "https://lip.logos.co/storage/index.html"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "TESTNET V0.4",
+            "image": {
+              "src": "/images/roadmap/releases/testnet-v0-4.jpg",
+              "alt": "",
+              "width": 1672,
+              "height": 941
+            },
+            "status": "LIVE",
+            "dateLabel": "Date Released",
+            "date": "November 30, 2026",
+            "objectiveLabel": "Key Objectives",
+            "objective": "Developer Foundations",
+            "releaseNotes": {
+              "label": "Release notes overview"
+            },
+            "body": [
+              "Testnet v0.4 introduces a transactional actor model for the Logos Execution Zone. It's a breaking change that sets the programming model developers can reliably build on going forward.",
+              "It also adds support for atomic deposits from the base layer, introduces self-healing group chats, and makes the Messaging API generally available.",
+              "Basecamp can now run Bitcoin and Zcash wallets and nodes locally, alongside support for Monero and Ethereum wallets added in v0.3."
+            ],
+            "modules": [
+              {
+                "label": "Logos Core",
+                "body": "New Bitcoin and Zcash wallets and nodes in Basecamp, plus a rebuilt signer with a unified keystore and Keycard support.",
+                "actions": [
+                  {
+                    "label": "Overview",
+                    "variant": "primary",
+                    "href": "https://roadmap.logos.co/logoscore/"
+                  }
+                ]
+              },
+              {
+                "label": "Networking",
+                "body": "A single Mix and Delivery module with key rotation and cover traffic, plus RLN membership allocation with pluggable authentication.",
+                "actions": [
+                  {
+                    "label": "Overview",
+                    "variant": "primary",
+                    "href": "https://roadmap.logos.co/anoncomms/"
+                  },
+                  {
+                    "label": "Docs",
+                    "variant": "secondary",
+                    "href": "https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network"
+                  },
+                  {
+                    "label": "Spec",
+                    "variant": "secondary",
+                    "href": "https://lip.logos.co/anoncomms/index.html"
+                  }
+                ]
+              },
+              {
+                "label": "Blockchain",
+                "body": "A transactional actor model for the LEZ, atomic deposits from the base layer, private fees paid inside the proof, and era-based hard forks.",
+                "actions": [
+                  {
+                    "label": "Overview",
+                    "variant": "primary",
+                    "href": "https://roadmap.logos.co/blockchain/"
+                  },
+                  {
+                    "label": "Docs",
+                    "variant": "secondary",
+                    "href": "https://docs.logos.co/blockchain"
+                  },
+                  {
+                    "label": "Spec",
+                    "variant": "secondary",
+                    "href": "https://lip.logos.co/blockchain/index.html"
+                  }
+                ]
+              },
+              {
+                "label": "Messaging",
+                "body": "General availability for the Messaging API. Self-healing group chats in Chat, which recover from missed messages and group forks through SDS and the Ordering Policy.",
+                "actions": [
+                  {
+                    "label": "Overview",
+                    "variant": "primary",
+                    "href": "https://roadmap.logos.co/messaging/"
+                  },
+                  {
+                    "label": "Docs",
+                    "variant": "secondary",
+                    "href": "https://docs.logos.co/messaging"
+                  },
+                  {
+                    "label": "Spec",
+                    "variant": "secondary",
+                    "href": "https://lip.logos.co/messaging/index.html"
+                  }
+                ]
+              },
+              {
+                "label": "Storage",
+                "body": "Faster downloads over Mix, a naming service for changing content IDs, and automatic discovery for Mix and DHT-proxy pools.",
                 "actions": [
                   {
                     "label": "Overview",
