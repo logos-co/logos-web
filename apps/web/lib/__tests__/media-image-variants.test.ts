@@ -84,6 +84,8 @@ describe('buildMediaImages', () => {
     expect(fetchImage).toHaveBeenCalledTimes(1)
     expect(second.manifest).toEqual(first.manifest)
     expect(await readdir(outputDir)).toHaveLength(2)
+    expect([first.cacheHits, first.cacheMisses]).toEqual([0, 1])
+    expect([second.cacheHits, second.cacheMisses]).toEqual([1, 0])
   })
 
   it('reports downloads that fail and skips files it cannot resize', async () => {
