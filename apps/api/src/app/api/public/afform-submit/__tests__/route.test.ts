@@ -380,6 +380,36 @@ describe('POST /api/public/afform-submit', () => {
     expect(body.fields).toEqual(['skills'])
   })
 
+  it.each([
+    { skills: ['Hacked'], country: '1226', fields: ['skills'] },
+    { skills: ['constructor'], country: '1226', fields: ['skills'] },
+    { skills: ['1'], country: '9999', fields: ['country'] },
+    { skills: ['1'], country: '__proto__', fields: ['country'] },
+  ])(
+    'rejects unknown option ids ($skills, $country) before any write',
+    async ({ skills, country, fields }) => {
+      const res = await POST(
+        makeRequest(validPayload('afformActivistBuilder', { skills, country }))
+      )
+      const body = await res.json()
+
+      expect(res.status).toBe(400)
+      expect(body.fields).toEqual(fields)
+      expect(submitToNotion).not.toHaveBeenCalled()
+      expect(submitToN8n).not.toHaveBeenCalled()
+    }
+  )
+
+  it('accepts skills that mix known and unknown ids', async () => {
+    const res = await POST(
+      makeRequest(
+        validPayload('afformActivistBuilder', { skills: ['Hacked', ' 1 '] })
+      )
+    )
+
+    expect(res.status).toBe(201)
+  })
+
   it.each(['constructor', '__proto__', 'toString'])(
     'rejects the inherited key %s as a hear-about answer',
     async (hearAbout) => {

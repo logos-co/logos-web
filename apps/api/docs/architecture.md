@@ -41,7 +41,9 @@ apps/api/
    is not plausible. The list comes from `REQUIRED_FIELDS_BY_FORM` in
    `@repo/funnel`, which `apps/web` also builds its form schema from, and the
    `400` names the offending `fields`. Only `skills` may be an array; every
-   other required answer must be a string.
+   other required answer must be a string. `country` must be a
+   `COUNTRY_OPTIONS` id and `skills` must hold at least one `SKILLS_OPTIONS` id,
+   so a scripted POST cannot write a row with an empty Country or Skills.
 4. Verify the hCaptcha token once, with a five-second timeout: a missing token
    is a `400`, a failed check a `403`. The check sends the form's
    `captchaSitekey` (or the first key of `HCAPTCHA_SITEKEYS` when the form sends

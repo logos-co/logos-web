@@ -120,7 +120,9 @@ payload that misses any of the fields. The per-form definitions in
 `apps/web/lib/funnel-forms/` describe rendering only and have no `required`
 flag. The endpoint also checks that `email` looks like an address, with a
 looser pattern than the client's zod `.email()` so it never rejects what the
-form accepted.
+form accepted, and that `country` and at least one of the `skills` are ids from
+`COUNTRY_OPTIONS` and `SKILLS_OPTIONS`. Unknown ids in `skills` are dropped as
+long as one id is known.
 
 ## City suggestions
 

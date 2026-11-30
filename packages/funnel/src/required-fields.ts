@@ -3,6 +3,7 @@
  * its form schema from this list and the intake endpoint validates against it.
  */
 
+import { COUNTRY_MAP, SKILLS_MAP } from './form-options'
 import type { ProfileFormName } from './index'
 
 export const REQUIRED_FIELDS_BY_FORM: Record<
@@ -57,15 +58,23 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 /** Only the `skills` multi-select may arrive as an array; every other key is a string. */
 const ARRAY_FIELDS = new Set(['skills'])
 
+const OPTION_FIELD_MAPS: Record<string, Record<string, string>> = {
+  skills: SKILLS_MAP,
+  country: COUNTRY_MAP,
+}
+
 function isFilledString(value: unknown): value is string {
   return typeof value === 'string' && value.trim() !== ''
 }
 
 function isAnswered(formKey: string, value: unknown): boolean {
+  const labels = OPTION_FIELD_MAPS[formKey]
+  const isKnown = (item: unknown) =>
+    isFilledString(item) && (!labels || item.trim() in labels)
   if (ARRAY_FIELDS.has(formKey)) {
-    return Array.isArray(value) && value.some(isFilledString)
+    return Array.isArray(value) && value.some(isKnown)
   }
-  return isFilledString(value)
+  return isKnown(value)
 }
 
 /** Required formKeys left unanswered, plus `email` when it is not an address. */
