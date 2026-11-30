@@ -407,7 +407,7 @@
             "objectiveLabel": "Key Objectives",
             "objective": "Developer Foundations",
             "releaseNotes": {
-              "label": "Release notes overview"
+              "label": "Release Notes:"
             },
             "body": [
               "Testnet v0.4 introduces a transactional actor model for the Logos Execution Zone. It's a breaking change that sets the programming model developers can reliably build on going forward.",
