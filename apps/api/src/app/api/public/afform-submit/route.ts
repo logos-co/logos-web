@@ -17,22 +17,41 @@ const ALLOWED_FORMS = new Set([
   'afformCoalitionPartner',
 ])
 
+// The production site key; set HCAPTCHA_SITEKEYS when another deployment uses a different one.
+const DEFAULT_HCAPTCHA_SITEKEYS = ['2ec82f0e-5f3c-45d2-ba38-223ceb5eee42']
+
+function hCaptchaSitekeys(): string[] {
+  const keys = (process.env.HCAPTCHA_SITEKEYS ?? '')
+    .split(',')
+    .map((key) => key.trim())
+    .filter(Boolean)
+  return keys.length > 0 ? keys : DEFAULT_HCAPTCHA_SITEKEYS
+}
+
+interface HCaptchaVerifyResponse {
+  success?: boolean
+}
+
+// The secret may serve more than one site key, so bind the token to the key the
+// form rendered (one of ours). One call only: tokens are single-use.
 async function verifyHCaptcha(
   secret: string,
   token: string,
+  sitekey: string,
   remoteip: string
 ): Promise<boolean> {
-  const res = await fetch('https://api.hcaptcha.com/siteverify', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      secret,
-      response: token,
-      remoteip,
-    }),
-  })
-  const json = await res.json()
-  return json.success === true
+  try {
+    const res = await fetch('https://api.hcaptcha.com/siteverify', {
+      method: 'POST',
+      signal: AbortSignal.timeout(5_000),
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ secret, response: token, remoteip, sitekey }),
+    })
+    const json = (await res.json()) as HCaptchaVerifyResponse
+    return json.success === true
+  } catch {
+    return false
+  }
 }
 
 function getClientIp(req: NextRequest): string {
@@ -51,10 +70,13 @@ function jsonResponse(
 }
 
 export async function POST(req: NextRequest) {
-  let body: Record<string, unknown>
+  let body: unknown
   try {
     body = await req.json()
   } catch {
+    return jsonResponse({ error: 'Invalid request body' }, 400)
+  }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return jsonResponse({ error: 'Invalid request body' }, 400)
   }
 
@@ -63,11 +85,13 @@ export async function POST(req: NextRequest) {
   const {
     formName,
     captchaToken,
+    captchaSitekey,
     fields: _fields,
     ...formData
   } = body as {
     formName?: string
     captchaToken?: string
+    captchaSitekey?: unknown
     fields?: unknown
     [key: string]: unknown
   }
@@ -102,11 +126,17 @@ export async function POST(req: NextRequest) {
     if (!captchaToken || typeof captchaToken !== 'string') {
       return jsonResponse({ error: 'Captcha token missing' }, 400)
     }
-    const valid = await verifyHCaptcha(
-      captchaSecret,
-      captchaToken,
-      getClientIp(req)
-    )
+    const sitekeys = hCaptchaSitekeys()
+    const sitekey =
+      typeof captchaSitekey === 'string' ? captchaSitekey : sitekeys[0]
+    const valid =
+      sitekeys.includes(sitekey) &&
+      (await verifyHCaptcha(
+        captchaSecret,
+        captchaToken,
+        sitekey,
+        getClientIp(req)
+      ))
     if (!valid) {
       return jsonResponse({ error: 'Captcha verification failed' }, 403)
     }
@@ -124,26 +154,24 @@ export async function POST(req: NextRequest) {
     }
   }
 
+  // Notion first: when it rejects, the visitor is asked to retry, so nothing
+  // may have reached n8n yet.
+  if (isNotionIntakeSubmitEnabled()) {
+    const notionResult = await submitToNotion(formData, formName)
+    if (!notionResult.ok) {
+      console.error(`Notion intake write failed: ${notionResult.message}`)
+      return jsonResponse(
+        { error: 'Failed to submit form. Please try again.' },
+        502
+      )
+    }
+  }
+
   if (formName === N8N_STEWARD_FORM) {
     const n8nResult = await submitToN8n(formData, formName)
     if (!n8nResult.ok) {
       console.error(`n8n steward webhook failed: ${n8nResult.message}`)
     }
-  }
-
-  if (!isNotionIntakeSubmitEnabled()) {
-    return jsonResponse({ success: true }, 201)
-  }
-
-  const notionResult = await submitToNotion(formData, formName)
-  if (!notionResult.ok) {
-    return jsonResponse(
-      {
-        error: 'Failed to submit form. Please try again.',
-        detail: notionResult.message,
-      },
-      502
-    )
   }
 
   return jsonResponse({ success: true }, 201)
