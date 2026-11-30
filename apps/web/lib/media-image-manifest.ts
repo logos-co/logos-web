@@ -20,11 +20,14 @@ export const MEDIA_IMAGE_OUTPUT_DIR = join(
   'public',
   MEDIA_IMAGE_DIR
 )
-/** Next keeps .next/cache between builds, so unchanged uploads are reused. */
+/**
+ * Vercel keeps node_modules between builds (not .next/cache on this
+ * project's preset), so unchanged uploads are reused.
+ */
 export const MEDIA_IMAGE_CACHE_DIR = join(
   process.cwd(),
-  '.next',
-  'cache',
+  'node_modules',
+  '.cache',
   MEDIA_IMAGE_DIR
 )
 

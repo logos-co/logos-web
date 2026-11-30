@@ -149,13 +149,14 @@ async function writeMediaImages(
     : offline
       ? cacheOnly
       : undefined
-  const { manifest, failures, skipped, marked } = await buildMediaImages({
-    urls: buildUrls,
-    cacheDir: MEDIA_IMAGE_CACHE_DIR,
-    outputDir: MEDIA_IMAGE_OUTPUT_DIR,
-    fetchImage,
-    markFailures: !fixturesDir && !offline,
-  })
+  const { manifest, failures, skipped, marked, cacheHits, cacheMisses } =
+    await buildMediaImages({
+      urls: buildUrls,
+      cacheDir: MEDIA_IMAGE_CACHE_DIR,
+      outputDir: MEDIA_IMAGE_OUTPUT_DIR,
+      fetchImage,
+      markFailures: !fixturesDir && !offline,
+    })
 
   if (fixturesDir && (buildUrls.length === 0 || failures.length > 0)) {
     throw new Error(
@@ -188,7 +189,7 @@ async function writeMediaImages(
   }
   const seconds = Math.round((Date.now() - startedAt) / 1000)
   console.log(
-    `Media images: ${Object.keys(manifest).length} resized, ${skipped.length} vector or animated, ${failures.length} failed, ${marked.length} skipped after an earlier failure (${seconds}s)`
+    `Media images: ${Object.keys(manifest).length} resized, ${skipped.length} vector or animated, ${failures.length} failed, ${marked.length} skipped after an earlier failure, cache ${cacheHits} hits / ${cacheMisses} misses (${seconds}s)`
   )
   return manifest
 }
