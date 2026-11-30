@@ -153,9 +153,7 @@ describe('POST /api/public/afform-submit', () => {
     async ({ success, status, writes }) => {
       vi.stubEnv('NODE_ENV', 'production')
       vi.stubEnv('HCAPTCHA_SECRET', 'test-secret')
-      vi.mocked(fetch).mockResolvedValue(
-        Response.json({ success, hostname: 'logos.co' })
-      )
+      vi.mocked(fetch).mockResolvedValue(Response.json({ success }))
 
       const res = await POST(
         makeRequest(
@@ -206,9 +204,7 @@ describe('POST /api/public/afform-submit', () => {
 
     it('uses the site key the form sent when HCAPTCHA_SITEKEYS lists it', async () => {
       vi.stubEnv('HCAPTCHA_SITEKEYS', 'prod-key, staging-key')
-      vi.mocked(fetch).mockResolvedValue(
-        Response.json({ success: true, hostname: 'dev.logos.co' })
-      )
+      vi.mocked(fetch).mockResolvedValue(Response.json({ success: true }))
 
       const res = await submitWithToken({ captchaSitekey: 'staging-key' })
 
@@ -224,22 +220,15 @@ describe('POST /api/public/afform-submit', () => {
       expect(submitToNotion).not.toHaveBeenCalled()
     })
 
-    it.each([
-      { hostname: 'evil.example', status: 403 },
-      { hostname: undefined, status: 403 },
-      { hostname: 'not-provided', status: 201 },
-    ])(
-      'answers $status for a token solved on $hostname',
-      async ({ hostname, status }) => {
-        vi.mocked(fetch).mockResolvedValue(
-          Response.json({ success: true, hostname })
-        )
+    it('accepts a valid token whatever hostname hCaptcha reports', async () => {
+      vi.mocked(fetch).mockResolvedValue(
+        Response.json({ success: true, hostname: 'vercel.app' })
+      )
 
-        const res = await submitWithToken()
+      const res = await submitWithToken()
 
-        expect(res.status).toBe(status)
-      }
-    )
+      expect(res.status).toBe(201)
+    })
 
     it('rejects when hCaptcha does not answer', async () => {
       vi.mocked(fetch).mockRejectedValue(new Error('timeout'))

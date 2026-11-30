@@ -45,9 +45,9 @@ apps/api/
 4. Verify the hCaptcha token once, with a five-second timeout: a missing token
    is a `400`, a failed check a `403`. The check sends the form's
    `captchaSitekey` (or the first key of `HCAPTCHA_SITEKEYS` when the form sends
-   none), which must be listed in `HCAPTCHA_SITEKEYS`, and the `hostname`
-   hCaptcha returns must belong to an origin `src/lib/public-cors.ts` allows.
-   hCaptcha's `not-provided` hostname, sent under heavy traffic, is accepted. A
+   none), which must be listed in `HCAPTCHA_SITEKEYS`. The `hostname` hCaptcha
+   returns is not checked: it comes from the browser, and hCaptcha reports only
+   `vercel.app` for the web previews. A
    missing or blank `HCAPTCHA_SECRET` returns `503` before any write in Vercel
    Preview, Vercel Production and other production runs. Local development and
    tests can omit the secret to skip verification.

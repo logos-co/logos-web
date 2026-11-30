@@ -5,7 +5,6 @@ import { isNotionIntakeSubmitEnabled } from '@/lib/intake-submit-flags'
 import { submitToN8n } from '@/lib/n8n/submit'
 import { resolveHearAboutLabel } from '@/lib/notion/build-notion-properties'
 import { submitToNotion } from '@/lib/notion/submit'
-import { isPublicSiteHostnameAllowed } from '@/lib/public-cors'
 
 // Only the steward application funnels to the Circles n8n/Baserow CRM webhook.
 const N8N_STEWARD_FORM = 'afformActivistLeaderSteward'
@@ -31,15 +30,10 @@ function hCaptchaSitekeys(): string[] {
 
 interface HCaptchaVerifyResponse {
   success?: boolean
-  hostname?: string
 }
 
-// hCaptcha returns this instead of the real hostname under heavy traffic.
-const HCAPTCHA_HOSTNAME_NOT_PROVIDED = 'not-provided'
-
 // The secret may serve more than one site key, so bind the token to the key the
-// form rendered (one of ours) and to a site this API accepts submissions from.
-// One call only: tokens are single-use.
+// form rendered (one of ours). One call only: tokens are single-use.
 async function verifyHCaptcha(
   secret: string,
   token: string,
@@ -54,13 +48,7 @@ async function verifyHCaptcha(
       body: new URLSearchParams({ secret, response: token, remoteip, sitekey }),
     })
     const json = (await res.json()) as HCaptchaVerifyResponse
-    if (json.success !== true || typeof json.hostname !== 'string') {
-      return false
-    }
-    return (
-      json.hostname === HCAPTCHA_HOSTNAME_NOT_PROVIDED ||
-      isPublicSiteHostnameAllowed(json.hostname)
-    )
+    return json.success === true
   } catch {
     return false
   }

@@ -38,9 +38,8 @@ hCaptcha tokens are single-use, so the browser makes one POST and the endpoint
 does every write behind a single verification. If verification is unavailable
 because the deployed API is missing its hCaptcha secret, the application is not
 saved. The endpoint only accepts tokens solved on a site key listed in
-`HCAPTCHA_SITEKEYS` (default: the production key) and on a hostname its CORS
-policy allows, so a staging deployment with its own key must add it to that
-list; see [request handling](../../apps/api/docs/architecture.md#request-handling).
+`HCAPTCHA_SITEKEYS` (default: the production key), so a staging deployment
+with its own key must add it to that list; see [request handling](../../apps/api/docs/architecture.md#request-handling).
 Notion is written before n8n, so a Notion failure stops the request before
 the steward webhook fires. Once the POST succeeds, `apps/web` sends the
 [newsletter opt-ins](#newsletter-opt-ins) on its own; they are not part of the
