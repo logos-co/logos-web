@@ -266,6 +266,76 @@ describe('getAllBlogArticles', () => {
       'SECOND',
     ])
   })
+
+  it('works out same-author articles from the list instead of asking the CMS', async () => {
+    useStrapi()
+    const posts = [
+      { slug: 'newest', date: '2026-09-01', authors: ['1'] },
+      { slug: 'middle', date: '2026-08-01', authors: ['1', '2'] },
+      { slug: 'oldest', date: '2026-07-01', authors: ['2'] },
+      { slug: 'other', date: '2026-10-01', authors: ['3'] },
+    ]
+    const queries: string[] = []
+    const fetchMock = vi.fn(async (_url: string, init: RequestInit) => {
+      const { query, variables } = JSON.parse(init.body as string) as {
+        query: string
+        variables: { slug?: string }
+      }
+      queries.push(query)
+      if (query.includes('PostSlugs')) return strapiPostPage(posts)
+      const post = posts.find((item) => item.slug === variables.slug)!
+      return jsonResponse({
+        data: {
+          posts: {
+            data: [
+              {
+                id: post.slug,
+                attributes: {
+                  slug: post.slug,
+                  title: post.slug,
+                  publish_date: post.date,
+                  publishedAt: `${post.date}T00:00:00.000Z`,
+                  og_image: {
+                    data: { attributes: { url: '/uploads/og.png' } },
+                  },
+                  authors: {
+                    data: post.authors.map((id) => ({
+                      id,
+                      attributes: { name: `Author ${id}` },
+                    })),
+                  },
+                },
+              },
+            ],
+          },
+        },
+      })
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const articles = await getAllBlogArticles()
+    const sameAuthors = Object.fromEntries(
+      articles.map((article) => [
+        article.slug,
+        article.articlesFromSameAuthors.map((item) => item.slug),
+      ])
+    )
+
+    expect(queries.some((query) => query.includes('SameAuthorArticles'))).toBe(
+      false
+    )
+    expect(sameAuthors).toEqual({
+      newest: ['middle'],
+      middle: ['newest', 'oldest'],
+      oldest: ['middle'],
+      other: [],
+    })
+    expect(articles[1]!.articlesFromSameAuthors[0]).toMatchObject({
+      slug: 'newest',
+      ogImage: null,
+      isDraft: false,
+    })
+  })
 })
 
 describe('Strapi article HTML', () => {
