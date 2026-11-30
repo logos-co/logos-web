@@ -3,8 +3,6 @@ import type { HeroSection } from '@repo/content/schemas'
 
 import { Button, ButtonArrowIcon, type ButtonVariant } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
-import { BasecampCta } from '@/components/sections/basecamp/_sections/basecamp-cta'
-import type { BasecampInstallationPurpose } from '@/lib/basecamp-download-target'
 
 import { DownloadIcon } from './builder-cta-card'
 
@@ -16,7 +14,6 @@ type Props = {
   /** Keep the mobile layout through tablet widths — flip to desktop at lg (1024px) instead of md. */
   desktopAt1025?: boolean
   className?: string
-  basecampInstallationPurpose?: BasecampInstallationPurpose
 }
 
 export default function TechStackDetailHero({
@@ -26,7 +23,6 @@ export default function TechStackDetailHero({
   stackActions = false,
   desktopAt1025 = false,
   className,
-  basecampInstallationPurpose,
 }: Props) {
   const ctas = data.ctas ?? []
   const baseClassName = desktopAt1025
@@ -63,16 +59,14 @@ export default function TechStackDetailHero({
               label: data.status.label,
               body: data.status.body,
               cta: data.status.cta ? (
-                <BasecampCta
-                  cta={{
-                    ...data.status.cta,
-                    iconOverride: 'download',
-                  }}
-                  defaultVariant={data.status.cta.variant ?? 'secondary'}
-                  installationPurpose={basecampInstallationPurpose}
+                <Button
+                  href={data.status.cta.href}
+                  variant={data.status.cta.variant ?? 'secondary'}
                   icon={<DownloadIcon />}
                   className="w-fit cursor-pointer rounded-none"
-                />
+                >
+                  {data.status.cta.label}
+                </Button>
               ) : null,
               secondaryCta: data.status.secondaryCta ? (
                 <Button

@@ -66,13 +66,14 @@ function StatusCard({
           ) : null}
         </p>
         {status.cta ? (
-          <BasecampCta
-            cta={status.cta}
-            installationPurpose="blockchain"
-            defaultVariant={status.cta.variant ?? 'secondary'}
+          <Button
+            href={status.cta.href}
+            variant={status.cta.variant ?? 'secondary'}
             icon={getButtonIcon(status.cta.iconOverride)}
             className="cursor-pointer"
-          />
+          >
+            {status.cta.label}
+          </Button>
         ) : null}
       </div>
     </div>
