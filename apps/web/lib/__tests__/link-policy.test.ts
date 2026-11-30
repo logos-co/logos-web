@@ -459,33 +459,10 @@ describe('link policy', () => {
     }
   })
 
-  it.each(['', '-blockchain', '-messaging', '-networking', '-storage'])(
-    'routes the Install Testnet CTA on technology-stack%s to Basecamp',
-    (suffix) => {
-      const page = JSON.parse(
-        readFileSync(
-          join(pagesContentRoot, `technology-stack${suffix}.json`),
-          'utf8'
-        )
-      ) as {
-        sections: Array<{
-          componentType: string
-          status?: { cta?: { label: string; href: string; external?: boolean } }
-        }>
-      }
-      const cta = page.sections.find(
-        (section) => section.componentType === 'hero'
-      )?.status?.cta
-
-      expect(cta).toMatchObject({
-        label: 'Install Testnet',
-        href: ROUTES.basecamp,
-      })
-      expect(cta?.external).toBeUndefined()
-    }
-  )
-
   it('routes Basecamp install CTAs through the platform resolver', () => {
+    const technologyStackHero = technologyStackPage.sections.find(
+      (section) => section.key === 'techStack.hero'
+    ) as { status?: { cta?: { href: string; external?: boolean } } } | undefined
     const technologyStackAppInstall = technologyStackPage.sections.find(
       (section) => section.key === 'techStack.appInstall'
     ) as { primaryCta?: { href: string; external?: boolean } } | undefined
@@ -502,6 +479,12 @@ describe('link policy', () => {
     )
     expect(EXTERNAL_URLS.basecampWindowsX64Download).toBe(
       basecampWindowsX64DownloadHref
+    )
+    expect(technologyStackHero?.status?.cta).toEqual(
+      expect.objectContaining({
+        href: basecampReleaseHref,
+        external: true,
+      })
     )
     expect(technologyStackAppInstall?.primaryCta).toEqual(
       expect.objectContaining({

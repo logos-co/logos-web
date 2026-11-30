@@ -57,8 +57,8 @@
         "label": "Current Status",
         "body": "The networking layer is in active development toward testnet, with capability discovery and the libp2p mixnet as leading priorities. In the future, Service Discovery will replace the legacy discovery mechanism inside Logos Messaging.",
         "cta": {
-          "label": "Install Testnet",
-          "href": "/basecamp",
+          "label": "Install testnet",
+          "href": "https://github.com/logos-co/logos-basecamp/releases/latest",
           "variant": "secondary",
           "iconOverride": "download"
         }
