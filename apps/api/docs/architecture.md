@@ -77,7 +77,10 @@ The keys `buildN8nPayload` forwards are listed in the funnel doc's
    `GET /v1/databases/{id}` uses the database's only data source, and fails when
    there is none or more than one.
 3. Build the properties with `buildNotionProperties`. The property table is in
-   the funnel doc.
+   the funnel doc. Skill, country, chat service and hear-about ids resolve only
+   when they are known ids in the `@repo/funnel` maps; unknown ids are dropped
+   instead of written raw, because Notion creates a new multi-select option for
+   any name it receives and staff read the rich-text columns.
 4. `POST /v1/pages` with `parent.data_source_id`, the properties and the blocks
    from `src/lib/notion/evaluation-template.ts`. Every request sends
    `Notion-Version: 2026-03-11` and times out after ten seconds.
