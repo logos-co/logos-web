@@ -69,6 +69,23 @@ export const FALLBACK_PRESS_SNAPSHOT_PATH = join(
   'press.snapshot.json'
 )
 
+export const BUILD_PRESS_SNAPSHOT_PATH = join(
+  process.cwd(),
+  '.media-images',
+  'press-content.json'
+)
+
+export const toPressSnapshot = (
+  articles: BlogArticleDetail[],
+  podcasts: BlogPodcastDetail[]
+): PressSnapshot => ({
+  generatedAt: new Date().toISOString(),
+  // Version 2 also prevents older production code from promoting draft previews.
+  version: [...articles, ...podcasts].some((post) => post.isDraft) ? 2 : 1,
+  articles,
+  podcasts,
+})
+
 let fallbackSnapshot: Promise<PressSnapshot> | undefined
 
 export const getFallbackPressSnapshot = (): Promise<PressSnapshot> => {

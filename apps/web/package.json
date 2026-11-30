@@ -12,7 +12,7 @@
   "scripts": {
     "dev": "pnpm generate:zines && next dev --port 3000",
     "build": "tsx scripts/build-content-sync.ts",
-    "build:app": "pnpm build:assets && next build --webpack && pnpm build:copy-past-present-future && pnpm build:strip-locale",
+    "build:app": "pnpm build:assets && PRESS_CONTENT_SNAPSHOT=${PRESS_CONTENT_SNAPSHOT:-$PWD/.media-images/press-content.json} next build --webpack && pnpm build:copy-past-present-future && pnpm build:strip-locale",
     "sync:basecamp-release": "tsx --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/sync-basecamp-release.ts",
     "sync:active-circles": "tsx --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/sync-active-circles.ts",
     "sync:broadcast-events": "tsx --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/sync-broadcast-events.ts",

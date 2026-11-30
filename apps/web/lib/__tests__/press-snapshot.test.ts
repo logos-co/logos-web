@@ -3,6 +3,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import type { BlogArticleDetail } from '@/lib/blog-content'
+
 const state = vi.hoisted(() => ({
   PRESS_CONTENT_SNAPSHOT: undefined as string | undefined,
 }))
@@ -294,5 +296,23 @@ describe('reviewed press content', () => {
       JSON.stringify({ version: 3, articles: [], podcasts: [] })
     )
     await expect(readPressSnapshot(path)).rejects.toThrow(/Unsupported/)
+  })
+
+  it('marks a snapshot holding drafts as version 2', async () => {
+    const { toPressSnapshot } = await import('../press-snapshot')
+    const live = { slug: 'live', isDraft: false } as BlogArticleDetail
+    const draft = { slug: 'draft', isDraft: true } as BlogArticleDetail
+
+    expect(toPressSnapshot([live], []).version).toBe(1)
+    const snapshot = toPressSnapshot([live, draft], [])
+    expect(snapshot).toEqual({
+      generatedAt: expect.any(String),
+      version: 2,
+      articles: [live, draft],
+      podcasts: [],
+    })
+    expect(new Date(snapshot.generatedAt!).toISOString()).toBe(
+      snapshot.generatedAt
+    )
   })
 })
