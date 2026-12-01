@@ -1,10 +1,10 @@
 ---
 title: 'Testnet Terms & Conditions | Logos'
 description: 'Terms and conditions for participating in the Logos Blockchain Testnet Programme.'
-heading: 'Logos Blockchain Testnet (v0.3) - Terms and Conditions'
+heading: 'Logos Blockchain Testnet (v0.4) - Terms and Conditions'
 ---
 
-Last updated: 1 October 2026
+Last updated: 30 November 2026
 
 ## 1) About these Terms
 
@@ -18,7 +18,7 @@ In these Testnet Terms and Conditions, whenever we refer to "we", "our", "us" (o
 
 Logos is a modular technology stack that consists of a blockchain for trustless agreements and coordination (Logos Blockchain), decentralised storage (Logos Storage), an anonymous communication layer (Logos Messaging), and an integrated developer environment that packages all infrastructure components into a single runtime, enabling teams to build, test, and deploy applications efficiently (Logos Core). Execution zones, including the Logos Execution Zone, may run on top of Logos Blockchain.
 
-As part of the continued development of Logos, IFT has established a non-incentivised testnet programme ("Logos Blockchain Testnet Programme") to allow participants to interact with and test a testnet version of the Logos Blockchain and its associated testnet components ("Logos Blockchain Testnet") in realistic conditions.
+As part of the continued development of Logos, IFT has established a non-incentivised testnet programme ("**Logos Blockchain Testnet Programme**") to allow participants to interact with and test a testnet version of the Logos Blockchain and its associated testnet components ("**Logos Blockchain Testnet**") in realistic conditions.
 
 The Logos Blockchain Testnet Programme is intended primarily to support (i) testing of consensus and protocol-level functionality, (ii) testing of execution-layer functionality, (iii) node operation and validation, (iv) stress-testing of network behaviour, and (v) identification of bugs and technical issues prior to any potential future mainnet deployment.
 
@@ -73,7 +73,7 @@ For the avoidance of doubt, any feedback or other similar contributions about th
 
 ## 8) Logos Blockchain Testnet Tokens
 
-As part of your participation in the Logos Blockchain Testnet Programme, you might accumulate testnet-only tokens ("Logos Blockchain Testnet Tokens"). You may obtain Logos Blockchain Testnet Tokens by performing computational work on the Logos Blockchain Testnet, or by other means available from time to time, which may include a faucet operated to distribute such testnet tokens to Participants of the Logos Blockchain Testnet Programme. The means by which Logos Blockchain Testnet Tokens may be obtained may change at any time and any particular means may be withdrawn or suspended without notice.
+As part of your participation in the Logos Blockchain Testnet Programme, you might accumulate testnet-only tokens ("**Logos Blockchain Testnet Tokens**"). You may obtain Logos Blockchain Testnet Tokens by performing computational work on the Logos Blockchain Testnet, or by other means available from time to time, which may include a faucet operated to distribute such testnet tokens to Participants of the Logos Blockchain Testnet Programme. The means by which Logos Blockchain Testnet Tokens may be obtained may change at any time and any particular means may be withdrawn or suspended without notice.
 
 You acknowledge that these Logos Blockchain Testnet Tokens are virtual items with no value of any kind and they are not convertible to any other currency, token, or any other form of property. You shall not transfer Logos Blockchain Testnet Tokens to any other users outside the Logos Blockchain Testnet Programme, nor shall you attempt to sell, trade, or transfer any Logos Blockchain Testnet Tokens outside of the Logos Blockchain Testnet. Any attempts to do so will be deemed null and void.
 
@@ -99,6 +99,8 @@ Except where governed by an applicable open-source licence, the Logos Blockchain
 
 You further acknowledge that the Logos Blockchain Testnet and any Testnet Infrastructure are experimental and under active development, provided solely for testing and development purposes, and may contain bugs, vulnerabilities, design flaws or other defects and may not operate as intended.
 
+You further acknowledge that the Logos Blockchain Testnet may be subject to malicious attacks or interference by third parties, which may result in, among other things, excessive network or computational load, disruption, malfunction or damage to hardware, software or systems used in connection with your participation in the Logos Blockchain Testnet Programme.
+
 ## 12) Intellectual property
 
 While, in principle, the software and tools underlying Logos are made available under their respective open-source licences, it is possible that certain software or tools owned by IFT (or its affiliates) are not yet made available under such open-source licences. You acknowledge that your use of any open-source components is governed by the applicable open-source licence(s), and nothing in these Terms modifies, restricts or supersedes any rights or obligations under such open-source licences.
@@ -107,7 +109,7 @@ To the extent that any software, service or tooling made available in connection
 
 ## 13) Limitation of liability
 
-To the extent that any software, service or tooling made available in connection with the Logos Blockchain Testnet Programme is not subject to an applicable open-source licence, IFT, its affiliates and their respective employees and contractors (as applicable) and their representatives, will not be liable to you for any loss or damages suffered or incurred by you as a result of your participation in the Logos Blockchain Testnet Programme, provided that such action or omission did not constitute gross negligence, wilful misconduct or wilful default. Without prejudice to the aforementioned, the maximum aggregate liability of IFT under the Terms, whether in contract or otherwise, will not exceed the amount of USD 100. In any event, IFT will not be liable to you for any indirect or consequential loss.
+To the extent that any software, service or tooling made available in connection with the Logos Blockchain Testnet Programme is not subject to an applicable open-source licence, IFT, its affiliates and their respective employees and contractors (as applicable) and their representatives, will not be liable to you for any loss or damages suffered or incurred by you as a result of your participation in the Logos Blockchain Testnet Programme, including, without limitation, any loss or damage to hardware, software or systems resulting directly or indirectly from malicious attacks or interference by third parties, except where the relevant act or omission constitutes gross negligence, wilful misconduct or wilful default. Without prejudice to the aforementioned, the maximum aggregate liability of IFT under the Terms, whether in contract or otherwise, will not exceed the amount of USD 100. In any event, IFT will not be liable to you for any indirect or consequential loss.
 
 ## 14) Indemnification
 
@@ -152,4 +154,3 @@ These Terms constitute the entire agreement between the Parties with respect to 
 ### Changes to these Terms
 
 We reserve the right to modify the Terms at our sole discretion. If any modification is unacceptable to you, your only option is to cease your participation in the Logos Blockchain Testnet Programme. Your continued participation in the Logos Blockchain Testnet Programme following the posting of any such modifications will indicate and confirm your agreement to such modifications.
-
