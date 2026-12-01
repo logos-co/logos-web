@@ -20,6 +20,10 @@ if (!args.length) {
   await prepareBroadcastEventsSnapshot(filename)
 } else if (args.length === 2 && args[0] === '--from-file') {
   await importBroadcastEventsSnapshot(filename, args[1]!)
+} else if (args.length === 3 && args[0] === '--from-admin') {
+  await importBroadcastEventsSnapshot(filename, args[1]!, args[2]!)
 } else {
-  throw new Error('Expected --use-snapshot or --from-file <calendar.json>')
+  throw new Error(
+    'Expected --use-snapshot, --from-file <calendar.json> or --from-admin <events.json> <config.json>'
+  )
 }

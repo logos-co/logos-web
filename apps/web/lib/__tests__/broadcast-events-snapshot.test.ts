@@ -68,6 +68,93 @@ describe('broadcast event snapshot refresh', () => {
     expect(JSON.parse(await readFile(filename, 'utf8'))).toEqual(result)
   })
 
+  test('replaces the schedule from the two dashboard responses', async () => {
+    const events = join(directory, 'events.json')
+    const config = join(directory, 'config.json')
+    const original = snapshot.data[0]!
+    const base = { ...original, type: undefined, totalConcurrentListeners: 12 }
+    await writeFile(
+      events,
+      JSON.stringify({
+        success: true,
+        data: [
+          { ...base, typeId: 1, notes: null },
+          { ...base, id: 52, typeId: 2, notes: '', links: [] },
+          {
+            ...base,
+            id: 53,
+            typeId: 7,
+            notes: 'New note',
+            links: ['https://logos.co'],
+          },
+        ],
+      })
+    )
+    await writeFile(
+      config,
+      JSON.stringify({
+        success: true,
+        data: {
+          types: [
+            { id: 1, label: 'Renamed', value: 'renamed' },
+            { id: 7, label: 'Workshop', value: 'workshop' },
+          ],
+        },
+      })
+    )
+    await importBroadcastEventsSnapshot(filename, events, config)
+    const result = JSON.parse(await readFile(filename, 'utf8'))
+    expect(result.data).toEqual([
+      {
+        ...original,
+        type: { label: 'Renamed', value: 'renamed' },
+        notes: null,
+      },
+      {
+        ...original,
+        id: 52,
+        type: { label: 'Tuesday Circle', value: 'tuesday-circle' },
+        notes: '',
+        links: [],
+      },
+      {
+        ...original,
+        id: 53,
+        type: { label: 'Workshop', value: 'workshop' },
+        notes: 'New note',
+        links: ['https://logos.co'],
+      },
+    ])
+  })
+
+  test.each([
+    { typeId: 99 },
+    { typeId: 1, notes: undefined },
+    { typeId: 1, links: undefined },
+  ])(
+    'keeps the snapshot intact for incomplete admin data %j',
+    async (fields) => {
+      const events = join(directory, 'events.json')
+      const config = join(directory, 'config.json')
+      await writeFile(
+        events,
+        JSON.stringify({
+          success: true,
+          data: [{ ...snapshot.data[0], ...fields }],
+        })
+      )
+      await writeFile(
+        config,
+        JSON.stringify({ success: true, data: { types: [] } })
+      )
+      const before = await readFile(filename, 'utf8')
+      await expect(
+        importBroadcastEventsSnapshot(filename, events, config)
+      ).rejects.toThrow()
+      expect(await readFile(filename, 'utf8')).toBe(before)
+    }
+  )
+
   test('preserves the reviewed file when an export omits notes', async () => {
     const source = join(directory, 'export.json')
     await writeFile(

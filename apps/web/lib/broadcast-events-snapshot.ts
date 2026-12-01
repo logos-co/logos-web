@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { calendarResponseSchema } from '@repo/content/calendar'
 import { z } from 'zod'
 
+import { parseAdminCalendar } from './admin-calendar-import'
 import { writeFileAtomic } from './atomic-write'
 import { getBroadcastEventsResponse } from './broadcast-events-source'
 import { allowContentFetchFailure } from './content-fetch-fallback'
@@ -31,9 +32,17 @@ export async function prepareBroadcastEventsSnapshot(filename: string) {
 
 export async function importBroadcastEventsSnapshot(
   filename: string,
-  source: string
+  source: string,
+  configFile?: string
 ) {
-  const raw: unknown = JSON.parse(await readFile(source, 'utf8'))
+  const events: unknown = JSON.parse(await readFile(source, 'utf8'))
+  const raw =
+    configFile === undefined
+      ? events
+      : parseAdminCalendar(
+          events,
+          JSON.parse(await readFile(configFile, 'utf8'))
+        )
   const snapshot = calendarResponseSchema
     .extend({
       generatedAt: z.string().datetime().optional(),
