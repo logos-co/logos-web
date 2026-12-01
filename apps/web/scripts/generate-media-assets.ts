@@ -25,10 +25,13 @@ import {
 import { MEDIA_SEARCH_INDEX_FILE } from '../lib/media-search'
 import { buildMediaSearchDocuments } from '../lib/media-search-index'
 import { buildAtomDocument, buildRssDocument } from '../lib/media-feeds'
+import { writeFileAtomic } from '../lib/atomic-write'
 import {
+  BUILD_PRESS_SNAPSHOT_PATH,
   FALLBACK_PRESS_SNAPSHOT_PATH,
   getPressSnapshot,
   getFallbackPressSnapshot,
+  toPressSnapshot,
   writeFallbackPressSnapshot,
 } from '../lib/press-snapshot'
 
@@ -246,6 +249,15 @@ async function main(): Promise<void> {
   if (!usingSnapshot) {
     await writeFallbackPressSnapshot(articles, podcasts)
     console.log(`Press snapshot: ${FALLBACK_PRESS_SNAPSHOT_PATH}`)
+  }
+
+  if (!env.PRESS_CONTENT_SNAPSHOT) {
+    await mkdir(path.dirname(BUILD_PRESS_SNAPSHOT_PATH), { recursive: true })
+    await writeFileAtomic(
+      BUILD_PRESS_SNAPSHOT_PATH,
+      JSON.stringify(toPressSnapshot(articles, podcasts))
+    )
+    console.log(`Build press snapshot: ${BUILD_PRESS_SNAPSHOT_PATH}`)
   }
 
   // Drafts get pages too (noindex), so their images are resized as well.

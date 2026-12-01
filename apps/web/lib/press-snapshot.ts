@@ -52,8 +52,11 @@ export const readPressSnapshot = async (
 let snapshot: Promise<PressSnapshot> | undefined
 
 export const getPressSnapshot = (): Promise<PressSnapshot | null> => {
-  if (!env.PRESS_CONTENT_SNAPSHOT) return Promise.resolve(null)
-  snapshot ??= readPressSnapshot(env.PRESS_CONTENT_SNAPSHOT)
+  const filename =
+    env.PRESS_CONTENT_SNAPSHOT ??
+    (env.PRESS_BUILD_SNAPSHOT ? BUILD_PRESS_SNAPSHOT_PATH : undefined)
+  if (!filename) return Promise.resolve(null)
+  snapshot ??= readPressSnapshot(filename)
   return snapshot
 }
 
@@ -68,6 +71,23 @@ export const FALLBACK_PRESS_SNAPSHOT_PATH = join(
   'data',
   'press.snapshot.json'
 )
+
+export const BUILD_PRESS_SNAPSHOT_PATH = join(
+  process.cwd(),
+  '.media-images',
+  'press-content.json'
+)
+
+export const toPressSnapshot = (
+  articles: BlogArticleDetail[],
+  podcasts: BlogPodcastDetail[]
+): PressSnapshot => ({
+  generatedAt: new Date().toISOString(),
+  // Version 2 also prevents older production code from promoting draft previews.
+  version: [...articles, ...podcasts].some((post) => post.isDraft) ? 2 : 1,
+  articles,
+  podcasts,
+})
 
 let fallbackSnapshot: Promise<PressSnapshot> | undefined
 
