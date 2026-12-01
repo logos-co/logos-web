@@ -44,7 +44,7 @@
         "label": "Current Status",
         "body": "The Logos testnet is currently live. The testnet includes the LEZ sequencer, a block explorer, and demo applications for atomic swaps and ZK-multisig. It is designed for backend validation and developer experimentation.",
         "cta": {
-          "label": "Install Testnet",
+          "label": "Install Basecamp",
           "href": "https://github.com/logos-co/logos-basecamp/releases/latest",
           "external": true,
           "variant": "secondary",

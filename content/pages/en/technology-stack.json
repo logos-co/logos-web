@@ -51,7 +51,7 @@
         "label": "Current Status",
         "body": "Testnet v0.4 introduces a new programming model for the Logos Execution Zone (LEZ), self-healing group chats, and Bitcoin and Zcash wallets and nodes in Basecamp.",
         "cta": {
-          "label": "Install Testnet",
+          "label": "Install Basecamp",
           "href": "https://github.com/logos-co/logos-basecamp/releases/latest",
           "external": true,
           "variant": "secondary",
