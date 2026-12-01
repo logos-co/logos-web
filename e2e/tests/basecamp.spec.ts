@@ -12,6 +12,12 @@ const escape = (value: string) => value.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')
 const RELEASE_ASSET = new RegExp(
   `^${escape(BASECAMP_RELEASES)}/download/([^/]+)/[^/]+$`
 )
+const RELEASE_DOWNLOAD_GUIDE = new RegExp(
+  `^${escape(BASECAMP_RELEASES)}/tag/([^/]+)#download$`
+)
+const RELEASE_INSTALL_TARGET = new RegExp(
+  `${RELEASE_ASSET.source}|${RELEASE_DOWNLOAD_GUIDE.source}`
+)
 
 type BasecampClient = (typeof BASECAMP_CLIENTS)[number]
 
@@ -54,7 +60,7 @@ test.describe('logos.co Basecamp downloads', () => {
           .first()
 
         if (client.asset) {
-          await expect(install).toHaveAttribute('href', RELEASE_ASSET)
+          await expect(install).toHaveAttribute('href', RELEASE_INSTALL_TARGET)
           await expect(install).toHaveAttribute('href', client.asset)
         } else {
           await expect(install).toHaveAttribute(
@@ -70,7 +76,7 @@ test.describe('logos.co Basecamp downloads', () => {
     const mac = BASECAMP_CLIENTS[0]
     test.use({ userAgent: mac.userAgent })
 
-    test('every download link is an asset of the latest full release', async ({
+    test('every install link points to the latest full release', async ({
       page,
       request,
     }) => {
@@ -82,7 +88,9 @@ test.describe('logos.co Basecamp downloads', () => {
       ).toHaveAttribute('href', mac.asset)
 
       const hrefs = await page
-        .locator(`a[href^="${BASECAMP_RELEASES}/download/"]`)
+        .locator(
+          `a[href^="${BASECAMP_RELEASES}/download/"], a[href^="${BASECAMP_RELEASES}/tag/"][href$="#download"]`
+        )
         .evaluateAll((links) => links.map((link) => link.getAttribute('href')!))
       const downloads = [...new Set(hrefs)]
       expect(downloads.length).toBeGreaterThan(0)
@@ -94,6 +102,12 @@ test.describe('logos.co Basecamp downloads', () => {
       const latest = await getLatestRelease(request, BASECAMP_REPO)
 
       for (const href of downloads) {
+        const guide = href.match(RELEASE_DOWNLOAD_GUIDE)
+        if (guide) {
+          expect(guide[1], href).toBe(latest.tag_name)
+          continue
+        }
+
         expect(href.match(RELEASE_ASSET)?.[1], href).toBe(latest.tag_name)
         const asset = latest.assets.find(
           (asset) => asset.browser_download_url === href
