@@ -52,8 +52,11 @@ export const readPressSnapshot = async (
 let snapshot: Promise<PressSnapshot> | undefined
 
 export const getPressSnapshot = (): Promise<PressSnapshot | null> => {
-  if (!env.PRESS_CONTENT_SNAPSHOT) return Promise.resolve(null)
-  snapshot ??= readPressSnapshot(env.PRESS_CONTENT_SNAPSHOT)
+  const filename =
+    env.PRESS_CONTENT_SNAPSHOT ??
+    (env.PRESS_BUILD_SNAPSHOT ? BUILD_PRESS_SNAPSHOT_PATH : undefined)
+  if (!filename) return Promise.resolve(null)
+  snapshot ??= readPressSnapshot(filename)
   return snapshot
 }
 

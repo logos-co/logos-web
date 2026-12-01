@@ -56,6 +56,8 @@ export type Env = {
   GITHUB_TOKEN: string | undefined
   /** Internal build artifact containing the reviewed media content. */
   PRESS_CONTENT_SNAPSHOT: string | undefined
+  /** Set by `build:app` so `next build` reads the snapshot `generate:media-assets` wrote. */
+  PRESS_BUILD_SNAPSHOT: boolean
   /** Local media inputs for a build that exercises image generation offline. */
   PRESS_MEDIA_IMAGE_FIXTURES_DIR: string | undefined
   /**
@@ -153,6 +155,7 @@ export const env: Env = {
   PRESS_CONTENT_SNAPSHOT: readOptionalString(
     process.env.PRESS_CONTENT_SNAPSHOT
   ),
+  PRESS_BUILD_SNAPSHOT: process.env.PRESS_BUILD_SNAPSHOT === '1',
   PRESS_MEDIA_IMAGE_FIXTURES_DIR: readOptionalString(
     process.env.PRESS_MEDIA_IMAGE_FIXTURES_DIR
   ),
