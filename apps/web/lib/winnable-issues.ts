@@ -1,3 +1,4 @@
+import { recordContentSync, syncFailure } from './content-sync'
 import { WINNABLE_ISSUES_PAGE_URL } from './logos-data-api'
 import { logger } from './logger'
 
@@ -46,6 +47,11 @@ async function fetchWinnableIssuesHtml(): Promise<string | null> {
 
     return await response.text()
   } catch (error) {
+    recordContentSync({
+      source: 'Winnable Issues',
+      status: 'fallback',
+      detail: syncFailure(error),
+    })
     logger.error('Failed to fetch winnable issues page', { error })
     return null
   }
@@ -61,6 +67,12 @@ export async function getWinnableIssuesCount(): Promise<string> {
 
   // Implausibly high count means the markup drifted into matching unrelated
   // text, so fall back to the confirmed floor rather than ship a broken stat.
+  const valid = circles > 0 && circles <= MAX_PLAUSIBLE_CIRCLES
+  recordContentSync({
+    source: 'Winnable Issues',
+    status: valid ? 'live' : 'fallback',
+    detail: valid ? `${circles} source circles` : 'Unrecognised source markup',
+  })
   if (circles > MAX_PLAUSIBLE_CIRCLES) {
     logger.warn('Winnable issue circle count implausibly high; using floor', {
       circles,

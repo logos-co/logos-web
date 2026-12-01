@@ -11,9 +11,10 @@
 // or the global content fallback switch is enabled. An empty circles response
 // also leaves the committed snapshot in place.
 
-import { mkdirSync } from 'node:fs'
+import { readFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
+import { recordContentSync, syncFailure } from '../lib/content-sync'
 import { writeFileAtomic } from '../lib/atomic-write'
 import { buildActiveCirclesSnapshot } from '../lib/active-circles-source'
 import type { ActiveCirclesSnapshot } from '../lib/active-circles-shared'
@@ -27,6 +28,27 @@ const OUTPUT_PATH = join(
   'active-circles.snapshot.json'
 )
 
+function recordSnapshot(
+  snapshot: ActiveCirclesSnapshot,
+  status: 'live' | 'fallback' | 'incomplete',
+  reason: string
+) {
+  recordContentSync({
+    source: 'Active Circles',
+    status,
+    detail: `${reason}; ${snapshot.circles.length} circles`,
+    capturedAt: snapshot.generatedAt,
+  })
+}
+
+function recordFallback(reason: string) {
+  recordSnapshot(
+    JSON.parse(readFileSync(OUTPUT_PATH, 'utf8')),
+    'fallback',
+    reason
+  )
+}
+
 async function main(): Promise<void> {
   let snapshot: ActiveCirclesSnapshot
   try {
@@ -37,16 +59,24 @@ async function main(): Promise<void> {
       error,
       'ALLOW_ACTIVE_CIRCLES_FETCH_FAILURE'
     )
+    recordFallback(syncFailure(error))
     return
   }
 
   if (snapshot.circles.length === 0) {
+    recordFallback('Empty upstream list')
     console.warn(
       '[sync-active-circles] API returned 0 active circles, keeping the existing committed snapshot.'
     )
     return
   }
 
+  const incomplete = snapshot.stats.some((stat) => stat.value === null)
+  recordSnapshot(
+    snapshot,
+    incomplete ? 'incomplete' : 'live',
+    incomplete ? 'Missing circle statistics' : 'Fetched feed'
+  )
   mkdirSync(dirname(OUTPUT_PATH), { recursive: true })
   await writeFileAtomic(OUTPUT_PATH, `${JSON.stringify(snapshot, null, 2)}\n`)
 

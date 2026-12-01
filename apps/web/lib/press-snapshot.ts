@@ -8,6 +8,7 @@ import { sanitiseMediaArticle, sanitiseMediaPodcast } from './media-html'
 
 export interface PressSnapshot {
   version: 1 | 2
+  generatedAt?: string
   articles: BlogArticleDetail[]
   podcasts: BlogPodcastDetail[]
 }
@@ -97,6 +98,6 @@ export const writeFallbackPressSnapshot = async (
 ): Promise<void> => {
   await writeFileAtomic(
     FALLBACK_PRESS_SNAPSHOT_PATH,
-    `${JSON.stringify(toFallbackPressSnapshot(articles, podcasts), null, 2)}\n`
+    `${JSON.stringify({ ...toFallbackPressSnapshot(articles, podcasts), generatedAt: new Date().toISOString() }, null, 2)}\n`
   )
 }

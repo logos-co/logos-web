@@ -3,7 +3,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
-import { syncBroadcastEventsSnapshot } from '../broadcast-events-snapshot'
+import {
+  importBroadcastEventsSnapshot,
+  prepareBroadcastEventsSnapshot,
+  syncBroadcastEventsSnapshot,
+} from '../broadcast-events-snapshot'
 import snapshot from '../data/broadcast-events.snapshot.json'
 
 const state = vi.hoisted(() => ({
@@ -32,6 +36,54 @@ afterEach(async () => {
 })
 
 describe('broadcast event snapshot refresh', () => {
+  test('builds from the committed snapshot with no network or file mutation', async () => {
+    const fetch = vi
+      .spyOn(globalThis, 'fetch')
+      .mockRejectedValue(new Error('Offline'))
+    const before = await readFile(filename, 'utf8')
+    await prepareBroadcastEventsSnapshot(filename)
+    expect(await readFile(filename, 'utf8')).toBe(before)
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
+  test('imports a complete export including notes and links, omitting internal fields', async () => {
+    const source = join(directory, 'export.json')
+    const event = {
+      ...snapshot.data[0],
+      notes: 'Broadcast notes',
+      links: ['https://logos.co'],
+    }
+    await writeFile(
+      source,
+      JSON.stringify({
+        success: true,
+        data: [{ ...event, totalPlaysDuringOrganic: 120 }],
+      })
+    )
+    await importBroadcastEventsSnapshot(filename, source)
+    const result = JSON.parse(await readFile(filename, 'utf8'))
+    expect(result.data).toEqual([event])
+    expect(new Date(result.generatedAt).toISOString()).toBe(result.generatedAt)
+    await importBroadcastEventsSnapshot(filename, filename)
+    expect(JSON.parse(await readFile(filename, 'utf8'))).toEqual(result)
+  })
+
+  test('preserves the reviewed file when an export omits notes', async () => {
+    const source = join(directory, 'export.json')
+    await writeFile(
+      source,
+      JSON.stringify({
+        success: true,
+        data: [{ ...snapshot.data[0], notes: undefined }],
+      })
+    )
+    const before = await readFile(filename, 'utf8')
+    await expect(
+      importBroadcastEventsSnapshot(filename, source)
+    ).rejects.toThrow()
+    expect(await readFile(filename, 'utf8')).toBe(before)
+  })
+
   test('reuses the reviewed staging snapshot without fetching or changing its capture time', async () => {
     const reviewed = join(directory, 'reviewed.json')
     await writeFile(reviewed, JSON.stringify({ ...snapshot, data: [] }))
