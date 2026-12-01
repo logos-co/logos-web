@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import { checkDeployment } from './check.mjs'
 
@@ -71,4 +73,20 @@ test('fails closed on a missing report or a non-project URL', async (t) => {
   await assert.rejects(checkDeployment('https://example.com'), /immutable/)
   assert.equal(fetch.mock.callCount(), 0)
   await assert.rejects(checkDeployment(url), /HTTP 404/)
+})
+
+test('reports unverifiable production content without a failed Actions check', () => {
+  const message = execFileSync(
+    process.execPath,
+    [fileURLToPath(new URL('./check.mjs', import.meta.url))],
+    {
+      env: {
+        ...process.env,
+        DEPLOYMENT_URL: 'https://example.org',
+        GITHUB_STEP_SUMMARY: '',
+      },
+      encoding: 'utf8',
+    }
+  )
+  assert.match(message, /could not verify the deployment report/)
 })
