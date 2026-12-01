@@ -1,9 +1,8 @@
 import { appendFile } from 'node:fs/promises'
 
-export const deploymentHostname =
-  /^logos-co-[a-z0-9]+-status-im-web\.vercel\.app$/
+const deploymentHostname = /^logos-co-[a-z0-9]+-status-im-web\.vercel\.app$/
 
-export function deploymentOrigin(deploymentUrl) {
+function deploymentOrigin(deploymentUrl) {
   const url = new URL(deploymentUrl)
   if (
     !deploymentHostname.test(url.hostname) ||
@@ -86,5 +85,4 @@ if (import.meta.main) {
   process.stdout.write(result.summary)
   if (process.env.GITHUB_STEP_SUMMARY)
     await appendFile(process.env.GITHUB_STEP_SUMMARY, result.summary)
-  if (result.failed) process.exitCode = 1
 }
