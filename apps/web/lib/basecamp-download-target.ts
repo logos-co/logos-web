@@ -101,7 +101,7 @@ export function resolveBasecampDownloadTarget(
   }
 
   if (platform === 'macos' && architecture === 'arm64') {
-    return EXTERNAL_URLS.basecampMacArm64Download
+    return EXTERNAL_URLS.basecampMacArm64Install
   }
 
   if (platform === 'windows' && architecture === 'x86_64') {

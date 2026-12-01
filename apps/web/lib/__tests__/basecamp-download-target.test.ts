@@ -1,7 +1,10 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { EXTERNAL_URLS } from '@/constants/routes'
 import { resolveBasecampDownloadTarget } from '@/lib/basecamp-download-target'
+import basecampRelease from '../data/basecamp-release.snapshot.json' with { type: 'json' }
+
+const releases = 'https://github.com/logos-co/logos-basecamp/releases'
 
 describe('resolveBasecampDownloadTarget', () => {
   it('selects the x86_64 AppImage for x86_64 Linux', () => {
@@ -25,7 +28,7 @@ describe('resolveBasecampDownloadTarget', () => {
     ).toBe(EXTERNAL_URLS.basecampLinuxArm64Download)
   })
 
-  it('selects the ARM64 DMG when high-entropy data identifies Apple Silicon', () => {
+  it('selects the Apple silicon install link when high-entropy data matches', () => {
     expect(
       resolveBasecampDownloadTarget({
         architecture: 'arm',
@@ -34,10 +37,51 @@ describe('resolveBasecampDownloadTarget', () => {
         preferredPlatform: 'macos',
         userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',
       })
-    ).toBe(EXTERNAL_URLS.basecampMacArm64Download)
+    ).toBe(EXTERNAL_URLS.basecampMacArm64Install)
   })
 
-  it('uses the release page for Intel macOS because no Intel DMG exists', () => {
+  it.each([
+    {
+      tag: '0.4.0+build.1',
+      asset: 'logos-basecamp-aarch64-unsigned.app.tar.gz',
+      expected: 'tag/0.4.0%2Bbuild.1#download:~:text=Download',
+    },
+    {
+      tag: '0.5.0',
+      asset: 'logos-basecamp-aarch64.dmg',
+      expected: 'download/0.5.0/logos-basecamp-aarch64.dmg',
+    },
+  ])(
+    'routes Apple silicon correctly for $asset',
+    async ({ tag, asset, expected }) => {
+      vi.resetModules()
+      vi.doMock('../data/basecamp-release.snapshot.json', () => ({
+        default: {
+          tag,
+          downloads: {
+            ...basecampRelease.downloads,
+            macArm64: `${releases}/download/${encodeURIComponent(tag)}/${asset}`,
+          },
+        },
+      }))
+
+      try {
+        const { resolveBasecampDownloadTarget } =
+          await import('@/lib/basecamp-download-target')
+        expect(
+          resolveBasecampDownloadTarget({
+            platform: 'macOS',
+            architecture: 'arm64',
+          })
+        ).toBe(`${releases}/${expected}`)
+      } finally {
+        vi.doUnmock('../data/basecamp-release.snapshot.json')
+        vi.resetModules()
+      }
+    }
+  )
+
+  it('uses the release page for Intel macOS because no Intel build exists', () => {
     expect(
       resolveBasecampDownloadTarget({
         platform: 'MacIntel',
@@ -108,7 +152,7 @@ describe('resolveBasecampDownloadTarget', () => {
     ).toBe(EXTERNAL_URLS.basecampLinuxX64Download)
   })
 
-  it('keeps the direct Apple Silicon download for blockchain users', () => {
+  it('uses the Apple silicon install link for blockchain users', () => {
     expect(
       resolveBasecampDownloadTarget({
         platform: 'macOS',
@@ -116,7 +160,7 @@ describe('resolveBasecampDownloadTarget', () => {
         bitness: '64',
         purpose: 'blockchain',
       })
-    ).toBe(EXTERNAL_URLS.basecampMacArm64Download)
+    ).toBe(EXTERNAL_URLS.basecampMacArm64Install)
   })
 
   it('uses the release page when the selected OS differs from the current OS', () => {
