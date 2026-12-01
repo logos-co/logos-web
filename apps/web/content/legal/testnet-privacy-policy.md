@@ -1,10 +1,10 @@
 ---
 title: 'Testnet Privacy Policy | Logos'
 description: 'How personal data is handled when you participate in the Logos Blockchain Testnet Programme.'
-heading: 'Logos Blockchain Testnet (v0.3) - Privacy Policy'
+heading: 'Logos Blockchain Testnet (v0.4) - Privacy Policy'
 ---
 
-Last updated: 1 October 2026
+Last updated: 30 November 2026
 
 This Privacy Policy is intended to inform you about, among other things, the personal data we collect and process, our approach to that collection and processing, and your rights when you participate in the Logos Blockchain Testnet Programme as referred to in the [Logos Blockchain Testnet Terms and Conditions](/testnet-terms-and-conditions).
 
