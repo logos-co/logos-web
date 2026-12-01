@@ -54,27 +54,17 @@ The broadcast page passes neither `details` nor `syncMonthToUrl`, so it behaves 
 
 ## Events data
 
-[`scripts/sync-broadcast-events.ts`](../scripts/sync-broadcast-events.ts) runs during `build:assets`, and you can run it alone with `pnpm --filter web sync:broadcast-events`. It reads `<origin>/calendar/public`, with the origin from the server-only `ADMIN_ACID_API_URL` (through [`lib/env.ts`](../lib/env.ts)), defaulting to `https://admin-acid.logos.co/api`. `ADMIN_ACID_API_AUTHORIZATION` optionally supplies an Authorization header, which the upstream proxy must accept; neither variable reaches the browser. Upstream build access still needs configuration; arrange it with the infrastructure team. Requests bypass the cache, time out after ten seconds and validate the complete response with the shared `@repo/content/calendar` schema.
+The media calendar and Broadcast Network page read the [committed snapshot](../lib/data/broadcast-events.snapshot.json) during static export. Vercel, Jenkins and GitHub Actions validate the snapshot offline. Content sync reports its capture time and compares its event IDs with the exported calendar.
 
-The sync strips fields the calendar does not use and atomically writes [`lib/data/broadcast-events.snapshot.json`](../lib/data/broadcast-events.snapshot.json), including its `generatedAt` capture time. A successful empty response replaces the snapshot with an empty list, so removed events do not return. Failed requests or invalid responses fail the build and leave the existing deployed site intact. During an outage, `ALLOW_CONTENT_FETCH_FAILURE=1` or the calendar-only `ALLOW_BROADCAST_EVENTS_FETCH_FAILURE=1` permits the build to validate and reuse the committed snapshot; the release test workflow sets the calendar-only switch. Commit refreshed snapshots periodically so a clean checkout has a recent fallback. The initial snapshot contains 49 events, the latest on 11 November 2025, captured from the public-feed route in an authenticated administrator session while anonymous requests were blocked by OAuth2 Proxy.
+To update the schedule:
 
-Both server pages call [`lib/broadcast-events.ts`](../lib/broadcast-events.ts) during the static export and pass the captured events to their client components. Browsers never call admin-acid for calendar events and do not poll or retry. CORS and backend availability cannot affect an already deployed calendar. Event additions, edits and deletions appear after the next successful build and deployment. `BroadcastEventRow` carries `typeLabel`, `topic`, `guest`, `speakers`, `notes` and `links`; placeholder values such as `null` or blank strings are dropped.
+1. Open the [admin-acid calendar feed](https://admin-acid.logos.co/api/calendar/public) in an authorised browser and save its JSON response to a local file.
+2. Run `pnpm --filter web sync:broadcast-events --from-file /absolute/path/calendar.json` from the repository root. The import replaces the schedule, including additions, edits and deletions. It validates all events before writing, keeps notes and links and strips internal fields. Existing snapshots retain their capture time. Raw exports receive an import timestamp.
+3. Review the snapshot diff, including any missing historical type labels, commit it in a PR and check the preview calendar. The next deployment of that revision publishes the reviewed schedule.
 
-### Reviewed snapshots
+An operator with API access can also run `pnpm --filter web sync:broadcast-events` to capture the feed directly. Only that command uses `ADMIN_ACID_API_URL` and the optional `ADMIN_ACID_API_AUTHORIZATION` header.
 
-Set `BROADCAST_EVENTS_SNAPSHOT` to an existing snapshot file to reuse it without a live request or a new capture time. The file must contain a valid calendar response and an ISO `generatedAt` timestamp; a missing or invalid reviewed snapshot fails the build rather than silently using different live data. The Site publish workflow and Jenkins capture calendar events for staging and archive them alongside the press snapshot. Both jobs enable the calendar-only fallback so releases can use the committed calendar while upstream build access is unavailable. Production promotion restores both reviewed snapshots, so the published calendar matches the staging review even if events changed meanwhile.
-
-### Event change trigger
-
-The [Site publish workflow](../../../.github/workflows/site-publish.yml) accepts an authenticated GitHub `repository_dispatch` with `event_type: "calendar-updated"`. It always rebuilds staging from `develop`, even if the payload requests production. The existing reviewed-preview promotion is still required for production.
-
-The sender in admin-acid must dispatch this event after a successful event create, edit, delete or CSV import. That backend hook and its GitHub App credentials are an external integration requirement and are not configured yet; this web repository implements only the receiver. The browser sends no change notifications. For example, the trusted backend can POST the following body to `https://api.github.com/repos/logos-co/logos-web/dispatches` with a repository-scoped GitHub App token:
-
-```json
-{ "event_type": "calendar-updated" }
-```
-
-This trigger starts a new capture, which reads the `ADMIN_ACID_API_URL` repository variable and the `ADMIN_ACID_API_AUTHORIZATION` secret, so keep the upstream read credentials available to the build runner. If the upstream is unavailable, the configured calendar fallback reuses the committed schedule. A missing or invalid snapshot still fails the run and leaves the prior deployment in place.
+Site publish archives the staging calendar alongside the press snapshot. Production promotion reuses that artifact. Set `BROADCAST_EVENTS_SNAPSHOT` to an absolute path to build with a selected snapshot. A missing file, invalid capture time or invalid event fails the build. A `calendar-updated` dispatch rebuilds staging with its selected revision.
 
 ## Opening position and selection
 

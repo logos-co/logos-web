@@ -15,21 +15,43 @@ const snapshotSchema = calendarResponseSchema.extend({
 const readSnapshot = async (filename: string) =>
   snapshotSchema.parse(JSON.parse(await readFile(filename, 'utf8')))
 
+export async function prepareBroadcastEventsSnapshot(filename: string) {
+  const source = env.BROADCAST_EVENTS_SNAPSHOT ?? filename
+  const snapshot = await readSnapshot(source)
+  if (source !== filename) {
+    await writeFileAtomic(filename, `${JSON.stringify(snapshot, null, 2)}\n`)
+  }
+  recordContentSync({
+    source: 'Calendar',
+    status: 'reviewed',
+    detail: 'Reviewed snapshot',
+    capturedAt: snapshot.generatedAt,
+  })
+}
+
+export async function importBroadcastEventsSnapshot(
+  filename: string,
+  source: string
+) {
+  const raw: unknown = JSON.parse(await readFile(source, 'utf8'))
+  const snapshot = calendarResponseSchema
+    .extend({
+      generatedAt: z.string().datetime().optional(),
+    })
+    .parse(raw)
+  const generatedAt = snapshot.generatedAt ?? new Date().toISOString()
+  await writeFileAtomic(
+    filename,
+    `${JSON.stringify({ generatedAt, ...snapshot }, null, 2)}\n`
+  )
+}
+
 export async function syncBroadcastEventsSnapshot(
   filename: string,
   now = new Date()
 ): Promise<void> {
-  if (env.BROADCAST_EVENTS_SNAPSHOT) {
-    const snapshot = await readSnapshot(env.BROADCAST_EVENTS_SNAPSHOT)
-    recordContentSync({
-      source: 'Calendar',
-      status: 'reviewed',
-      detail: 'Reviewed snapshot',
-      capturedAt: snapshot.generatedAt,
-    })
-    await writeFileAtomic(filename, `${JSON.stringify(snapshot, null, 2)}\n`)
-    return
-  }
+  if (env.BROADCAST_EVENTS_SNAPSHOT)
+    return prepareBroadcastEventsSnapshot(filename)
   let response: Awaited<ReturnType<typeof getBroadcastEventsResponse>>
   try {
     response = await getBroadcastEventsResponse()

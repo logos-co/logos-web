@@ -1,7 +1,37 @@
 {
-  "generatedAt": "2026-11-27T15:19:57.176Z",
+  "generatedAt": "2026-12-01T12:43:59.920Z",
   "success": true,
   "data": [
+    {
+      "id": 51,
+      "date": "2026-12-01",
+      "time": "15:00",
+      "type": {
+        "label": "λ Tech Update",
+        "value": "tech-update"
+      },
+      "guest": null,
+      "speakers": [],
+      "topic": null,
+      "notes": "",
+      "links": []
+    },
+    {
+      "id": 50,
+      "date": "2026-12-01",
+      "time": "18:00",
+      "type": {
+        "label": "λ Logos Circle / Online",
+        "value": "logos-circle-online"
+      },
+      "guest": "null",
+      "speakers": [],
+      "topic": "null",
+      "notes": "",
+      "links": [
+        "https://x.com/i/spaces/1nQmlWOQLRRjWE"
+      ]
+    },
     {
       "id": 49,
       "date": "2025-11-11",
