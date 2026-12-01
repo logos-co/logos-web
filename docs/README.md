@@ -19,8 +19,6 @@ Reference material for topics that span more than one workspace. Each file below
 | apps/web                 | [README](../apps/web/README.md)                 | [docs](../apps/web/docs/README.md)               |
 | apps/cms                 | [README](../apps/cms/README.md)                 | [docs](../apps/cms/docs/README.md)               |
 | apps/api                 | [README](../apps/api/README.md)                 | [architecture](../apps/api/docs/architecture.md) |
-| apps/logos-crm           | [README](../apps/logos-crm/README.md)           | [docs](../apps/logos-crm/docs/README.md)         |
-| apps/logos-demos         | [README](../apps/logos-demos/README.md)         | [docs](../apps/logos-demos/docs/README.md)       |
 | apps/past-present-future | [README](../apps/past-present-future/README.md) |                                                  |
 | packages/content         | [README](../packages/content/README.md)         | [AGENTS](../packages/content/AGENTS.md)          |
 | packages/funnel          | [README](../packages/funnel/README.md)          | [AGENTS](../packages/funnel/AGENTS.md)           |

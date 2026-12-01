@@ -70,14 +70,6 @@ The CMS ships as a Docker image. [Jenkinsfile](../Jenkinsfile) builds [`apps/cms
 
 There is also an [apps/cms/vercel.json](../apps/cms/vercel.json) (region `iad1`, hourly cron on `/api/health`), but the production path in this repo is the Docker image.
 
-## Demos (apps/logos-demos)
-
-Not deployed. The app runs locally on port 3005 and its Vercel project is being deleted. See [apps/logos-demos/docs/deployment.md](../apps/logos-demos/docs/deployment.md).
-
-## CRM (apps/logos-crm)
-
-Runs locally or in Docker with [apps/logos-crm/compose.yaml](../apps/logos-crm/compose.yaml) and [apps/logos-crm/Dockerfile](../apps/logos-crm/Dockerfile). It has no hosted deployment, and its Vercel project is being deleted. Outside `next dev`, every request except `/api/health` needs the `CRM_AUTH_TOKEN` shared token; see [apps/logos-crm/docs/deployment.md](../apps/logos-crm/docs/deployment.md).
-
 ## CI
 
 [.github/workflows/test.yml](../.github/workflows/test.yml) runs `pnpm test:release` on every pull request and on pushes to `develop` and `master`. It starts a Postgres 17 service and sets `GITHUB_TOKEN` for the build-time RFP fetch. For media, it passes the committed press snapshot as `PRESS_CONTENT_SNAPSHOT` and two representative covers as `PRESS_MEDIA_IMAGE_FIXTURES_DIR`. The normal image generator resizes these covers, and the static checks still verify exported assets and search links. This fixture directory is used only by CI.
