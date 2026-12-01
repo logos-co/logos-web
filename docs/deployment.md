@@ -53,7 +53,7 @@ The web build writes `out/content-sync.json` after static export. The [Content s
 
 The check covers calendar event IDs in the exported calendar, published article routes, Hasura contribution totals (commits, contributors and repositories), Active Circles and the Winnable Issues source page. A successful empty calendar is valid. Reading a selected review snapshot is recorded separately from reusing data after a fetch failure. Missing observations, failed refreshes and missing export data fail the check. The production site stays available. Basecamp release or RFP fetch errors already fail the web build.
 
-To receive only incident and recovery updates, set the repository variable `CONTENT_SYNC_ALERT_ISSUE` to the number of a dedicated, initially closed GitHub issue and subscribe to that issue. The workflow reopens it on failure and closes it on recovery, with a link to the Actions run. Without the variable the check still runs and its result appears in Actions.
+To receive only incident and recovery updates, set the repository variable `CONTENT_SYNC_ALERT_ISSUE` to the number of a dedicated, initially closed GitHub issue and subscribe to that issue. Before updating the issue, the workflow checks the report served by `logos.co`. A different Vercel deployment leaves the issue unchanged. A failed check, an unhealthy source or an unverifiable production report opens the issue. Recovery requires a matching deployment, a successful check and five healthy sources. Each state change adds one comment with the result and a link to the Actions run. Without the variable the check still runs and its result appears in Actions.
 
 ## API (apps/api)
 
