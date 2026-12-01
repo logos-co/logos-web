@@ -10,6 +10,7 @@ import {
   type BlogArticleDetail,
   type BlogPodcastDetail,
 } from '../lib/blog-content'
+import { recordContentSync } from '../lib/content-sync'
 import { env } from '../lib/env'
 import {
   MEDIA_IMAGE_CACHE_DIR,
@@ -26,6 +27,8 @@ import { buildMediaSearchDocuments } from '../lib/media-search-index'
 import { buildAtomDocument, buildRssDocument } from '../lib/media-feeds'
 import {
   FALLBACK_PRESS_SNAPSHOT_PATH,
+  getPressSnapshot,
+  getFallbackPressSnapshot,
   writeFallbackPressSnapshot,
 } from '../lib/press-snapshot'
 
@@ -217,9 +220,30 @@ async function main(): Promise<void> {
     getBlogPodcastShowSlugs(),
   ])
   const posts = [...articles, ...podcasts]
+  const publishedArticles = articles.filter((article) => !article.isDraft)
+  if (env.CONTENT_SYNC_DIR) {
+    await writeFile(
+      path.join(env.CONTENT_SYNC_DIR, 'article-slugs.json'),
+      JSON.stringify(publishedArticles.map((article) => article.slug))
+    )
+  }
+  const usingSnapshot = await isUsingPressSnapshot()
+  recordContentSync({
+    source: 'Articles',
+    status: env.PRESS_CONTENT_SNAPSHOT
+      ? 'reviewed'
+      : usingSnapshot
+        ? 'fallback'
+        : 'live',
+    detail: `${publishedArticles.length} published articles`,
+    capturedAt: usingSnapshot
+      ? ((await getPressSnapshot()) ?? (await getFallbackPressSnapshot()))
+          .generatedAt
+      : new Date().toISOString(),
+  })
 
   // Refresh the committed outage fallback from live content only.
-  if (!(await isUsingPressSnapshot())) {
+  if (!usingSnapshot) {
     await writeFallbackPressSnapshot(articles, podcasts)
     console.log(`Press snapshot: ${FALLBACK_PRESS_SNAPSHOT_PATH}`)
   }

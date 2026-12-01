@@ -21,6 +21,7 @@ const [articles, podcasts] = await Promise.all([
 ])
 // Version 2 also prevents older production code from promoting draft previews.
 const snapshot: PressSnapshot = {
+  generatedAt: new Date().toISOString(),
   version: [...articles, ...podcasts].some((post) => post.isDraft) ? 2 : 1,
   articles,
   podcasts,

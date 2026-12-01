@@ -45,6 +45,14 @@ Successful staging builds save the media and calendar they fetched in the `press
 
 The web, API and CMS `vercel.json` files use [`scripts/vercel-ignore-build.mjs`](../scripts/vercel-ignore-build.mjs) as the ignored build step. It skips the build when nothing the app builds from changed since the last deployment of the branch, or since `develop` for a new branch. That covers the app, its workspace dependencies, `packages/config`, `content/` for apps using `@repo/content` and the root build files. Changes to docs folders, READMEs and tests are not counted. A redeploy, or a commit equal to the one it is compared with, always builds.
 
+### Content sync
+
+The web build writes `out/content-sync.json` after static export. The [Content sync workflow](../.github/workflows/content-sync.yml) reads that file from the exact successful production deployment, including manual redeploys of the same commit. Open its Actions summary to see the source, capture time when available, record counts or displayed metrics, and any fallback reason. The Vercel build log also includes one `[content-sync]` line per source.
+
+The check covers calendar event IDs in the exported calendar, published article routes, Hasura contribution totals (commits, contributors and repositories), Active Circles and the Winnable Issues source page. A successful empty calendar is valid. Reading a selected review snapshot is recorded separately from reusing data after a fetch failure. Missing observations, failed refreshes and missing export data fail the check. The production site stays available. Basecamp release or RFP fetch errors already fail the web build.
+
+To receive only incident and recovery updates, set the repository variable `CONTENT_SYNC_ALERT_ISSUE` to the number of a dedicated, initially closed GitHub issue and subscribe to that issue. The workflow reopens it on failure and closes it on recovery, with a link to the Actions run. Without the variable the check still runs and its result appears in Actions.
+
 ## API (apps/api)
 
 Deployed on Vercel. [apps/api/vercel.json](../apps/api/vercel.json) sets the build command to `pnpm turbo run build --filter=api`.

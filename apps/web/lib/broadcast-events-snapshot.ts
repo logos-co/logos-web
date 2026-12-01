@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { writeFileAtomic } from './atomic-write'
 import { getBroadcastEventsResponse } from './broadcast-events-source'
 import { allowContentFetchFailure } from './content-fetch-fallback'
+import { recordContentSync, syncFailure } from './content-sync'
 import { env } from './env'
 
 const snapshotSchema = calendarResponseSchema.extend({
@@ -20,6 +21,12 @@ export async function syncBroadcastEventsSnapshot(
 ): Promise<void> {
   if (env.BROADCAST_EVENTS_SNAPSHOT) {
     const snapshot = await readSnapshot(env.BROADCAST_EVENTS_SNAPSHOT)
+    recordContentSync({
+      source: 'Calendar',
+      status: 'reviewed',
+      detail: 'Reviewed snapshot',
+      capturedAt: snapshot.generatedAt,
+    })
     await writeFileAtomic(filename, `${JSON.stringify(snapshot, null, 2)}\n`)
     return
   }
@@ -32,10 +39,22 @@ export async function syncBroadcastEventsSnapshot(
       error,
       'ALLOW_BROADCAST_EVENTS_FETCH_FAILURE'
     )
-    await readSnapshot(filename)
+    const snapshot = await readSnapshot(filename)
+    recordContentSync({
+      source: 'Calendar',
+      status: 'fallback',
+      detail: syncFailure(error),
+      capturedAt: snapshot.generatedAt,
+    })
     return
   }
 
+  recordContentSync({
+    source: 'Calendar',
+    status: 'live',
+    detail: 'Fetched feed',
+    capturedAt: now.toISOString(),
+  })
   await writeFileAtomic(
     filename,
     `${JSON.stringify({ generatedAt: now.toISOString(), ...response }, null, 2)}\n`

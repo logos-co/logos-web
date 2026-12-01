@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
+import * as sync from '../content-sync'
 import { getSocialProofStats } from '../social-proof-stats'
 
 const jsonResponse = (payload: unknown): Response =>
@@ -38,6 +39,25 @@ describe('getSocialProofStats', () => {
       1,
       'https://hasura.bi.status.im/api/rest/contributions/count_all',
       { cache: 'force-cache', signal: expect.any(AbortSignal) }
+    )
+  })
+
+  test('flags partial totals while preserving a real zero on the homepage', async () => {
+    const report = vi.spyOn(sync, 'recordContentSync')
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      jsonResponse({
+        stg_external_contributors_agg_total_ext_contributions: [
+          { total_commits: 0, total_repositories: 2 },
+        ],
+      })
+    )
+    await expect(getSocialProofStats()).resolves.toEqual({
+      contributions: '0',
+      contributors: '218',
+      repositories: '2',
+    })
+    expect(report).toHaveBeenCalledWith(
+      expect.objectContaining({ source: 'Contributions', status: 'fallback' })
     )
   })
 
