@@ -1404,7 +1404,10 @@ const SAME_AUTHOR_ARTICLES_QUERY = `
   }
 `
 
-async function getStrapiArticle(slug: string): Promise<BlogArticleDetail> {
+async function readStrapiArticle(
+  slug: string,
+  withSameAuthorArticles: boolean
+): Promise<BlogArticleDetail> {
   type Data = {
     posts?: { data?: GraphqlPostEntity[] }
   }
@@ -1428,7 +1431,7 @@ async function getStrapiArticle(slug: string): Promise<BlogArticleDetail> {
   const authorIds =
     post.attributes?.authors?.data?.map((author) => author.id ?? '') ?? []
   const sameAuthorData =
-    authorIds.length > 0
+    withSameAuthorArticles && authorIds.length > 0
       ? await fetchPressGraphql<SameAuthorData>(
           SAME_AUTHOR_ARTICLES_QUERY,
           { authorIds, postId: post.id ?? '' },
@@ -1464,7 +1467,61 @@ async function getStrapiArticle(slug: string): Promise<BlogArticleDetail> {
     article.readingTime = estimateReadingTime(fullHtml)
   }
   article.discussion = await fetchDiscussion(article.discourseTopicId)
-  return sanitiseMediaArticle(article)
+  return article
+}
+
+async function getStrapiArticle(slug: string): Promise<BlogArticleDetail> {
+  return sanitiseMediaArticle(await readStrapiArticle(slug, true))
+}
+
+const SAME_AUTHOR_ARTICLES_LIMIT = 10
+
+const sameAuthorArticleMeta = (article: BlogArticleDetail): BlogPostMeta => ({
+  id: article.id,
+  slug: article.slug,
+  title: article.title,
+  subtitle: article.subtitle,
+  summary: article.summary,
+  summaryHtml: article.summaryHtml,
+  publishedAt: article.publishedAt,
+  modifiedAt: article.modifiedAt,
+  createdAt: article.createdAt,
+  tags: article.tags,
+  authors: article.authors,
+  coverImage: article.coverImage,
+  ogImage: null,
+  isDraft: false,
+  discourseTopicId: undefined,
+})
+
+const newestPublishedFirst = (
+  a: BlogArticleDetail,
+  b: BlogArticleDetail
+): number => {
+  const left = a.publishedAt ?? ''
+  const right = b.publishedAt ?? ''
+  return left < right ? 1 : left > right ? -1 : 0
+}
+
+/**
+ * What SAME_AUTHOR_ARTICLES_QUERY returns, worked out from the full article
+ * list instead of one more CMS request per article.
+ */
+export function sameAuthorArticles(
+  article: BlogArticleDetail,
+  articles: ReadonlyArray<BlogArticleDetail>
+): BlogPostMeta[] {
+  const authorIds = new Set(article.authors.map((author) => author.id))
+  return articles
+    .filter(
+      (other) =>
+        other.id !== article.id &&
+        !other.isDraft &&
+        other.authors.some((author) => authorIds.has(author.id))
+    )
+    .sort(newestPublishedFirst)
+    .slice(0, SAME_AUTHOR_ARTICLES_LIMIT)
+    .map(sameAuthorArticleMeta)
 }
 
 const PODCAST_DETAIL_QUERY = `
@@ -1734,16 +1791,42 @@ const skipUnavailable = <T>(error: unknown): T | null => {
 
 const isPresent = <T>(value: T | null): value is T => value !== null
 
+type ListedArticle = { article: BlogArticleDetail; fromCms: boolean }
+
+async function getListedArticle(slug: string): Promise<ListedArticle> {
+  if (await getPressSnapshot()) {
+    return { article: await getBlogArticleDetail(slug), fromCms: false }
+  }
+  let fromCms = false
+  const article = await fromCmsOrFallback(
+    `Article ${slug}`,
+    async () => {
+      const read = await readStrapiArticle(slug, false)
+      fromCms = true
+      return read
+    },
+    (fallback) => findArticle(fallback, slug)
+  )
+  return { article, fromCms }
+}
+
 export const getAllBlogArticles = cache(
   async (): Promise<BlogArticleDetail[]> => {
     const slugs = await getBlogArticleSlugs()
-    const articles = await mapWithConcurrency(
-      slugs,
-      DETAIL_FETCH_CONCURRENCY,
-      (slug) =>
-        getBlogArticleDetail(slug).catch(skipUnavailable<BlogArticleDetail>)
+    const listed = (
+      await mapWithConcurrency(slugs, DETAIL_FETCH_CONCURRENCY, (slug) =>
+        getListedArticle(slug).catch(skipUnavailable<ListedArticle>)
+      )
+    ).filter(isPresent)
+    const all = listed.map(({ article }) => article)
+    return listed.map(({ article, fromCms }) =>
+      fromCms
+        ? sanitiseMediaArticle({
+            ...article,
+            articlesFromSameAuthors: sameAuthorArticles(article, all),
+          })
+        : article
     )
-    return articles.filter(isPresent)
   }
 )
 
