@@ -54,7 +54,7 @@ The broadcast page passes neither `details` nor `syncMonthToUrl`, so it behaves 
 
 ## Events data
 
-The media calendar and Broadcast Network page read the [committed snapshot](../lib/data/broadcast-events.snapshot.json) during static export. Vercel, Jenkins and GitHub Actions validate the snapshot offline. Content sync reports its capture time and compares its event IDs with the exported calendar.
+The media calendar and Broadcast Network page read the [committed snapshot](../lib/data/broadcast-events.snapshot.json) during static export. Every build runs `pnpm sync:broadcast-events --use-snapshot` as part of `build:assets`. That mode validates the reviewed snapshot without a network request, so Vercel, Jenkins and GitHub Actions all build the calendar offline. Without `BROADCAST_EVENTS_SNAPSHOT` it leaves the committed file unchanged. Content sync records the calendar as `reviewed`, reports its capture time and compares its event IDs with the exported calendar.
 
 To update the schedule:
 
@@ -62,9 +62,9 @@ To update the schedule:
 2. Run `pnpm --filter web sync:broadcast-events --from-file /absolute/path/calendar.json` from the repository root. The import replaces the schedule, including additions, edits and deletions. It validates all events before writing, keeps notes and links and strips internal fields. Existing snapshots retain their capture time. Raw exports receive an import timestamp.
 3. Review the snapshot diff, including any missing historical type labels, commit it in a PR and check the preview calendar. The next deployment of that revision publishes the reviewed schedule.
 
-An operator with API access can also run `pnpm --filter web sync:broadcast-events` to capture the feed directly. Only that command uses `ADMIN_ACID_API_URL` and the optional `ADMIN_ACID_API_AUTHORIZATION` header.
+An operator with API access can also run `pnpm --filter web sync:broadcast-events` with no arguments to capture the feed directly. Only that command uses `ADMIN_ACID_API_URL` and the optional `ADMIN_ACID_API_AUTHORIZATION` header. A failed capture fails the command unless you set `ALLOW_BROADCAST_EVENTS_FETCH_FAILURE=1`, which keeps the saved schedule. The script accepts no arguments other than `--use-snapshot` or `--from-file <calendar.json>`.
 
-Site publish archives the staging calendar alongside the press snapshot. Production promotion reuses that artifact. Set `BROADCAST_EVENTS_SNAPSHOT` to an absolute path to build with a selected snapshot. A missing file, invalid capture time or invalid event fails the build. A `calendar-updated` dispatch rebuilds staging with its selected revision.
+Site publish archives the staging calendar alongside the press snapshot. Production promotion reuses that artifact. Set `BROADCAST_EVENTS_SNAPSHOT` to an absolute path to build with a selected snapshot: `--use-snapshot` then copies that file over the committed snapshot before the export. A missing file, invalid capture time or invalid event fails the build. A `calendar-updated` dispatch rebuilds staging with its selected revision.
 
 ## Opening position and selection
 
