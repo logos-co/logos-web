@@ -38,7 +38,7 @@
         "label": "Current Status",
         "body": "Logos Storage is integrated into the stack with a module API and a libstorage library for lower-level access and language bindings. The Logos Storage module is available within Logos Basecamp.",
         "cta": {
-          "label": "Install Basecamp",
+          "label": "Install testnet",
           "href": "https://github.com/logos-co/logos-basecamp/releases/latest",
           "variant": "secondary",
           "iconOverride": "download"
