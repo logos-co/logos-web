@@ -23,6 +23,7 @@ type ApiMode = (typeof API_MODE_VALUES)[number]
 export type Env = {
   NODE_ENV: NodeEnv
   VERCEL_ENV: (typeof VERCEL_ENV_VALUES)[number] | undefined
+  CONTENT_SYNC_DIR: string | undefined
   VERCEL_URL: string | undefined
   /**
    * Toggle for production-only behaviour gates (search-engine indexing,
@@ -130,6 +131,7 @@ export const env: Env = {
     'VERCEL_ENV',
     true
   ),
+  CONTENT_SYNC_DIR: readOptionalString(process.env.CONTENT_SYNC_DIR),
   VERCEL_URL: readOptionalString(process.env.VERCEL_URL),
   NEXT_PUBLIC_API_MODE: assertOneOf(
     process.env.NEXT_PUBLIC_API_MODE,

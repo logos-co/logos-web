@@ -1,6 +1,7 @@
 import { cache } from 'react'
 
 import { mapWithConcurrency } from '@/lib/concurrency'
+import { recordContentSync, syncFailure } from './content-sync'
 import { allowContentFetchFailure } from '@/lib/content-fetch-fallback'
 import { env } from '@/lib/env'
 import {
@@ -1123,6 +1124,11 @@ async function fromCmsOrFallback<T>(
       return await readCms()
     } catch (error) {
       allowContentFetchFailure(`Blog CMS (${label})`, error)
+      recordContentSync({
+        source: 'Articles',
+        status: 'fallback',
+        detail: syncFailure(error),
+      })
       if (error instanceof CmsUnavailableError) cmsUnavailable = true
     }
   }

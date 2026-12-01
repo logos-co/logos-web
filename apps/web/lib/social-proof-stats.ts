@@ -1,3 +1,4 @@
+import { recordContentSync, syncFailure } from './content-sync'
 import {
   CONTRIBUTIONS_API_RESPONSE_KEY,
   CONTRIBUTIONS_API_URL,
@@ -48,8 +49,30 @@ async function fetchContributionsData(): Promise<ContributionsApiData | null> {
     }
 
     const data = (await response.json()) as ContributionsApiResponse
-    return data[CONTRIBUTIONS_API_RESPONSE_KEY]?.[0] ?? null
+    const row = data[CONTRIBUTIONS_API_RESPONSE_KEY]?.[0]
+    const totals = [
+      row?.total_commits,
+      row?.total_external_collaborators,
+      row?.total_repositories,
+    ]
+    const complete = totals.every(
+      (value) =>
+        typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
+    )
+    recordContentSync({
+      source: 'Contributions',
+      status: complete ? 'live' : 'fallback',
+      detail: complete
+        ? `${totals[0]} commits, ${totals[1]} contributors, ${totals[2]} repositories`
+        : 'Missing or invalid contribution totals',
+    })
+    return row ?? null
   } catch (error) {
+    recordContentSync({
+      source: 'Contributions',
+      status: 'fallback',
+      detail: syncFailure(error),
+    })
     logger.error('Failed to fetch social proof contribution stats', { error })
     return null
   }
