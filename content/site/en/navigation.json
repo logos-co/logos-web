@@ -19,7 +19,7 @@
   "primaryCta": { "label": "Install Basecamp", "href": "/basecamp" },
   "homepageHighlight": {
     "enabled": true,
-    "body": "Testnet v0.4 is live. It introduces a new programming model and brings Bitcoin and Zcash nodes to Basecamp",
+    "body": "Testnet v0.3 is live. It introduces new privacy preserving features and improves the usability of the entire stack",
     "dismissAriaLabel": "Dismiss announcement",
     "cta": {
       "label": "Learn More",

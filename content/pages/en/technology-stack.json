@@ -49,7 +49,7 @@
       ],
       "status": {
         "label": "Current Status",
-        "body": "Testnet v0.4 introduces a new programming model for the Logos Execution Zone (LEZ), self-healing group chats, and Bitcoin and Zcash wallets and nodes in Basecamp.",
+        "body": "Testnet v0.3 launched in September 2026. It introduced new privacy preserving features and improves the usability of the entire stack.",
         "cta": {
           "label": "Install Basecamp",
           "href": "https://github.com/logos-co/logos-basecamp/releases/latest",
