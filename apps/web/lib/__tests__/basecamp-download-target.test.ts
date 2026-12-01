@@ -25,7 +25,7 @@ describe('resolveBasecampDownloadTarget', () => {
     ).toBe(EXTERNAL_URLS.basecampLinuxArm64Download)
   })
 
-  it('selects the ARM64 DMG when high-entropy data identifies Apple Silicon', () => {
+  it('selects the ARM64 download when high-entropy data identifies Apple Silicon', () => {
     expect(
       resolveBasecampDownloadTarget({
         architecture: 'arm',
@@ -37,7 +37,7 @@ describe('resolveBasecampDownloadTarget', () => {
     ).toBe(EXTERNAL_URLS.basecampMacArm64Download)
   })
 
-  it('uses the release page for Intel macOS because no Intel DMG exists', () => {
+  it('uses the release page for Intel macOS because no Intel build exists', () => {
     expect(
       resolveBasecampDownloadTarget({
         platform: 'MacIntel',

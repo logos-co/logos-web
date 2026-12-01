@@ -6,13 +6,7 @@ import {
   parseBasecampReleaseDownloads,
 } from '../releases'
 
-function releaseFixture(tag = '0.3.2', windowsSuffix = 'x86_64-setup.exe') {
-  const names = [
-    `LogosBasecamp-Desktop-v${tag}-f2fae6-aarch64.AppImage`,
-    `LogosBasecamp-Desktop-v${tag}-f2fae6-x86_64.AppImage`,
-    `LogosBasecamp-Desktop-v${tag}-f2fae6-aarch64.dmg`,
-    `LogosBasecamp-Desktop-v${tag}-f2fae6-${windowsSuffix}`,
-  ]
+function releaseWithAssets(tag: string, names: readonly string[]) {
   return {
     tag_name: tag,
     draft: false,
@@ -26,6 +20,23 @@ function releaseFixture(tag = '0.3.2', windowsSuffix = 'x86_64-setup.exe') {
   }
 }
 
+function releaseFixture(tag = '0.3.2', windowsSuffix = 'x86_64-setup.exe') {
+  return releaseWithAssets(tag, [
+    `LogosBasecamp-Desktop-v${tag}-f2fae6-aarch64.AppImage`,
+    `LogosBasecamp-Desktop-v${tag}-f2fae6-x86_64.AppImage`,
+    `LogosBasecamp-Desktop-v${tag}-f2fae6-aarch64.dmg`,
+    `LogosBasecamp-Desktop-v${tag}-f2fae6-${windowsSuffix}`,
+  ])
+}
+
+const currentReleaseAssets = [
+  'logos-basecamp-aarch64.AppImage',
+  'logos-basecamp-x86_64.AppImage',
+  'logos-basecamp-aarch64-unsigned.app.tar.gz',
+  'logos-basecamp-0.4.0-x86_64-setup.exe',
+  'SHA256SUMS.txt',
+]
+
 describe('Basecamp release downloads', () => {
   it('uses the actual asset URLs for all four platforms from one full release', () => {
     const release = releaseFixture()
@@ -34,6 +45,29 @@ describe('Basecamp release downloads', () => {
     assert.deepEqual(
       Object.values(result.downloads),
       release.assets.map((asset) => asset.browser_download_url)
+    )
+  })
+
+  it('uses the 0.4.0 download for each platform, including the macOS archive', () => {
+    const release = releaseWithAssets('0.4.0', currentReleaseAssets)
+    const [linuxArm64, linuxX64, macArm64, windowsX64] = release.assets.map(
+      (asset) => asset.browser_download_url
+    )
+
+    assert.deepEqual(parseBasecampReleaseDownloads(release), {
+      tag: '0.4.0',
+      downloads: { linuxArm64, linuxX64, macArm64, windowsX64 },
+    })
+  })
+
+  it('prefers the macOS disk image if the release also includes the archive', () => {
+    const release = releaseWithAssets('0.4.0', [
+      ...currentReleaseAssets,
+      'logos-basecamp-aarch64.dmg',
+    ])
+    assert.equal(
+      parseBasecampReleaseDownloads(release).downloads.macArm64,
+      release.assets.at(-1)?.browser_download_url
     )
   })
 

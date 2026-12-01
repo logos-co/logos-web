@@ -86,7 +86,7 @@ export const BASECAMP_CLIENTS = [
       'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
     navigatorPlatform: 'MacIntel',
     userAgentData: { platform: 'macOS', architecture: 'arm' },
-    asset: /-aarch64\.dmg$/,
+    asset: /-aarch64(?:\.dmg|-unsigned\.app\.tar\.gz)$/,
   },
   {
     name: 'Windows on x64',
