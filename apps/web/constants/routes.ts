@@ -12,6 +12,8 @@
 import basecampRelease from '../lib/data/basecamp-release.snapshot.json' with { type: 'json' }
 
 const BASECAMP_RELEASES = 'https://github.com/logos-co/logos-basecamp/releases'
+// GitHub release notes can render headings without anchor IDs.
+const BASECAMP_DOWNLOAD_SECTION = '#download:~:text=Download'
 const basecampMacArm64Download = basecampRelease.downloads.macArm64
 
 // ---------------------------------------------------------------------------
@@ -163,7 +165,7 @@ export const EXTERNAL_URLS = {
   basecampMacArm64Install: basecampMacArm64Download.endsWith(
     '-unsigned.app.tar.gz'
   )
-    ? `${BASECAMP_RELEASES}/tag/${encodeURIComponent(basecampRelease.tag)}#download`
+    ? `${BASECAMP_RELEASES}/tag/${encodeURIComponent(basecampRelease.tag)}${BASECAMP_DOWNLOAD_SECTION}`
     : basecampMacArm64Download,
   basecampWindowsX64Download: basecampRelease.downloads.windowsX64,
 

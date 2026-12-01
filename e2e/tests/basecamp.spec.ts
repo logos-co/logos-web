@@ -13,7 +13,7 @@ const RELEASE_ASSET = new RegExp(
   `^${escape(BASECAMP_RELEASES)}/download/([^/]+)/[^/]+$`
 )
 const RELEASE_DOWNLOAD_GUIDE = new RegExp(
-  `^${escape(BASECAMP_RELEASES)}/tag/([^/]+)#download$`
+  `^${escape(BASECAMP_RELEASES)}/tag/([^/]+)#download:~:text=Download$`
 )
 const RELEASE_INSTALL_TARGET = new RegExp(
   `${RELEASE_ASSET.source}|${RELEASE_DOWNLOAD_GUIDE.source}`
@@ -89,7 +89,7 @@ test.describe('logos.co Basecamp downloads', () => {
 
       const hrefs = await page
         .locator(
-          `a[href^="${BASECAMP_RELEASES}/download/"], a[href^="${BASECAMP_RELEASES}/tag/"][href$="#download"]`
+          `a[href^="${BASECAMP_RELEASES}/download/"], a[href^="${BASECAMP_RELEASES}/tag/"][href$="#download:~:text=Download"]`
         )
         .evaluateAll((links) => links.map((link) => link.getAttribute('href')!))
       const downloads = [...new Set(hrefs)]
@@ -104,7 +104,7 @@ test.describe('logos.co Basecamp downloads', () => {
       for (const href of downloads) {
         const guide = href.match(RELEASE_DOWNLOAD_GUIDE)
         if (guide) {
-          expect(guide[1], href).toBe(latest.tag_name)
+          expect(guide[1], href).toBe(encodeURIComponent(latest.tag_name))
           continue
         }
 

@@ -42,9 +42,9 @@ describe('resolveBasecampDownloadTarget', () => {
 
   it.each([
     {
-      tag: '0.4.0',
+      tag: '0.4.0+build.1',
       asset: 'logos-basecamp-aarch64-unsigned.app.tar.gz',
-      expected: 'tag/0.4.0#download',
+      expected: 'tag/0.4.0%2Bbuild.1#download:~:text=Download',
     },
     {
       tag: '0.5.0',
@@ -60,7 +60,7 @@ describe('resolveBasecampDownloadTarget', () => {
           tag,
           downloads: {
             ...basecampRelease.downloads,
-            macArm64: `${releases}/download/${tag}/${asset}`,
+            macArm64: `${releases}/download/${encodeURIComponent(tag)}/${asset}`,
           },
         },
       }))
