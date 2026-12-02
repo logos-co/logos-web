@@ -1,3 +1,5 @@
+import { rehype } from 'rehype'
+
 import {
   CMS_PRESS_ORIGIN,
   resolveAssetUrl,
@@ -36,22 +38,15 @@ export interface MediaImageEntry {
 export type MediaImageManifest = Readonly<Record<string, MediaImageEntry>>
 
 type MediaPost = BlogArticleDetail | BlogPodcastDetail
+type HtmlNode = ReturnType<typeof rehype.parse>['children'][number]
+type HtmlElement = Extract<HtmlNode, { type: 'element' }>
 
 const UPLOADS_PATH = '/uploads/'
-const IMG_TAG_PATTERN = /<img\b[^>]*>/gi
+const imageHtml = rehype().data('settings', { fragment: true }).freeze()
 /** Hosts the legacy blog CMS has saved upload URLs under. */
 const LEGACY_CMS_HOSTS = [
   new URL(CMS_PRESS_ORIGIN).host,
   'lpe-cms-production.up.railway.app',
-]
-const RESPONSIVE_ATTRIBUTES = [
-  'src',
-  'srcset',
-  'sizes',
-  'width',
-  'height',
-  'loading',
-  'decoding',
 ]
 
 function isCmsHost(url: URL): boolean {
@@ -111,49 +106,47 @@ export function optimizeMediaImage<T extends BlogImage>(
   }
 }
 
-const decodeAttribute = (value: string): string =>
-  value.replaceAll('&amp;', '&')
-
-const attributePattern = (name: string): RegExp =>
-  new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'gi')
-
-function readAttribute(tag: string, name: string): string | undefined {
-  const match = attributePattern(name).exec(tag)
-  if (!match) return undefined
-  return decodeAttribute(match[1] ?? match[2] ?? match[3] ?? '')
+function mapHtmlImages<T extends HtmlNode>(
+  node: T,
+  transform: (image: HtmlElement) => HtmlElement
+): T | HtmlElement {
+  if (node.type !== 'element') return node
+  if (node.tagName === 'img') return transform(node)
+  return {
+    ...node,
+    children: node.children.map((child) => mapHtmlImages(child, transform)),
+  }
 }
 
-function rewriteImageTag(
-  tag: string,
+function rewriteImage(
+  image: HtmlElement,
   manifest: MediaImageManifest,
   basePath: string
-): string {
-  const src = readAttribute(tag, 'src')
-  const cmsUrl = src ? cmsUploadUrl(src) : null
-  if (!src || !cmsUrl) return tag
+): HtmlElement {
+  const { src } = image.properties
+  const cmsUrl = typeof src === 'string' ? cmsUploadUrl(src) : null
+  if (!cmsUrl) return image
 
   const entry = manifestEntry(cmsUrl, manifest)
-  if (!entry && cmsUrl === src) return tag
+  if (!entry && cmsUrl === src) return image
 
-  const replaced = entry ? RESPONSIVE_ATTRIBUTES : ['src']
-  const isSelfClosing = /\/\s*>$/.test(tag)
-  const kept = replaced.reduce(
-    (current, name) => current.replace(attributePattern(name), ''),
-    tag.replace(/\s*\/?\s*>$/, '')
-  )
-  const added = entry
-    ? [
-        `src="${variantUrl(entry.variants[0]!, basePath)}"`,
-        `srcset="${variantSrcSet(entry, basePath)}"`,
-        `sizes="${MEDIA_BODY_IMAGE_SIZES}"`,
-        `width="${entry.width}"`,
-        `height="${entry.height}"`,
-        'loading="lazy"',
-        'decoding="async"',
-      ]
-    : [`src="${cmsUrl}"`]
-
-  return `${kept} ${added.join(' ')}${isSelfClosing ? ' />' : '>'}`
+  return {
+    ...image,
+    properties: {
+      ...image.properties,
+      ...(entry
+        ? {
+            src: variantUrl(entry.variants[0]!, basePath),
+            srcSet: variantSrcSet(entry, basePath),
+            sizes: MEDIA_BODY_IMAGE_SIZES,
+            width: entry.width,
+            height: entry.height,
+            loading: 'lazy',
+            decoding: 'async',
+          }
+        : { src: cmsUrl }),
+    },
+  }
 }
 
 export function optimizeHtmlImages(
@@ -161,17 +154,29 @@ export function optimizeHtmlImages(
   manifest: MediaImageManifest,
   basePath = ''
 ): string {
-  return html.replace(IMG_TAG_PATTERN, (tag) =>
-    rewriteImageTag(tag, manifest, basePath)
+  const tree = imageHtml.parse(html)
+  let changed = false
+  const children = tree.children.map((node) =>
+    mapHtmlImages(node, (image) => {
+      const rewritten = rewriteImage(image, manifest, basePath)
+      if (rewritten !== image) changed = true
+      return rewritten
+    })
   )
+  return changed ? imageHtml.stringify({ ...tree, children }) : html
 }
 
 function htmlImageSources(html: string | undefined): string[] {
   if (!html) return []
-  return (html.match(IMG_TAG_PATTERN) ?? []).flatMap((tag) => {
-    const src = readAttribute(tag, 'src')
-    return src ? [src] : []
+  const sources: string[] = []
+  imageHtml.parse(html).children.forEach((node) => {
+    mapHtmlImages(node, (image) => {
+      const { src } = image.properties
+      if (typeof src === 'string' && src) sources.push(src)
+      return image
+    })
   })
+  return sources
 }
 
 function contentImageSources(block: BlogContentBlock): string[] {

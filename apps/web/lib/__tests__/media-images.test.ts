@@ -1,10 +1,15 @@
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { rehype } from 'rehype'
 import { describe, expect, it } from 'vitest'
 
+import { MediaRichContent } from '@/app/[locale]/media/_components/media-rich-content'
 import type {
   BlogArticleDetail,
   BlogImage,
   BlogPodcastDetail,
 } from '@/lib/blog-content'
+import { sanitiseMediaArticle, sanitiseMediaPodcast } from '@/lib/media-html'
 import {
   collectMediaImageUrls,
   optimizeHtmlImages,
@@ -17,6 +22,7 @@ const CMS = 'https://cms-press.logos.co/uploads'
 const COVER = `${CMS}/cover_abc.png`
 const PHOTO = `${CMS}/photo_def.png`
 const SMALL = `${CMS}/small_ghi.png`
+const htmlParser = rehype().data('settings', { fragment: true })
 
 const manifest: MediaImageManifest = {
   [COVER]: {
@@ -95,7 +101,7 @@ describe('optimizeHtmlImages', () => {
     const html = `<p>Intro</p><figure class="image"><img style="aspect-ratio:1" src="${PHOTO}" srcset="${CMS}/large_photo_def.png 1000w" sizes="100vw" width="2160" height="2160" alt="Photo"></figure>`
 
     expect(optimizeHtmlImages(html, manifest)).toBe(
-      '<p>Intro</p><figure class="image"><img style="aspect-ratio:1" alt="Photo" src="/media-images/photo_def-5e6f7a8b-750.webp" srcset="/media-images/photo_def-5e6f7a8b-750.webp 750w, /media-images/photo_def-5e6f7a8b-1400.webp 1400w" sizes="(max-width: 767px) calc(100vw - 32px), 700px" width="2160" height="2160" loading="lazy" decoding="async"></figure>'
+      '<p>Intro</p><figure class="image"><img style="aspect-ratio:1" src="/media-images/photo_def-5e6f7a8b-750.webp" srcset="/media-images/photo_def-5e6f7a8b-750.webp 750w, /media-images/photo_def-5e6f7a8b-1400.webp 1400w" sizes="(max-width: 767px) calc(100vw - 32px), 700px" width="2160" height="2160" alt="Photo" loading="lazy" decoding="async"></figure>'
     )
   })
 
@@ -112,12 +118,56 @@ describe('optimizeHtmlImages', () => {
       '<img src="/uploads/diagram.svg" alt="Diagram"><img src="http://localhost:1337/uploads/chart.gif">'
 
     expect(optimizeHtmlImages(html, manifest)).toBe(
-      `<img alt="Diagram" src="${CMS}/diagram.svg"><img src="${CMS}/chart.gif">`
+      `<img src="${CMS}/diagram.svg" alt="Diagram"><img src="${CMS}/chart.gif">`
     )
   })
 
   it('keeps images from other sites as they are', () => {
     const html = '<img src="https://img.youtube.com/vi/abc/0.jpg" alt="Video">'
+
+    expect(optimizeHtmlImages(html, manifest)).toBe(html)
+  })
+
+  it.each(['alt', 'title'])(
+    'preserves angle brackets in image %s text',
+    (attribute) => {
+      const description = 'Chart > table <img src=/uploads/annotation.png>'
+      const html = `<img src="/uploads/photo_def.png" ${attribute}="${description}">`
+
+      for (const images of [{}, manifest]) {
+        const output = htmlParser.parse(
+          optimizeHtmlImages(html, images, '/logos')
+        )
+
+        expect(output.children).toHaveLength(1)
+        expect(output.children[0]).toMatchObject({
+          type: 'element',
+          tagName: 'img',
+          properties: {
+            [attribute]: description,
+            src:
+              images === manifest
+                ? '/logos/media-images/photo_def-5e6f7a8b-750.webp'
+                : PHOTO,
+          },
+        })
+      }
+    }
+  )
+
+  it('preserves quoted text and character references when rewriting images', () => {
+    const html =
+      '<img src="/uploads/photo_def.png" alt="Chart &quot;A&quot; &amp; B &lt; C &gt; D">'
+    const output = htmlParser.parse(optimizeHtmlImages(html, manifest))
+
+    expect(output.children[0]).toMatchObject({
+      properties: { alt: 'Chart "A" & B < C > D' },
+    })
+  })
+
+  it('leaves image descriptions on other elements unchanged', () => {
+    const html =
+      '<p title="Diagram: <img src=/uploads/annotation.png >">Text</p>'
 
     expect(optimizeHtmlImages(html, manifest)).toBe(html)
   })
@@ -160,9 +210,69 @@ describe('collectMediaImageUrls', () => {
 
     expect(collectMediaImageUrls(post)).toEqual([])
   })
+
+  it('collects image nodes and decodes their URL character references', () => {
+    const post = article({
+      coverImage: null,
+      bodyHtml:
+        '<p title="<img src=/uploads/annotation.png >">Text</p><img src="/uploads/photo&#95;def.png" alt="<img src=/uploads/other.png >">',
+    })
+
+    expect(collectMediaImageUrls(post)).toEqual([PHOTO])
+  })
 })
 
 describe('withOptimizedMediaImages', () => {
+  it.each(['article', 'podcast'] as const)(
+    'renders %s rich content with inert descriptions and no script or event attributes',
+    (type) => {
+      const description = 'Photo > diagram <img src=/uploads/annotation.png>'
+      const html = `<img src="/uploads/photo_def.png" alt="${description}" onload=""><script type="application/json">{}</script>`
+      const original = {
+        ...article(),
+        type,
+        bodyHtml: html,
+        content: [
+          { type: 'text', order: 1, tagName: 'p', html, text: '', labels: [] },
+        ],
+        blocks: [{ type: 'rich-text', body: html }],
+        relatedEpisodes: [],
+      } as BlogArticleDetail | BlogPodcastDetail
+      const sanitised =
+        type === 'article'
+          ? sanitiseMediaArticle(original as BlogArticleDetail)
+          : sanitiseMediaPodcast(original as BlogPodcastDetail)
+      const optimized = withOptimizedMediaImages(sanitised, manifest)
+      for (const props of [
+        { bodyHtml: optimized.bodyHtml },
+        { content: optimized.content },
+        { blocks: optimized.blocks },
+      ]) {
+        const rendered = renderToStaticMarkup(
+          createElement(MediaRichContent, props)
+        )
+        const tree = htmlParser.parse(rendered)
+        const images = []
+        const nodes = [...tree.children]
+        for (const node of nodes) {
+          if (node.type !== 'element') continue
+          expect(node.tagName).not.toBe('script')
+          expect(
+            Object.keys(node.properties).some((key) => /^on/i.test(key))
+          ).toBe(false)
+          if (node.tagName === 'img') images.push(node.properties)
+          nodes.push(...node.children)
+        }
+        expect(images).toEqual([
+          expect.objectContaining({
+            alt: description,
+            src: '/media-images/photo_def-5e6f7a8b-750.webp',
+          }),
+        ])
+      }
+    }
+  )
+
   it('returns a new article with local images and leaves the input alone', () => {
     const original = article({
       content: [{ ...image(PHOTO), type: 'image', order: 1, labels: [] }],
