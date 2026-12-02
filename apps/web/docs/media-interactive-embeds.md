@@ -17,6 +17,8 @@ When this was written, only three `html_file` articles used this code (`browser-
 
 YouTube frames keep a fixed set of playback options: `start` (taken from `t` on a shared link, so `t=1m30s` becomes `start=90`), `end`, and `controls`, `rel`, `playsinline` and `cc_load_policy` when set to `0` or `1`. Other query parameters are removed.
 
+[Media image helpers](../lib/media-images.ts) parse rich-content fragments to find image nodes and set their responsive image properties before serialising the HTML. Image descriptions, titles and other text attributes retain their values. Fragments without an image URL change keep their original HTML.
+
 Media content IDs and named anchors use a `media-content-` namespace. When an original ID on the post already starts with that prefix, the sanitiser picks a numbered one such as `media-content-1-` instead, and stores it on the post as `mediaAnchorPrefix`. Public fragment links, including the article contents and footnotes, retain the original IDs so they stay valid when the internal namespace changes. The detail pages resolve both existing and new fragment URLs to the scoped anchors after JavaScript loads.
 
 ## Sandbox
