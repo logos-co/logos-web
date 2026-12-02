@@ -38,7 +38,7 @@ At mobile widths, the Nedu card opens directly with Enter; touch users tap the c
 
 ## Museum exhibits
 
-The museum keeps its original 27 timeline exhibits in [`museum-of-civil-liberties/+page.svelte`](src/routes/museum-of-civil-liberties/+page.svelte). [`museum-community-exhibits.js`](src/lib/museum-community-exhibits.js) adds 10 community exhibits from the [December update spreadsheet](https://docs.google.com/spreadsheets/d/19-0KluR7WC3TqHHMVgAWcMy8fihzfHIqFweA4MEXhaA/edit). Each retains the supplied description, contributor credit, source and year, with its supplied image stored in [`static/museum/`](static/museum/). Entries appear newest first within their existing exhibition. The community entries carry their own image paths so adding them does not shift the original image mapping.
+The museum keeps its original 27 timeline exhibits in [`museum-of-civil-liberties/+page.svelte`](src/routes/museum-of-civil-liberties/+page.svelte). [`museum-community-exhibits.js`](src/lib/museum-community-exhibits.js) adds 10 community exhibits from the [December update spreadsheet](https://docs.google.com/spreadsheets/d/19-0KluR7WC3TqHHMVgAWcMy8fihzfHIqFweA4MEXhaA/edit). Each uses the reviewed description and contributor credit, retains the supplied source and year, and stores its supplied image in [`static/museum/`](static/museum/). Entries appear newest first within their existing exhibition. The community entries carry their own image paths so adding them does not shift the original image mapping.
 
 ## Museum exhibit submissions
 
