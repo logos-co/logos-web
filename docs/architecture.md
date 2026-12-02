@@ -1,6 +1,6 @@
 # Architecture
 
-How the workspaces depend on each other and how a content edit reaches the live site. It covers [`pnpm-workspace.yaml`](../pnpm-workspace.yaml), [`turbo.json`](../turbo.json), the six apps in [`apps/`](../apps) and the six packages in [`packages/`](../packages). The list of workspaces, with ports, is in the [root README](../README.md#workspaces).
+How the workspaces depend on each other and how a content edit reaches the live site. It covers [`pnpm-workspace.yaml`](../pnpm-workspace.yaml), [`turbo.json`](../turbo.json), the four apps in [`apps/`](../apps) and the six packages in [`packages/`](../packages). The list of workspaces, with ports, is in the [root README](../README.md#workspaces).
 
 ## Workspace dependencies
 
