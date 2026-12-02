@@ -11,8 +11,6 @@ Apps are entrypoints; anything two apps need goes in a package. Internal package
 | `apps/web`         | `@acid-info/logos-ui`, `@acid-info/logos-tokens`, `@repo/content`, `@repo/funnel`, `past-present-future` |
 | `apps/cms`         | `@repo/content`                                                                                          |
 | `apps/api`         | `@repo/funnel`                                                                                           |
-| `apps/logos-crm`   | `@acid-info/logos-ui`, `@acid-info/logos-tokens`                                                         |
-| `apps/logos-demos` | `@acid-info/logos-ui`, `@acid-info/logos-tokens`                                                         |
 | `packages/ui`      | `@acid-info/logos-tokens` (peer)                                                                         |
 
 `packages/ui` is the only package that compiles: `tsup` writes `dist/`, and apps import that output through the package's `exports` map. The others ship source. `@repo/content` and `@repo/types` point at their TypeScript files, `@acid-info/logos-tokens` at its CSS, `@repo/config` at the shared ESLint, TypeScript and Prettier files.

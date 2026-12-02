@@ -11,8 +11,6 @@ pnpm + Turborepo monorepo. Node 24, pnpm 11.1.
 | `apps/web`                 | Next.js 16 site, static export.    |
 | `apps/cms`                 | Payload CMS 3.x admin (Postgres).  |
 | `apps/api`                 | Public funnel intake endpoint.     |
-| `apps/logos-crm`           | Internal CRM (Drizzle + Postgres). |
-| `apps/logos-demos`         | Logos stack demos.                 |
 | `apps/past-present-future` | SvelteKit app, prerendered.        |
 | `packages/content`         | Content schemas and loaders.       |
 | `packages/funnel`          | Shared funnel form values.         |
@@ -27,7 +25,7 @@ pnpm + Turborepo monorepo. Node 24, pnpm 11.1.
 From repo root.
 
 ```bash
-pnpm dev              # turbo: all apps (web 3000, cms 3001, api 3003, crm 3004, demos 3005, ppf 3006)
+pnpm dev              # turbo: all apps (web 3000, cms 3001, api 3003, ppf 3006)
 pnpm build            # turbo: web export + cms build
 pnpm test             # turbo: all workspaces
 pnpm lint             # eslint --max-warnings 0
@@ -35,7 +33,7 @@ pnpm check-types      # turbo: tsc --noEmit
 pnpm generate-types   # cms only
 ```
 
-`dev:*` filters run one app plus its dependencies (`dev:web`, `dev:cms`, `dev:api`, `dev:logos-crm`, `dev:past-present-future`). `test:release` is the full release gate, and it is what CI runs.
+`dev:*` filters run one app plus its dependencies (`dev:web`, `dev:cms`, `dev:api`, `dev:past-present-future`). `test:release` is the full release gate, and it is what CI runs.
 
 ## Architecture rules
 
@@ -60,7 +58,7 @@ Schemas are in `packages/content/src/schemas/` (Zod), loaders in `packages/conte
 
 ## Testing
 
-Vitest runs the tests in `apps/web`, `apps/api` and `apps/logos-demos`; `apps/cms` and `packages/content` use `node --test`. Put tests in `__tests__/` folders beside the code.
+Vitest runs the tests in `apps/web` and `apps/api`; `apps/cms` and `packages/content` use `node --test`. Put tests in `__tests__/` folders beside the code.
 
 Do not add UI contract tests for Tailwind classes, Figma measurements, spacing, motion or hover states; check those in a browser.
 
@@ -79,7 +77,7 @@ Do not add UI contract tests for Tailwind classes, Figma measurements, spacing, 
 - [docs/components.md](docs/components.md): components
 - [docs/funnel/README.md](docs/funnel/README.md): funnel end to end
 - [docs/media-migration.md](docs/media-migration.md): blog redirects
-- App rules: [e2e](e2e/AGENTS.md), [apps/web](apps/web/AGENTS.md), [apps/cms](apps/cms/AGENTS.md), [apps/logos-demos](apps/logos-demos/AGENTS.md)
+- App rules: [e2e](e2e/AGENTS.md), [apps/web](apps/web/AGENTS.md), [apps/cms](apps/cms/AGENTS.md)
 
 ## Don't
 
