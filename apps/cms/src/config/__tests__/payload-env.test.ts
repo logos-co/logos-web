@@ -9,6 +9,10 @@ const execFileAsync = promisify(execFile)
 const CMS_COLLECTION_SLUGS = [
   'users',
   'media',
+  'press-drafts',
+  'press-authors',
+  'press-tags',
+  'press-shows',
   'pages',
   'builder-hub-settings',
   'builder-listing-settings',

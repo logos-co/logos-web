@@ -5,3 +5,4 @@ Reference for the Payload CMS admin app: the code in [`apps/cms/src`](../src) an
 - [environment.md](environment.md): every environment variable the CMS reads, with defaults.
 - [deployment.md](deployment.md): building the Docker image, migrations, creating the first admin, the health check.
 - [publishing.md](publishing.md): the Build staging and Publish live buttons, and the reservation that stops two publishes running at once.
+- [Press drafts](press-drafts.md) covers writing and previewing an article or podcast episode.

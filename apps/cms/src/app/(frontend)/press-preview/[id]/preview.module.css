@@ -1,0 +1,58 @@
+.preview {
+  min-height: 100vh;
+  background: white;
+  color: #202020;
+  padding: 32px max(5%, calc((100% - 72ch) / 2));
+  font:
+    18px/1.55 Georgia,
+    serif;
+  overflow-wrap: anywhere;
+}
+.preview a {
+  cursor: pointer;
+  text-decoration: underline;
+}
+.preview header {
+  margin: 42px 0 24px;
+}
+.preview small,
+.preview > a {
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+}
+.preview h1 {
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.08;
+  margin: 12px 0;
+}
+.preview img,
+.preview iframe {
+  max-width: 100%;
+  height: auto;
+}
+.preview iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 0;
+}
+.preview table {
+  border-collapse: collapse;
+}
+.preview td,
+.preview th {
+  border: 1px solid #bbb;
+  padding: 4px 8px;
+}
+.preview pre {
+  overflow-x: auto;
+}
+.note {
+  font-size: 0.85em;
+}
+.preview nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+}

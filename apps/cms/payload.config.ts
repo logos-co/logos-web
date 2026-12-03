@@ -21,6 +21,8 @@ import {
 import { Ideas } from './src/collections/Ideas'
 import { Media } from './src/collections/Media'
 import { Pages } from './src/collections/Pages'
+import { PressAuthors, PressTags, PressShows } from './src/collections/PressRelations'
+import { PressDrafts } from './src/collections/PressDrafts'
 import { Rfps } from './src/collections/Rfps'
 import {
   SiteFooterContent,
@@ -135,6 +137,10 @@ const disableDocumentLocks = (
 const collections = [
   Users,
   Media,
+  PressDrafts,
+  PressAuthors,
+  PressTags,
+  PressShows,
   Pages,
   BuilderHubSettings,
   BuilderListingSettings,

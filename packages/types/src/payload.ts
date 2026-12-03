@@ -69,6 +69,10 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    'press-drafts': PressDraft;
+    'press-authors': PressAuthor;
+    'press-tags': PressTag;
+    'press-shows': PressShow;
     pages: Page;
     'builder-hub-settings': BuilderHubSetting;
     'builder-listing-settings': BuilderListingSetting;
@@ -89,10 +93,21 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    'press-tags': {
+      posts: 'press-drafts';
+    };
+    'press-shows': {
+      episodes: 'press-drafts';
+    };
+  };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    'press-drafts': PressDraftsSelect<false> | PressDraftsSelect<true>;
+    'press-authors': PressAuthorsSelect<false> | PressAuthorsSelect<true>;
+    'press-tags': PressTagsSelect<false> | PressTagsSelect<true>;
+    'press-shows': PressShowsSelect<false> | PressShowsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     'builder-hub-settings': BuilderHubSettingsSelect<false> | BuilderHubSettingsSelect<true>;
     'builder-listing-settings': BuilderListingSettingsSelect<false> | BuilderListingSettingsSelect<true>;
@@ -202,6 +217,201 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-drafts".
+ */
+export interface PressDraft {
+  id: number;
+  kind: 'article' | 'episode';
+  featured?: boolean | null;
+  title: string;
+  subtitle?: string | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug?: string | null;
+  publishDate?: string | null;
+  episodeNumber?: number | null;
+  podcastShow?: (number | null) | PressShow;
+  coverImage?: (number | null) | Media;
+  summary?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  credits?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  authors?: (number | PressAuthor)[] | null;
+  tags?: (number | PressTag)[] | null;
+  channels?:
+    | {
+        channel?: ('Spotify' | 'Youtube' | 'Simplecast' | 'Google Podcasts' | 'Apple Podcasts') | null;
+        link: string;
+        id?: string | null;
+      }[]
+    | null;
+  relatedPosts?: (number | PressDraft)[] | null;
+  discourseTopicId?: number | null;
+  blocks?:
+    | (
+        | {
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            language?: string | null;
+            code?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'codeBlock';
+          }
+        | {
+            title?: string | null;
+            fullHtml?: string | null;
+            html?: string | null;
+            css?: string | null;
+            js?: string | null;
+            height?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'interactiveEmbed';
+          }
+      )[]
+    | null;
+  htmlFile?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  markdownBody?: string | null;
+  ogImage?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-shows".
+ */
+export interface PressShow {
+  id: number;
+  name: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  logo?: (number | null) | Media;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  hosts?: (number | PressAuthor)[] | null;
+  episodes?: {
+    docs?: (number | PressDraft)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-authors".
+ */
+export interface PressAuthor {
+  id: number;
+  name: string;
+  emailAddress?: string | null;
+  avatar?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-tags".
+ */
+export interface PressTag {
+  id: number;
+  name: string;
+  posts?: {
+    docs?: (number | PressDraft)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Repo-backed page metadata and sections. Saving validates and writes content/pages/en/<slug>.json through a GitHub pull request.
@@ -776,6 +986,108 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-drafts_select".
+ */
+export interface PressDraftsSelect<T extends boolean = true> {
+  kind?: T;
+  featured?: T;
+  title?: T;
+  subtitle?: T;
+  generateSlug?: T;
+  slug?: T;
+  publishDate?: T;
+  episodeNumber?: T;
+  podcastShow?: T;
+  coverImage?: T;
+  summary?: T;
+  body?: T;
+  credits?: T;
+  authors?: T;
+  tags?: T;
+  channels?:
+    | T
+    | {
+        channel?: T;
+        link?: T;
+        id?: T;
+      };
+  relatedPosts?: T;
+  discourseTopicId?: T;
+  blocks?:
+    | T
+    | {
+        richText?:
+          | T
+          | {
+              body?: T;
+              id?: T;
+              blockName?: T;
+            };
+        codeBlock?:
+          | T
+          | {
+              language?: T;
+              code?: T;
+              id?: T;
+              blockName?: T;
+            };
+        interactiveEmbed?:
+          | T
+          | {
+              title?: T;
+              fullHtml?: T;
+              html?: T;
+              css?: T;
+              js?: T;
+              height?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  htmlFile?: T;
+  markdownBody?: T;
+  ogImage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-authors_select".
+ */
+export interface PressAuthorsSelect<T extends boolean = true> {
+  name?: T;
+  emailAddress?: T;
+  avatar?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-tags_select".
+ */
+export interface PressTagsSelect<T extends boolean = true> {
+  name?: T;
+  posts?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-shows_select".
+ */
+export interface PressShowsSelect<T extends boolean = true> {
+  name?: T;
+  generateSlug?: T;
+  slug?: T;
+  logo?: T;
+  description?: T;
+  hosts?: T;
+  episodes?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

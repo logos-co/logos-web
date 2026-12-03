@@ -2,6 +2,24 @@
 
 This plan moves the press desk into the [Payload CMS](../../apps/cms/src/collections) and gives the [media pages](../../apps/web/lib/blog-content.ts) a source this repo owns.
 
+## Editing in Payload
+
+These screenshots show local drafts in the [Press editor](../../apps/cms/docs/press-drafts.md).
+
+### Article
+
+![November article with its featured flag, publish date and cover](screenshots/payload-article.jpg)
+
+Summary, Body and Credits each have their own toolbar on the same page.
+
+![Article body with the rich-text toolbar and word count](screenshots/payload-writing.jpg)
+
+### Podcast episode
+
+![Ben Wizner episode with its episode number, podcast show and cover](screenshots/payload-episode.jpg)
+
+[Credits field](screenshots/payload-credits.jpg) and [authors, tags and related posts](screenshots/payload-relations.jpg).
+
 ## From draft to live
 
 An editor opens **Press** in cms.logos.co to write a story or edit an existing one. **Preview** opens the saved draft with the site's article layout and shows the card readers will see on `/media`. If the cover is missing, the preview explains that the story will appear in the full article list but its card will be missing from the media landing page. A social sharing image is a separate field.
