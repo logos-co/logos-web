@@ -21,97 +21,70 @@ const git = (cwd: string, ...args: string[]): string =>
     stdio: ['ignore', 'pipe', 'pipe'],
   }).trim()
 
-for (const mode of ['staging', 'live', 'changed-staging'] as const) {
-  it(
-    mode === 'changed-staging'
-      ? 'rejects staging changes during a live build'
-      : `publishes ${mode} without exposing the private snapshot`,
-    () => {
-      const live = mode !== 'staging'
-      const branch = live ? 'deploy-master' : 'deploy-develop'
-      const domain = live ? 'logos.co' : 'dev.logos.co'
-      const directory = mkdtempSync(resolve(tmpdir(), 'logos-publish-test-'))
-      const remote = resolve(directory, 'remote.git')
-      mkdirSync(remote)
-      git(remote, 'init', '--bare', '--quiet')
-      const site = resolve(directory, 'site')
-      mkdirSync(site)
-      git(site, 'init', '--quiet')
-      git(site, 'config', 'user.name', 'Test')
-      git(site, 'config', 'user.email', 'test@example.test')
-      writeFileSync(resolve(site, 'old.txt'), 'old export')
-      git(site, 'add', 'old.txt')
-      git(site, 'commit', '--quiet', '-m', 'Initial export')
-      const initial = git(site, 'rev-parse', 'HEAD')
-      git(site, 'remote', 'add', 'origin', remote)
-      git(site, 'push', '--quiet', 'origin', `HEAD:refs/heads/${branch}`)
-      if (live)
-        git(site, 'push', '--quiet', 'origin', 'HEAD:refs/heads/deploy-develop')
-      if (mode === 'changed-staging') {
-        git(
-          site,
-          'commit',
-          '--quiet',
-          '--allow-empty',
-          '-m',
-          'New staging publication'
-        )
-        git(site, 'push', '--quiet', 'origin', 'HEAD:refs/heads/deploy-develop')
-      }
-      mkdirSync(resolve(site, 'apps/web/out'), { recursive: true })
-      writeFileSync(
-        resolve(site, 'apps/web/out/index.html'),
-        '<html>Reviewed export</html>'
-      )
-      writeFileSync(
-        resolve(site, 'press-snapshot.json'),
-        'private media snapshot'
-      )
-      const result = spawnSync(process.execPath, [script], {
-        cwd: site,
-        env: {
-          ...env,
-          DEPLOY_BRANCH: branch,
-          DEPLOY_BASELINE: initial,
-          STAGING_BASELINE: live ? initial : '',
-          PREVIEW_BUILD: live ? '41' : '',
-          SITE_URL: `https://${domain}`,
-          GITHUB_RUN_ID: '42',
-        },
-        encoding: 'utf8',
-      })
-      if (mode === 'changed-staging') {
-        assert.notEqual(result.status, 0)
-        assert.match(result.stderr, /Staging changed during the build/)
-        assert.equal(git(remote, 'rev-parse', branch), initial)
-        return
-      }
-      assert.equal(result.status, 0, result.stderr)
-      assert.equal(git(remote, 'rev-parse', `${branch}^`), initial)
-      assert.equal(
-        git(remote, 'show', `${branch}:index.html`),
-        '<html>Reviewed export</html>'
-      )
-      assert.equal(git(remote, 'show', `${branch}:CNAME`), domain)
-      const files = git(remote, 'ls-tree', '-r', '--name-only', branch).split(
-        '\n'
-      )
-      assert.ok(!files.includes('old.txt'))
-      assert.ok(!files.includes('press-snapshot.json'))
-      assert.deepEqual(
-        JSON.parse(git(remote, 'show', `${branch}:apps/web/vercel.json`)),
-        { git: { deploymentEnabled: false } }
-      )
-      assert.deepEqual(
-        JSON.parse(git(remote, 'show', `${branch}:site-publish.json`)),
-        { runId: 42, sourceSha: initial, previewRunId: live ? 41 : null }
-      )
-      assert.equal(
-        readFileSync(resolve(site, 'press-snapshot.json'), 'utf8'),
-        'private media snapshot'
-      )
-    }
-  )
+for (const live of [false, true]) {
+  it(`publishes ${live ? 'live without a staging branch' : 'staging'} without exposing the private snapshot`, () => {
+    const branch = live ? 'deploy-master' : 'deploy-develop'
+    const domain = live ? 'logos.co' : 'dev.logos.co'
+    const directory = mkdtempSync(resolve(tmpdir(), 'logos-publish-test-'))
+    const remote = resolve(directory, 'remote.git')
+    mkdirSync(remote)
+    git(remote, 'init', '--bare', '--quiet')
+    const site = resolve(directory, 'site')
+    mkdirSync(site)
+    git(site, 'init', '--quiet')
+    git(site, 'config', 'user.name', 'Test')
+    git(site, 'config', 'user.email', 'test@example.test')
+    writeFileSync(resolve(site, 'old.txt'), 'old export')
+    git(site, 'add', 'old.txt')
+    git(site, 'commit', '--quiet', '-m', 'Initial export')
+    const initial = git(site, 'rev-parse', 'HEAD')
+    git(site, 'remote', 'add', 'origin', remote)
+    git(site, 'push', '--quiet', 'origin', `HEAD:refs/heads/${branch}`)
+    mkdirSync(resolve(site, 'apps/web/out'), { recursive: true })
+    writeFileSync(
+      resolve(site, 'apps/web/out/index.html'),
+      '<html>Reviewed export</html>'
+    )
+    writeFileSync(
+      resolve(site, 'press-snapshot.json'),
+      'private media snapshot'
+    )
+    const result = spawnSync(process.execPath, [script], {
+      cwd: site,
+      env: {
+        ...env,
+        DEPLOY_BRANCH: branch,
+        DEPLOY_BASELINE: initial,
+        SITE_URL: `https://${domain}`,
+        GITHUB_RUN_ID: '42',
+      },
+      encoding: 'utf8',
+    })
+    assert.equal(result.status, 0, result.stderr)
+    assert.equal(git(remote, 'rev-parse', `${branch}^`), initial)
+    assert.equal(
+      git(remote, 'show', `${branch}:index.html`),
+      '<html>Reviewed export</html>'
+    )
+    assert.equal(git(remote, 'show', `${branch}:CNAME`), domain)
+    const files = git(remote, 'ls-tree', '-r', '--name-only', branch).split(
+      '\n'
+    )
+    assert.ok(!files.includes('old.txt'))
+    assert.ok(!files.includes('press-snapshot.json'))
+    assert.deepEqual(
+      JSON.parse(git(remote, 'show', `${branch}:apps/web/vercel.json`)),
+      { git: { deploymentEnabled: false } }
+    )
+    assert.deepEqual(
+      JSON.parse(git(remote, 'show', `${branch}:site-publish.json`)),
+      { runId: 42, sourceSha: initial }
+    )
+    assert.equal(
+      readFileSync(resolve(site, 'press-snapshot.json'), 'utf8'),
+      'private media snapshot'
+    )
+  })
 }
 
 for (const timing of ['before', 'during'] as const) {

@@ -55,43 +55,29 @@ describe('site publish HTTP handlers', () => {
       assert.deepEqual(submitted, [])
     }
   })
-  it('requires an environment and a positive reviewed build for production', async () => {
-    for (const body of [
-      null,
-      {},
-      { environment: 'invalid' },
-      { environment: 'production' },
-      { environment: 'production', previewBuild: -1 },
-    ]) {
+  it('requires a valid environment', async () => {
+    for (const body of [null, {}, { environment: 'invalid' }]) {
       assert.equal((await setup().handlers.POST(request(body))).status, 400)
     }
   })
-  it('accepts a reviewed production request', async () => {
+  it('accepts a production request with just the environment', async () => {
     const { handlers, submitted } = setup()
     assert.equal(
-      (
-        await handlers.POST(
-          request({ environment: 'production', previewBuild: 42 })
-        )
-      ).status,
+      (await handlers.POST(request({ environment: 'production' }))).status,
       202
     )
-    assert.deepEqual(submitted, [['production', 42]])
+    assert.deepEqual(submitted, [['production']])
   })
-  it('returns a conflict for a stale preview', async () => {
+  it('returns a conflict when a build is in progress', async () => {
     const handlers = createSitePublishHandlers({
       authenticate: async () => true,
-      loadPublishStatus: setup().handlers.GET as never,
+      loadPublishStatus: async () => assert.fail('must not read status'),
       triggerPublish: async () => {
-        throw new PublishBlockedError('Review the latest preview')
+        throw new PublishBlockedError('A build is in progress')
       },
     })
     assert.equal(
-      (
-        await handlers.POST(
-          request({ environment: 'production', previewBuild: 42 })
-        )
-      ).status,
+      (await handlers.POST(request({ environment: 'production' }))).status,
       409
     )
   })

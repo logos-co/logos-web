@@ -10,42 +10,15 @@ const script = fileURLToPath(new URL('./prepare.mts', import.meta.url))
 const stagingSha = 'a'.repeat(40)
 const liveSha = 'b'.repeat(40)
 
-const prepare = (environment: string, markerRun = 42, expired = false) => {
+const prepare = (environment: string, branch: string, sha: string) => {
   const directory = mkdtempSync(resolve(tmpdir(), 'logos-prepare-test-'))
   const event = resolve(directory, 'event.json')
   const output = resolve(directory, 'output.txt')
   const mock = resolve(directory, 'github.mjs')
-  const run = {
-    id: 42,
-    display_title: 'Site publish: dev',
-    status: 'completed',
-    conclusion: 'success',
-    path: '.github/workflows/site-publish.yml',
-    head_branch: 'develop',
-    event: 'repository_dispatch',
-  }
   const responses = {
-    'git/ref/heads/deploy-develop': { object: { sha: stagingSha } },
-    'git/ref/heads/deploy-master': { object: { sha: liveSha } },
-    'actions/runs/42': run,
-    'actions/workflows/site-publish.yml/runs?branch=develop&per_page=100': {
-      workflow_runs: [run],
-    },
-    'actions/runs/42/artifacts?per_page=100': {
-      artifacts: [
-        { name: 'press-snapshot', expired, expires_at: '2099-01-01' },
-      ],
-    },
-    [`contents/site-publish.json?ref=${stagingSha}`]: {
-      content: Buffer.from(JSON.stringify({ runId: markerRun })).toString(
-        'base64'
-      ),
-    },
+    [`git/ref/heads/${branch}`]: { object: { sha } },
   }
-  writeFileSync(
-    event,
-    JSON.stringify({ client_payload: { environment, previewBuild: 42 } })
-  )
+  writeFileSync(event, JSON.stringify({ client_payload: { environment } }))
   writeFileSync(
     mock,
     `
@@ -73,28 +46,18 @@ const prepare = (environment: string, markerRun = 42, expired = false) => {
 }
 
 it('captures the deployment baseline before staging builds', () => {
-  const { result, output } = prepare('dev')
+  const { result, output } = prepare('dev', 'deploy-develop', stagingSha)
   assert.equal(result.status, 0, result.stderr)
   const values = readFileSync(output, 'utf8')
   assert.match(values, /source_ref=develop\n/)
   assert.match(values, new RegExp(`deploy_baseline=${stagingSha}\n`))
 })
 
-it('uses master source and freezes the reviewed staging deployment for live', () => {
-  const { result, output } = prepare('production')
+it('prepares live using only its deployment branch', () => {
+  const { result, output } = prepare('production', 'deploy-master', liveSha)
   assert.equal(result.status, 0, result.stderr)
   const values = readFileSync(output, 'utf8')
   assert.match(values, /source_ref=master\n/)
+  assert.match(values, /api_mode=production\n/)
   assert.match(values, new RegExp(`deploy_baseline=${liveSha}\n`))
-  assert.match(values, new RegExp(`staging_baseline=${stagingSha}\n`))
-  assert.match(values, /preview_build=42\n/)
-})
-
-it('rejects a replaced staging deployment or expired snapshot before building live', () => {
-  const replaced = prepare('production', 43).result
-  assert.match(replaced.stderr, /Staging has changed/)
-  assert.notEqual(replaced.status, 0)
-  const { result } = prepare('production', 42, true)
-  assert.notEqual(result.status, 0)
-  assert.match(result.stderr, /snapshot has expired/)
 })

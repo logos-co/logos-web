@@ -14,10 +14,7 @@ export class PublishBlockedError extends Error {
 }
 
 export interface TriggerPublishDependencies {
-  dispatch: (
-    environment: PublishEnvironment,
-    previewBuild?: number
-  ) => Promise<void>
+  dispatch: (environment: PublishEnvironment) => Promise<void>
   loadStatus: () => Promise<PublishStatusResult>
   reservations: PublishReservations
 }
@@ -27,10 +24,9 @@ export const createTriggerPublish = ({
   loadStatus,
   reservations,
 }: TriggerPublishDependencies): ((
-  environment: PublishEnvironment,
-  previewBuild?: number
+  environment: PublishEnvironment
 ) => Promise<{ environment: PublishEnvironment; label: string }>) => {
-  return async (environment, previewBuild) => {
+  return async (environment) => {
     const initial = await withPublishReservation(loadStatus, reservations)()
     if (!initial.status[environment].canPublish) {
       throw new PublishBlockedError(
@@ -60,19 +56,7 @@ export const createTriggerPublish = ({
             'This site cannot be published now.'
         )
       }
-      if (
-        environment === 'production' &&
-        (!Number.isSafeInteger(previewBuild) ||
-          previewBuild !== status.dev.latestRun?.id)
-      ) {
-        throw new PublishBlockedError(
-          'The staging preview has changed. Review the latest build before publishing live.'
-        )
-      }
-      await dispatch(
-        environment,
-        environment === 'production' ? previewBuild : undefined
-      )
+      await dispatch(environment)
       return { environment, label: PUBLISH_ENVIRONMENTS[environment].label }
     } catch (error) {
       if (!(error instanceof DispatchUncertainError)) {

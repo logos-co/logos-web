@@ -4,27 +4,12 @@ import { buildPublishStatus } from '../publish-status'
 import { run } from './fixtures'
 
 describe('GitHub Actions publish status', () => {
-  it('allows the first preview but blocks live publishing', () => {
-    const status = buildPublishStatus({ dev: [], production: [] })
-    assert.equal(status.dev.canPublish, true)
-    assert.equal(status.production.canPublish, false)
-  })
-  it('requires a successful latest preview with a snapshot', () => {
-    for (const dev of [
-      run({ succeeded: false }),
-      run({ hasSnapshot: false }),
-    ]) {
-      assert.equal(
-        buildPublishStatus({ dev: [dev, run()], production: [] }).production
-          .canPublish,
-        false
-      )
+  it('allows live publishing when staging has never run or has failed', () => {
+    for (const dev of [[], [run({ succeeded: false })]]) {
+      const status = buildPublishStatus({ dev, production: [] })
+      assert.equal(status.dev.canPublish, true)
+      assert.equal(status.production.canPublish, true)
     }
-    assert.equal(
-      buildPublishStatus({ dev: [run()], production: [] }).production
-        .canPublish,
-      true
-    )
   })
   it('blocks both buttons while either job is queued or building', () => {
     for (const environment of ['dev', 'production'] as const) {

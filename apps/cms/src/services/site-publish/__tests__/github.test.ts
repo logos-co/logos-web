@@ -24,7 +24,6 @@ const workflowRun = (
 })
 const api = (overrides: Partial<GithubPublishApi> = {}): GithubPublishApi => ({
   listRuns: async () => [workflowRun()],
-  listArtifacts: async () => [{ name: 'press-snapshot', expired: false }],
   dispatch: async () => {},
   ...overrides,
 })
@@ -50,9 +49,8 @@ describe('GitHub App site publishing', () => {
       (await client.listRuns('production')).map((run) => run.id),
       [45]
     )
-    assert.equal((await client.listRuns('dev'))[0]?.hasSnapshot, true)
   })
-  it('maps queued, running and failed workflow runs without promoting them', async () => {
+  it('maps queued, running and failed workflow run states', async () => {
     for (const [status, conclusion, state] of [
       ['queued', null, 'queued'],
       ['in_progress', null, 'running'],
@@ -61,38 +59,15 @@ describe('GitHub App site publishing', () => {
       const client = createGithubPublishClient(
         api({
           listRuns: async () => [workflowRun({ status, conclusion })],
-          listArtifacts: async () =>
-            assert.fail('must not read an unsuccessful snapshot'),
         }),
         'develop'
       )
       const run = (await client.listRuns('dev'))[0]!
       assert.equal(run.state, state)
       assert.equal(run.succeeded, false)
-      assert.equal(run.hasSnapshot, false)
     }
   })
-  it('rejects missing, expired and deleted snapshots', async () => {
-    for (const artifacts of [
-      [],
-      [{ name: 'other', expired: false }],
-      [{ name: 'press-snapshot', expired: true }],
-      [
-        {
-          name: 'press-snapshot',
-          expired: false,
-          expires_at: '2000-01-01T00:00:00Z',
-        },
-      ],
-    ]) {
-      const client = createGithubPublishClient(
-        api({ listArtifacts: async () => artifacts }),
-        'develop'
-      )
-      assert.equal((await client.listRuns('dev'))[0]?.hasSnapshot, false)
-    }
-  })
-  it('dispatches reviewed live media and omits preview IDs on staging requests', async () => {
+  it('dispatches only the target environment', async () => {
     const submitted: unknown[] = []
     const client = createGithubPublishClient(
       api({
@@ -102,11 +77,11 @@ describe('GitHub App site publishing', () => {
       }),
       'develop'
     )
-    await client.dispatch('dev', 999)
-    await client.dispatch('production', 42)
+    await client.dispatch('dev')
+    await client.dispatch('production')
     assert.deepEqual(submitted, [
       { environment: 'dev' },
-      { environment: 'production', previewBuild: 42 },
+      { environment: 'production' },
     ])
   })
   it('retains uncertain network and server failures but releases confirmed rejections', async () => {

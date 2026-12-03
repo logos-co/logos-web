@@ -65,25 +65,9 @@ export const createSitePublishHandlers = (
           { status: 400 }
         )
       }
-      const previewBuild =
-        'previewBuild' in body ? body.previewBuild : undefined
-      if (
-        body.environment === 'production' &&
-        (typeof previewBuild !== 'number' ||
-          !Number.isSafeInteger(previewBuild) ||
-          previewBuild < 1)
-      ) {
-        return NextResponse.json(
-          { error: 'Review a staging preview before publishing live' },
-          { status: 400 }
-        )
-      }
       try {
         return NextResponse.json(
-          await dependencies.triggerPublish(
-            body.environment,
-            typeof previewBuild === 'number' ? previewBuild : undefined
-          ),
+          await dependencies.triggerPublish(body.environment),
           { status: 202 }
         )
       } catch (error) {

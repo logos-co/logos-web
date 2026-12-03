@@ -10,14 +10,9 @@ on:
         type: choice
         options: [dev, production]
         required: true
-      previewBuild:
-        description: Successful staging run reviewed on dev.logos.co
-        type: string
-        required: false
 
 permissions:
   contents: read
-  actions: read
 
 concurrency:
   group: site-publish
@@ -59,21 +54,12 @@ jobs:
           cache: pnpm
           cache-dependency-path: site/pnpm-lock.yaml
       - run: CI=true pnpm install --frozen-lockfile
-      - name: Capture staging media
-        if: steps.publication.outputs.environment == 'dev'
+      - name: Capture published media
         run: pnpm --filter web exec tsx scripts/capture-press-snapshot.ts
         env:
-          NEXT_PUBLIC_API_MODE: staging
+          NEXT_PUBLIC_API_MODE: ${{ steps.publication.outputs.api_mode }}
           STRAPI_API_KEY: ${{ secrets.STRAPI_API_KEY }}
           SIMPLECAST_ACCESS_TOKEN: ${{ secrets.SIMPLECAST_ACCESS_TOKEN }}
-      - name: Restore reviewed media
-        if: steps.publication.outputs.environment == 'production'
-        uses: actions/download-artifact@v5
-        with:
-          name: press-snapshot
-          run-id: ${{ steps.publication.outputs.preview_build }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: site
       - name: Build the static site
         run: BROADCAST_EVENTS_SNAPSHOT="$GITHUB_WORKSPACE/site/apps/web/lib/data/broadcast-events.snapshot.json" PRESS_CONTENT_SNAPSHOT="$GITHUB_WORKSPACE/site/press-snapshot.json" pnpm turbo run build --filter=web --force
         env:
@@ -96,20 +82,8 @@ jobs:
           SITE_PUBLISH_TOKEN: ${{ steps.publish-token.outputs.token }}
           DEPLOY_BRANCH: ${{ steps.publication.outputs.deploy_branch }}
           DEPLOY_BASELINE: ${{ steps.publication.outputs.deploy_baseline }}
-          STAGING_BASELINE: ${{ steps.publication.outputs.staging_baseline }}
           SITE_URL: ${{ steps.publication.outputs.site_url }}
-          PREVIEW_BUILD: ${{ steps.publication.outputs.preview_build }}
       - name: Confirm the site has updated
         run: node ../workflow-tools/scripts/site-publish/verify.mts
         env:
           SITE_URL: ${{ steps.publication.outputs.site_url }}
-      - name: Archive successful staging media
-        if: steps.publication.outputs.environment == 'dev'
-        uses: actions/upload-artifact@v4
-        with:
-          name: press-snapshot
-          path: |
-            site/press-snapshot.json
-            site/apps/web/lib/data/broadcast-events.snapshot.json
-          if-no-files-found: error
-          retention-days: 14

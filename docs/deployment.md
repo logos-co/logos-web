@@ -21,7 +21,7 @@ The site is a static export of `apps/web/out`, built with `pnpm turbo run build 
 
 Every build takes the origin for canonical links, JSON-LD, robots and sitemap URLs from `canonicalUrl` in [`content/site/en/settings.json`](../content/site/en/settings.json) (`https://logos.co`). When `VERCEL_ENV` is `preview` and `VERCEL_URL` is set, the build uses `https://` plus the `VERCEL_URL` hostname for Open Graph page URLs and for Open Graph and X card images hosted on the canonical origin, so new share images work before production deploys. Card images hosted elsewhere, such as the CMS, keep their own URL. Other builds use the canonical origin for those tags. Canonical links and indexing rules are the same on every build. Keep Vercel's system environment variables enabled. A link preview service must be able to fetch the page and image without signing in.
 
-The media and Broadcast Network calendars use a [reviewed snapshot](../apps/web/docs/media-calendar.md#events-data) from the selected revision or staging artifact. Calendar builds run offline.
+The media and Broadcast Network calendars use a [reviewed snapshot](../apps/web/docs/media-calendar.md#events-data) from the selected revision or a Jenkins staging artifact. Calendar builds run offline.
 
 A failed blog CMS or Active Circles fetch fails the build by default. The release test workflow sets `ALLOW_ACTIVE_CIRCLES_FETCH_FAILURE=1` so Active Circles can use its committed snapshot. Its page shows the snapshot date and excludes past events from its upcoming count.
 
@@ -41,7 +41,10 @@ Two jobs can build and publish it.
 
 [site-publish.yml](../.github/workflows/site-publish.yml) rebuilds only the static site and leaves the Payload image alone. It runs on a `site-publish` `repository_dispatch` (the CMS sends one from its dashboard) or by hand through `workflow_dispatch`, checks out `develop` for dev or `master` for production, builds, and publishes the export to the matching deploy branch with [`scripts/site-publish/publish.mts`](../scripts/site-publish/publish.mts). Jenkins has the same mode behind its `SITE_PUBLISH` parameter.
 
-Successful staging builds save the media and calendar they built in the `press-snapshot` workflow artifact, kept 14 days. It contains `press-snapshot.json` and `apps/web/lib/data/broadcast-events.snapshot.json`. A production publish names the latest successful staging run (`previewBuild` in the workflow, `PREVIEW_BUILD` in Jenkins), reuses both snapshots and checks the `site-publish.json` marker in `deploy-develop` before it starts. That way logos.co shows the same media and calendar you reviewed on dev.logos.co, even if someone edited Strapi in between. An expired artifact means building a new staging preview.
+Each GitHub Actions publish captures the current media and builds with the calendar snapshot
+committed to the target source branch. The [CMS publish guide](../apps/cms/docs/publishing.md)
+covers the dashboard flow. A manual Jenkins live run with `SITE_PUBLISH` uses `PREVIEW_BUILD` to
+restore the media and calendar artifacts from the selected successful Jenkins staging build.
 
 [apps/web/vercel.json](../apps/web/vercel.json) sets the build command for Vercel preview deployments.
 

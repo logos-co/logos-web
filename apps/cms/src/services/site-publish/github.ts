@@ -1,7 +1,6 @@
 import {
   getGithubConfig,
   getOctokit,
-  PRESS_SNAPSHOT_ARTIFACT,
   SITE_PUBLISH_EVENT,
   SITE_PUBLISH_RUN_PREFIX,
   SITE_PUBLISH_WORKFLOW,
@@ -25,17 +24,7 @@ export interface GithubWorkflowRun {
 
 export interface GithubPublishApi {
   listRuns: () => Promise<readonly GithubWorkflowRun[]>
-  listArtifacts: (runId: number) => Promise<
-    readonly {
-      name: string
-      expired: boolean
-      expires_at?: string | null
-    }[]
-  >
-  dispatch: (payload: {
-    environment: PublishEnvironment
-    previewBuild?: number
-  }) => Promise<void>
+  dispatch: (payload: { environment: PublishEnvironment }) => Promise<void>
 }
 
 export const createGithubPublishClient = (
@@ -43,13 +32,10 @@ export const createGithubPublishClient = (
   stagingBranch: string
 ): {
   listRuns: (environment: PublishEnvironment) => Promise<PublishRun[]>
-  dispatch: (
-    environment: PublishEnvironment,
-    previewBuild?: number
-  ) => Promise<void>
+  dispatch: (environment: PublishEnvironment) => Promise<void>
 } => ({
-  listRuns: async (environment) => {
-    const runs: PublishRun[] = (await api.listRuns())
+  listRuns: async (environment) =>
+    (await api.listRuns())
       .filter(
         (run) =>
           run.head_branch === stagingBranch &&
@@ -70,30 +56,10 @@ export const createGithubPublishClient = (
         finishedAt: run.status === 'completed' ? run.updated_at : null,
         conclusion: run.conclusion,
         succeeded: run.status === 'completed' && run.conclusion === 'success',
-        hasSnapshot: false,
-      }))
-    const latest = runs[0]
-    if (environment === 'dev' && latest?.succeeded) {
-      const artifacts = await api.listArtifacts(latest.id)
-      runs[0] = {
-        ...latest,
-        hasSnapshot: artifacts.some(
-          (artifact) =>
-            artifact.name === PRESS_SNAPSHOT_ARTIFACT &&
-            !artifact.expired &&
-            (!artifact.expires_at ||
-              Date.parse(artifact.expires_at) > Date.now())
-        ),
-      }
-    }
-    return runs
-  },
-  dispatch: async (environment, previewBuild) => {
+      })),
+  dispatch: async (environment) => {
     try {
-      await api.dispatch({
-        environment,
-        ...(environment === 'production' ? { previewBuild } : {}),
-      })
+      await api.dispatch({ environment })
     } catch (error) {
       // A timeout or server error may follow an accepted dispatch. Never retry it automatically.
       const status =
@@ -124,15 +90,6 @@ export const getGithubPublishClient = (): ReturnType<
             per_page: 100,
           })
         ).data.workflow_runs,
-      listArtifacts: async (runId) =>
-        (
-          await octokit.rest.actions.listWorkflowRunArtifacts({
-            owner,
-            repo,
-            run_id: runId,
-            per_page: 100,
-          })
-        ).data.artifacts,
       dispatch: async (payload) => {
         await octokit.rest.repos.createDispatchEvent({
           owner,

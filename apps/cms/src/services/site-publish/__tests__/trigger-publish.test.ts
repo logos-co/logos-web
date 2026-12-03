@@ -56,26 +56,14 @@ describe('GitHub App publishing', () => {
   it('allows the first staging build', async () => {
     const { trigger, dispatched } = setup()
     await trigger('dev')
-    assert.deepEqual(dispatched, [['dev', undefined]])
+    assert.deepEqual(dispatched, [['dev']])
   })
-  it('requires a successful reviewed preview and rejects stale or missing approval', async () => {
-    for (const [dev, approval] of [
-      [[], 10],
-      [[run()], undefined],
-      [[run()], 9],
-    ] as const) {
-      const { trigger, dispatched } = setup([...dev])
-      await assert.rejects(
-        () => trigger('production', approval),
-        PublishBlockedError
-      )
-      assert.deepEqual(dispatched, [])
+  it('dispatches live with no staging build or after a failed staging build', async () => {
+    for (const dev of [[], [run({ succeeded: false })]]) {
+      const { trigger, dispatched } = setup(dev)
+      await trigger('production')
+      assert.deepEqual(dispatched, [['production']])
     }
-  })
-  it('passes the reviewed build number to production', async () => {
-    const { trigger, dispatched } = setup([run()])
-    await trigger('production', 10)
-    assert.deepEqual(dispatched, [['production', 10]])
   })
   it('serialises concurrent requests across instances and retains the reservation before queue visibility', async () => {
     const reservations = memoryReservations()
