@@ -1,3 +1,4 @@
+import { VERCEL_STAGING_URL, type PublishProvider } from './provider'
 import { PUBLISH_ENVIRONMENTS, type PublishEnvironment } from './environments'
 
 export interface PublishRun {
@@ -22,25 +23,32 @@ export interface PublishEnvironmentStatus {
   estimatedDurationMs: number | null
   label: string
   latestRun: PublishRun | null
+  reviewedStagingBuild?: number
   siteUrl: string
 }
 
 export type PublishStatus = Record<PublishEnvironment, PublishEnvironmentStatus>
 export type PublishRuns = Record<PublishEnvironment, readonly PublishRun[]>
 
-export const buildPublishStatus = (runs: PublishRuns): PublishStatus => {
+export const buildPublishStatus = (
+  runs: PublishRuns,
+  provider: PublishProvider = 'infra'
+): PublishStatus => {
   const active = Object.values(runs).some((items) =>
     items.some((run) => run.state !== 'finished')
   )
   const dev = runs.dev[0]
+  const needsPreview = provider === 'infra' && !dev?.succeeded
+  const needsSnapshot =
+    provider === 'infra' && dev?.succeeded && !dev.hasSnapshot
   const blocked = active
     ? 'A site build is queued or running. Wait for it to finish.'
     : undefined
   const productionBlocked =
     blocked ??
-    (!dev?.succeeded
+    (needsPreview
       ? 'Build the staging preview successfully before publishing live.'
-      : !dev.hasSnapshot
+      : needsSnapshot
         ? 'Build a new staging preview to capture the article content.'
         : undefined)
   const statusFor = (
@@ -49,8 +57,21 @@ export const buildPublishStatus = (runs: PublishRuns): PublishStatus => {
     blockedReasonKey?: PublishEnvironmentStatus['blockedReasonKey']
   ): PublishEnvironmentStatus => {
     const good = runs[environment].find((run) => run.succeeded)
+    const target =
+      provider === 'vercel' && environment === 'dev'
+        ? {
+            siteUrl: VERCEL_STAGING_URL,
+            label: new URL(VERCEL_STAGING_URL).hostname,
+          }
+        : PUBLISH_ENVIRONMENTS[environment]
     return {
-      ...PUBLISH_ENVIRONMENTS[environment],
+      ...target,
+      ...(environment === 'production' &&
+      provider === 'infra' &&
+      dev?.succeeded &&
+      dev.hasSnapshot
+        ? { reviewedStagingBuild: dev.id }
+        : {}),
       canPublish: !blockedReason,
       ...(blockedReason ? { blockedReason, blockedReasonKey } : {}),
       latestRun: runs[environment][0] ?? null,
@@ -67,9 +88,9 @@ export const buildPublishStatus = (runs: PublishRuns): PublishStatus => {
       productionBlocked,
       blocked
         ? 'buildBusy'
-        : !dev?.succeeded
+        : needsPreview
           ? 'previewRequired'
-          : !dev.hasSnapshot
+          : needsSnapshot
             ? 'snapshotRequired'
             : undefined
     ),

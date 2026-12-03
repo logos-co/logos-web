@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { NextRequest } from 'next/server'
 import { createSitePublishHandlers } from '../handlers'
+import type { PublishProvider } from '../provider'
 import { PublishBlockedError } from '../trigger-publish'
 
 const request = (body: unknown, headers: Record<string, string> = {}) =>
@@ -15,20 +16,23 @@ const request = (body: unknown, headers: Record<string, string> = {}) =>
       ...headers,
     },
   })
-const setup = (authenticated = true) => {
+const setup = (authenticated = true, provider: PublishProvider = 'infra') => {
   const submitted: unknown[] = []
   return {
     submitted,
-    handlers: createSitePublishHandlers({
-      authenticate: async () => authenticated,
-      loadPublishStatus: async () => {
-        throw new Error('not configured')
+    handlers: createSitePublishHandlers(
+      {
+        authenticate: async () => authenticated,
+        loadPublishStatus: async () => {
+          throw new Error('not configured')
+        },
+        triggerPublish: async (...args) => {
+          submitted.push(args)
+          return { environment: args[0], label: 'test' }
+        },
       },
-      triggerPublish: async (...args) => {
-        submitted.push(args)
-        return { environment: args[0], label: 'test' }
-      },
-    }),
+      provider
+    ),
   }
 }
 describe('site publish HTTP handlers', () => {
@@ -77,6 +81,14 @@ describe('site publish HTTP handlers', () => {
       202
     )
     assert.deepEqual(submitted, [['production', 42]])
+  })
+  it('accepts a Vercel production request without a staging build', async () => {
+    const { handlers, submitted } = setup(true, 'vercel')
+    assert.equal(
+      (await handlers.POST(request({ environment: 'production' }))).status,
+      202
+    )
+    assert.deepEqual(submitted, [['production', undefined]])
   })
   it('returns a conflict for a stale preview', async () => {
     const handlers = createSitePublishHandlers({

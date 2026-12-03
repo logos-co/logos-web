@@ -3,6 +3,7 @@ import {
   type PublishRun,
   type PublishStatus,
 } from './publish-status'
+import type { PublishProvider } from './provider'
 import type { PublishEnvironment } from './environments'
 
 export interface PublishStatusResult {
@@ -11,9 +12,12 @@ export interface PublishStatusResult {
 }
 
 export const createLoadPublishStatus =
-  (dependencies: {
-    listRuns: (environment: PublishEnvironment) => Promise<PublishRun[]>
-  }): (() => Promise<PublishStatusResult>) =>
+  (
+    dependencies: {
+      listRuns: (environment: PublishEnvironment) => Promise<PublishRun[]>
+    },
+    provider: PublishProvider = 'infra'
+  ): (() => Promise<PublishStatusResult>) =>
   async () => {
     // Mutations use the same fresh queue state as the dashboard, never a cached success.
     const [dev, production] = await Promise.all([
@@ -22,6 +26,6 @@ export const createLoadPublishStatus =
     ])
     return {
       fetchedAt: new Date().toISOString(),
-      status: buildPublishStatus({ dev, production }),
+      status: buildPublishStatus({ dev, production }, provider),
     }
   }

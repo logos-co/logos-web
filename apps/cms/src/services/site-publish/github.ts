@@ -8,6 +8,7 @@ import {
 } from '@repo/content/github'
 import type { PublishEnvironment } from './environments'
 import type { PublishRun } from './publish-status'
+import { SITE_PUBLISH_PROVIDER, type PublishProvider } from './provider'
 import { DispatchUncertainError } from './dispatch-error'
 
 export interface GithubWorkflowRun {
@@ -34,13 +35,15 @@ export interface GithubPublishApi {
   >
   dispatch: (payload: {
     environment: PublishEnvironment
+    provider: PublishProvider
     previewBuild?: number
   }) => Promise<void>
 }
 
 export const createGithubPublishClient = (
   api: GithubPublishApi,
-  stagingBranch: string
+  stagingBranch: string,
+  provider: PublishProvider = SITE_PUBLISH_PROVIDER
 ): {
   listRuns: (environment: PublishEnvironment) => Promise<PublishRun[]>
   dispatch: (
@@ -73,7 +76,7 @@ export const createGithubPublishClient = (
         hasSnapshot: false,
       }))
     const latest = runs[0]
-    if (environment === 'dev' && latest?.succeeded) {
+    if (provider === 'infra' && environment === 'dev' && latest?.succeeded) {
       const artifacts = await api.listArtifacts(latest.id)
       runs[0] = {
         ...latest,
@@ -92,7 +95,10 @@ export const createGithubPublishClient = (
     try {
       await api.dispatch({
         environment,
-        ...(environment === 'production' ? { previewBuild } : {}),
+        provider,
+        ...(provider === 'infra' && environment === 'production'
+          ? { previewBuild }
+          : {}),
       })
     } catch (error) {
       // A timeout or server error may follow an accepted dispatch. Never retry it automatically.

@@ -1,5 +1,6 @@
 'use client'
 
+import { ConfirmationModal, useModal } from '@payloadcms/ui'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { PublishEnvironment } from '@/services/site-publish/environments'
@@ -10,9 +11,12 @@ import { useSitePublishTranslation } from './use-site-publish-translation'
 
 const STATUS_ENDPOINT = '/api/site-publish'
 const POLL_MS = 10_000
+const LIVE_CONFIRMATION = 'confirm-live-site-publish'
 
 export const SitePublishPanel = () => {
   const { t } = useSitePublishTranslation()
+  const { openModal } = useModal()
+  const [reviewedBuild, setReviewedBuild] = useState<number | undefined>()
   const [status, setStatus] = useState<PublishStatus | null>(null)
   const [error, setError] = useState<{
     environment: PublishEnvironment
@@ -44,8 +48,10 @@ export const SitePublishPanel = () => {
       if (accepted.current) {
         const run = json.status[accepted.current.environment].latestRun
         if (
-          run &&
-          (run.id !== accepted.current.previousRun || run.state !== 'finished')
+          json.status[accepted.current.environment].canPublish ||
+          (run &&
+            (run.id !== accepted.current.previousRun ||
+              run.state !== 'finished'))
         ) {
           accepted.current = null
           setPending(null)
@@ -57,14 +63,11 @@ export const SitePublishPanel = () => {
     }
   }, [t])
 
-  const publish = async (environment: PublishEnvironment): Promise<void> => {
-    if (!status || pending) return
-    const previewBuild = status.dev.latestRun?.id
-    if (
-      environment === 'production' &&
-      !window.confirm(t('sitePublish:confirm', { build: previewBuild }))
-    )
-      return
+  const publish = async (
+    environment: PublishEnvironment,
+    previewBuild?: number
+  ): Promise<void> => {
+    if (!status?.[environment].canPublish || pending) return
     setPending(environment)
     setError(null)
     try {
@@ -123,7 +126,14 @@ export const SitePublishPanel = () => {
           unavailable={unavailable}
           loading={!status && !unavailable}
           error={error?.environment === environment ? error.message : null}
-          onPublish={() => void publish(environment)}
+          onPublish={() => {
+            if (environment === 'dev') {
+              void publish(environment)
+              return
+            }
+            setReviewedBuild(status?.production.reviewedStagingBuild)
+            openModal(LIVE_CONFIRMATION)
+          }}
           pending={pending === environment}
           busy={pending !== null}
           title={t(
@@ -143,6 +153,18 @@ export const SitePublishPanel = () => {
           )}
         />
       ))}
+      <ConfirmationModal
+        modalSlug={LIVE_CONFIRMATION}
+        heading={t('sitePublish:confirmHeading')}
+        body={
+          reviewedBuild
+            ? t('sitePublish:confirm', { build: reviewedBuild })
+            : t('sitePublish:confirmVercel')
+        }
+        confirmLabel={t('sitePublish:publishLive')}
+        confirmingLabel={t('sitePublish:starting')}
+        onConfirm={() => publish('production', reviewedBuild)}
+      />
     </div>
   )
 }

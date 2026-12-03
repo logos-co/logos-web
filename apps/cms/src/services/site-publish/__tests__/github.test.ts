@@ -40,7 +40,8 @@ describe('GitHub App site publishing', () => {
           workflowRun(),
         ],
       }),
-      'develop'
+      'develop',
+      'infra'
     )
     assert.deepEqual(
       (await client.listRuns('dev')).map((run) => run.id),
@@ -64,7 +65,8 @@ describe('GitHub App site publishing', () => {
           listArtifacts: async () =>
             assert.fail('must not read an unsuccessful snapshot'),
         }),
-        'develop'
+        'develop',
+        'infra'
       )
       const run = (await client.listRuns('dev'))[0]!
       assert.equal(run.state, state)
@@ -87,7 +89,8 @@ describe('GitHub App site publishing', () => {
     ]) {
       const client = createGithubPublishClient(
         api({ listArtifacts: async () => artifacts }),
-        'develop'
+        'develop',
+        'infra'
       )
       assert.equal((await client.listRuns('dev'))[0]?.hasSnapshot, false)
     }
@@ -100,13 +103,14 @@ describe('GitHub App site publishing', () => {
           submitted.push(payload)
         },
       }),
-      'develop'
+      'develop',
+      'infra'
     )
     await client.dispatch('dev', 999)
     await client.dispatch('production', 42)
     assert.deepEqual(submitted, [
-      { environment: 'dev' },
-      { environment: 'production', previewBuild: 42 },
+      { environment: 'dev', provider: 'infra' },
+      { environment: 'production', provider: 'infra', previewBuild: 42 },
     ])
   })
   it('retains uncertain network and server failures but releases confirmed rejections', async () => {
@@ -117,7 +121,8 @@ describe('GitHub App site publishing', () => {
             throw error
           },
         }),
-        'develop'
+        'develop',
+        'infra'
       )
       await assert.rejects(() => client.dispatch('dev'), DispatchUncertainError)
     }
@@ -128,11 +133,32 @@ describe('GitHub App site publishing', () => {
           throw rejected
         },
       }),
-      'develop'
+      'develop',
+      'infra'
     )
     await assert.rejects(
       () => client.dispatch('dev'),
       (error) => error === rejected
     )
   })
+})
+
+it('dispatches Vercel live without reading or sending a staging snapshot', async () => {
+  const submitted: unknown[] = []
+  const client = createGithubPublishClient(
+    api({
+      dispatch: async (payload) => {
+        submitted.push(payload)
+      },
+      listArtifacts: async () =>
+        assert.fail('Vercel must not read GitHub Actions artifacts'),
+    }),
+    'develop',
+    'vercel'
+  )
+  assert.equal((await client.listRuns('dev'))[0]?.succeeded, true)
+  await client.dispatch('production', 42)
+  assert.deepEqual(submitted, [
+    { environment: 'production', provider: 'vercel' },
+  ])
 })
