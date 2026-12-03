@@ -1,101 +1,81 @@
-import type { Payload } from 'payload'
-import { DispatchUncertainError } from './dispatch-error'
-import { PUBLISH_ENVIRONMENTS, type PublishEnvironment } from './environments'
-import { decryptDeployHook } from './hook-secret'
-import { VERCEL_STAGING_URL } from './provider'
-import type { PublishRun } from './publish-status'
+import { readFile } from 'node:fs/promises'
+import type { PublishEnvironment } from './environments'
 import { PublishBlockedError } from './trigger-publish'
 
+const HOOKS_FILE = '/run/secrets/logos-vercel-deploy-hooks.json'
+const HOOK_PATH =
+  /^\/v1\/integrations\/deploy\/prj_2wax6ApsopjlijuaY0cypR33RgtM\/[A-Za-z0-9_-]+$/
+
+const hookUrl = (value: unknown): string | null => {
+  if (typeof value !== 'string') return null
+  const url = URL.parse(value.trim())
+  if (
+    url?.origin !== 'https://api.vercel.com' ||
+    url.username ||
+    url.password ||
+    url.search ||
+    url.hash ||
+    !HOOK_PATH.test(url.pathname)
+  )
+    return null
+  return url.href
+}
+
 export const loadVercelHooks = async (
-  payload: Pick<Payload, 'findGlobal'>
+  path = HOOKS_FILE
 ): Promise<Record<PublishEnvironment, string | null>> => {
-  const settings = await payload.findGlobal({
-    slug: 'site-publish-settings',
-    depth: 0,
-    showHiddenFields: true,
-  })
-  return {
-    dev: settings.stagingHookEncrypted || null,
-    production: settings.liveHookEncrypted || null,
+  let raw: string
+  try {
+    raw = await readFile(path, 'utf8')
+  } catch (error) {
+    if (
+      error &&
+      typeof error === 'object' &&
+      'code' in error &&
+      error.code === 'ENOENT'
+    )
+      return { dev: null, production: null }
+    throw new Error('The Vercel Deploy Hook configuration could not be read.', {
+      cause: error,
+    })
+  }
+
+  try {
+    const config = JSON.parse(raw) as {
+      develop?: unknown
+      master?: unknown
+    } | null
+    return {
+      dev: hookUrl(config?.develop),
+      production: hookUrl(config?.master),
+    }
+  } catch {
+    throw new Error('The Vercel Deploy Hook configuration is not valid JSON.')
   }
 }
 
 export const dispatchVercelPublish = async (
-  ciphertext: string | null,
-  secret: string,
-  environment: PublishEnvironment,
+  url: string | null,
   request = fetch
 ): Promise<void> => {
-  if (!ciphertext)
+  if (!url)
     throw new PublishBlockedError(
       'Ask a CMS administrator to configure the Vercel Deploy Hook.'
     )
-  const hookUrl = decryptDeployHook(ciphertext, secret, environment)
   let response: Response
   try {
-    response = await request(hookUrl, {
+    response = await request(url, {
       method: 'POST',
       redirect: 'error',
       signal: AbortSignal.timeout(15_000),
     })
   } catch {
-    throw new DispatchUncertainError(
-      new Error('Vercel did not confirm the build request.'),
-      'Vercel'
+    throw new Error(
+      'Vercel did not confirm the build request. Check Vercel before retrying.'
     )
   }
-  if (response.status >= 500 || response.status === 408)
-    throw new DispatchUncertainError(
-      new Error('Vercel did not confirm the build request.'),
-      'Vercel'
-    )
   if (!response.ok)
     throw new Error(
       `Vercel rejected the build request (HTTP ${response.status}).`
     )
-}
-
-export const listVercelRuns = async (
-  environment: PublishEnvironment,
-  request = fetch
-): Promise<PublishRun[]> => {
-  const site =
-    environment === 'dev'
-      ? VERCEL_STAGING_URL
-      : PUBLISH_ENVIRONMENTS.production.siteUrl
-  try {
-    const response = await request(`${site}/content-sync.json`, {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(5000),
-    })
-    if (!response.ok) return []
-    const report = (await response.json()) as {
-      version?: number
-      builtAt?: string
-      deployment?: string
-    } | null
-    if (
-      report?.version !== 1 ||
-      typeof report.builtAt !== 'string' ||
-      typeof report.deployment !== 'string' ||
-      !/^logos-co-[a-z0-9]+-status-im-web\.vercel\.app$/.test(report.deployment)
-    )
-      return []
-    const id = Date.parse(report.builtAt)
-    if (!Number.isSafeInteger(id) || id < 1) return []
-    return [
-      {
-        id,
-        conclusion: 'success',
-        state: 'finished',
-        runUrl: `https://${report.deployment}`,
-        startedAt: null,
-        finishedAt: report.builtAt,
-        succeeded: true,
-        hasSnapshot: false,
-      },
-    ]
-  } catch {
-    return []
-  }
 }

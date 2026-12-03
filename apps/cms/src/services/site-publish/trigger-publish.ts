@@ -1,5 +1,4 @@
-import type { PublishEnvironment } from './environments'
-import type { PublishProvider } from './provider'
+import { PUBLISH_ENVIRONMENTS, type PublishEnvironment } from './environments'
 import type { PublishStatusResult } from './load-publish-status'
 import { DispatchUncertainError } from './dispatch-error'
 import {
@@ -23,19 +22,16 @@ export interface TriggerPublishDependencies {
   reservations: PublishReservations
 }
 
-export const createTriggerPublish = (
-  { dispatch, loadStatus, reservations }: TriggerPublishDependencies,
-  provider: PublishProvider = 'infra'
-): ((
+export const createTriggerPublish = ({
+  dispatch,
+  loadStatus,
+  reservations,
+}: TriggerPublishDependencies): ((
   environment: PublishEnvironment,
   previewBuild?: number
 ) => Promise<{ environment: PublishEnvironment; label: string }>) => {
   return async (environment, previewBuild) => {
-    const initial = await withPublishReservation(
-      loadStatus,
-      reservations,
-      provider
-    )()
+    const initial = await withPublishReservation(loadStatus, reservations)()
     if (!initial.status[environment].canPublish) {
       throw new PublishBlockedError(
         initial.status[environment].blockedReason ??
@@ -45,8 +41,7 @@ export const createTriggerPublish = (
     const latest = initial.status[environment].latestRun
     const reservation = await reservations.acquire(
       environment,
-      latest && latest.id > 0 ? latest.id : 0,
-      provider
+      latest && latest.id > 0 ? latest.id : 0
     )
     if (!reservation)
       throw new PublishBlockedError(
@@ -66,7 +61,6 @@ export const createTriggerPublish = (
         )
       }
       if (
-        provider === 'infra' &&
         environment === 'production' &&
         (!Number.isSafeInteger(previewBuild) ||
           previewBuild !== status.dev.latestRun?.id)
@@ -77,11 +71,9 @@ export const createTriggerPublish = (
       }
       await dispatch(
         environment,
-        provider === 'infra' && environment === 'production'
-          ? previewBuild
-          : undefined
+        environment === 'production' ? previewBuild : undefined
       )
-      return { environment, label: status[environment].label }
+      return { environment, label: PUBLISH_ENVIRONMENTS[environment].label }
     } catch (error) {
       if (!(error instanceof DispatchUncertainError)) {
         await reservations.release(reservation.token)

@@ -13,7 +13,6 @@ export const SitePublishReservations: CollectionConfig = {
     { name: 'key', type: 'text', required: true, unique: true },
     { name: 'token', type: 'text', required: true },
     { name: 'environment', type: 'text', required: true },
-    { name: 'provider', type: 'text' },
     { name: 'baselineBuild', type: 'number', required: true },
   ],
 }

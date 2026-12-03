@@ -117,12 +117,8 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {
-    'site-publish-settings': SitePublishSetting;
-  };
-  globalsSelect: {
-    'site-publish-settings': SitePublishSettingsSelect<false> | SitePublishSettingsSelect<true>;
-  };
+  globals: {};
+  globalsSelect: {};
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -669,7 +665,6 @@ export interface SitePublishReservation {
   key: string;
   token: string;
   environment: string;
-  provider?: string | null;
   baselineBuild: number;
   updatedAt: string;
   createdAt: string;
@@ -1050,7 +1045,6 @@ export interface SitePublishReservationsSelect<T extends boolean = true> {
   key?: T;
   token?: T;
   environment?: T;
-  provider?: T;
   baselineBuild?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1095,38 +1089,6 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "site-publish-settings".
- */
-export interface SitePublishSetting {
-  id: number;
-  /**
-   * Paste the Vercel Develop Hook. Leave blank to keep the saved value.
-   */
-  stagingHook?: string | null;
-  /**
-   * Paste the Vercel Master Hook. Leave blank to keep the saved value.
-   */
-  liveHook?: string | null;
-  stagingHookEncrypted?: string | null;
-  liveHookEncrypted?: string | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "site-publish-settings_select".
- */
-export interface SitePublishSettingsSelect<T extends boolean = true> {
-  stagingHook?: T;
-  liveHook?: T;
-  stagingHookEncrypted?: T;
-  liveHookEncrypted?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -1,19 +1,16 @@
+import { getPayload } from 'payload'
+import type { PublishEnvironment } from './environments'
 import { getGithubPublishClient } from './github'
 import { createLoadPublishStatus } from './load-publish-status'
-import { createTriggerPublish } from './trigger-publish'
-import { getPayload } from 'payload'
 import { SITE_PUBLISH_PROVIDER } from './provider'
 import { buildPublishStatus } from './publish-status'
-import {
-  dispatchVercelPublish,
-  listVercelRuns,
-  loadVercelHooks,
-} from './vercel'
 import {
   createPublishReservations,
   withPublishReservation,
   type PublishReservations,
 } from './reservations'
+import { createTriggerPublish } from './trigger-publish'
+import { dispatchVercelPublish, loadVercelHooks } from './vercel'
 
 export { isPublishEnvironment } from './environments'
 export { PublishBlockedError } from './trigger-publish'
@@ -21,58 +18,47 @@ export { PublishBlockedError } from './trigger-publish'
 const loadGithubStatus = createLoadPublishStatus({
   listRuns: (environment) => getGithubPublishClient().listRuns(environment),
 })
-const getCmsPayload = async () => {
+const getReservations = async (): Promise<PublishReservations> => {
   const { default: config } = await import('@payload-config')
-  return getPayload({ config })
+  const payload = await getPayload({ config })
+  return createPublishReservations(payload.db)
 }
-const getReservations = async (): Promise<PublishReservations> =>
-  createPublishReservations((await getCmsPayload()).db)
-
-const loadVercelStatus = async () => {
-  const payload = await getCmsPayload()
-  const [hooks, dev, production] = await Promise.all([
-    loadVercelHooks(payload),
-    listVercelRuns('dev'),
-    listVercelRuns('production'),
-  ])
-  return {
-    fetchedAt: new Date().toISOString(),
-    status: buildPublishStatus({ dev, production }, 'vercel', {
-      dev: Boolean(hooks.dev),
-      production: Boolean(hooks.production),
-    }),
-  }
-}
-const loadProviderStatus =
-  SITE_PUBLISH_PROVIDER === 'vercel' ? loadVercelStatus : loadGithubStatus
-
 const reservations: PublishReservations = {
   acquire: async (...args) => (await getReservations()).acquire(...args),
   read: async () => (await getReservations()).read(),
   release: async (token) => (await getReservations()).release(token),
 }
-export const loadPublishStatus = withPublishReservation(
-  loadProviderStatus,
+
+const loadInfraStatus = withPublishReservation(loadGithubStatus, reservations)
+const triggerInfraPublish = createTriggerPublish({
+  dispatch: (environment, previewBuild) =>
+    getGithubPublishClient().dispatch(environment, previewBuild),
+  loadStatus: loadGithubStatus,
   reservations,
-  SITE_PUBLISH_PROVIDER
-)
-export const triggerPublish = createTriggerPublish(
-  {
-    dispatch: async (environment, previewBuild) => {
-      if (SITE_PUBLISH_PROVIDER === 'vercel') {
-        const payload = await getCmsPayload()
-        const hooks = await loadVercelHooks(payload)
-        await dispatchVercelPublish(
-          hooks[environment],
-          payload.config.secret,
-          environment
-        )
-        return
-      }
-      await getGithubPublishClient().dispatch(environment, previewBuild)
-    },
-    loadStatus: loadProviderStatus,
-    reservations,
-  },
-  SITE_PUBLISH_PROVIDER
-)
+})
+
+const vercelPublishStatus = (
+  hooks: Awaited<ReturnType<typeof loadVercelHooks>>
+) =>
+  buildPublishStatus({ dev: [], production: [] }, 'vercel', {
+    dev: Boolean(hooks.dev),
+    production: Boolean(hooks.production),
+  })
+
+const loadVercelStatus = async () => ({
+  fetchedAt: new Date().toISOString(),
+  status: vercelPublishStatus(await loadVercelHooks()),
+})
+
+const triggerVercelPublish = async (environment: PublishEnvironment) => {
+  const hooks = await loadVercelHooks()
+  await dispatchVercelPublish(hooks[environment])
+  return { environment, label: vercelPublishStatus(hooks)[environment].label }
+}
+
+export const loadPublishStatus =
+  SITE_PUBLISH_PROVIDER === 'vercel' ? loadVercelStatus : loadInfraStatus
+export const triggerPublish =
+  SITE_PUBLISH_PROVIDER === 'vercel'
+    ? triggerVercelPublish
+    : triggerInfraPublish

@@ -29,7 +29,6 @@ import {
 } from './src/collections/SiteContent'
 import { Users } from './src/collections/Users'
 import { ResourceRenames } from './src/collections/ResourceRenames'
-import { SitePublishSettings } from './src/globals/SitePublishSettings'
 import { SitePublishReservations } from './src/collections/SitePublishReservations'
 import sitePublishMessages from './src/messages/site-publish.en.json'
 
@@ -171,7 +170,6 @@ export default buildConfig({
     user: Users.slug,
   },
   collections,
-  globals: [SitePublishSettings],
   // Only the CMS origin may send credentialed requests. apps/web is a static export and never calls
   // this API from the browser; adding its origin lets any script on it act as a signed-in editor.
   cors: [serverURL],

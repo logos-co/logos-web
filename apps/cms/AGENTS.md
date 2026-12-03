@@ -4,7 +4,7 @@ Rules for agents working in `apps/cms`. The root `AGENTS.md` also applies.
 
 ## Role
 
-Payload CMS admin on Next.js 16 and Postgres, port 3001, admin UI at `/admin`. Postgres holds users, sessions, drafts, the PR cache, publish reservations, encrypted site publishing settings and pending resource renames. Published content lives in `content/**` and changes only through GitHub PRs against `develop`.
+Payload CMS admin on Next.js 16 and Postgres, port 3001, admin UI at `/admin`. Postgres holds users, sessions, drafts, the PR cache, publish reservations and pending resource renames only. Published content lives in `content/**` and changes only through GitHub PRs against `develop`.
 
 ## Commands
 

@@ -22,9 +22,8 @@ The CMS uses the provider in
 
 In Vercel mode, **Build staging** requests a new `develop` deployment. **View staging** opens
 the Vercel branch preview. Confirming **Publish live** requests a new `master` deployment for
-logos.co. Staging is optional. The request stays pending until the target serves a newer
-Vercel build report. If no newer report appears within 20 minutes, check the deployment in
-Vercel before retrying.
+logos.co. Staging is optional. The dashboard acknowledges when Vercel accepts the request.
+Use the Vercel project to follow the build.
 
 In infrastructure mode, **Build staging** captures the published media once, builds from
 `develop` and fast-forwards `deploy-develop`. **View staging** opens dev.logos.co. The live
@@ -35,11 +34,20 @@ media and calendar snapshots. **View live** opens logos.co.
 
 1. In the `logos-co-web` project's Git settings, create a Deploy Hook for `develop` and another
    for `master`. Keep `master` as the Vercel Production Branch.
-2. As a CMS administrator, open **Site publishing** and paste the URLs into the matching
-   Staging and Live fields. Save. The CMS encrypts the URLs with its existing secret and never
-   returns the saved URLs to the browser. Leave a field blank to keep its saved hook.
-3. Start a staging build and verify the new deployment in Vercel. If the CMS secret changes,
-   save both hook URLs again.
+2. On the CMS host, save the two URLs in a private JSON file with keys `develop` and `master`.
+   Keep the file outside the checkout and readable only by the CMS runtime user (UID 1001 in
+   the Docker image). Mount it read-only at `/run/secrets/logos-vercel-deploy-hooks.json` in
+   the CMS container. With Docker Compose, mount it as a file-backed secret on the CMS service
+   only. No environment variable or database migration is needed.
+
+   ```json
+   {
+     "develop": "<develop Deploy Hook URL>",
+     "master": "<master Deploy Hook URL>"
+   }
+   ```
+
+3. Start a staging build and verify that Vercel creates the `develop` deployment.
 
 When infrastructure is available again, restore the domain routing and switch the provider
 in code to `infra`. The infrastructure workflow and its existing credentials remain available.
@@ -99,18 +107,17 @@ successful staging preview from this workflow and that its artifact has not expi
 check fails, build staging again. The snapshot never lands in the public export, and remote media
 URLs stay remote: the snapshot records the list of published items, not copies of every file.
 
-## One publish at a time
+## Infrastructure deployment reservations
 
-The infrastructure workflow uses a single `site-publish` concurrency group. Both providers also use a
+The infrastructure workflow runs in a single `site-publish` concurrency group. The CMS also uses a
 row in `payload.site_publish_reservations` with a unique `key` of `site`, inserted in Postgres, which
-serialises the two environments across all CMS replicas. For infrastructure, the row stays until GitHub Actions reports
+serialises the two environments across all CMS replicas. The row stays until GitHub Actions reports
 a newer run, so a request whose response got lost keeps its reservation rather than inviting a
 retry that GitHub may have already accepted. A dispatch the CMS can see was rejected releases it
 straight away.
 
 Infrastructure reservations never expire. If a request was interrupted and no run ever appeared, check that no
-site publish workflow is pending or running before deleting the row by hand. Apply the reservation
-migration before enabling the buttons.
+site publish workflow is pending or running before deleting the row by hand.
 
 ## Why a publish can still be refused
 
