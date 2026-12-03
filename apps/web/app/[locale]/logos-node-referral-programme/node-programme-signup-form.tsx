@@ -79,7 +79,7 @@ export function NodeProgrammeSignupForm({
       >
         {copy.emailLabel}
       </label>
-      <div className="mt-4 flex min-h-[57px] items-start gap-4 border-b border-brand-dark-green pb-4 focus-within:ring-1 focus-within:ring-brand-dark-green">
+      <div className="mt-4 flex min-h-[57px] items-start gap-4 border-b border-brand-dark-green pb-4 focus-within:shadow-[inset_0_-1px_0_var(--color-brand-dark-green)]">
         <input
           id={emailId}
           name="email"

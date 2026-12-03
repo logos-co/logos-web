@@ -26,9 +26,9 @@
         "submitting": "Signing up",
         "invalidEmail": "Please enter a valid email address.",
         "genericError": "Failed to sign up. Please try again.",
-        "successPrefix": "Join the",
+        "successPrefix": "Thank you for signing up. Join the",
         "successLink": "#node-operators",
-        "successSuffix": "channel"
+        "successSuffix": "channel."
       },
       "basecamp": {
         "title": "Basecamp runs\nyour node.",
