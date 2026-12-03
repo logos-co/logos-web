@@ -89,15 +89,16 @@ export function NodeProgrammeSignupForm({
       >
         {status === 'success' ? (
           <p>
-            {copy.success}{' '}
+            {copy.successPrefix}{' '}
             <a
               href={EXTERNAL_URLS.discord}
               target="_blank"
               rel="noopener noreferrer"
-              className="cursor-pointer underline underline-offset-2"
+              className="cursor-pointer font-bold underline underline-offset-2"
             >
               {copy.successLink}
-            </a>
+            </a>{' '}
+            {copy.successSuffix}
           </p>
         ) : null}
         {status === 'error' ? <p>{error}</p> : null}

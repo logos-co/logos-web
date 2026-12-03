@@ -7,7 +7,7 @@ describe('submitNodeProgrammeSignup', () => {
     vi.unstubAllGlobals()
   })
 
-  test('subscribes with only an email and identifies the node programme source', async () => {
+  test('subscribes an email to the Node Programme newsletter', async () => {
     const fetchMock = vi.fn(async () => Response.json({ ok: true }))
     vi.stubGlobal('fetch', fetchMock)
 
@@ -23,7 +23,7 @@ describe('submitNodeProgrammeSignup', () => {
     expect(JSON.parse(init.body)).toEqual({
       email: 'node@example.com',
       type: 'logos',
-      newsletter: '6913441fee2f120001cec90d',
+      newsletter: '6b119d375687d1000837383a',
       note: 'Source: Node programme',
     })
   })

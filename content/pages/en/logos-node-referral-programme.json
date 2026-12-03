@@ -26,8 +26,9 @@
         "submitting": "Signing up",
         "invalidEmail": "Please enter a valid email address.",
         "genericError": "Failed to sign up. Please try again.",
-        "success": "You're signed up for updates.",
-        "successLink": "Join Discord"
+        "successPrefix": "Join the",
+        "successLink": "#node-operators",
+        "successSuffix": "channel"
       },
       "basecamp": {
         "title": "Basecamp runs\nyour node.",

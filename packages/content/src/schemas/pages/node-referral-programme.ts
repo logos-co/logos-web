@@ -27,8 +27,9 @@ export const nodeReferralProgrammeCopySectionSchema = z.object({
     submitting: z.string().min(1),
     invalidEmail: z.string().min(1),
     genericError: z.string().min(1),
-    success: z.string().min(1),
+    successPrefix: z.string().min(1),
     successLink: z.string().min(1),
+    successSuffix: z.string().min(1),
   }),
   basecamp: z.object({
     title: z.string().min(1),
