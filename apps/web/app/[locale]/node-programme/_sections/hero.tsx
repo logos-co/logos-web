@@ -53,7 +53,10 @@ export function NodeProgrammeHero({ hero, signup }: NodeProgrammeHeroProps) {
           <p className="max-w-[640px] font-sans text-2xl leading-[1.1] tracking-[-0.01em] lg:col-span-6">
             {hero.body}
           </p>
-          <div className="min-w-0 lg:col-span-4 lg:-translate-y-px lg:pr-3.5">
+          <div
+            id="node-programme-signup"
+            className="min-w-0 scroll-mt-24 lg:col-span-4 lg:-translate-y-px lg:pr-3.5"
+          >
             <NodeProgrammeSignupForm copy={signup} />
           </div>
           <div className="flex items-start lg:col-span-2 lg:justify-center lg:pt-[30px]">
