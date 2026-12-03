@@ -1,0 +1,70 @@
+name: Content sync
+on:
+  deployment_status:
+  workflow_run:
+    workflows: [Test]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: >-
+      github.event_name == 'deployment_status' &&
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment_status.creator.login == 'vercel[bot]' &&
+      github.event.deployment.environment == 'Production – logos-co-web'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Check the deployed content report
+        run: node scripts/content-sync/check.mjs
+        env:
+          DEPLOYMENT_URL: ${{ github.event.deployment_status.environment_url }}
+
+  pr-comment:
+    if: >-
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      contains(fromJSON('["success", "failure", "timed_out"]'), github.event.workflow_run.conclusion)
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+    concurrency:
+      group: content-sync-pr-${{ github.event.workflow_run.head_repository.id }}-${{ github.event.workflow_run.head_branch }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v5
+        id: report
+        continue-on-error: true
+        with:
+          name: content-sync-${{ github.event.workflow_run.run_attempt }}
+          path: ${{ runner.temp }}/pr-content-sync
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - name: Report content warnings on the PR
+        uses: actions/github-script@v7
+        env:
+          REPORT_AVAILABLE: ${{ steps.report.outcome == 'success' }}
+        with:
+          script: |
+            const { readReport, commentOnPullRequest } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/content-sync/pr-comment.mjs`)
+            const report = process.env.REPORT_AVAILABLE === 'true'
+              ? await readReport(`${process.env.RUNNER_TEMP}/pr-content-sync/content-sync.json`)
+              : null
+            await commentOnPullRequest(github, context, report)

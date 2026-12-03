@@ -12,7 +12,7 @@ The Dockerfile copies the whole build context into `/src`, so build it with the 
 docker build -f .oss-scanner/Dockerfile .
 ```
 
-The image starts from `node:24-bookworm-slim`, installs `ca-certificates`, `git` and `python3`, enables Corepack and runs `pnpm install --frozen-lockfile`. Once it is built, the API, CMS, content, demos and web tests pass inside it with networking disabled.
+The image starts from `node:24-bookworm-slim`, installs `ca-certificates`, `git` and `python3`, enables Corepack and runs `pnpm install --frozen-lockfile`. Once it is built, the API, CMS, content and web tests pass inside it with networking disabled.
 
 ## Build coverage
 
@@ -22,12 +22,10 @@ After installing dependencies, the image runs:
 pnpm turbo run build \
   --filter=api... \
   --filter=cms... \
-  --filter=logos-crm... \
-  --filter=logos-demos... \
   && pnpm --filter web check-types
 ```
 
-That fully builds `apps/api`, `apps/cms`, `apps/logos-crm` and `apps/logos-demos`, and the `...` filters build the shared packages each of them depends on. `apps/web` is only type-checked, because its full static export needs external build credentials (see [deployment.md](deployment.md)). `apps/past-present-future` is copied into the image with the rest of the source but is neither built nor type-checked.
+That fully builds `apps/api` and `apps/cms`, and the `...` filters build the shared packages each of them depends on. `apps/web` is only type-checked, because its full static export needs external build credentials (see [deployment.md](deployment.md)). `apps/past-present-future` is copied into the image with the rest of the source but is neither built nor type-checked.
 
 ## Build-only environment values
 

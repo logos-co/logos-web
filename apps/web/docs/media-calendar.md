@@ -4,22 +4,21 @@ The `/media/calendar` page lists live streams, updates and regular programming a
 
 ## Page structure
 
-The page renders two sections on an `accent-tan` background. `MediaListingIntro` renders the page heading and the `Logos Media` back link; `description` is optional on it and this page leaves it out. `MediaEventsCalendar` receives `copy`, `details` and `referenceTime` from the page, loads the events through `LiveBroadcastEvents`, and renders `EventsCalendar` with those events, `details`, `syncMonthToUrl` and `compact`.
+The page renders two sections on an `accent-tan` background. `MediaListingIntro` renders the page heading and the `Logos Media` back link; `description` is optional on it and this page leaves it out. The server page reads `getBroadcastEvents()` from the build snapshot and passes the events, `copy`, `details` and `referenceTime` to `MediaEventsCalendar`, which renders `EventsCalendar` with `syncMonthToUrl` and `compact`.
 
 ## Shared calendar
 
 The calendar used to sit in `app/[locale]/logos-broadcast-network/_sections/`. It moved to `components/sections/events-calendar/` so the broadcast page and the media calendar can share it.
 
-| File                         | Role                                                                          |
-| ---------------------------- | ----------------------------------------------------------------------------- |
-| `events-calendar.tsx`        | Client component: month state, URL sync, hydration switch, layout              |
-| `live-broadcast-events.tsx`  | Fetches events in the browser; renders loading, error and retry states        |
-| `media-events-calendar.tsx`  | Media page wrapper: `LiveBroadcastEvents` around `EventsCalendar`             |
-| `calendar-dates.ts`          | Date helpers: day grid, opening anchor, year options, `?year=&month=` parsing |
-| `calendar-days.tsx`          | Desktop `CalendarCell` and mobile `MobileDayCarousel`                         |
-| `calendar-controls.tsx`      | `MonthSelect`, `YearSelect`, previous / today / next buttons                  |
-| `event-details.tsx`          | Details panel for the selected day                                            |
-| `types.ts`                   | `EventsCalendarCopy`, `EventDetailsCopy`                                      |
+| File                        | Role                                                                          |
+| --------------------------- | ----------------------------------------------------------------------------- |
+| `events-calendar.tsx`       | Client component: month state, URL sync, hydration switch, layout             |
+| `media-events-calendar.tsx` | Media page wrapper passing build-time events to `EventsCalendar`              |
+| `calendar-dates.ts`         | Date helpers: day grid, opening anchor, year options, `?year=&month=` parsing |
+| `calendar-days.tsx`         | Desktop `CalendarCell` and mobile `MobileDayCarousel`                         |
+| `calendar-controls.tsx`     | `MonthSelect`, `YearSelect`, previous / today / next buttons                  |
+| `event-details.tsx`         | Details panel for the selected day                                            |
+| `types.ts`                  | `EventsCalendarCopy`, `EventDetailsCopy`                                      |
 
 ```ts
 interface EventsCalendarProps {
@@ -55,11 +54,17 @@ The broadcast page passes neither `details` nor `syncMonthToUrl`, so it behaves 
 
 ## Events data
 
-Events are loaded in the browser by `LiveBroadcastEvents` from `<origin>/calendar/public`. `lib/broadcast-events.ts` takes the origin from `NEXT_PUBLIC_ADMIN_ACID_API_URL` (read through `lib/env.ts`) and falls back to `https://admin-acid.logos.co/api` when it is unset, so the endpoint a given deployment uses depends on its environment. It requests uncached data, and `parseBroadcastEvents` from `@repo/content/calendar` validates and maps the response. Neither the media calendar nor the Broadcast Network event cards fetch events during the static build, so admin changes do not require a website deployment.
+The media calendar and Broadcast Network page read the [committed snapshot](../lib/data/broadcast-events.snapshot.json) during static export. Every build runs `pnpm sync:broadcast-events --use-snapshot` as part of `build:assets`. That mode validates the reviewed snapshot without a network request, so Vercel, Jenkins and GitHub Actions all build the calendar offline. Without `BROADCAST_EVENTS_SNAPSHOT` it leaves the committed file unchanged. Content sync records the calendar as `reviewed`, reports its capture time and compares its event IDs with the exported calendar.
 
-The shared React Query cache refreshes on each mount, every minute while the page is visible, and on focus or reconnect when stale (after one minute). Each response replaces the complete list, including edits and deletions. The Broadcast Network cards and calendar use the same response. Loading and request failures show the translated `calendar.loading` and `calendar.error` messages from `messages/<locale>.json`, and failures add a `calendar.retry` button; an error is never shown as an empty schedule. A successful empty list still displays the calendar.
+To update the schedule:
 
-`BroadcastEventRow` carries `typeLabel`, `topic`, `guest`, `speakers`, `notes` and `links`. Placeholder values such as `null` or blank strings are dropped. The API must allow the website origin through CORS. It allows `logos.co` and `dev.logos.co`; local development and other preview origins need an API origin that permits their requests.
+1. Sign in to the [admin-acid calendar](https://admin-acid.logos.co/calendar?tab=list), open the browser's Network panel and reload. For the successful GET requests to `/api/calendar` and `/api/calendar/config`, use **Copy response** and save the JSON bodies outside the repository as `events.json` and `config.json`. The first contains the complete schedule, including notes. The second supplies the current type names.
+2. Run `pnpm --filter web sync:broadcast-events --from-admin /absolute/path/events.json /absolute/path/config.json`. The importer replaces the schedule, including additions, edits, cleared notes and deletions, and strips audience metrics. Admin events carry a `typeId`, which the importer maps to a type label and value from `config.json`. It also recognises the two retired types that historical events still use: ID 1 (`Thursday Spaces`) and ID 2 (`Tuesday Circle`). When `config.json` defines one of those IDs, its name wins. The import stops before the snapshot is written if an event has an unknown type ID, an event lacks its `notes` or `links` field (`notes` may be `null` or empty, but must be present), two events share an ID, or either response fails validation.
+3. Review the diff in `apps/web/lib/data/broadcast-events.snapshot.json`, especially notes and links intended for publication. Commit the snapshot in a PR, then check the affected dates in its preview. Deployment of that revision publishes the reviewed schedule.
+
+For a complete export already in the website's calendar format, use `--from-file /absolute/path/calendar.json`. Existing snapshots retain their capture time. Raw exports receive an import timestamp. The public feed omits notes unless the caller has build-token access. Operators with that access can run `pnpm --filter web sync:broadcast-events` with no arguments, using `ADMIN_ACID_API_URL` and `ADMIN_ACID_API_AUTHORIZATION`. A failed capture fails the command unless `ALLOW_BROADCAST_EVENTS_FETCH_FAILURE=1` is set.
+
+Site publish archives the staging calendar alongside the press snapshot. Production promotion reuses that artifact. Set `BROADCAST_EVENTS_SNAPSHOT` to an absolute path to build with a selected snapshot: `--use-snapshot` then copies that file over the committed snapshot before the export. A missing file, invalid capture time or invalid event fails the build. A `calendar-updated` dispatch rebuilds staging with its selected revision.
 
 ## Opening position and selection
 
@@ -81,7 +86,7 @@ The heading is the selected date, for example `13 October 2026`. Each event, in 
 
 ## Timezone behaviour
 
-The static HTML contains the loading state. Events are fetched after hydration and placed using the viewer's timezone. The shared calendar retains its hydration guard for date and URL handling, and the details panel shows viewer-local times.
+The static HTML contains saved events placed on their UTC dates. The first client render uses the same dates to avoid a hydration mismatch, then the shared calendar places them in the viewer's timezone. The details panel shows viewer-local times.
 
 ## URL state
 

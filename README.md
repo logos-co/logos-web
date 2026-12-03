@@ -1,6 +1,6 @@
 # logos-web
 
-This monorepo holds the public Logos website (logos.co), the Payload CMS that edits its content, the API behind its signup forms and a few internal tools. It uses pnpm workspaces and Turborepo
+This monorepo holds the public Logos website (logos.co), the Payload CMS that edits its content, the API behind its signup forms and the SvelteKit past-present-future app served inside the site. It uses pnpm workspaces and Turborepo.
 
 ## Workspaces
 
@@ -9,8 +9,6 @@ This monorepo holds the public Logos website (logos.co), the Payload CMS that ed
 | `apps/web`                 | `web`                     | Public Next.js 16 site, built as a static export                   | 3000 |
 | `apps/cms`                 | `cms`                     | Payload CMS 3.x admin on Postgres, at `/admin`                     | 3001 |
 | `apps/api`                 | `api`                     | Funnel intake endpoint (Next.js 16, no pages)                      | 3003 |
-| `apps/logos-crm`           | `logos-crm`               | Internal CRM (Next.js 16, Drizzle, Postgres)                       | 3004 |
-| `apps/logos-demos`         | `logos-demos`             | Demos of the Logos stack (Next.js 16)                              | 3005 |
 | `apps/past-present-future` | `past-present-future`     | SvelteKit app served at `/past-present-future` inside the web site | 3006 |
 | `packages/content`         | `@repo/content`           | Schemas and loaders for `content/**`, GitHub helpers, locales      |      |
 | `packages/funnel`          | `@repo/funnel`            | Funnel questions, option ids and required fields                   |      |
@@ -28,11 +26,11 @@ You need Node 24 ([`.node-version`](.node-version)) and pnpm 11.1.0 (pinned in [
 
 ```bash
 pnpm install
-pnpm dev            # every app: web :3000, cms :3001, api :3003, crm :3004, demos :3005, ppf :3006
-pnpm dev:web        # one app plus the packages it needs; also dev:cms, dev:api, dev:logos-crm, dev:past-present-future
+pnpm dev            # every app: web :3000, cms :3001, api :3003, ppf :3006
+pnpm dev:web        # one app plus the packages it needs; also dev:cms, dev:api, dev:past-present-future
 ```
 
-The CMS won't start without `PAYLOAD_SECRET` and a Postgres `DATABASE_URL`. Copy `apps/cms/.env.example` to `apps/cms/.env` and fill it in; the admin is then at <http://localhost:3001/admin>. `apps/web`, `apps/api` and `apps/logos-crm` each have their own `.env.example` too.
+The CMS won't start without `PAYLOAD_SECRET` and a Postgres `DATABASE_URL`. Copy `apps/cms/.env.example` to `apps/cms/.env` and fill it in; the admin is then at <http://localhost:3001/admin>. `apps/web` and `apps/api` each have their own `.env.example` too.
 
 ## Scripts
 

@@ -7,6 +7,9 @@ on:
       - develop
       - master
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -53,3 +56,12 @@ jobs:
       - run: echo "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
       - run: CI=true pnpm install --frozen-lockfile
       - run: pnpm test:release
+      - name: Save the PR build content report
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: content-sync-${{ github.run_attempt }}
+          path: apps/web/out/content-sync.json
+          if-no-files-found: warn
+          retention-days: 7

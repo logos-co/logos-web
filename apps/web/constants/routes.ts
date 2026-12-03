@@ -11,6 +11,11 @@
 
 import basecampRelease from '../lib/data/basecamp-release.snapshot.json' with { type: 'json' }
 
+const BASECAMP_RELEASES = 'https://github.com/logos-co/logos-basecamp/releases'
+// GitHub release notes can render headings without anchor IDs.
+const BASECAMP_DOWNLOAD_SECTION = '#download:~:text=Download'
+const basecampMacArm64Download = basecampRelease.downloads.macArm64
+
 // ---------------------------------------------------------------------------
 // Internal routes — pages in apps/web
 // ---------------------------------------------------------------------------
@@ -154,10 +159,15 @@ export const EXTERNAL_URLS = {
   livingWithinTruth: 'https://www.youtube.com/watch?v=xy4uK20lFBQ',
   logosGenealogyArticle: '/media/article/a-genealogy-of-logos',
   lambdaPrizes: 'https://github.com/logos-co/lambda-prize/tree/master/prizes',
-  basecampRelease: 'https://github.com/logos-co/logos-basecamp/releases/latest',
+  basecampRelease: `${BASECAMP_RELEASES}/latest`,
   basecampLinuxArm64Download: basecampRelease.downloads.linuxArm64,
   basecampLinuxX64Download: basecampRelease.downloads.linuxX64,
-  basecampMacArm64Download: basecampRelease.downloads.macArm64,
+  basecampMacArm64Download,
+  basecampMacArm64Install: basecampMacArm64Download.endsWith(
+    '-unsigned.app.tar.gz'
+  )
+    ? `${BASECAMP_RELEASES}/tag/${encodeURIComponent(basecampRelease.tag)}${BASECAMP_DOWNLOAD_SECTION}`
+    : basecampMacArm64Download,
   basecampWindowsX64Download: basecampRelease.downloads.windowsX64,
 
   // Research

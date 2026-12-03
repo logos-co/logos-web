@@ -6,7 +6,7 @@ How `apps/web` isolates CMS-authored interactive embeds from the site origin whi
 
 Two kinds of media content render in `srcdoc` iframes with the `media-detail-interactive` class:
 
-- `html_file` articles, rendered by `HtmlDocumentEmbed` from a full HTML document.
+- `html_file` articles, rendered by `HtmlDocumentEmbed` from a full HTML document. The build downloads the file with `fetchPressHtmlFile` in [`blog-content.ts`](../lib/blog-content.ts). It only accepts `https://cms-press.logos.co/uploads/` URLs (relative `/uploads/` paths resolve against that origin), refuses redirects and stops reading at 2 MiB (`MAX_HTML_FILE_BYTES`). Any of these failures fails the build. The rules stop a Strapi author from making the build fetch and publish an internal address. The 2 MiB cap is about 28 times the largest current file (`dispersive-medium`, 73 KB).
 - Interactive embed blocks inside rich content, rendered by `SrcDocEmbed` in `media-rich-content.tsx`.
 
 When this was written, only three `html_file` articles used this code (`browser-betrayed-you`, `dispersive-medium` and `logos-basecamp`), and no post used dynamic blocks.
@@ -16,6 +16,8 @@ When this was written, only three `html_file` articles used this code (`browser-
 [Media HTML sanitisation](../lib/media-html.ts) applies to regular article and podcast markup when [fetching Strapi content](../lib/blog-content.ts) and [reading a press snapshot](../lib/press-snapshot.ts). It covers summaries, bodies, content blocks, rich-text blocks, footnotes, podcast credits and related posts, and runs `prepareCmsLinks` before sanitising, so `media-rich-content.tsx` renders the stored HTML as it is. The sanitiser keeps supported HTML formatting, in-page anchors and images, and strips scripts, styles, forms, `object`, `embed`, `svg` and similar elements. It keeps an `iframe` only when its `src` is a `www.youtube.com` or `www.youtube-nocookie.com` embed URL, and drops every other iframe. Authored interactive documents and interactive embed blocks skip the sanitiser and render in the sandbox described below.
 
 YouTube frames keep a fixed set of playback options: `start` (taken from `t` on a shared link, so `t=1m30s` becomes `start=90`), `end`, and `controls`, `rel`, `playsinline` and `cc_load_policy` when set to `0` or `1`. Other query parameters are removed.
+
+[Media image helpers](../lib/media-images.ts) parse rich-content fragments to find image nodes and set their responsive image properties before serialising the HTML. Image descriptions, titles and other text attributes retain their values. Fragments without an image URL change keep their original HTML.
 
 Media content IDs and named anchors use a `media-content-` namespace. When an original ID on the post already starts with that prefix, the sanitiser picks a numbered one such as `media-content-1-` instead, and stores it on the post as `mediaAnchorPrefix`. Public fragment links, including the article contents and footnotes, retain the original IDs so they stay valid when the internal namespace changes. The detail pages resolve both existing and new fragment URLs to the scoped anchors after JavaScript loads.
 
@@ -96,6 +98,12 @@ Run the unit and DOM tests:
 
 ```bash
 pnpm --filter web exec vitest run lib/__tests__/media-interactive
+```
+
+The download rules for `html_file` articles have their own tests:
+
+```bash
+pnpm --filter web exec vitest run lib/__tests__/press-html-file.test.ts
 ```
 
 Happy DOM does not run scripts inside iframes, so `media-interactive-frame-dom.test.ts` evaluates `interactiveFrameSource` against the frame window by hand. Happy DOM has no layout either, so the wrapping tests stub `clientWidth`, `scrollWidth` and `getBoundingClientRect` to make an element stick out of the frame.

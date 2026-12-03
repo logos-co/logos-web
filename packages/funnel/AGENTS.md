@@ -40,6 +40,9 @@ runtime dependency on either consumer.
 
 - `findInvalidRequiredFields` uses a looser email pattern than the client's zod
   `.email()` on purpose, so the endpoint never rejects what the form accepted.
+- `findInvalidRequiredFields` only counts `country` and `skills` as answered
+  when they hold ids from `COUNTRY_OPTIONS` and `SKILLS_OPTIONS`. Removing an
+  option id makes old static builds that still render it fail with a `400`.
 - `getProfileForForm` and `getRequiredFieldsForForm` return `undefined` or an
   empty list for an unknown form name. That is deliberate; do not add a
   fallback.

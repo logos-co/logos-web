@@ -10,6 +10,7 @@ import {
   type BlogArticleDetail,
   type BlogPodcastDetail,
 } from '../lib/blog-content'
+import { recordContentSync } from '../lib/content-sync'
 import { env } from '../lib/env'
 import {
   MEDIA_IMAGE_CACHE_DIR,
@@ -24,8 +25,13 @@ import {
 import { MEDIA_SEARCH_INDEX_FILE } from '../lib/media-search'
 import { buildMediaSearchDocuments } from '../lib/media-search-index'
 import { buildAtomDocument, buildRssDocument } from '../lib/media-feeds'
+import { writeFileAtomic } from '../lib/atomic-write'
 import {
+  BUILD_PRESS_SNAPSHOT_PATH,
   FALLBACK_PRESS_SNAPSHOT_PATH,
+  getPressSnapshot,
+  getFallbackPressSnapshot,
+  toPressSnapshot,
   writeFallbackPressSnapshot,
 } from '../lib/press-snapshot'
 
@@ -149,13 +155,14 @@ async function writeMediaImages(
     : offline
       ? cacheOnly
       : undefined
-  const { manifest, failures, skipped, marked } = await buildMediaImages({
-    urls: buildUrls,
-    cacheDir: MEDIA_IMAGE_CACHE_DIR,
-    outputDir: MEDIA_IMAGE_OUTPUT_DIR,
-    fetchImage,
-    markFailures: !fixturesDir && !offline,
-  })
+  const { manifest, failures, skipped, marked, cacheHits, cacheMisses } =
+    await buildMediaImages({
+      urls: buildUrls,
+      cacheDir: MEDIA_IMAGE_CACHE_DIR,
+      outputDir: MEDIA_IMAGE_OUTPUT_DIR,
+      fetchImage,
+      markFailures: !fixturesDir && !offline,
+    })
 
   if (fixturesDir && (buildUrls.length === 0 || failures.length > 0)) {
     throw new Error(
@@ -188,7 +195,7 @@ async function writeMediaImages(
   }
   const seconds = Math.round((Date.now() - startedAt) / 1000)
   console.log(
-    `Media images: ${Object.keys(manifest).length} resized, ${skipped.length} vector or animated, ${failures.length} failed, ${marked.length} skipped after an earlier failure (${seconds}s)`
+    `Media images: ${Object.keys(manifest).length} resized, ${skipped.length} vector or animated, ${failures.length} failed, ${marked.length} skipped after an earlier failure, cache ${cacheHits} hits / ${cacheMisses} misses (${seconds}s)`
   )
   return manifest
 }
@@ -216,11 +223,41 @@ async function main(): Promise<void> {
     getBlogPodcastShowSlugs(),
   ])
   const posts = [...articles, ...podcasts]
+  const publishedArticles = articles.filter((article) => !article.isDraft)
+  if (env.CONTENT_SYNC_DIR) {
+    await writeFile(
+      path.join(env.CONTENT_SYNC_DIR, 'article-slugs.json'),
+      JSON.stringify(publishedArticles.map((article) => article.slug))
+    )
+  }
+  const usingSnapshot = await isUsingPressSnapshot()
+  recordContentSync({
+    source: 'Articles',
+    status: env.PRESS_CONTENT_SNAPSHOT
+      ? 'reviewed'
+      : usingSnapshot
+        ? 'fallback'
+        : 'live',
+    detail: `${publishedArticles.length} published articles`,
+    capturedAt: usingSnapshot
+      ? ((await getPressSnapshot()) ?? (await getFallbackPressSnapshot()))
+          .generatedAt
+      : new Date().toISOString(),
+  })
 
   // Refresh the committed outage fallback from live content only.
-  if (!(await isUsingPressSnapshot())) {
+  if (!usingSnapshot) {
     await writeFallbackPressSnapshot(articles, podcasts)
     console.log(`Press snapshot: ${FALLBACK_PRESS_SNAPSHOT_PATH}`)
+  }
+
+  if (!env.PRESS_CONTENT_SNAPSHOT) {
+    await mkdir(path.dirname(BUILD_PRESS_SNAPSHOT_PATH), { recursive: true })
+    await writeFileAtomic(
+      BUILD_PRESS_SNAPSHOT_PATH,
+      JSON.stringify(toPressSnapshot(articles, podcasts))
+    )
+    console.log(`Build press snapshot: ${BUILD_PRESS_SNAPSHOT_PATH}`)
   }
 
   // Drafts get pages too (noindex), so their images are resized as well.

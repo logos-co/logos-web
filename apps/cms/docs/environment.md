@@ -16,7 +16,7 @@ There are two templates. Copy `.env.example` to `apps/cms/.env` for local dev, a
 | Variable                 | Default                 | Notes                                                                                                                                         |
 | ------------------------ | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_SERVER_URL` | `http://localhost:3001` | Public CMS origin. Required in self-hosted production, where the build throws without it. On Vercel it falls back to `https://$VERCEL_URL`. |
-| `NEXT_PUBLIC_WEB_URL`    | `http://localhost:3000` | Public web origin, used for CORS and CSRF. Required in self-hosted production.                                                                |
+| `NEXT_PUBLIC_WEB_URL`    | `http://localhost:3000` | Public web origin. Not allowed by CORS or CSRF. Required in self-hosted production.                                                                |
 
 ## Build time
 
@@ -39,7 +39,7 @@ All timeouts are in milliseconds.
 
 ## Schema sync
 
-`PAYLOAD_DB_PUSH` defaults to `true` and makes Payload create or sync the schema on boot. Payload never pushes when `NODE_ENV=production`, so in practice it only affects local dev. Deployed environments use migrations; see [deployment.md](deployment.md#database-migrations).
+`PAYLOAD_DB_PUSH` defaults to `true` and makes Payload create or sync the schema on boot. Payload never pushes when `NODE_ENV=production`, so in practice it only affects local dev. `docker-compose.prod.yml` defaults it to `false`. Deployed environments use migrations; see [deployment.md](deployment.md#database-migrations).
 
 ## GitHub PR workflow
 

@@ -57,6 +57,10 @@ export interface BuildMediaImagesResult {
   skipped: string[]
   /** Failed in an earlier build, not downloaded again until `retryAfter`. */
   marked: Array<{ url: string; retryAfter: string }>
+  /** URLs answered from the cache, without a download. */
+  cacheHits: number
+  /** URLs that needed a download. */
+  cacheMisses: number
 }
 
 type ImageOutcome =
@@ -282,11 +286,24 @@ export async function buildMediaImages({
     mkdir(cacheDir, { recursive: true }),
   ])
 
+  let cacheMisses = 0
+  const countedFetch = (url: string): Promise<Buffer> => {
+    cacheMisses += 1
+    return fetchImage(url)
+  }
   const outcomes = await mapWithConcurrency(urls, concurrency, (url) =>
-    buildOne(url, { cacheDir, outputDir, fetchImage, markFailures, now })
+    buildOne(url, {
+      cacheDir,
+      outputDir,
+      fetchImage: countedFetch,
+      markFailures,
+      now,
+    })
   )
 
   return {
+    cacheHits: urls.length - cacheMisses,
+    cacheMisses,
     manifest: Object.fromEntries(
       outcomes.flatMap((outcome) =>
         outcome.kind === 'built' ? [[outcome.url, outcome.entry]] : []

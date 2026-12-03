@@ -6,6 +6,8 @@ const DOWNLOAD_ROOT =
   'https://github.com/logos-co/logos-basecamp/releases/download/'
 const FULL_VERSION =
   /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:\+[\da-zA-Z.-]+)?$/
+const DOWNLOAD_ASSET_PREFIX = /^(?:LogosBasecamp-Desktop|logos-basecamp)-/
+const MAC_ARM64_ARCHIVE = /-aarch64-unsigned\.app\.tar\.gz$/
 
 const releaseSchema = z.object({
   tag_name: z.string(),
@@ -55,14 +57,23 @@ export function parseBasecampReleaseDownloads(
     throw new Error('Latest Basecamp release must be a published full version')
   }
 
+  const uploadedDownloads = release.assets.filter(
+    (asset) =>
+      DOWNLOAD_ASSET_PREFIX.test(asset.name) &&
+      asset.state === 'uploaded' &&
+      asset.size > 0
+  )
+
   function assetUrl(platform: keyof typeof PLATFORM_ASSETS): string {
-    const matches = release.assets.filter(
-      (asset) =>
-        asset.name.startsWith('LogosBasecamp-Desktop-') &&
-        PLATFORM_ASSETS[platform].test(asset.name) &&
-        asset.state === 'uploaded' &&
-        asset.size > 0
+    const platformDownloads = uploadedDownloads.filter((asset) =>
+      PLATFORM_ASSETS[platform].test(asset.name)
     )
+    const matches =
+      platform === 'macArm64' && platformDownloads.length === 0
+        ? uploadedDownloads.filter((asset) =>
+            MAC_ARM64_ARCHIVE.test(asset.name)
+          )
+        : platformDownloads
     if (matches.length !== 1) {
       throw new Error(
         `Basecamp ${release.tag_name} must have exactly one ${platform} download; found ${matches.length}`

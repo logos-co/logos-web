@@ -3,8 +3,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import type { BlogArticleDetail } from '@/lib/blog-content'
+
 const state = vi.hoisted(() => ({
   PRESS_CONTENT_SNAPSHOT: undefined as string | undefined,
+  PRESS_BUILD_SNAPSHOT: false,
 }))
 vi.mock('@/lib/env', () => ({ env: state }))
 
@@ -13,10 +16,30 @@ afterEach(async () => {
   vi.unstubAllGlobals()
   vi.resetModules()
   state.PRESS_CONTENT_SNAPSHOT = undefined
+  state.PRESS_BUILD_SNAPSHOT = false
   if (directory) await rm(directory, { recursive: true, force: true })
 })
 
 describe('reviewed press content', () => {
+  it('reads the generated build snapshot when the build sets no explicit path', async () => {
+    const { BUILD_PRESS_SNAPSHOT_PATH, getPressSnapshot } =
+      await import('../press-snapshot')
+    expect(await getPressSnapshot()).toBeNull()
+    vi.resetModules()
+    state.PRESS_BUILD_SNAPSHOT = true
+    const readFile = vi.fn(async () =>
+      JSON.stringify({ version: 1, articles: [], podcasts: [] })
+    )
+    vi.doMock('node:fs/promises', () => ({ readFile }))
+    const build = await import('../press-snapshot')
+    expect(await build.getPressSnapshot()).toEqual({
+      version: 1,
+      articles: [],
+      podcasts: [],
+    })
+    expect(readFile).toHaveBeenCalledWith(BUILD_PRESS_SNAPSHOT_PATH, 'utf8')
+    vi.doUnmock('node:fs/promises')
+  })
   it('uses the reviewed slugs, article HTML, podcasts and listings without fetching current CMS data', async () => {
     directory = await mkdtemp(join(tmpdir(), 'press-snapshot-'))
     state.PRESS_CONTENT_SNAPSHOT = join(directory, 'press.json')
@@ -294,5 +317,23 @@ describe('reviewed press content', () => {
       JSON.stringify({ version: 3, articles: [], podcasts: [] })
     )
     await expect(readPressSnapshot(path)).rejects.toThrow(/Unsupported/)
+  })
+
+  it('marks a snapshot holding drafts as version 2', async () => {
+    const { toPressSnapshot } = await import('../press-snapshot')
+    const live = { slug: 'live', isDraft: false } as BlogArticleDetail
+    const draft = { slug: 'draft', isDraft: true } as BlogArticleDetail
+
+    expect(toPressSnapshot([live], []).version).toBe(1)
+    const snapshot = toPressSnapshot([live, draft], [])
+    expect(snapshot).toEqual({
+      generatedAt: expect.any(String),
+      version: 2,
+      articles: [live, draft],
+      podcasts: [],
+    })
+    expect(new Date(snapshot.generatedAt!).toISOString()).toBe(
+      snapshot.generatedAt
+    )
   })
 })

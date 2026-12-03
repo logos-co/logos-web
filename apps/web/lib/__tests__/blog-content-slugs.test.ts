@@ -11,7 +11,6 @@ import {
 const { envStub } = vi.hoisted(() => ({
   envStub: {
     NEXT_PUBLIC_API_MODE: undefined as string | undefined,
-    NEXT_PUBLIC_ADMIN_ACID_API_URL: undefined as string | undefined,
     SIMPLECAST_ACCESS_TOKEN: undefined as string | undefined,
     STRAPI_API_KEY: undefined as string | undefined,
   },
@@ -147,6 +146,42 @@ describe('slug queries against Strapi', () => {
     expect(slugs).toContain('tail-article')
     expect(slugs).not.toContain('')
   })
+
+  it('skips articles whose slug is not a safe path segment', async () => {
+    useStrapi()
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn()
+        .mockResolvedValueOnce(
+          strapiPostPage([
+            { slug: 'kept-article' },
+            { slug: '../../escape' },
+            { slug: 'two words' },
+          ])
+        )
+    )
+
+    await expect(getBlogArticleSlugs()).resolves.toEqual(['kept-article'])
+  })
+
+  it('skips episodes whose slug or show slug is not a safe path segment', async () => {
+    useStrapi()
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValueOnce(
+        strapiPostPage([
+          { slug: 'kept-episode', showSlug: 'logos-state' },
+          { slug: 'bad/episode', showSlug: 'logos-state' },
+          { slug: 'episode', showSlug: '../../../tmp/feed' },
+        ])
+      )
+    )
+
+    await expect(getBlogPodcastPaths()).resolves.toEqual([
+      { showSlug: 'logos-state', slug: 'kept-episode' },
+    ])
+  })
 })
 
 const strapiArticle = (
@@ -231,6 +266,76 @@ describe('getAllBlogArticles', () => {
       'SECOND',
     ])
   })
+
+  it('works out same-author articles from the list instead of asking the CMS', async () => {
+    useStrapi()
+    const posts = [
+      { slug: 'newest', date: '2026-09-01', authors: ['1'] },
+      { slug: 'middle', date: '2026-08-01', authors: ['1', '2'] },
+      { slug: 'oldest', date: '2026-07-01', authors: ['2'] },
+      { slug: 'other', date: '2026-10-01', authors: ['3'] },
+    ]
+    const queries: string[] = []
+    const fetchMock = vi.fn(async (_url: string, init: RequestInit) => {
+      const { query, variables } = JSON.parse(init.body as string) as {
+        query: string
+        variables: { slug?: string }
+      }
+      queries.push(query)
+      if (query.includes('PostSlugs')) return strapiPostPage(posts)
+      const post = posts.find((item) => item.slug === variables.slug)!
+      return jsonResponse({
+        data: {
+          posts: {
+            data: [
+              {
+                id: post.slug,
+                attributes: {
+                  slug: post.slug,
+                  title: post.slug,
+                  publish_date: post.date,
+                  publishedAt: `${post.date}T00:00:00.000Z`,
+                  og_image: {
+                    data: { attributes: { url: '/uploads/og.png' } },
+                  },
+                  authors: {
+                    data: post.authors.map((id) => ({
+                      id,
+                      attributes: { name: `Author ${id}` },
+                    })),
+                  },
+                },
+              },
+            ],
+          },
+        },
+      })
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const articles = await getAllBlogArticles()
+    const sameAuthors = Object.fromEntries(
+      articles.map((article) => [
+        article.slug,
+        article.articlesFromSameAuthors.map((item) => item.slug),
+      ])
+    )
+
+    expect(queries.some((query) => query.includes('SameAuthorArticles'))).toBe(
+      false
+    )
+    expect(sameAuthors).toEqual({
+      newest: ['middle'],
+      middle: ['newest', 'oldest'],
+      oldest: ['middle'],
+      other: [],
+    })
+    expect(articles[1]!.articlesFromSameAuthors[0]).toMatchObject({
+      slug: 'newest',
+      ogImage: null,
+      isDraft: false,
+    })
+  })
 })
 
 describe('Strapi article HTML', () => {
@@ -293,6 +398,9 @@ describe('staging preview queries', () => {
     expect(slugs).toHaveLength(19)
     expect(slugs).toContain('published')
     expect(slugs).toContain('waku-roadmap')
+    expect(slugs).not.toContain('2025-year-in-review')
+    expect(slugs).not.toContain('codex-july-updates')
+    expect(slugs).not.toContain('unrelated-draft')
   })
 
   it('reads approved drafts only on staging; other details remain live-only', async () => {
@@ -324,5 +432,52 @@ describe('isPublishedPost', () => {
       false
     )
     expect(isPublishedPost({ isDraft: false, publishedAt: null })).toBe(false)
+  })
+})
+
+describe('CMS image metadata', () => {
+  it('keeps image alternatives separate from caption markup and falls back to the article title', async () => {
+    useStrapi()
+    for (const alternativeText of ['Source diagram description', null]) {
+      const slug = alternativeText ? 'described-cover' : 'caption-only-cover'
+      vi.stubGlobal(
+        'fetch',
+        vi.fn().mockResolvedValue(
+          jsonResponse({
+            data: {
+              posts: {
+                data: [
+                  {
+                    id: slug,
+                    attributes: {
+                      slug,
+                      title: 'Article title',
+                      publish_date: '2025-01-01',
+                      cover_image: {
+                        data: {
+                          attributes: {
+                            url: '/uploads/cover.png',
+                            width: 1200,
+                            height: 630,
+                            alternativeText,
+                            caption:
+                              '<span style="white-space:pre-wrap">Image credit</span>',
+                          },
+                        },
+                      },
+                    },
+                  },
+                ],
+              },
+            },
+          })
+        )
+      )
+      const article = await getBlogArticleDetail(slug)
+      expect(article.coverImage).toMatchObject({
+        alt: alternativeText || 'Article title',
+        caption: 'Image credit',
+      })
+    }
   })
 })

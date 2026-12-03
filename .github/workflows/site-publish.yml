@@ -1,9 +1,9 @@
 name: Site publish
-run-name: 'Site publish: ${{ github.event.client_payload.environment || inputs.environment }}'
+run-name: "Site publish: ${{ github.event.action == 'calendar-updated' && 'dev' || github.event.client_payload.environment || inputs.environment }}"
 
 on:
   repository_dispatch:
-    types: [site-publish]
+    types: [site-publish, calendar-updated]
   workflow_dispatch:
     inputs:
       environment:
@@ -75,7 +75,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: site
       - name: Build the static site
-        run: PRESS_CONTENT_SNAPSHOT="$GITHUB_WORKSPACE/site/press-snapshot.json" pnpm turbo run build --filter=web --force
+        run: BROADCAST_EVENTS_SNAPSHOT="$GITHUB_WORKSPACE/site/apps/web/lib/data/broadcast-events.snapshot.json" PRESS_CONTENT_SNAPSHOT="$GITHUB_WORKSPACE/site/press-snapshot.json" pnpm turbo run build --filter=web --force
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NEXT_PUBLIC_LOGOS_API_URL: ${{ steps.publication.outputs.api_url }}
@@ -108,6 +108,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: press-snapshot
-          path: site/press-snapshot.json
+          path: |
+            site/press-snapshot.json
+            site/apps/web/lib/data/broadcast-events.snapshot.json
           if-no-files-found: error
           retention-days: 14

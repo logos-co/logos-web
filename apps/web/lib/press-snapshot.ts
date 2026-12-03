@@ -8,6 +8,7 @@ import { sanitiseMediaArticle, sanitiseMediaPodcast } from './media-html'
 
 export interface PressSnapshot {
   version: 1 | 2
+  generatedAt?: string
   articles: BlogArticleDetail[]
   podcasts: BlogPodcastDetail[]
 }
@@ -51,8 +52,11 @@ export const readPressSnapshot = async (
 let snapshot: Promise<PressSnapshot> | undefined
 
 export const getPressSnapshot = (): Promise<PressSnapshot | null> => {
-  if (!env.PRESS_CONTENT_SNAPSHOT) return Promise.resolve(null)
-  snapshot ??= readPressSnapshot(env.PRESS_CONTENT_SNAPSHOT)
+  const filename =
+    env.PRESS_CONTENT_SNAPSHOT ??
+    (env.PRESS_BUILD_SNAPSHOT ? BUILD_PRESS_SNAPSHOT_PATH : undefined)
+  if (!filename) return Promise.resolve(null)
+  snapshot ??= readPressSnapshot(filename)
   return snapshot
 }
 
@@ -67,6 +71,23 @@ export const FALLBACK_PRESS_SNAPSHOT_PATH = join(
   'data',
   'press.snapshot.json'
 )
+
+export const BUILD_PRESS_SNAPSHOT_PATH = join(
+  process.cwd(),
+  '.media-images',
+  'press-content.json'
+)
+
+export const toPressSnapshot = (
+  articles: BlogArticleDetail[],
+  podcasts: BlogPodcastDetail[]
+): PressSnapshot => ({
+  generatedAt: new Date().toISOString(),
+  // Version 2 also prevents older production code from promoting draft previews.
+  version: [...articles, ...podcasts].some((post) => post.isDraft) ? 2 : 1,
+  articles,
+  podcasts,
+})
 
 let fallbackSnapshot: Promise<PressSnapshot> | undefined
 
@@ -97,6 +118,6 @@ export const writeFallbackPressSnapshot = async (
 ): Promise<void> => {
   await writeFileAtomic(
     FALLBACK_PRESS_SNAPSHOT_PATH,
-    `${JSON.stringify(toFallbackPressSnapshot(articles, podcasts), null, 2)}\n`
+    `${JSON.stringify({ ...toFallbackPressSnapshot(articles, podcasts), generatedAt: new Date().toISOString() }, null, 2)}\n`
   )
 }

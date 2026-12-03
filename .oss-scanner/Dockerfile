@@ -20,6 +20,4 @@ RUN NEXT_SERVER_ACTIONS_ENCRYPTION_KEY=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
     pnpm turbo run build \
     --filter=api... \
     --filter=cms... \
-    --filter=logos-crm... \
-    --filter=logos-demos... \
     && pnpm --filter web check-types

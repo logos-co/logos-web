@@ -8,7 +8,6 @@
     "dev:web": "turbo run dev --filter=web...",
     "dev:cms": "turbo run dev --filter=cms...",
     "dev:api": "turbo run dev --filter=api...",
-    "dev:logos-crm": "turbo run dev --filter=logos-crm...",
     "dev:past-present-future": "turbo run dev --filter=past-present-future",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint:fix",
@@ -18,7 +17,7 @@
     "test:static": "pnpm --filter web test:static",
     "test:e2e": "pnpm --filter e2e test:e2e",
     "test:perf": "pnpm --filter web test:perf",
-    "test:repo-health": "node --test scripts/__tests__/repo-health.test.mjs && node --test scripts/site-publish/*.test.mts",
+    "test:repo-health": "node --test scripts/__tests__/repo-health.test.mjs && node --test scripts/site-publish/*.test.mts scripts/content-sync/*.test.mjs",
     "test:web-deploy-build": "rm -rf packages/*/dist && pnpm turbo run build --filter=web --force",
     "test:release": "pnpm test:repo-health && pnpm lint && pnpm check-types && pnpm test && pnpm --filter @repo/content validate && pnpm test:web-deploy-build && pnpm build && pnpm test:static && pnpm test:perf",
     "generate-types": "turbo run generate-types --filter=cms"

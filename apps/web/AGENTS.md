@@ -26,7 +26,8 @@ Build through turbo, never `pnpm --filter web build`: `@acid-info/logos-ui` must
 - Every build refreshes the four Basecamp download URLs from the latest full GitHub release. Reject drafts, prereleases and RC tags, fail the build rather than reuse a stale snapshot, and keep the web build task uncached in `apps/web/turbo.json`.
 - Unknown or unsupported clients fall back to `EXTERNAL_URLS.basecampRelease`. A content-level `external` flag must never bypass the resolver.
 - Don't move the four download URLs to `releases/latest/download/` until the Basecamp release workflow is live and all four assets are verified on the latest full release. Until then those URLs return 404, PR previews included.
-- Build-time content fetches (blog CMS, active circles) fail the build on error, unless `ALLOW_CONTENT_FETCH_FAILURE=1`; then they fall back to the snapshots in `lib/data/`. Active Circles also keeps its snapshot when `ALLOW_ACTIVE_CIRCLES_FETCH_FAILURE=1`, which leaves the blog CMS rule unchanged. Route new fetches of that kind through `lib/content-fetch-fallback.ts` so the global switch covers them too.
+- Build the broadcast calendars from the reviewed snapshot. Keep calendar captures separate from builds and pass snapshot events from server pages.
+- Route build-time blog CMS and Active Circles fetch failures through `lib/content-fetch-fallback.ts`. The global outage switch covers both sources. `ALLOW_ACTIVE_CIRCLES_FETCH_FAILURE=1` permits fallback for circles alone.
 - Read env through `lib/env.ts`; add new variables there, not in feature code.
 - Locales come from `i18n/routing.ts`. UI chrome lives in `messages/<locale>.json`; page copy and structured data live in `content/**`. Every user-facing string goes through an i18n key or a content file.
 - `scripts/strip-default-locale-prefix.sh` runs after `next build` and strips the default locale prefix from the export. Don't bypass it.

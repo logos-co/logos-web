@@ -28,7 +28,7 @@ redirects to the home page and has no form, so the endpoint rejects any other
 
 ```
 apps/web (static, ConnectFormSection)
-  -> POST { formName, captchaToken, ...formFields }
+  -> POST { formName, captchaToken, captchaSitekey, ...formFields }
 apps/api
   POST /api/public/afform-submit
   -> validates, verifies hCaptcha, forwards to Notion and (steward only) n8n
@@ -37,12 +37,17 @@ apps/api
 hCaptcha tokens are single-use, so the browser makes one POST and the endpoint
 does every write behind a single verification. If verification is unavailable
 because the deployed API is missing its hCaptcha secret, the application is not
-saved. Once the POST succeeds, `apps/web` sends the
+saved. The endpoint only accepts tokens solved on a site key listed in
+`HCAPTCHA_SITEKEYS` (default: the production key), so a staging deployment
+with its own key must add it to that list; see [request handling](../../apps/api/docs/architecture.md#request-handling).
+Notion is written before n8n, so a Notion failure stops the request before
+the steward webhook fires. The endpoint then answers `502` with a generic
+"Failed to submit form. Please try again." error and logs the Notion message
+instead of returning it. Once the POST succeeds, `apps/web` sends the
 [newsletter opt-ins](#newsletter-opt-ins) on its own; they are not part of the
 intake request.
 
-The steward webhook is best-effort and cannot indefinitely delay the Notion
-write. Its timeout is described in the API's
+The steward webhook is best-effort and cannot indefinitely delay the response. Its timeout is described in the API's
 [request handling](../../apps/api/docs/architecture.md#request-handling).
 
 ### Steward webhook payload
@@ -94,6 +99,8 @@ through `AFFORM_OPTIONS` (`lib/funnel-forms/afform-options.ts`); city and countr
 entry are described under [city suggestions](#city-suggestions). `apps/api`
 turns ids back into labels with `SKILLS_MAP`, `CHAT_SERVICE_MAP`, `COUNTRY_MAP`
 and `HEAR_ABOUT_MAP`, each built by `toLabelMap()` from the same array. The
+maps have a null prototype, so an id such as `constructor` or `__proto__`
+resolves to nothing. The
 `Skills` labels are also the options of the Notion `Skills` multi_select;
 `Country` is rich text in Notion and accepts any label. Each country option is a
 `FunnelCountryOption`: besides `value` and `label` it carries `code`, the
@@ -115,9 +122,13 @@ field is marked required. The form pages pass it to `ConnectFormSection`, which
 builds the zod schema and the asterisks from it, and the endpoint rejects a
 payload that misses any of the fields. The per-form definitions in
 `apps/web/lib/funnel-forms/` describe rendering only and have no `required`
-flag. The endpoint also checks that `email` looks like an address, with a
-looser pattern than the client's zod `.email()` so it never rejects what the
-form accepted.
+flag. Only `skills` may arrive as an array; every other required answer must be
+a non-empty string, so a `country` or `email` sent as an array is rejected, and
+so is `skills` sent as a string. The endpoint also checks that `email` looks
+like an address, with a looser pattern than the client's zod `.email()` so it
+never rejects what the form accepted, and that `country` and at least one of
+the `skills` are ids from `COUNTRY_OPTIONS` and `SKILLS_OPTIONS`. Unknown ids in
+`skills` are dropped as long as one id is known.
 
 ## City suggestions
 
@@ -216,12 +227,12 @@ properties that intake does not touch.
 | `Website 3`                           | url          | Third entry; omitted if absent                                                                                                                |
 | `Website 4`                           | url          | Fourth entry; omitted if absent                                                                                                               |
 | `Website 5`                           | url          | Fifth entry; omitted if absent. The form caps the field at 5 rows (`MAX_WEBSITE_ROWS`)                                                        |
-| `Phone or Social Handle`              | phone_number | `chat[]` + `chatService[]` joined as `handle (Service) \| ...`                                                                                |
+| `Phone or Social Handle`              | phone_number | `chat[]` + `chatService[]` joined as `handle (Service) \| ...`; an unknown service id leaves the handle without a service                      |
 | `Mvmt Status`                         | select       | Always `New Lead`                                                                                                                             |
 | `BU`                                  | multi_select | Always `Movement`                                                                                                                             |
 | `City`                                | rich_text    | From `city`; omitted if empty                                                                                                                 |
-| `Country`                             | rich_text    | From `country` (id mapped via `COUNTRY_MAP`; unknown ids written as-is)                                                                       |
-| `Skills`                              | multi_select | From `skills[]` (ids mapped via `SKILLS_MAP`; unknown ids written as-is); options: see shared values                                          |
+| `Country`                             | rich_text    | From `country` (id mapped via `COUNTRY_MAP`; unknown ids are dropped)                                                                         |
+| `Skills`                              | multi_select | From `skills[]` (ids mapped via `SKILLS_MAP`; unknown and repeated ids are dropped); options: see shared values                               |
 | `Background`                          | rich_text    | First non-empty of `backgroundPartner`, `backgroundBuilder`, `backgroundLeader`                                                               |
 | `Tech Vision`                         | rich_text    | From `techVision`; Activist Builder only                                                                                                      |
 | `Activities Vision`                   | rich_text    | From `activitiesVision`; Activist Leader / Steward only                                                                                       |

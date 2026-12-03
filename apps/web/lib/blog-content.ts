@@ -1,6 +1,7 @@
 import { cache } from 'react'
 
 import { mapWithConcurrency } from '@/lib/concurrency'
+import { recordContentSync, syncFailure } from './content-sync'
 import { allowContentFetchFailure } from '@/lib/content-fetch-fallback'
 import { env } from '@/lib/env'
 import {
@@ -32,6 +33,19 @@ const DETAIL_FETCH_CONCURRENCY = 6
 const SLUG_PAGE_SIZE = 100
 /** Safety valve: 100 full pages is far beyond any realistic archive. */
 const MAX_SLUG_PAGES = 100
+/** Slugs become file names in the static export and the RSS output. Mixed case
+ * stays: the archive has `April-progress`. */
+const SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/i
+
+export function isSafeSlug(slug: string): boolean {
+  return SAFE_SLUG.test(slug)
+}
+
+function keepSafeSlug(label: string, slug: string): boolean {
+  if (isSafeSlug(slug)) return true
+  logger.warn(`Skipping ${label} with an unsafe slug`, { slug })
+  return false
+}
 /**
  * The blog CMS. Its address is public and the same for every build, so it
  * lives here; only the API key is configuration.
@@ -39,6 +53,51 @@ const MAX_SLUG_PAGES = 100
 export const CMS_PRESS_ORIGIN = 'https://cms-press.logos.co'
 const CMS_PRESS_GRAPHQL_URL = `${CMS_PRESS_ORIGIN}/graphql`
 const BODY_SNIPPET_LIMIT = 200
+/** About 28 times the largest article HTML file in the snapshot (73 KB). */
+export const MAX_HTML_FILE_BYTES = 2 * 1024 * 1024
+
+/** Only Strapi uploads may be downloaded and published as article HTML. */
+export function resolvePressUploadUrl(rawUrl: string): string {
+  const url = new URL(rawUrl, CMS_PRESS_ORIGIN)
+  if (
+    url.origin !== CMS_PRESS_ORIGIN ||
+    !url.pathname.startsWith('/uploads/')
+  ) {
+    throw new Error(
+      `Refusing HTML file outside ${CMS_PRESS_ORIGIN}/uploads/: ${rawUrl}`
+    )
+  }
+  return url.href
+}
+
+/** Downloads an article HTML upload without following redirects, capped in size. */
+export async function fetchPressHtmlFile(
+  rawUrl: string,
+  label: string
+): Promise<string> {
+  const url = resolvePressUploadUrl(rawUrl)
+  const response = await fetch(url, { cache: 'force-cache', redirect: 'error' })
+  if (!response.ok || !response.body) {
+    throw new Error(`${label} failed: status=${response.status} url=${url}`)
+  }
+
+  const reader = response.body.getReader()
+  const chunks: Uint8Array[] = []
+  let size = 0
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    size += value.byteLength
+    if (size > MAX_HTML_FILE_BYTES) {
+      await reader.cancel()
+      throw new Error(
+        `${label} is larger than ${MAX_HTML_FILE_BYTES} bytes: url=${url}`
+      )
+    }
+    chunks.push(value)
+  }
+  return Buffer.concat(chunks).toString('utf8')
+}
 
 export interface BlogTag {
   id: string
@@ -48,7 +107,6 @@ export interface BlogTag {
 export interface BlogAuthor {
   id: string
   name: string
-  emailAddress?: string
 }
 
 export interface BlogImage {
@@ -112,6 +170,7 @@ export interface BlogDynamicCodeBlock {
   type: 'code-block'
   language?: string
   code: string
+  highlightedHtml?: string
 }
 
 export interface BlogDynamicInteractiveEmbedBlock {
@@ -205,8 +264,6 @@ export interface BlogPodcastDetail extends BlogPostMeta {
   footnotes: BlogFootnote[]
 }
 
-type FetchResult<T> = { ok: true; data: T } | { ok: false; error: Error }
-
 type GraphqlResponse<T> = {
   data?: T
   errors?: Array<{ message?: string }>
@@ -249,7 +306,7 @@ type GraphqlPostAttributes = {
   authors?: {
     data?: Array<{
       id?: string
-      attributes?: { name?: string | null; email_address?: string | null }
+      attributes?: { name?: string | null }
     }>
   }
   podcast_show?: {
@@ -286,7 +343,7 @@ type GraphqlPodcastShowAttributes = {
   hosts?: {
     data?: Array<{
       id?: string
-      attributes?: { name?: string | null; email_address?: string | null }
+      attributes?: { name?: string | null }
     }>
   }
 }
@@ -512,29 +569,6 @@ function normaliseArticleHtml(rawHtml: string): {
   )
 
   return { html, toc, footnotes }
-}
-
-async function tryFetchText(
-  url: string,
-  init: RequestInit,
-  label: string
-): Promise<FetchResult<string>> {
-  try {
-    const response = await fetch(url, init)
-    const text = await response.text()
-    if (!response.ok) {
-      return {
-        ok: false,
-        error: new Error(
-          `${label} failed: status=${response.status} url=${url} body=${truncate(text)}`
-        ),
-      }
-    }
-    return { ok: true, data: text }
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error)
-    return { ok: false, error: new Error(`${label} fetch threw: ${message}`) }
-  }
 }
 
 /**
@@ -799,7 +833,10 @@ export function resolveAssetUrl(rawUrl?: string | null): string {
   return `${CMS_PRESS_ORIGIN}${rawUrl.startsWith('/') ? rawUrl : `/${rawUrl}`}`
 }
 
-function mapGraphqlImage(image?: GraphqlImageRelation): BlogImage | null {
+function mapGraphqlImage(
+  image?: GraphqlImageRelation,
+  fallbackAlt = ''
+): BlogImage | null {
   const attrs = image?.data?.attributes
   const url = resolveAssetUrl(attrs?.url)
   if (!url) return null
@@ -808,8 +845,8 @@ function mapGraphqlImage(image?: GraphqlImageRelation): BlogImage | null {
     url,
     width: attrs?.width ?? 0,
     height: attrs?.height ?? 0,
-    caption: attrs?.caption ?? '',
-    alt: attrs?.caption ?? attrs?.alternativeText ?? '',
+    caption: stripBlogHtml(attrs?.caption ?? ''),
+    alt: attrs?.alternativeText || fallbackAlt,
   }
 }
 
@@ -830,7 +867,6 @@ function mapGraphqlAuthors(attrs: GraphqlPostAttributes): BlogAuthor[] {
       ?.map((author) => ({
         id: author.id ?? '',
         name: author.attributes?.name ?? '',
-        emailAddress: author.attributes?.email_address ?? undefined,
       }))
       .filter((author) => author.name.length > 0) ?? []
   )
@@ -886,8 +922,8 @@ function mapGraphqlPostMeta(entity: GraphqlPostEntity): BlogPostMeta {
     createdAt: attrs.publish_date ?? attrs.publishedAt ?? null,
     tags: mapGraphqlTags(attrs),
     authors: mapGraphqlAuthors(attrs),
-    coverImage: mapGraphqlImage(attrs.cover_image),
-    ogImage: mapGraphqlImage(attrs.og_image),
+    coverImage: mapGraphqlImage(attrs.cover_image, attrs.title ?? ''),
+    ogImage: mapGraphqlImage(attrs.og_image, attrs.title ?? ''),
     isDraft: !attrs.publishedAt,
     discourseTopicId: attrs.discourse_topic_id ?? undefined,
   }
@@ -952,7 +988,6 @@ function mapGraphqlShow(
         ?.map((host) => ({
           id: host.id ?? '',
           name: host.attributes?.name ?? '',
-          emailAddress: host.attributes?.email_address ?? undefined,
         }))
         .filter((host) => host.name.length > 0) ?? [],
   }
@@ -1089,6 +1124,11 @@ async function fromCmsOrFallback<T>(
       return await readCms()
     } catch (error) {
       allowContentFetchFailure(`Blog CMS (${label})`, error)
+      recordContentSync({
+        source: 'Articles',
+        status: 'fallback',
+        detail: syncFailure(error),
+      })
       if (error instanceof CmsUnavailableError) cmsUnavailable = true
     }
   }
@@ -1141,16 +1181,32 @@ export async function isUsingPressSnapshot(): Promise<boolean> {
 
 export async function getBlogArticleSlugs(): Promise<string[]> {
   const snapshot = await getPressSnapshot()
-  if (snapshot) return articleSlugs(snapshot)
-  return fromCmsOrFallback('Article slugs', getStrapiArticleSlugs, articleSlugs)
+  const slugs = snapshot
+    ? articleSlugs(snapshot)
+    : await fromCmsOrFallback(
+        'Article slugs',
+        getStrapiArticleSlugs,
+        articleSlugs
+      )
+  return slugs.filter((slug) => keepSafeSlug('article', slug))
 }
 
 export async function getBlogPodcastPaths(): Promise<
   Array<{ showSlug: string; slug: string }>
 > {
   const snapshot = await getPressSnapshot()
-  if (snapshot) return podcastPaths(snapshot)
-  return fromCmsOrFallback('Podcast slugs', getStrapiPodcastPaths, podcastPaths)
+  const paths = snapshot
+    ? podcastPaths(snapshot)
+    : await fromCmsOrFallback(
+        'Podcast slugs',
+        getStrapiPodcastPaths,
+        podcastPaths
+      )
+  return paths.filter(
+    (path) =>
+      keepSafeSlug('podcast', path.slug) &&
+      keepSafeSlug('podcast show', path.showSlug)
+  )
 }
 
 export async function getBlogPodcastShowSlugs(): Promise<string[]> {
@@ -1216,7 +1272,6 @@ const ARTICLE_DETAIL_QUERY = `
               id
               attributes {
                 name
-                email_address
               }
             }
           }
@@ -1280,7 +1335,6 @@ const ARTICLE_DETAIL_QUERY = `
                     id
                     attributes {
                       name
-                      email_address
                     }
                   }
                 }
@@ -1341,7 +1395,6 @@ const SAME_AUTHOR_ARTICLES_QUERY = `
               id
               attributes {
                 name
-                email_address
               }
             }
           }
@@ -1351,7 +1404,10 @@ const SAME_AUTHOR_ARTICLES_QUERY = `
   }
 `
 
-async function getStrapiArticle(slug: string): Promise<BlogArticleDetail> {
+async function readStrapiArticle(
+  slug: string,
+  withSameAuthorArticles: boolean
+): Promise<BlogArticleDetail> {
   type Data = {
     posts?: { data?: GraphqlPostEntity[] }
   }
@@ -1375,7 +1431,7 @@ async function getStrapiArticle(slug: string): Promise<BlogArticleDetail> {
   const authorIds =
     post.attributes?.authors?.data?.map((author) => author.id ?? '') ?? []
   const sameAuthorData =
-    authorIds.length > 0
+    withSameAuthorArticles && authorIds.length > 0
       ? await fetchPressGraphql<SameAuthorData>(
           SAME_AUTHOR_ARTICLES_QUERY,
           { authorIds, postId: post.id ?? '' },
@@ -1394,26 +1450,78 @@ async function getStrapiArticle(slug: string): Promise<BlogArticleDetail> {
   )
   const htmlFileUrl = post.attributes?.html_file?.data?.attributes?.url
   if (htmlFileUrl) {
-    const result = await tryFetchText(
-      resolveAssetUrl(htmlFileUrl),
-      { cache: 'force-cache' },
+    const fullHtml = await fetchPressHtmlFile(
+      htmlFileUrl,
       `Article ${slug} HTML document`
     )
-    if (!result.ok) throw result.error
 
     article.bodyHtml = undefined
     article.blocks = [
       {
         type: 'interactive-embed',
         title: article.title,
-        fullHtml: result.data,
+        fullHtml,
         html: '',
       },
     ]
-    article.readingTime = estimateReadingTime(result.data)
+    article.readingTime = estimateReadingTime(fullHtml)
   }
   article.discussion = await fetchDiscussion(article.discourseTopicId)
-  return sanitiseMediaArticle(article)
+  return article
+}
+
+async function getStrapiArticle(slug: string): Promise<BlogArticleDetail> {
+  return sanitiseMediaArticle(await readStrapiArticle(slug, true))
+}
+
+const SAME_AUTHOR_ARTICLES_LIMIT = 10
+
+const sameAuthorArticleMeta = (article: BlogArticleDetail): BlogPostMeta => ({
+  id: article.id,
+  slug: article.slug,
+  title: article.title,
+  subtitle: article.subtitle,
+  summary: article.summary,
+  summaryHtml: article.summaryHtml,
+  publishedAt: article.publishedAt,
+  modifiedAt: article.modifiedAt,
+  createdAt: article.createdAt,
+  tags: article.tags,
+  authors: article.authors,
+  coverImage: article.coverImage,
+  ogImage: null,
+  isDraft: false,
+  discourseTopicId: undefined,
+})
+
+const newestPublishedFirst = (
+  a: BlogArticleDetail,
+  b: BlogArticleDetail
+): number => {
+  const left = a.publishedAt ?? ''
+  const right = b.publishedAt ?? ''
+  return left < right ? 1 : left > right ? -1 : 0
+}
+
+/**
+ * What SAME_AUTHOR_ARTICLES_QUERY returns, worked out from the full article
+ * list instead of one more CMS request per article.
+ */
+export function sameAuthorArticles(
+  article: BlogArticleDetail,
+  articles: ReadonlyArray<BlogArticleDetail>
+): BlogPostMeta[] {
+  const authorIds = new Set(article.authors.map((author) => author.id))
+  return articles
+    .filter(
+      (other) =>
+        other.id !== article.id &&
+        !other.isDraft &&
+        other.authors.some((author) => authorIds.has(author.id))
+    )
+    .sort(newestPublishedFirst)
+    .slice(0, SAME_AUTHOR_ARTICLES_LIMIT)
+    .map(sameAuthorArticleMeta)
 }
 
 const PODCAST_DETAIL_QUERY = `
@@ -1461,7 +1569,6 @@ const PODCAST_DETAIL_QUERY = `
                     id
                     attributes {
                       name
-                      email_address
                     }
                   }
                 }
@@ -1514,7 +1621,6 @@ const PODCAST_DETAIL_QUERY = `
               id
               attributes {
                 name
-                email_address
               }
             }
           }
@@ -1593,7 +1699,6 @@ const PODCAST_DETAIL_QUERY = `
                     id
                     attributes {
                       name
-                      email_address
                     }
                   }
                 }
@@ -1686,16 +1791,42 @@ const skipUnavailable = <T>(error: unknown): T | null => {
 
 const isPresent = <T>(value: T | null): value is T => value !== null
 
+type ListedArticle = { article: BlogArticleDetail; fromCms: boolean }
+
+async function getListedArticle(slug: string): Promise<ListedArticle> {
+  if (await getPressSnapshot()) {
+    return { article: await getBlogArticleDetail(slug), fromCms: false }
+  }
+  let fromCms = false
+  const article = await fromCmsOrFallback(
+    `Article ${slug}`,
+    async () => {
+      const read = await readStrapiArticle(slug, false)
+      fromCms = true
+      return read
+    },
+    (fallback) => findArticle(fallback, slug)
+  )
+  return { article, fromCms }
+}
+
 export const getAllBlogArticles = cache(
   async (): Promise<BlogArticleDetail[]> => {
     const slugs = await getBlogArticleSlugs()
-    const articles = await mapWithConcurrency(
-      slugs,
-      DETAIL_FETCH_CONCURRENCY,
-      (slug) =>
-        getBlogArticleDetail(slug).catch(skipUnavailable<BlogArticleDetail>)
+    const listed = (
+      await mapWithConcurrency(slugs, DETAIL_FETCH_CONCURRENCY, (slug) =>
+        getListedArticle(slug).catch(skipUnavailable<ListedArticle>)
+      )
+    ).filter(isPresent)
+    const all = listed.map(({ article }) => article)
+    return listed.map(({ article, fromCms }) =>
+      fromCms
+        ? sanitiseMediaArticle({
+            ...article,
+            articlesFromSameAuthors: sameAuthorArticles(article, all),
+          })
+        : article
     )
-    return articles.filter(isPresent)
   }
 )
 

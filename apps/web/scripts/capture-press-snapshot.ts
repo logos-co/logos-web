@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 
 import { getAllBlogArticles, getAllBlogPodcasts } from '../lib/blog-content'
 import { env } from '../lib/env'
-import type { PressSnapshot } from '../lib/press-snapshot'
+import { toPressSnapshot } from '../lib/press-snapshot'
 
 if (env.PRESS_CONTENT_SNAPSHOT) {
   throw new Error(
@@ -19,10 +19,7 @@ const [articles, podcasts] = await Promise.all([
   getAllBlogArticles(),
   getAllBlogPodcasts(),
 ])
-// Version 2 also prevents older production code from promoting draft previews.
-const snapshot: PressSnapshot = {
-  version: [...articles, ...podcasts].some((post) => post.isDraft) ? 2 : 1,
-  articles,
-  podcasts,
-}
-await writeFile(resolve('../../press-snapshot.json'), JSON.stringify(snapshot))
+await writeFile(
+  resolve('../../press-snapshot.json'),
+  JSON.stringify(toPressSnapshot(articles, podcasts))
+)
