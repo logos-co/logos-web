@@ -16,19 +16,34 @@ and the content PR workflow in
 Write and publish the article in Strapi at <https://cms-press.logos.co/admin> first. Payload only
 builds the site, so an article that is still a draft there will not appear anywhere.
 
-Then open the dashboard and use the **Staging** card. **Build staging** sends a
-`repository_dispatch` event to the workflow, which captures the published media once, builds the
-static site from `develop` and fast-forwards `deploy-develop`. **View staging** opens
-dev.logos.co, where you check the result.
+The CMS uses the provider in
+[`provider.ts`](../src/services/site-publish/provider.ts). Both modes use the dashboard's
+**Staging** and **Live** cards. **Publish live** always opens a confirmation dialog.
 
-When the staging build looks right, select **Publish live** and confirm in the dialog. The
-dialog names the staging build you are about to publish. The live build runs
-from `master` with the media snapshot of that staging run, and no Strapi request happens during it,
-so an edit made after the staging build does not change what goes live. **View live** opens
-logos.co.
+In Vercel mode, **Build staging** requests a new `develop` deployment. **View staging** opens
+the Vercel branch preview. Confirming **Publish live** requests a new `master` deployment for
+logos.co. Staging is optional. The request stays pending until the target serves a newer
+Vercel build report. If no newer report appears within 20 minutes, check the deployment in
+Vercel before retrying.
 
-The cards say why an action is unavailable instead of failing quietly: a build already in progress,
-no staging preview yet, a failed build, or publishing switched off.
+In infrastructure mode, **Build staging** captures the published media once, builds from
+`develop` and fast-forwards `deploy-develop`. **View staging** opens dev.logos.co. The live
+confirmation names the staging build. Live builds from `master` with the reviewed staging
+media and calendar snapshots. **View live** opens logos.co.
+
+## Set up the Vercel Deploy Hooks
+
+1. In the `logos-co-web` project's Git settings, create a Deploy Hook for `develop` and another
+   for `master`. Keep `master` as the Vercel Production Branch.
+2. As a CMS administrator, open **Site publishing** and paste the URLs into the matching
+   Staging and Live fields. Save. The CMS encrypts the URLs with its existing secret and never
+   returns the saved URLs to the browser. Leave a field blank to keep its saved hook.
+3. Start a staging build and verify the new deployment in Vercel. If the CMS secret changes,
+   save both hook URLs again.
+
+When infrastructure is available again, restore the domain routing and switch the provider
+in code to `infra`. The infrastructure workflow and its existing credentials remain available.
+Build a fresh staging snapshot before publishing live in infrastructure mode.
 
 ## Merging content edits before a build
 
@@ -57,7 +72,7 @@ before merging.
 The Content Change Requests collection mirrors these PRs. Signed-in editors can view its records,
 but only the CMS workflow creates, edits or deletes them.
 
-## What the buttons need before they work
+## What infrastructure publishing needs
 
 - The workflow merged to `develop` and the current CMS code deployed.
 - The CMS GitHub App with **Contents: read and write**, **Pull requests: read and write**,
@@ -76,7 +91,7 @@ but only the CMS workflow creates, edits or deletes them.
 The workflow creates a short-lived installation token just before publishing and revokes it when
 the job ends. Jenkins code deployments are a separate path and keep working as before.
 
-## Media snapshots
+## Infrastructure media snapshots
 
 A staging build saves the captured media as a private Actions artifact for 14 days. Live publishing
 restores that artifact, and only after checking that the run you picked is still the latest
@@ -86,14 +101,14 @@ URLs stay remote: the snapshot records the list of published items, not copies o
 
 ## One publish at a time
 
-The workflow runs in a single `site-publish` concurrency group, and the CMS adds a second guard: a
+The infrastructure workflow uses a single `site-publish` concurrency group. Both providers also use a
 row in `payload.site_publish_reservations` with a unique `key` of `site`, inserted in Postgres, which
-serialises the two environments across all CMS replicas. The row stays until GitHub Actions reports
+serialises the two environments across all CMS replicas. For infrastructure, the row stays until GitHub Actions reports
 a newer run, so a request whose response got lost keeps its reservation rather than inviting a
 retry that GitHub may have already accepted. A dispatch the CMS can see was rejected releases it
 straight away.
 
-Reservations never expire. If a request was interrupted and no run ever appeared, check that no
+Infrastructure reservations never expire. If a request was interrupted and no run ever appeared, check that no
 site publish workflow is pending or running before deleting the row by hand. Apply the reservation
 migration before enabling the buttons.
 

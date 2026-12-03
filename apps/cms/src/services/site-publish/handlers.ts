@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
+import type { PublishProvider } from './provider'
 import { isPublishEnvironment } from './environments'
 import { PublishBlockedError } from './trigger-publish'
 import type { loadPublishStatus, triggerPublish } from './index'
@@ -10,7 +11,8 @@ export interface SitePublishRouteDependencies {
 }
 
 export const createSitePublishHandlers = (
-  dependencies: SitePublishRouteDependencies
+  dependencies: SitePublishRouteDependencies,
+  provider: PublishProvider = 'infra'
 ): {
   GET: (req: NextRequest) => Promise<NextResponse>
   POST: (req: NextRequest) => Promise<NextResponse>
@@ -68,6 +70,7 @@ export const createSitePublishHandlers = (
       const previewBuild =
         'previewBuild' in body ? body.previewBuild : undefined
       if (
+        provider === 'infra' &&
         body.environment === 'production' &&
         (typeof previewBuild !== 'number' ||
           !Number.isSafeInteger(previewBuild) ||

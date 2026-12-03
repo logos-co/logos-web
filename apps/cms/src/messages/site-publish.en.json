@@ -1,6 +1,7 @@
 {
   "confirmHeading": "Publish the live site?",
   "confirm": "Publish the media content from staging build #{{build}} to logos.co? Confirm that you have checked dev.logos.co.",
+  "confirmVercel": "This will rebuild logos.co with the latest published media.",
   "checking": "Checking...",
   "staging": "Staging",
   "production": "Live",
@@ -14,6 +15,7 @@
   "buildBusy": "A build is in progress.",
   "previewRequired": "Build staging first.",
   "snapshotRequired": "Build a new staging preview.",
+  "hookRequired": "Ask a CMS administrator to configure the Vercel Deploy Hook.",
   "requestPending": "Build requested.",
   "queued": "Queued...",
   "running": "Building...",

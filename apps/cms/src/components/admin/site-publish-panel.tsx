@@ -48,8 +48,10 @@ export const SitePublishPanel = () => {
       if (accepted.current) {
         const run = json.status[accepted.current.environment].latestRun
         if (
-          run &&
-          (run.id !== accepted.current.previousRun || run.state !== 'finished')
+          json.status[accepted.current.environment].canPublish ||
+          (run &&
+            (run.id !== accepted.current.previousRun ||
+              run.state !== 'finished'))
         ) {
           accepted.current = null
           setPending(null)
@@ -129,7 +131,7 @@ export const SitePublishPanel = () => {
               void publish(environment)
               return
             }
-            setReviewedBuild(status?.dev.latestRun?.id)
+            setReviewedBuild(status?.production.reviewedStagingBuild)
             openModal(LIVE_CONFIRMATION)
           }}
           pending={pending === environment}
@@ -154,7 +156,11 @@ export const SitePublishPanel = () => {
       <ConfirmationModal
         modalSlug={LIVE_CONFIRMATION}
         heading={t('sitePublish:confirmHeading')}
-        body={t('sitePublish:confirm', { build: reviewedBuild })}
+        body={
+          reviewedBuild
+            ? t('sitePublish:confirm', { build: reviewedBuild })
+            : t('sitePublish:confirmVercel')
+        }
         confirmLabel={t('sitePublish:publishLive')}
         confirmingLabel={t('sitePublish:starting')}
         onConfirm={() => publish('production', reviewedBuild)}

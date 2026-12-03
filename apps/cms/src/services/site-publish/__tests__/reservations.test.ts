@@ -46,3 +46,41 @@ it('does not clear a newer reservation with an older request token', async () =>
   await reservations.release(first!.token)
   assert.deepEqual(await reservations.read(), next)
 })
+
+it('keeps a Vercel request reserved until a target serves a build from after the request', async () => {
+  const createdAt = new Date()
+  let builtAt = createdAt.getTime() - 1
+  let released = false
+  const load = withPublishReservation(
+    async () => ({
+      fetchedAt: '',
+      status: buildPublishStatus(
+        { dev: [], production: [run({ id: builtAt, succeeded: true })] },
+        'vercel'
+      ),
+    }),
+    {
+      read: async () => ({
+        token: 'request',
+        environment: 'production',
+        baselineBuild: builtAt - 1,
+        provider: 'vercel',
+        createdAt,
+      }),
+      release: async () => {
+        released = true
+      },
+      acquire: async () => null,
+    },
+    'vercel'
+  )
+
+  assert.equal(
+    (await load()).status.production.blockedReasonKey,
+    'requestPending'
+  )
+  assert.equal(released, false)
+  builtAt = createdAt.getTime() + 1
+  assert.equal((await load()).status.production.canPublish, true)
+  assert.equal(released, true)
+})
