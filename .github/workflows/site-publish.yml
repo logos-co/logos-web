@@ -1,7 +1,9 @@
 name: Site publish
-run-name: "Site publish: ${{ github.event.action == 'calendar-updated' && 'dev' || github.event.client_payload.environment || inputs.environment }}"
+run-name: "Site publish: ${{ github.event.action == 'calendar-updated' && 'dev' || github.event.client_payload.environment || inputs.environment || (github.ref_name == 'master' && 'production' || 'dev') }}"
 
 on:
+  push:
+    branches: [develop, master]
   repository_dispatch:
     types: [site-publish, calendar-updated]
   workflow_dispatch:
@@ -11,20 +13,50 @@ on:
         options: [dev, production]
         required: true
       previewBuild:
-        description: Successful staging run reviewed on dev.logos.co
+        description: Successful staging run reviewed on dev.logos.co (infra only)
         type: string
         required: false
 
 permissions:
   contents: read
   actions: read
+  deployments: read
 
 concurrency:
   group: site-publish
-  cancel-in-progress: false
+  queue: max
 
 jobs:
-  publish:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      provider: ${{ steps.publication.outputs.provider }}
+      environment: ${{ steps.publication.outputs.environment }}
+      source_ref: ${{ steps.publication.outputs.source_ref }}
+      site_url: ${{ steps.publication.outputs.site_url }}
+      deploy_branch: ${{ steps.publication.outputs.deploy_branch }}
+      deploy_baseline: ${{ steps.publication.outputs.deploy_baseline }}
+      staging_baseline: ${{ steps.publication.outputs.staging_baseline }}
+      preview_build: ${{ steps.publication.outputs.preview_build }}
+      api_mode: ${{ steps.publication.outputs.api_mode }}
+      api_url: ${{ steps.publication.outputs.api_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Validate the publication request
+        id: publication
+        run: node scripts/site-publish/prepare.mts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  publish-infra:
+    needs: prepare
+    if: needs.prepare.outputs.provider == 'infra' && github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
@@ -34,19 +66,14 @@ jobs:
       - uses: actions/checkout@v5
         with:
           path: workflow-tools
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - name: Validate the publication request
-        id: publication
-        working-directory: workflow-tools
-        run: node scripts/site-publish/prepare.mts
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Check out the site source
         uses: actions/checkout@v5
         with:
-          ref: ${{ steps.publication.outputs.source_ref }}
+          ref: ${{ needs.prepare.outputs.source_ref }}
           fetch-depth: 1
           path: site
           persist-credentials: false
@@ -60,26 +87,26 @@ jobs:
           cache-dependency-path: site/pnpm-lock.yaml
       - run: CI=true pnpm install --frozen-lockfile
       - name: Capture staging media
-        if: steps.publication.outputs.environment == 'dev'
+        if: needs.prepare.outputs.environment == 'dev'
         run: pnpm --filter web exec tsx scripts/capture-press-snapshot.ts
         env:
           NEXT_PUBLIC_API_MODE: staging
           STRAPI_API_KEY: ${{ secrets.STRAPI_API_KEY }}
           SIMPLECAST_ACCESS_TOKEN: ${{ secrets.SIMPLECAST_ACCESS_TOKEN }}
       - name: Restore reviewed media
-        if: steps.publication.outputs.environment == 'production'
+        if: needs.prepare.outputs.environment == 'production'
         uses: actions/download-artifact@v5
         with:
           name: press-snapshot
-          run-id: ${{ steps.publication.outputs.preview_build }}
+          run-id: ${{ needs.prepare.outputs.preview_build }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: site
       - name: Build the static site
         run: BROADCAST_EVENTS_SNAPSHOT="$GITHUB_WORKSPACE/site/apps/web/lib/data/broadcast-events.snapshot.json" PRESS_CONTENT_SNAPSHOT="$GITHUB_WORKSPACE/site/press-snapshot.json" pnpm turbo run build --filter=web --force
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NEXT_PUBLIC_LOGOS_API_URL: ${{ steps.publication.outputs.api_url }}
-          NEXT_PUBLIC_API_MODE: ${{ steps.publication.outputs.api_mode }}
+          NEXT_PUBLIC_LOGOS_API_URL: ${{ needs.prepare.outputs.api_url }}
+          NEXT_PUBLIC_API_MODE: ${{ needs.prepare.outputs.api_mode }}
           NEXT_PUBLIC_HCAPTCHA_SITEKEY: 2ec82f0e-5f3c-45d2-ba38-223ceb5eee42
       - name: Authenticate the publisher as the CMS GitHub App
         id: publish-token
@@ -94,17 +121,17 @@ jobs:
         run: node ../workflow-tools/scripts/site-publish/publish.mts
         env:
           SITE_PUBLISH_TOKEN: ${{ steps.publish-token.outputs.token }}
-          DEPLOY_BRANCH: ${{ steps.publication.outputs.deploy_branch }}
-          DEPLOY_BASELINE: ${{ steps.publication.outputs.deploy_baseline }}
-          STAGING_BASELINE: ${{ steps.publication.outputs.staging_baseline }}
-          SITE_URL: ${{ steps.publication.outputs.site_url }}
-          PREVIEW_BUILD: ${{ steps.publication.outputs.preview_build }}
+          DEPLOY_BRANCH: ${{ needs.prepare.outputs.deploy_branch }}
+          DEPLOY_BASELINE: ${{ needs.prepare.outputs.deploy_baseline }}
+          STAGING_BASELINE: ${{ needs.prepare.outputs.staging_baseline }}
+          SITE_URL: ${{ needs.prepare.outputs.site_url }}
+          PREVIEW_BUILD: ${{ needs.prepare.outputs.preview_build }}
       - name: Confirm the site has updated
         run: node ../workflow-tools/scripts/site-publish/verify.mts
         env:
-          SITE_URL: ${{ steps.publication.outputs.site_url }}
+          SITE_URL: ${{ needs.prepare.outputs.site_url }}
       - name: Archive successful staging media
-        if: steps.publication.outputs.environment == 'dev'
+        if: needs.prepare.outputs.environment == 'dev'
         uses: actions/upload-artifact@v4
         with:
           name: press-snapshot
@@ -113,3 +140,46 @@ jobs:
             site/apps/web/lib/data/broadcast-events.snapshot.json
           if-no-files-found: error
           retention-days: 14
+
+  publish-vercel:
+    needs: prepare
+    if: needs.prepare.outputs.provider == 'vercel'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: workflow-tools
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.prepare.outputs.source_ref }}
+          path: site
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Authenticate the publisher as the CMS GitHub App
+        id: publish-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.SITE_PUBLISH_APP_ID }}
+          private-key: ${{ secrets.SITE_PUBLISH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: write
+      - name: Trigger the Vercel Git deployment
+        id: publish
+        working-directory: site
+        run: node ../workflow-tools/scripts/site-publish/push-vercel.mts
+        env:
+          SITE_PUBLISH_TOKEN: ${{ steps.publish-token.outputs.token }}
+          SOURCE_REF: ${{ needs.prepare.outputs.source_ref }}
+          DEPLOY_BRANCH: ${{ needs.prepare.outputs.deploy_branch }}
+      - name: Wait for the Vercel deployment
+        working-directory: workflow-tools
+        run: node scripts/site-publish/verify-vercel.mts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEPLOY_SHA: ${{ steps.publish.outputs.sha }}
+          PUBLISH_ENVIRONMENT: ${{ needs.prepare.outputs.environment }}

@@ -1,6 +1,8 @@
 import {
+  SITE_PUBLISH_PROVIDER,
   SITE_PUBLISH_RUN_PREFIX,
   SITE_PUBLISH_WORKFLOW,
+  type SitePublishProvider,
 } from '../../packages/content/src/github/site-publish-settings.ts'
 
 export type SitePublishEnvironment = 'dev' | 'production'
@@ -16,13 +18,25 @@ const record = (value: unknown): Record<string, unknown> => {
   return value as Record<string, unknown>
 }
 
-export const publicationInput = (event: unknown): PublicationInput => {
+export const publicationInput = (
+  event: unknown,
+  provider: SitePublishProvider = SITE_PUBLISH_PROVIDER
+): PublicationInput => {
   const data = record(event)
+  if (typeof data.after === 'string') {
+    if (data.ref === 'refs/heads/master') return { environment: 'production' }
+    if (data.ref === 'refs/heads/develop') return { environment: 'dev' }
+  }
   if (data.action === 'calendar-updated') return { environment: 'dev' }
   const input = record(data.client_payload ?? data.inputs)
   if (input.environment !== 'dev' && input.environment !== 'production')
     throw new Error('environment must be dev or production')
-  if (input.environment === 'dev') return { environment: 'dev' }
+  if (input.provider !== undefined && input.provider !== provider)
+    throw new Error(
+      'The CMS and workflow deployment providers differ. Update the CMS and retry.'
+    )
+  if (input.environment === 'dev' || provider === 'vercel')
+    return { environment: input.environment }
   const value = input.previewBuild
   if (typeof value !== 'number' && typeof value !== 'string')
     throw new Error('A reviewed staging build is required')

@@ -3,14 +3,18 @@ import { spawnSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { it } from 'node:test'
 
-const script = fileURLToPath(new URL('./prepare.mts', import.meta.url))
+const script = new URL('./prepare.mts', import.meta.url).href
 const stagingSha = 'a'.repeat(40)
 const liveSha = 'b'.repeat(40)
 
-const prepare = (environment: string, markerRun = 42, expired = false) => {
+const prepare = (
+  environment: string,
+  markerRun = 42,
+  expired = false,
+  provider: 'infra' | 'vercel' = 'infra'
+) => {
   const directory = mkdtempSync(resolve(tmpdir(), 'logos-prepare-test-'))
   const event = resolve(directory, 'event.json')
   const output = resolve(directory, 'output.txt')
@@ -44,12 +48,19 @@ const prepare = (environment: string, markerRun = 42, expired = false) => {
   }
   writeFileSync(
     event,
-    JSON.stringify({ client_payload: { environment, previewBuild: 42 } })
+    JSON.stringify({
+      client_payload: {
+        environment,
+        ...(provider === 'infra' ? { previewBuild: 42 } : {}),
+      },
+    })
   )
   writeFileSync(
     mock,
     `
-    const responses = ${JSON.stringify(responses)};
+    import { readFileSync, writeFileSync } from 'node:fs';
+    import { preparePublication } from ${JSON.stringify(script)};
+    const responses = ${JSON.stringify(provider === 'infra' ? responses : {})};
     globalThis.fetch = async (url) => {
       const prefix = 'https://api.github.com/repos/example/site/';
       if (!url.startsWith(prefix)) throw new Error('Unexpected network request');
@@ -57,9 +68,12 @@ const prepare = (environment: string, markerRun = 42, expired = false) => {
       if (!(path in responses)) throw new Error('Unexpected API endpoint');
       return Response.json(responses[path]);
     };
+    const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+    const outputs = await preparePublication(event, ${JSON.stringify(provider)});
+    writeFileSync(process.env.GITHUB_OUTPUT, outputs.join('\\n') + '\\n');
   `
   )
-  const result = spawnSync(process.execPath, ['--import', mock, script], {
+  const result = spawnSync(process.execPath, [mock], {
     env: {
       ...process.env,
       GITHUB_REPOSITORY: 'example/site',
@@ -97,4 +111,19 @@ it('rejects a replaced staging deployment or expired snapshot before building li
   const { result } = prepare('production', 42, true)
   assert.notEqual(result.status, 0)
   assert.match(result.stderr, /snapshot has expired/)
+})
+
+it('prepares both Vercel targets without accessing the infrastructure deployment branches', () => {
+  for (const [environment, branch] of [
+    ['dev', 'develop'],
+    ['production', 'master'],
+  ]) {
+    const { result, output } = prepare(environment, 42, false, 'vercel')
+    assert.equal(result.status, 0, result.stderr)
+    const values = readFileSync(output, 'utf8')
+    assert.equal(
+      values,
+      `provider=vercel\nenvironment=${environment}\nsource_ref=${branch}\ndeploy_branch=vercel-publish-${branch}\n`
+    )
+  }
 })

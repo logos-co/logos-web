@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import {
-  publicationInput,
+  publicationInput as parsePublicationInput,
   validateDeployedPreview,
   validateReviewedRun,
   type ReviewedRun,
 } from './input.mts'
+
+const publicationInput = (event: unknown) =>
+  parsePublicationInput(event, 'infra')
 
 describe('site publication input', () => {
   it('rebuilds staging for calendar changes even if the payload requests production', () => {
@@ -77,4 +80,43 @@ describe('site publication input', () => {
       assert.throws(() => validateDeployedPreview(marker, 42))
     }
   })
+})
+
+it('accepts Vercel live requests without a staging build', () => {
+  assert.deepEqual(
+    parsePublicationInput(
+      { client_payload: { environment: 'production', provider: 'vercel' } },
+      'vercel'
+    ),
+    { environment: 'production' }
+  )
+})
+
+it('rejects a request when the CMS and workflow providers differ', () => {
+  assert.throws(
+    () =>
+      parsePublicationInput(
+        {
+          client_payload: {
+            environment: 'production',
+            provider: 'infra',
+            previewBuild: 42,
+          },
+        },
+        'vercel'
+      ),
+    /providers differ/
+  )
+})
+
+it('maps protected source branch pushes to their Vercel environments', () => {
+  for (const [ref, environment] of [
+    ['refs/heads/develop', 'dev'],
+    ['refs/heads/master', 'production'],
+  ] as const) {
+    assert.deepEqual(
+      parsePublicationInput({ ref, after: 'a'.repeat(40) }, 'vercel'),
+      { environment }
+    )
+  }
 })

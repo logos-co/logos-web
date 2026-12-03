@@ -1,6 +1,7 @@
 {
   "confirmHeading": "Publish the live site?",
-  "confirm": "Publish the media content from staging build #{{build}} to logos.co? Confirm that you have checked dev.logos.co.",
+  "confirm": "This will rebuild logos.co with the latest published media.",
+  "confirmReviewed": "Publish the media content from staging build #{{build}} to logos.co? Confirm that you have checked dev.logos.co.",
   "checking": "Checking...",
   "staging": "Staging",
   "production": "Live",
