@@ -1,6 +1,6 @@
 # Architecture
 
-How `apps/api` handles a funnel submission: the one route, the order its checks
+How `apps/api` handles a funnel submission: the order its checks
 run in, the Notion and n8n writers, CORS and the env vars behind them. The forms
 and the Notion schema are in [docs/funnel/README.md](../../../docs/funnel/README.md);
 this page stops at the endpoint. The app is a Next.js 16 route handler with no
@@ -113,6 +113,10 @@ disallowed origin gets no `Access-Control-Allow-Origin` at all, because
 | `FUNNEL_INTAKE_NOTION_DISABLED`    | Skip the Notion write                                               |
 | `N8N_STEWARD_WEBHOOK_TOKEN`        | `X-Webhook-Token` for the steward webhook; unset = forward skipped  |
 | `CORS_ALLOWED_ORIGINS`             | Extra comma-separated origins for `/api/public/*`                   |
+
+## Node Programme signup
+
+[`POST /api/public/node-programme-signup`](../src/app/api/public/node-programme-signup/route.ts) verifies hCaptcha and subscribes the given email to the Node Programme Sign-ups newsletter in Ghost. Set `LOGOS_ADMIN_API_KEY` as a server-only Secret on `logos-web-api`. Reuse its `HCAPTCHA_SECRET` and `HCAPTCHA_SITEKEYS` settings. Add the exact web preview origin to `CORS_ALLOWED_ORIGINS` on the matching API preview branch. The configured site origins can call the endpoint without a CORS override.
 
 ## Checks
 

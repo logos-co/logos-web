@@ -11,6 +11,8 @@ Notion database schema and the option maps both sides share. The code is in
 validates, its env vars and CORS are in
 [apps/api/docs/architecture.md](../../apps/api/docs/architecture.md).
 
+The standalone [Node Referral Programme email form](../../apps/web/docs/logos-node-referral-programme.md) has its own signup endpoint when configured to use `logos-web-api`.
+
 ## Forms
 
 | Web page                   | `formName` in POST body       | Notion `Profile` value      |
