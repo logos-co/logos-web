@@ -118,6 +118,14 @@ disallowed origin gets no `Access-Control-Allow-Origin` at all, because
 
 [`POST /api/public/node-programme-signup`](../src/app/api/public/node-programme-signup/route.ts) verifies hCaptcha and subscribes the given email to the Node Programme Sign-ups newsletter in Ghost. Set `LOGOS_ADMIN_API_KEY` as a server-only Secret on `logos-web-api`. Reuse its `HCAPTCHA_SECRET` and `HCAPTCHA_SITEKEYS` settings. Add the exact web preview origin to `CORS_ALLOWED_ORIGINS` on the matching API preview branch. The configured site origins can call the endpoint without a CORS override.
 
+## Temporary shared newsletter signup
+
+[`POST /api/public/newsletter-signup`](../src/app/api/public/newsletter-signup/route.ts) accepts the four Logos newsletter IDs in [the shared list](../../../packages/funnel/src/newsletter-ids.ts). It keeps existing subscriptions, notes and labels, and requires a city and country for the Regional newsletter. It writes the submitted city and country code in the same Ghost label format. City autocomplete still calls admin-acid separately. The temporary route sends no admin-acid auto-reply.
+
+In `logos-web-api`, configure a Vercel Firewall SDK rate-limit rule for the endpoint and set its ID as `LOGOS_NEWSLETTER_SIGNUP_RATE_LIMIT_ID`. The endpoint rejects requests if the rule is unavailable. It uses the existing `LOGOS_ADMIN_API_KEY` Secret. An approved preview needs its exact web origin in `CORS_ALLOWED_ORIGINS`.
+
+Build the web app with `NEXT_PUBLIC_NEWSLETTER_SIGNUP_API_URL` set to the full API endpoint to route the footer, circles, funnel newsletter opt-ins and other shared Ghost signups through it. To roll back, unset that URL and redeploy the web app. Unset the rate-limit ID and redeploy `logos-web-api` to disable the temporary route after the web rollback.
+
 ## Checks
 
     pnpm --filter api test

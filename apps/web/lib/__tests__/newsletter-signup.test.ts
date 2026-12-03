@@ -8,6 +8,15 @@ import {
 const LOGOS_NEWSLETTER = '6913441fee2f120001cec90d'
 const REGIONAL_NEWSLETTER = '6a672fa7d5b09400014fffa1'
 
+vi.mock('@/lib/env', () => ({
+  env: {
+    NEXT_PUBLIC_API_MODE: 'production',
+    get NEXT_PUBLIC_NEWSLETTER_SIGNUP_API_URL() {
+      return process.env.NEXT_PUBLIC_NEWSLETTER_SIGNUP_API_URL
+    },
+  },
+}))
+
 type FetchCall = [string, { body: string; method: string }]
 
 function stubFetch() {
@@ -24,6 +33,30 @@ function bodyOf(fetchMock: ReturnType<typeof stubFetch>, index = 0) {
 describe('submitNewsletterSignup', () => {
   afterEach(() => {
     vi.unstubAllGlobals()
+    vi.unstubAllEnvs()
+  })
+
+  test('switches only the shared transport and sends Ghost fields to the configured API', async () => {
+    const endpoint = 'https://api.example.com/api/public/newsletter-signup'
+    vi.stubEnv('NEXT_PUBLIC_NEWSLETTER_SIGNUP_API_URL', endpoint)
+    const fetchMock = vi.fn(async () => Response.json({ success: true }))
+    vi.stubGlobal('fetch', fetchMock)
+
+    await submitNewsletterSignup({
+      email: 'reader@example.com',
+      role: 'Builder',
+      formFields: { privateAnswer: 'Not needed for Ghost' },
+    })
+    expect(fetchMock).toHaveBeenCalledWith(
+      endpoint,
+      expect.objectContaining({ redirect: 'error' })
+    )
+    expect(bodyOf(fetchMock)).toEqual({
+      email: 'reader@example.com',
+      type: 'logos',
+      newsletter: LOGOS_NEWSLETTER,
+      note: 'Role: Builder',
+    })
   })
 
   test('sends the role and city as fields as well as in the note', async () => {

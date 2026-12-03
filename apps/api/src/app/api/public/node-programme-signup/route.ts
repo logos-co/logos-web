@@ -1,8 +1,8 @@
 import { type NextRequest, NextResponse } from 'next/server'
 
 import { getClientIp, hCaptchaSitekeys, verifyHCaptcha } from '@/lib/hcaptcha'
-import { subscribeToNodeProgramme } from '@/lib/node-programme-newsletter'
-import { isNodeProgrammeOriginAllowed } from '@/lib/public-cors'
+import { subscribeToNodeProgramme } from '@/lib/logos-newsletter'
+import { isNewsletterSignupOriginAllowed } from '@/lib/public-cors'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -11,7 +11,7 @@ function error(message: string, status: number) {
 }
 
 export async function POST(request: NextRequest) {
-  if (!isNodeProgrammeOriginAllowed(request.headers.get('origin') ?? '')) {
+  if (!isNewsletterSignupOriginAllowed(request.headers.get('origin') ?? '')) {
     return error('Origin not allowed', 403)
   }
 
