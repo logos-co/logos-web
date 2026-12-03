@@ -23,6 +23,8 @@ Keep private drafts in Postgres. When a story is ready for review, write it to `
 
 ## What moves
 
+See [Press records and rich-text editing](editor-compatibility.md) for the field map, editor controls and checks the press team will run before switching.
+
 | Area | What editors and readers keep |
 | --- | --- |
 | Stories and pages | Articles, standalone press pages, bylines, tags, slugs, dates, featured status, related stories and forum discussions. Keep rich text, Markdown, footnotes, code blocks and sandboxed interactive embeds editable. |
