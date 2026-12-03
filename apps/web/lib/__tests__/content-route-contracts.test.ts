@@ -124,7 +124,10 @@ const contracts: PageContract[] = [
     route: ROUTES.nodeProgramme,
     name: 'node-programme',
     sections: [
-      { componentType: 'nodeProgrammeCopy', key: 'nodeProgramme.copy' },
+      {
+        componentType: 'nodeReferralProgrammeCopy',
+        key: 'nodeReferralProgramme.copy',
+      },
     ],
   },
   {

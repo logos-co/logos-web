@@ -7,7 +7,7 @@ Reference for the public web app in [`apps/web`](../README.md). These docs cover
 - [media-discussion.md](media-discussion.md): how article discussion previews read and sanitise forum replies
 - [media-code-highlighting.md](media-code-highlighting.md): build-time syntax highlighting for media code blocks
 - [fonts.md](fonts.md): the fonts [`app/fonts.ts`](../app/fonts.ts) loads, and which files are committed
-- [logos-node-referral-programme.md](logos-node-referral-programme.md): the temporary node programme page, email signup and FAQs
+- [node-programme.md](node-programme.md): the node programme landing page, email signup and FAQs
 - [developer-programmes.md](developer-programmes.md): editable programme copy, desktop line breaks and the developer programmes route
 - [railgun.md](railgun.md): the RAILGUN case study, responsive copy and prototype motion
 - [rfp.md](rfp.md): RFP routes and redirects from the previous URLs
