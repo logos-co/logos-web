@@ -29,7 +29,8 @@ export const loadPublishStatus = withPublishReservation(
   reservations
 )
 export const triggerPublish = createTriggerPublish({
-  dispatch: (environment) => getGithubPublishClient().dispatch(environment),
+  dispatch: (environment, previewBuild) =>
+    getGithubPublishClient().dispatch(environment, previewBuild),
   loadStatus: loadGithubStatus,
   reservations,
 })

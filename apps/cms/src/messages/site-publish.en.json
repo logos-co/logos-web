@@ -1,6 +1,7 @@
 {
   "confirmHeading": "Publish the live site?",
   "confirm": "This will rebuild logos.co with the latest published media.",
+  "confirmReviewed": "Publish the media content from staging build #{{build}} to logos.co? Confirm that you have checked dev.logos.co.",
   "checking": "Checking...",
   "staging": "Staging",
   "production": "Live",
@@ -12,6 +13,8 @@
   "requestFailed": "Request failed ({{status}}).",
   "unavailable": "Publishing is unavailable.",
   "buildBusy": "A build is in progress.",
+  "previewRequired": "Build staging first.",
+  "snapshotRequired": "Build a new staging preview.",
   "requestPending": "Build requested.",
   "queued": "Queued...",
   "running": "Building...",

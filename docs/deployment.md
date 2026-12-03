@@ -4,12 +4,12 @@ Which branch deploys where, and how each app gets there. It covers [`Jenkinsfile
 
 ## Branches
 
-| Branch           | Role                                                     |
-| ---------------- | -------------------------------------------------------- |
-| `develop`        | Default branch and staging. CMS content PRs target it.   |
-| `master`         | Production.                                              |
-| `deploy-develop` | Built static site for staging, served at `dev.logos.co`. |
-| `deploy-master`  | Built static site for production, served at `logos.co`.  |
+| Branch           | Role                                                   |
+| ---------------- | ------------------------------------------------------ |
+| `develop`        | Default branch and staging. CMS content PRs target it. |
+| `master`         | Production.                                            |
+| `deploy-develop` | Staging export for the infrastructure deployment.      |
+| `deploy-master`  | Production export for the infrastructure deployment.   |
 
 Branch protection blocks direct pushes to `develop` and `master`. The `deploy-*` branches are written by the build jobs below, never by hand.
 
@@ -21,7 +21,7 @@ The site is a static export of `apps/web/out`, built with `pnpm turbo run build 
 
 Every build takes the origin for canonical links, JSON-LD, robots and sitemap URLs from `canonicalUrl` in [`content/site/en/settings.json`](../content/site/en/settings.json) (`https://logos.co`). When `VERCEL_ENV` is `preview` and `VERCEL_URL` is set, the build uses `https://` plus the `VERCEL_URL` hostname for Open Graph page URLs and for Open Graph and X card images hosted on the canonical origin, so new share images work before production deploys. Card images hosted elsewhere, such as the CMS, keep their own URL. Other builds use the canonical origin for those tags. Canonical links and indexing rules are the same on every build. Keep Vercel's system environment variables enabled. A link preview service must be able to fetch the page and image without signing in.
 
-The media and Broadcast Network calendars use a [reviewed snapshot](../apps/web/docs/media-calendar.md#events-data) from the selected revision or a Jenkins staging artifact. Calendar builds run offline.
+The media and Broadcast Network calendars use a [reviewed snapshot](../apps/web/docs/media-calendar.md#events-data) from the selected revision or staging artifact. Calendar builds run offline.
 
 A failed blog CMS or Active Circles fetch fails the build by default. The release test workflow sets `ALLOW_ACTIVE_CIRCLES_FETCH_FAILURE=1` so Active Circles can use its committed snapshot. Its page shows the snapshot date and excludes past events from its upcoming count.
 
@@ -35,16 +35,20 @@ Vercel previews for `web/muster` and `web/railgun` use the published media snaps
 
 `generate:media-assets` keeps the resized images in `apps/web/node_modules/.cache/media-images`. The project's Framework Preset is "Other", so Vercel's build cache keeps `node_modules` but not `.next/cache`. The `Media images:` log line counts cache hits and misses. An image download fails after 10 seconds without data or 60 seconds in total, with no retry, and the image keeps its CMS URL. The cache then marks that URL as failed for 24 hours, so later builds skip it without a download; vector and animated files are marked as skipped for good. Delete the cache directory, or redeploy without the build cache, to retry them sooner. Jenkins starts from a clean workspace, so it pays the timeout on every run. The active circles requests time out after 10 seconds.
 
-Two jobs can build and publish it.
+Vercel currently deploys `master` to logos.co and `develop` to its branch Preview URL. The
+existing infrastructure workflow can build and publish both environments after service is
+restored. The [CMS publishing guide](../apps/cms/docs/publishing.md#switching-the-deployment-provider)
+explains how to switch.
 
 [Jenkinsfile](../Jenkinsfile) builds the web app with `STRAPI_API_KEY` and `SIMPLECAST_ACCESS_TOKEN`, because the /media pages come from the blog CMS and Simplecast, then pushes `apps/web/out` to `deploy-develop` or `deploy-master` with `ghp-import`. Unless it runs in site publish mode, the same run also builds the CMS image (see below).
 
-[site-publish.yml](../.github/workflows/site-publish.yml) rebuilds only the static site and leaves the Payload image alone. It runs on a `site-publish` `repository_dispatch` (the CMS sends one from its dashboard) or by hand through `workflow_dispatch`, checks out `develop` for dev or `master` for production, builds, and publishes the export to the matching deploy branch with [`scripts/site-publish/publish.mts`](../scripts/site-publish/publish.mts). Jenkins has the same mode behind its `SITE_PUBLISH` parameter.
+[site-publish.yml](../.github/workflows/site-publish.yml) accepts CMS dashboard requests and
+manual runs. In Vercel mode it requests a fresh deployment of the target branch. In
+infrastructure mode it checks out the source, builds the static site and pushes the export
+with [`publish.mts`](../scripts/site-publish/publish.mts). Jenkins also exposes the
+infrastructure build behind its `SITE_PUBLISH` parameter.
 
-Each GitHub Actions publish captures the current media and builds with the calendar snapshot
-committed to the target source branch. The [CMS publish guide](../apps/cms/docs/publishing.md)
-covers the dashboard flow. A manual Jenkins live run with `SITE_PUBLISH` uses `PREVIEW_BUILD` to
-restore the media and calendar artifacts from the selected successful Jenkins staging build.
+In infrastructure mode, successful staging builds save the media and calendar they built in the `press-snapshot` workflow artifact, kept 14 days. It contains `press-snapshot.json` and `apps/web/lib/data/broadcast-events.snapshot.json`. A production publish names the latest successful staging run (`previewBuild` in the workflow, `PREVIEW_BUILD` in Jenkins), reuses both snapshots and checks the `site-publish.json` marker in `deploy-develop` before it starts. That way logos.co shows the same media and calendar you reviewed on dev.logos.co, even if someone edited Strapi in between. An expired artifact means building a new staging preview.
 
 [apps/web/vercel.json](../apps/web/vercel.json) sets the build command for Vercel preview deployments.
 

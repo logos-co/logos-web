@@ -5,18 +5,24 @@ import { createTriggerPublish, PublishBlockedError } from '../trigger-publish'
 import { memoryReservations, run } from './fixtures'
 import { DispatchUncertainError } from '../dispatch-error'
 
-const setup = (dev: PublishRun[] = []) => {
+const setup = (
+  dev: PublishRun[] = [],
+  provider: 'infra' | 'vercel' = 'infra'
+) => {
   const dispatched: unknown[] = []
-  const trigger = createTriggerPublish({
-    reservations: memoryReservations(),
-    loadStatus: async () => ({
-      fetchedAt: '',
-      status: buildPublishStatus({ dev, production: [] }),
-    }),
-    dispatch: async (...args) => {
-      dispatched.push(args)
+  const trigger = createTriggerPublish(
+    {
+      reservations: memoryReservations(),
+      loadStatus: async () => ({
+        fetchedAt: '',
+        status: buildPublishStatus({ dev, production: [] }, provider),
+      }),
+      dispatch: async (...args) => {
+        dispatched.push(args)
+      },
     },
-  })
+    provider
+  )
   return { trigger, dispatched }
 }
 describe('GitHub App publishing', () => {
@@ -56,14 +62,26 @@ describe('GitHub App publishing', () => {
   it('allows the first staging build', async () => {
     const { trigger, dispatched } = setup()
     await trigger('dev')
-    assert.deepEqual(dispatched, [['dev']])
+    assert.deepEqual(dispatched, [['dev', undefined]])
   })
-  it('dispatches live with no staging build or after a failed staging build', async () => {
-    for (const dev of [[], [run({ succeeded: false })]]) {
-      const { trigger, dispatched } = setup(dev)
-      await trigger('production')
-      assert.deepEqual(dispatched, [['production']])
+  it('requires a successful reviewed preview and rejects stale or missing approval', async () => {
+    for (const [dev, approval] of [
+      [[], 10],
+      [[run()], undefined],
+      [[run()], 9],
+    ] as const) {
+      const { trigger, dispatched } = setup([...dev])
+      await assert.rejects(
+        () => trigger('production', approval),
+        PublishBlockedError
+      )
+      assert.deepEqual(dispatched, [])
     }
+  })
+  it('passes the reviewed build number to production', async () => {
+    const { trigger, dispatched } = setup([run()])
+    await trigger('production', 10)
+    assert.deepEqual(dispatched, [['production', 10]])
   })
   it('serialises concurrent requests across instances and retains the reservation before queue visibility', async () => {
     const reservations = memoryReservations()
@@ -128,4 +146,10 @@ describe('GitHub App publishing', () => {
     await assert.rejects(() => trigger('dev'), PublishBlockedError)
     assert.equal(await reservations.read(), null)
   })
+})
+
+it('dispatches Vercel live even when the staging run failed', async () => {
+  const { trigger, dispatched } = setup([run({ succeeded: false })], 'vercel')
+  await trigger('production')
+  assert.deepEqual(dispatched, [['production', undefined]])
 })

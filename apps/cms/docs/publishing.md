@@ -16,15 +16,16 @@ and the content PR workflow in
 Write and publish the article in Strapi at <https://cms-press.logos.co/admin> first. Payload only
 builds the site, so an article that is still a draft there will not appear anywhere.
 
-To preview the site, use **Build staging** on the dashboard. It builds from `develop` and
-fast-forwards `deploy-develop`. **View staging** opens dev.logos.co.
+Open the dashboard and use **Build staging** to rebuild the site from `develop`. **View
+staging** opens the active staging site. **Publish live** opens a confirmation dialog before
+rebuilding `master` for logos.co.
 
-To deploy the site, select **Publish live** and confirm in the dialog. A live publish can run
-without a staging build. It builds from `master` with the media published at the start of that
-build. **View live** opens logos.co.
+In Vercel mode, you can publish live without a staging build. Both buttons ask Vercel to build
+the latest commit on the target branch. The dashboard reports success once Vercel serves the
+new deployment at the staging branch URL or at logos.co.
 
-The cards show when a build is in progress, when a build has failed or when publishing is
-unavailable.
+In infrastructure mode, review a successful staging build on dev.logos.co first. The live
+confirmation names the staging build, and live uses its media and calendar snapshots.
 
 ## Merging content edits before a build
 
@@ -53,30 +54,46 @@ before merging.
 The Content Change Requests collection mirrors these PRs. Signed-in editors can view its records,
 but only the CMS workflow creates, edits or deletes them.
 
+## Switching the deployment provider
+
+The current provider is `SITE_PUBLISH_PROVIDER` in
+[`site-publish-settings.ts`](../../../packages/content/src/github/site-publish-settings.ts).
+The CMS and GitHub Actions read the same code setting.
+
+- `vercel` uses the `logos-co-web` project in the `status-im-web` team. It needs the
+  `SITE_PUBLISH_VERCEL_TOKEN` GitHub Actions secret to create and inspect deployments. Use the
+  configured Vercel branch URL for staging and logos.co for production.
+- `infra` uses the existing static exports on `deploy-develop` and `deploy-master`. Before
+  switching back, restore the domain routing and site synchronisation for both environments.
+  Merge the setting change to `develop` and deploy the CMS from the matching revision so both
+  use the same provider. Build and review a new staging snapshot before publishing live.
+
 ## What the buttons need before they work
 
 - The workflow merged to `develop` and the current CMS code deployed.
 - The CMS GitHub App with **Contents: read and write**, **Pull requests: read and write**,
   **Metadata: read** and **Actions: read**. Accept any installation permission update after
-  changing them. The dispatch itself uses Contents, and the build status uses Actions.
-- The `STRAPI_API_KEY` and `SIMPLECAST_ACCESS_TOKEN` repository secrets for both environments.
-  The App ID goes in the `SITE_PUBLISH_APP_ID` repository variable and a private key
+  changing them. The dispatch itself uses Contents, and the status and snapshot checks use Actions.
+- In infrastructure mode, the `STRAPI_API_KEY` and `SIMPLECAST_ACCESS_TOKEN` repository secrets, which the staging build
+  already uses. The App ID goes in the `SITE_PUBLISH_APP_ID` repository variable and a private key
   for that App in the `SITE_PUBLISH_APP_PRIVATE_KEY` secret. No Vault or CMS host variables are
   involved.
-- The CMS App on the push allowlist of `deploy-master`, next to `status-im-auto` and every other
+- In infrastructure mode, the CMS App on the push allowlist of `deploy-master`, next to `status-im-auto` and every other
   entry branch protection already has. The workflow's own `GITHUB_TOKEN` cannot push there.
-- Both existing site push webhooks and the site's Git synchronisation left enabled. After the push,
+- In infrastructure mode, both site push webhooks and the site's Git synchronisation left enabled. After the push,
   the workflow polls `site-publish.json` on the deployed site and only reports success once that
   marker shows the new build.
 
-The workflow creates a short-lived installation token just before publishing and revokes it when
+The infrastructure job creates a short-lived installation token just before publishing and revokes it when
 the job ends. Jenkins code deployments are a separate path and keep working as before.
 
-## Media snapshots
+## Media snapshots in infrastructure mode
 
-Each build captures the published media once from Strapi and Simplecast. The snapshot keeps
-the pages and feeds consistent during the build. It stays outside the public export. Each
-environment builds the calendar from the snapshot committed to its source branch.
+A staging build saves the captured media as a private Actions artifact for 14 days. Live publishing
+restores that artifact, and only after checking that the run you picked is still the latest
+successful staging preview from this workflow and that its artifact has not expired. If either
+check fails, build staging again. The snapshot never lands in the public export, and remote media
+URLs stay remote: the snapshot records the list of published items, not copies of every file.
 
 ## One publish at a time
 
@@ -93,6 +110,8 @@ migration before enabling the buttons.
 
 ## Why a publish can still be refused
 
-Both environments are serialised and pushed as fast-forwards, so the workflow records the
+In infrastructure mode, both environments are serialised and pushed as fast-forwards, so the workflow records the
 deployment branch it is about to extend and rejects the publish if another publisher moved it in
-the meantime. Start a new build if this happens.
+the meantime. A live publish also rechecks the staging marker, which catches a preview that Jenkins
+or someone else replaced, including a change made while the live build was running. In all these
+cases you get a failure in the card, not a half-published site: rebuild staging and publish again.

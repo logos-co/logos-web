@@ -16,6 +16,7 @@ const LIVE_CONFIRMATION = 'confirm-live-site-publish'
 export const SitePublishPanel = () => {
   const { t } = useSitePublishTranslation()
   const { openModal } = useModal()
+  const [reviewedBuild, setReviewedBuild] = useState<number | undefined>()
   const [status, setStatus] = useState<PublishStatus | null>(null)
   const [error, setError] = useState<{
     environment: PublishEnvironment
@@ -60,7 +61,10 @@ export const SitePublishPanel = () => {
     }
   }, [t])
 
-  const publish = async (environment: PublishEnvironment): Promise<void> => {
+  const publish = async (
+    environment: PublishEnvironment,
+    previewBuild?: number
+  ): Promise<void> => {
     if (!status?.[environment].canPublish || pending) return
     setPending(environment)
     setError(null)
@@ -69,7 +73,7 @@ export const SitePublishPanel = () => {
         method: 'POST',
         credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ environment }),
+        body: JSON.stringify({ environment, previewBuild }),
       })
       if (!res.ok) {
         const json = (await res.json()) as { error?: string }
@@ -120,11 +124,14 @@ export const SitePublishPanel = () => {
           unavailable={unavailable}
           loading={!status && !unavailable}
           error={error?.environment === environment ? error.message : null}
-          onPublish={() =>
-            environment === 'production'
-              ? openModal(LIVE_CONFIRMATION)
-              : void publish(environment)
-          }
+          onPublish={() => {
+            if (environment === 'dev') {
+              void publish(environment)
+              return
+            }
+            setReviewedBuild(status?.production.reviewedStagingBuild)
+            openModal(LIVE_CONFIRMATION)
+          }}
           pending={pending === environment}
           busy={pending !== null}
           title={t(
@@ -147,10 +154,14 @@ export const SitePublishPanel = () => {
       <ConfirmationModal
         modalSlug={LIVE_CONFIRMATION}
         heading={t('sitePublish:confirmHeading')}
-        body={t('sitePublish:confirm')}
+        body={
+          reviewedBuild
+            ? t('sitePublish:confirmReviewed', { build: reviewedBuild })
+            : t('sitePublish:confirm')
+        }
         confirmLabel={t('sitePublish:publishLive')}
         confirmingLabel={t('sitePublish:starting')}
-        onConfirm={() => publish('production')}
+        onConfirm={() => publish('production', reviewedBuild)}
       />
     </div>
   )

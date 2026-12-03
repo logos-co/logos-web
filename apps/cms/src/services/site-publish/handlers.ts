@@ -1,3 +1,7 @@
+import {
+  SITE_PUBLISH_PROVIDER,
+  type SitePublishProvider,
+} from '@repo/content/github'
 import { NextResponse, type NextRequest } from 'next/server'
 import { isPublishEnvironment } from './environments'
 import { PublishBlockedError } from './trigger-publish'
@@ -10,7 +14,8 @@ export interface SitePublishRouteDependencies {
 }
 
 export const createSitePublishHandlers = (
-  dependencies: SitePublishRouteDependencies
+  dependencies: SitePublishRouteDependencies,
+  provider: SitePublishProvider = SITE_PUBLISH_PROVIDER
 ): {
   GET: (req: NextRequest) => Promise<NextResponse>
   POST: (req: NextRequest) => Promise<NextResponse>
@@ -65,9 +70,26 @@ export const createSitePublishHandlers = (
           { status: 400 }
         )
       }
+      const previewBuild =
+        'previewBuild' in body ? body.previewBuild : undefined
+      if (
+        provider === 'infra' &&
+        body.environment === 'production' &&
+        (typeof previewBuild !== 'number' ||
+          !Number.isSafeInteger(previewBuild) ||
+          previewBuild < 1)
+      ) {
+        return NextResponse.json(
+          { error: 'Review a staging preview before publishing live' },
+          { status: 400 }
+        )
+      }
       try {
         return NextResponse.json(
-          await dependencies.triggerPublish(body.environment),
+          await dependencies.triggerPublish(
+            body.environment,
+            typeof previewBuild === 'number' ? previewBuild : undefined
+          ),
           { status: 202 }
         )
       } catch (error) {

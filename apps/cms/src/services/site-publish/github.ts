@@ -1,7 +1,10 @@
 import {
   getGithubConfig,
   getOctokit,
+  PRESS_SNAPSHOT_ARTIFACT,
   SITE_PUBLISH_EVENT,
+  SITE_PUBLISH_PROVIDER,
+  type SitePublishProvider,
   SITE_PUBLISH_RUN_PREFIX,
   SITE_PUBLISH_WORKFLOW,
 } from '@repo/content/github'
@@ -24,18 +27,33 @@ export interface GithubWorkflowRun {
 
 export interface GithubPublishApi {
   listRuns: () => Promise<readonly GithubWorkflowRun[]>
-  dispatch: (payload: { environment: PublishEnvironment }) => Promise<void>
+  listArtifacts: (runId: number) => Promise<
+    readonly {
+      name: string
+      expired: boolean
+      expires_at?: string | null
+    }[]
+  >
+  dispatch: (payload: {
+    environment: PublishEnvironment
+    provider: SitePublishProvider
+    previewBuild?: number
+  }) => Promise<void>
 }
 
 export const createGithubPublishClient = (
   api: GithubPublishApi,
-  stagingBranch: string
+  stagingBranch: string,
+  provider: SitePublishProvider = SITE_PUBLISH_PROVIDER
 ): {
   listRuns: (environment: PublishEnvironment) => Promise<PublishRun[]>
-  dispatch: (environment: PublishEnvironment) => Promise<void>
+  dispatch: (
+    environment: PublishEnvironment,
+    previewBuild?: number
+  ) => Promise<void>
 } => ({
-  listRuns: async (environment) =>
-    (await api.listRuns())
+  listRuns: async (environment) => {
+    const runs: PublishRun[] = (await api.listRuns())
       .filter(
         (run) =>
           run.head_branch === stagingBranch &&
@@ -56,10 +74,33 @@ export const createGithubPublishClient = (
         finishedAt: run.status === 'completed' ? run.updated_at : null,
         conclusion: run.conclusion,
         succeeded: run.status === 'completed' && run.conclusion === 'success',
-      })),
-  dispatch: async (environment) => {
+        hasSnapshot: false,
+      }))
+    const latest = runs[0]
+    if (provider === 'infra' && environment === 'dev' && latest?.succeeded) {
+      const artifacts = await api.listArtifacts(latest.id)
+      runs[0] = {
+        ...latest,
+        hasSnapshot: artifacts.some(
+          (artifact) =>
+            artifact.name === PRESS_SNAPSHOT_ARTIFACT &&
+            !artifact.expired &&
+            (!artifact.expires_at ||
+              Date.parse(artifact.expires_at) > Date.now())
+        ),
+      }
+    }
+    return runs
+  },
+  dispatch: async (environment, previewBuild) => {
     try {
-      await api.dispatch({ environment })
+      await api.dispatch({
+        environment,
+        provider,
+        ...(provider === 'infra' && environment === 'production'
+          ? { previewBuild }
+          : {}),
+      })
     } catch (error) {
       // A timeout or server error may follow an accepted dispatch. Never retry it automatically.
       const status =
@@ -90,6 +131,15 @@ export const getGithubPublishClient = (): ReturnType<
             per_page: 100,
           })
         ).data.workflow_runs,
+      listArtifacts: async (runId) =>
+        (
+          await octokit.rest.actions.listWorkflowRunArtifacts({
+            owner,
+            repo,
+            run_id: runId,
+            per_page: 100,
+          })
+        ).data.artifacts,
       dispatch: async (payload) => {
         await octokit.rest.repos.createDispatchEvent({
           owner,

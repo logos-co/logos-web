@@ -7,6 +7,7 @@ export const run = (overrides: Partial<PublishRun> = {}): PublishRun => ({
   state: 'finished',
   conclusion: 'SUCCESS',
   succeeded: true,
+  hasSnapshot: true,
   startedAt: '2026-10-01T10:00:00Z',
   finishedAt: '2026-10-01T10:07:00Z',
   ...overrides,
