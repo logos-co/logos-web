@@ -6,6 +6,8 @@ The page has a responsive photo hero, a Basecamp product screenshot, an email-on
 
 The form subscribes to the Node Programme Sign-ups newsletter through the [admin-acid signup endpoint](../lib/newsletter-signup.ts), with `Source: Node programme` in the note. After admin-acid confirms the signup, the form displays "Join the #node-operators channel" and links the channel name to the shared Logos Discord invite. It does not create referral links, track invites or calculate rewards. Email validation, pending, success and retry states are handled by the form.
 
+When the admin-acid proxy requires a login, set `NEXT_PUBLIC_NODE_PROGRAMME_SIGNUP_API_URL` to the complete [logos-web-api signup endpoint](../../api/docs/architecture.md#node-programme-signup). The form uses the existing `NEXT_PUBLIC_HCAPTCHA_SITEKEY` for invisible verification and shows the Discord invite after the API confirms the signup.
+
 Basecamp installation reuses the platform download resolver. The displayed Basecamp version comes from the release snapshot refreshed during each build. The testnet version and FAQ dates remain editorial content: update them when a release or roadmap change is confirmed. Do not publish internal release reminders as page copy.
 
 FAQ links include the roadmap, node requirements, Discord invite and the choose-your-path and node-operators channels. The general testnet FAQ link opens the existing `/testnet-faqs` page.

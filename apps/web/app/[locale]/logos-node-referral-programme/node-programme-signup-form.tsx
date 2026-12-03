@@ -1,11 +1,13 @@
 'use client'
 
-import { useId, useState, type FormEvent } from 'react'
+import HCaptcha from '@hcaptcha/react-hcaptcha'
 import type { NodeReferralProgrammeCopySection } from '@repo/content/schemas'
+import { useId, useRef, useState, type FormEvent } from 'react'
+
+import { EXTERNAL_URLS } from '@/constants/routes'
+import { env } from '@/lib/env'
 
 import { ProgrammeButton } from './_sections/button'
-import { EXTERNAL_URLS } from '@/constants/routes'
-
 import { submitNodeProgrammeSignup } from './node-programme-signup'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -24,6 +26,12 @@ export function NodeProgrammeSignupForm({
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState<SignupStatus>('idle')
   const [error, setError] = useState('')
+  const captcha = useRef<HCaptcha>(null)
+  const [captchaReady, setCaptchaReady] = useState(false)
+  const usesSignupApi = Boolean(env.NEXT_PUBLIC_NODE_PROGRAMME_SIGNUP_API_URL)
+  const captchaSitekey = usesSignupApi
+    ? env.NEXT_PUBLIC_HCAPTCHA_SITEKEY
+    : undefined
   const isLoading = status === 'loading'
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -41,12 +49,25 @@ export function NodeProgrammeSignupForm({
     setError('')
 
     try {
-      await submitNodeProgrammeSignup({ email: trimmedEmail })
+      let captchaToken: string | undefined
+      if (usesSignupApi) {
+        if (!captcha.current || !captchaSitekey)
+          throw new Error('Captcha unavailable')
+        const verification = await captcha.current.execute({ async: true })
+        captchaToken = verification.response
+      }
+      await submitNodeProgrammeSignup({
+        email: trimmedEmail,
+        captchaToken,
+        captchaSitekey,
+      })
       setEmail('')
       setStatus('success')
     } catch {
       setStatus('error')
       setError(copy.genericError)
+    } finally {
+      captcha.current?.resetCaptcha()
     }
   }
 
@@ -75,12 +96,24 @@ export function NodeProgrammeSignupForm({
         />
         <ProgrammeButton
           type="submit"
-          disabled={isLoading}
+          disabled={isLoading || (Boolean(captchaSitekey) && !captchaReady)}
           className="mt-[4.5px] shrink-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isLoading ? copy.submitting : copy.submit}
         </ProgrammeButton>
       </div>
+      {captchaSitekey ? (
+        <HCaptcha
+          ref={captcha}
+          sitekey={captchaSitekey}
+          size="invisible"
+          onLoad={() => setCaptchaReady(true)}
+          onError={() => {
+            setStatus('error')
+            setError(copy.genericError)
+          }}
+        />
+      ) : null}
       <div
         id={statusId}
         role="status"
