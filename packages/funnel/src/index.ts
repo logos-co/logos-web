@@ -22,6 +22,8 @@
 
 import { toLabelMap } from './form-options'
 
+export { NEWSLETTER_IDS } from './newsletter-ids'
+
 export const HEAR_ABOUT_QUESTION = 'How did you first hear about Logos?'
 
 export const HEAR_ABOUT_OPTIONS = [

@@ -13,6 +13,8 @@
  * Logos-owned origins, so direct calls succeed on production domains
  * (logos.co, dev.logos.co, *.vercel.app) but are blocked on `localhost`.
  */
+import { NEWSLETTER_IDS } from '@repo/funnel'
+
 import { env } from '@/lib/env'
 import { logger } from '@/lib/logger'
 
@@ -22,13 +24,7 @@ const SUBSCRIBE_ENDPOINTS = {
   production: 'https://admin-acid.logos.co/api/admin/newsletters/subscribe',
 } as const
 
-/** Ghost newsletter ids. `logos` is the default site newsletter. */
-export const NEWSLETTER_IDS = {
-  logos: '6913441fee2f120001cec90d',
-  regional: '6a672fa7d5b09400014fffa1',
-  ukDebt: '6a0dd2f8d5b09400014fed2e',
-  nodeProgramme: '6b119d375687d1000837383a',
-} as const
+export { NEWSLETTER_IDS } from '@repo/funnel'
 
 const DEFAULT_NEWSLETTER_ID = NEWSLETTER_IDS.logos
 
@@ -63,7 +59,7 @@ export type DefaultNewsletterSignupInput = Pick<
 
 type SignupResponse = {
   error?: unknown
-  message?: unknown
+  success?: unknown
 }
 
 function getSubscribeEndpoint(): string {
@@ -119,26 +115,32 @@ export async function submitNewsletterSignup({
 
   const note = noteOverride ?? buildNote(role, city, country)
 
-  const body = JSON.stringify({
-    // Submitted fields first, so the resolved keys below win a name clash.
-    ...formFields,
-    ...trimmedField('role', role),
+  const proxyEndpoint = env.NEXT_PUBLIC_NEWSLETTER_SIGNUP_API_URL
+  const signup = {
     ...trimmedField('city', city),
     ...trimmedField('country', country),
     email,
     type: 'logos',
     newsletter: newsletterId ?? DEFAULT_NEWSLETTER_ID,
-    // `undefined` drops the key, so an empty note omits it rather than
-    // letting a forwarded `note` stand in.
     note: note || undefined,
-    sendAutoReply,
-  })
+  }
+  const body = JSON.stringify(
+    proxyEndpoint
+      ? signup
+      : {
+          // Submitted fields first, so the resolved keys below win a name clash.
+          ...formFields,
+          ...trimmedField('role', role),
+          // `undefined` drops the key, so an empty note omits it rather than
+          // letting a forwarded `note` stand in.
+          ...signup,
+          sendAutoReply,
+        }
+  )
 
-  const endpoint = getSubscribeEndpoint()
-  // Parsed back so the log is exactly what goes over the wire.
+  const endpoint = proxyEndpoint ?? getSubscribeEndpoint()
   logger.debug('Newsletter subscribe request', {
     endpoint,
-    payload: JSON.parse(body) as unknown,
   })
 
   const response = await fetch(endpoint, {
@@ -148,11 +150,12 @@ export async function submitNewsletterSignup({
       'Content-Type': 'application/json',
     },
     body,
+    ...(proxyEndpoint ? { redirect: 'error' } : {}),
   })
 
   const data = (await response.json().catch(() => ({}))) as SignupResponse
 
-  if (!response.ok) {
+  if (!response.ok || (proxyEndpoint && data.success !== true)) {
     throw new Error(getErrorMessage(data) ?? 'Failed to subscribe.')
   }
 }

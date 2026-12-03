@@ -13,6 +13,8 @@ validates, its env vars and CORS are in
 
 The standalone [Node Referral Programme email form](../../apps/web/docs/logos-node-referral-programme.md) has its own signup endpoint when configured to use `logos-web-api`.
 
+The [temporary shared newsletter route](../../apps/api/docs/architecture.md#temporary-shared-newsletter-signup) can receive the funnel's newsletter opt-ins and the other shared signup forms while admin-acid is unavailable.
+
 ## Forms
 
 | Web page                   | `formName` in POST body       | Notion `Profile` value      |
