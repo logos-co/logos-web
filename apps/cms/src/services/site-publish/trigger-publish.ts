@@ -1,8 +1,4 @@
-import {
-  SITE_PUBLISH_PROVIDER,
-  type SitePublishProvider,
-} from '@repo/content/github'
-import type { PublishEnvironment } from './environments'
+import { PUBLISH_ENVIRONMENTS, type PublishEnvironment } from './environments'
 import type { PublishStatusResult } from './load-publish-status'
 import { DispatchUncertainError } from './dispatch-error'
 import {
@@ -26,10 +22,11 @@ export interface TriggerPublishDependencies {
   reservations: PublishReservations
 }
 
-export const createTriggerPublish = (
-  { dispatch, loadStatus, reservations }: TriggerPublishDependencies,
-  provider: SitePublishProvider = SITE_PUBLISH_PROVIDER
-): ((
+export const createTriggerPublish = ({
+  dispatch,
+  loadStatus,
+  reservations,
+}: TriggerPublishDependencies): ((
   environment: PublishEnvironment,
   previewBuild?: number
 ) => Promise<{ environment: PublishEnvironment; label: string }>) => {
@@ -64,7 +61,6 @@ export const createTriggerPublish = (
         )
       }
       if (
-        provider === 'infra' &&
         environment === 'production' &&
         (!Number.isSafeInteger(previewBuild) ||
           previewBuild !== status.dev.latestRun?.id)
@@ -75,11 +71,9 @@ export const createTriggerPublish = (
       }
       await dispatch(
         environment,
-        provider === 'infra' && environment === 'production'
-          ? previewBuild
-          : undefined
+        environment === 'production' ? previewBuild : undefined
       )
-      return { environment, label: status[environment].label }
+      return { environment, label: PUBLISH_ENVIRONMENTS[environment].label }
     } catch (error) {
       if (!(error instanceof DispatchUncertainError)) {
         await reservations.release(reservation.token)

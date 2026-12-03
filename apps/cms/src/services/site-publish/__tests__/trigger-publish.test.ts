@@ -5,24 +5,18 @@ import { createTriggerPublish, PublishBlockedError } from '../trigger-publish'
 import { memoryReservations, run } from './fixtures'
 import { DispatchUncertainError } from '../dispatch-error'
 
-const setup = (
-  dev: PublishRun[] = [],
-  provider: 'infra' | 'vercel' = 'infra'
-) => {
+const setup = (dev: PublishRun[] = []) => {
   const dispatched: unknown[] = []
-  const trigger = createTriggerPublish(
-    {
-      reservations: memoryReservations(),
-      loadStatus: async () => ({
-        fetchedAt: '',
-        status: buildPublishStatus({ dev, production: [] }, provider),
-      }),
-      dispatch: async (...args) => {
-        dispatched.push(args)
-      },
+  const trigger = createTriggerPublish({
+    reservations: memoryReservations(),
+    loadStatus: async () => ({
+      fetchedAt: '',
+      status: buildPublishStatus({ dev, production: [] }),
+    }),
+    dispatch: async (...args) => {
+      dispatched.push(args)
     },
-    provider
-  )
+  })
   return { trigger, dispatched }
 }
 describe('GitHub App publishing', () => {
@@ -146,10 +140,4 @@ describe('GitHub App publishing', () => {
     await assert.rejects(() => trigger('dev'), PublishBlockedError)
     assert.equal(await reservations.read(), null)
   })
-})
-
-it('dispatches Vercel live even when the staging run failed', async () => {
-  const { trigger, dispatched } = setup([run({ succeeded: false })], 'vercel')
-  await trigger('production')
-  assert.deepEqual(dispatched, [['production', undefined]])
 })

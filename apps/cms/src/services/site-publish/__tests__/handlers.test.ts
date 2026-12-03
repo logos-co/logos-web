@@ -15,26 +15,20 @@ const request = (body: unknown, headers: Record<string, string> = {}) =>
       ...headers,
     },
   })
-const setup = (
-  authenticated = true,
-  provider: 'infra' | 'vercel' = 'infra'
-) => {
+const setup = (authenticated = true) => {
   const submitted: unknown[] = []
   return {
     submitted,
-    handlers: createSitePublishHandlers(
-      {
-        authenticate: async () => authenticated,
-        loadPublishStatus: async () => {
-          throw new Error('not configured')
-        },
-        triggerPublish: async (...args) => {
-          submitted.push(args)
-          return { environment: args[0], label: 'test' }
-        },
+    handlers: createSitePublishHandlers({
+      authenticate: async () => authenticated,
+      loadPublishStatus: async () => {
+        throw new Error('not configured')
       },
-      provider
-    ),
+      triggerPublish: async (...args) => {
+        submitted.push(args)
+        return { environment: args[0], label: 'test' }
+      },
+    }),
   }
 }
 describe('site publish HTTP handlers', () => {
@@ -137,13 +131,4 @@ describe('site publish HTTP handlers', () => {
       })
     }
   })
-})
-
-it('accepts Vercel live requests without a reviewed staging build', async () => {
-  const { handlers, submitted } = setup(true, 'vercel')
-  assert.equal(
-    (await handlers.POST(request({ environment: 'production' }))).status,
-    202
-  )
-  assert.deepEqual(submitted, [['production', undefined]])
 })
