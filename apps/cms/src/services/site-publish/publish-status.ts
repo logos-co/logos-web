@@ -19,7 +19,6 @@ export interface PublishEnvironmentStatus {
     | 'previewRequired'
     | 'snapshotRequired'
     | 'requestPending'
-    | 'hookRequired'
   canPublish: boolean
   estimatedDurationMs: number | null
   label: string
@@ -33,8 +32,7 @@ export type PublishRuns = Record<PublishEnvironment, readonly PublishRun[]>
 
 export const buildPublishStatus = (
   runs: PublishRuns,
-  provider: PublishProvider = 'infra',
-  hooks?: Record<PublishEnvironment, boolean>
+  provider: PublishProvider = 'infra'
 ): PublishStatus => {
   const active = Object.values(runs).some((items) =>
     items.some((run) => run.state !== 'finished')
@@ -59,11 +57,6 @@ export const buildPublishStatus = (
     blockedReasonKey?: PublishEnvironmentStatus['blockedReasonKey']
   ): PublishEnvironmentStatus => {
     const good = runs[environment].find((run) => run.succeeded)
-    if (!blockedReason && hooks && !hooks[environment]) {
-      blockedReason =
-        'Ask a CMS administrator to configure the Vercel Deploy Hook.'
-      blockedReasonKey = 'hookRequired'
-    }
     const target =
       provider === 'vercel' && environment === 'dev'
         ? {

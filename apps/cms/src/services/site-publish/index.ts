@@ -3,21 +3,20 @@ import type { PublishEnvironment } from './environments'
 import { getGithubPublishClient } from './github'
 import { createLoadPublishStatus } from './load-publish-status'
 import { SITE_PUBLISH_PROVIDER } from './provider'
-import { buildPublishStatus } from './publish-status'
 import {
   createPublishReservations,
   withPublishReservation,
   type PublishReservations,
 } from './reservations'
-import { createTriggerPublish } from './trigger-publish'
-import { dispatchVercelPublish, loadVercelHooks } from './vercel'
+import { createTriggerPublish, PublishBlockedError } from './trigger-publish'
 
 export { isPublishEnvironment } from './environments'
 export { PublishBlockedError } from './trigger-publish'
 
-const loadGithubStatus = createLoadPublishStatus({
-  listRuns: (environment) => getGithubPublishClient().listRuns(environment),
-})
+const loadGithubStatus = createLoadPublishStatus(
+  { listRuns: (environment) => getGithubPublishClient().listRuns(environment) },
+  SITE_PUBLISH_PROVIDER
+)
 const getReservations = async (): Promise<PublishReservations> => {
   const { default: config } = await import('@payload-config')
   const payload = await getPayload({ config })
@@ -37,27 +36,18 @@ const triggerInfraPublish = createTriggerPublish({
   reservations,
 })
 
-const vercelPublishStatus = (
-  hooks: Awaited<ReturnType<typeof loadVercelHooks>>
-) =>
-  buildPublishStatus({ dev: [], production: [] }, 'vercel', {
-    dev: Boolean(hooks.dev),
-    production: Boolean(hooks.production),
-  })
-
-const loadVercelStatus = async () => ({
-  fetchedAt: new Date().toISOString(),
-  status: vercelPublishStatus(await loadVercelHooks()),
-})
-
 const triggerVercelPublish = async (environment: PublishEnvironment) => {
-  const hooks = await loadVercelHooks()
-  await dispatchVercelPublish(hooks[environment])
-  return { environment, label: vercelPublishStatus(hooks)[environment].label }
+  const { status } = await loadGithubStatus()
+  if (!status[environment].canPublish)
+    throw new PublishBlockedError(
+      status[environment].blockedReason ?? 'Publishing is unavailable.'
+    )
+  await getGithubPublishClient().dispatch(environment)
+  return { environment, label: status[environment].label }
 }
 
 export const loadPublishStatus =
-  SITE_PUBLISH_PROVIDER === 'vercel' ? loadVercelStatus : loadInfraStatus
+  SITE_PUBLISH_PROVIDER === 'vercel' ? loadGithubStatus : loadInfraStatus
 export const triggerPublish =
   SITE_PUBLISH_PROVIDER === 'vercel'
     ? triggerVercelPublish

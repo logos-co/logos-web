@@ -22,8 +22,8 @@ The CMS uses the provider in
 
 In Vercel mode, **Build staging** requests a new `develop` deployment. **View staging** opens
 the Vercel branch preview. Confirming **Publish live** requests a new `master` deployment for
-logos.co. Staging is optional. The dashboard acknowledges when Vercel accepts the request.
-Use the Vercel project to follow the build.
+logos.co. Staging is optional. The dashboard follows the GitHub Actions run. The run verifies
+that the target serves a newer Vercel build. Use Vercel to inspect individual deployment logs.
 
 In infrastructure mode, **Build staging** captures the published media once, builds from
 `develop` and fast-forwards `deploy-develop`. **View staging** opens dev.logos.co. The live
@@ -34,20 +34,15 @@ media and calendar snapshots. **View live** opens logos.co.
 
 1. In the `logos-co-web` project's Git settings, create a Deploy Hook for `develop` and another
    for `master`. Keep `master` as the Vercel Production Branch.
-2. On the CMS host, save the two URLs in a private JSON file with keys `develop` and `master`.
-   Keep the file outside the checkout and readable only by the CMS runtime user (UID 1001 in
-   the Docker image). Mount it read-only at `/run/secrets/logos-vercel-deploy-hooks.json` in
-   the CMS container. With Docker Compose, mount it as a file-backed secret on the CMS service
-   only. No environment variable or database migration is needed.
-
-   ```json
-   {
-     "develop": "<develop Deploy Hook URL>",
-     "master": "<master Deploy Hook URL>"
-   }
-   ```
-
-3. Start a staging build and verify that Vercel creates the `develop` deployment.
+2. In the GitHub repository's **Settings → Environments**, use an environment named
+   `site-publish` and allow deployments only from the protected `develop` branch.
+3. Create two environment secrets there. Set `VERCEL_STAGING_DEPLOY_HOOK` to the
+   `develop` hook and `VERCEL_LIVE_DEPLOY_HOOK` to the `master` hook. The workflow passes
+   only the matching secret to its deployment step. Keep the URLs out of source code,
+   messages and logs.
+4. Once the workflow is merged to `develop` and the updated CMS is deployed, start a staging
+   build and verify that Vercel rebuilds `develop`. The CMS uses the existing
+   GitHub App and needs no new runtime configuration or database migration.
 
 When infrastructure is available again, restore the domain routing and switch the provider
 in code to `infra`. The infrastructure workflow and its existing credentials remain available.
@@ -119,7 +114,7 @@ straight away.
 Infrastructure reservations never expire. If a request was interrupted and no run ever appeared, check that no
 site publish workflow is pending or running before deleting the row by hand.
 
-## Why a publish can still be refused
+## Why an infrastructure publish can be refused
 
 Both environments are serialised and pushed as fast-forwards, so the workflow records the
 deployment branch it is about to extend and rejects the publish if another publisher moved it in

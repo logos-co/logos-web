@@ -15,7 +15,6 @@
   "buildBusy": "A build is in progress.",
   "previewRequired": "Build staging first.",
   "snapshotRequired": "Build a new staging preview.",
-  "hookRequired": "Ask a CMS administrator to configure the Vercel Deploy Hook.",
   "requestPending": "Build requested.",
   "queued": "Queued...",
   "running": "Building...",

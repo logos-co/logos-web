@@ -1,11 +1,10 @@
 'use client'
 
-import { ConfirmationModal, toast, useModal } from '@payloadcms/ui'
+import { ConfirmationModal, useModal } from '@payloadcms/ui'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { PublishEnvironment } from '@/services/site-publish/environments'
 import { PUBLISH_ENVIRONMENTS } from '@/services/site-publish/environments'
-import { SITE_PUBLISH_PROVIDER } from '@/services/site-publish/provider'
 import type { PublishStatus } from '@/services/site-publish/publish-status'
 import { SitePublishCard } from './site-publish-card'
 import { useSitePublishTranslation } from './use-site-publish-translation'
@@ -83,11 +82,6 @@ export const SitePublishPanel = () => {
         throw new Error(
           json.error ?? t('sitePublish:requestFailed', { status: res.status })
         )
-      }
-      if (SITE_PUBLISH_PROVIDER === 'vercel') {
-        setPending(null)
-        toast.success(t('sitePublish:requestPending'))
-        return
       }
       accepted.current = {
         environment,
