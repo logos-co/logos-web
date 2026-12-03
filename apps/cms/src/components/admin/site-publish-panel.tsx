@@ -129,7 +129,7 @@ export const SitePublishPanel = () => {
               void publish(environment)
               return
             }
-            setReviewedBuild(status?.production.reviewedStagingBuild)
+            setReviewedBuild(status?.dev.latestRun?.id)
             openModal(LIVE_CONFIRMATION)
           }}
           pending={pending === environment}
@@ -154,11 +154,7 @@ export const SitePublishPanel = () => {
       <ConfirmationModal
         modalSlug={LIVE_CONFIRMATION}
         heading={t('sitePublish:confirmHeading')}
-        body={
-          reviewedBuild
-            ? t('sitePublish:confirmReviewed', { build: reviewedBuild })
-            : t('sitePublish:confirm')
-        }
+        body={t('sitePublish:confirm', { build: reviewedBuild })}
         confirmLabel={t('sitePublish:publishLive')}
         confirmingLabel={t('sitePublish:starting')}
         onConfirm={() => publish('production', reviewedBuild)}

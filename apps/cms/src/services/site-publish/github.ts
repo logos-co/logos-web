@@ -3,8 +3,6 @@ import {
   getOctokit,
   PRESS_SNAPSHOT_ARTIFACT,
   SITE_PUBLISH_EVENT,
-  SITE_PUBLISH_PROVIDER,
-  type SitePublishProvider,
   SITE_PUBLISH_RUN_PREFIX,
   SITE_PUBLISH_WORKFLOW,
 } from '@repo/content/github'
@@ -36,15 +34,13 @@ export interface GithubPublishApi {
   >
   dispatch: (payload: {
     environment: PublishEnvironment
-    provider: SitePublishProvider
     previewBuild?: number
   }) => Promise<void>
 }
 
 export const createGithubPublishClient = (
   api: GithubPublishApi,
-  stagingBranch: string,
-  provider: SitePublishProvider = SITE_PUBLISH_PROVIDER
+  stagingBranch: string
 ): {
   listRuns: (environment: PublishEnvironment) => Promise<PublishRun[]>
   dispatch: (
@@ -77,7 +73,7 @@ export const createGithubPublishClient = (
         hasSnapshot: false,
       }))
     const latest = runs[0]
-    if (provider === 'infra' && environment === 'dev' && latest?.succeeded) {
+    if (environment === 'dev' && latest?.succeeded) {
       const artifacts = await api.listArtifacts(latest.id)
       runs[0] = {
         ...latest,
@@ -96,10 +92,7 @@ export const createGithubPublishClient = (
     try {
       await api.dispatch({
         environment,
-        provider,
-        ...(provider === 'infra' && environment === 'production'
-          ? { previewBuild }
-          : {}),
+        ...(environment === 'production' ? { previewBuild } : {}),
       })
     } catch (error) {
       // A timeout or server error may follow an accepted dispatch. Never retry it automatically.
