@@ -141,17 +141,24 @@ minimum length and keys are described with the
 [footer newsletter form](../components.md#newsletter-form), which uses the same
 hook.
 
-Suggestions come from `searchCities` in `apps/web/lib/city-search.ts`. It calls
-`GET /api/cities` on admin-acid with `q` and no `country`, so every country
-is searched. The static export ships no city list,
-which is why this is a runtime call. `NEXT_PUBLIC_API_MODE` picks the endpoint
-from `CITIES_ENDPOINTS`: `development` is `localhost:3003`, `staging` is
-`dev-admin-acid.logos.co`, and `production`, the default, is
-`admin-acid.logos.co`. Each result maps back to a `COUNTRY_OPTIONS` entry by its
-`countryCode`, and the suggestion carries the option label. Results in a country
-the forms don't offer are dropped, because they couldn't set the country, and
-same-name places in one country become one suggestion. Any failure, CORS
-included, resolves to no suggestions.
+The footer and the Connect forms use the same `searchCities` function in
+[`apps/web/lib/city-search.ts`](../../apps/web/lib/city-search.ts). The static
+export includes the city JSON under `apps/web/lib/data/cities/`. The browser
+loads only the matching partition after the visitor types. Searches work across
+countries with no request to admin-acid. Each result maps its country code to
+a `COUNTRY_OPTIONS` label, and places with the same city and country become one
+suggestion. Canonical names take priority over aliases, and district names map
+to their parent city. Regions and single-character typos in large cities are
+checked when there are no prefix matches.
+
+The snapshot uses [GeoNames](https://www.geonames.org/export/) data (CC BY 4.0)
+from admin-acid's `data-static/geonames/cities.tsv.gz` at revision `1c26da1`,
+with the app's extra city `Anyigba, NG`. Refresh the checked-in JSON from an
+updated admin-acid snapshot when city data changes:
+
+```sh
+pnpm --filter web exec tsx scripts/build-city-snapshot.ts /path/to/cities.tsv.gz
+```
 
 The footer submits the label; the funnel forms map it back to the option id for
 the intake. Picking a suggestion sets both `city` and `country`, and the field
@@ -170,18 +177,11 @@ country on the `city` field. The form shows the `cityPickRequired` message
 
 ### Outage recovery
 
-Set `NEXT_PUBLIC_FUNNEL_MANUAL_LOCATION=1` for `apps/web` before building to
-replace city autocomplete with a plain city input and a country dropdown on all
-three intake forms. The dropdown uses the existing `COUNTRY_OPTIONS` ids and
-the country remains required. These forms make no cities API request in this
-mode. hCaptcha, server validation and Notion writes remain enabled. The footer
-newsletter form is unchanged, and newsletter opt-ins still depend on admin-acid.
-
-After the cities API is healthy, remove the variable (or set it to `0`) and
-rebuild the static site. The original autocomplete and picked-city validation
-return without a code change. Removing the variable without rebuilding does
-not change an already published export. Keep the steward webhook timeout as a
-general intake safeguard, independently of this UI switch.
+Set `NEXT_PUBLIC_FUNNEL_MANUAL_LOCATION=1` for `apps/web` before building to switch
+the three Connect forms to plain city input and a country dropdown. Remove the
+variable (or set it to `0`) and rebuild to return to the static autocomplete.
+hCaptcha, form submissions and newsletter opt-ins still call their respective
+services. The steward webhook timeout applies in both location modes.
 
 ## Code layout
 
@@ -201,7 +201,7 @@ general intake safeguard, independently of this UI switch.
 | `packages/funnel/src/form-options.ts`                      | The shared option lists and the maps derived from them                               |
 | `packages/funnel/src/required-fields.ts`                   | `REQUIRED_FIELDS_BY_FORM` / `findInvalidRequiredFields`                              |
 | `apps/web/lib/funnel-newsletter-signup.ts`                 | Post-submit Ghost newsletter opt-ins                                                 |
-| `apps/web/lib/city-search.ts`                              | `CITIES_ENDPOINTS`, `searchCities`                                                   |
+| `apps/web/lib/city-search.ts`                              | `searchCities`                                                                       |
 | `apps/web/components/sections/connect/form/city-field.tsx` | `CityField`: the city input and its suggestion list                                  |
 | `apps/web/lib/funnel-forms/afform-*.ts`                    | Hand-maintained field definitions per form; rendering only                           |
 | `apps/web/lib/funnel-forms/afform-options.ts`              | `AFFORM_OPTIONS`: the `@repo/funnel` option lists keyed by `formKey`                 |
@@ -229,7 +229,7 @@ properties that intake does not touch.
 | `Website 3`                           | url          | Third entry; omitted if absent                                                                                                                |
 | `Website 4`                           | url          | Fourth entry; omitted if absent                                                                                                               |
 | `Website 5`                           | url          | Fifth entry; omitted if absent. The form caps the field at 5 rows (`MAX_WEBSITE_ROWS`)                                                        |
-| `Phone or Social Handle`              | phone_number | `chat[]` + `chatService[]` joined as `handle (Service) \| ...`; an unknown service id leaves the handle without a service                      |
+| `Phone or Social Handle`              | phone_number | `chat[]` + `chatService[]` joined as `handle (Service) \| ...`; an unknown service id leaves the handle without a service                     |
 | `Mvmt Status`                         | select       | Always `New Lead`                                                                                                                             |
 | `BU`                                  | multi_select | Always `Movement`                                                                                                                             |
 | `City`                                | rich_text    | From `city`; omitted if empty                                                                                                                 |

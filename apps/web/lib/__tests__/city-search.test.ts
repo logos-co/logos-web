@@ -4,76 +4,78 @@ import { afterEach, describe, expect, test, vi } from 'vitest'
 import { searchCities } from '../city-search'
 
 const signal = new AbortController().signal
-
-function stubFetch(data: unknown, init?: ResponseInit) {
-  const fetchMock = vi.fn(async () => Response.json({ data }, init))
-  vi.stubGlobal('fetch', fetchMock)
-  return fetchMock
-}
-
-function requestedUrl(fetchMock: ReturnType<typeof stubFetch>) {
-  const [url] = fetchMock.mock.calls[0] as unknown as [string]
-  return new URL(url)
-}
-
-const KOREA = COUNTRY_OPTIONS.find((option) => option.code === 'KR')!
-const NIGERIA = COUNTRY_OPTIONS.find((option) => option.code === 'NG')!
+const country = (code: string) =>
+  COUNTRY_OPTIONS.find((option) => option.code === code)!.label
 
 describe('searchCities', () => {
   afterEach(() => {
     vi.unstubAllGlobals()
   })
 
-  test('searches every country without narrowing', async () => {
-    const fetchMock = stubFetch([])
+  test('uses the bundled snapshot when the cities API is unavailable', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockRejectedValue(new TypeError('Request blocked'))
+    vi.stubGlobal('fetch', fetchMock)
 
-    await searchCities('seo', signal)
-
-    const url = requestedUrl(fetchMock)
-    expect(url.pathname).toBe('/api/cities')
-    expect(url.searchParams.get('q')).toBe('seo')
-    expect(url.searchParams.has('country')).toBe(false)
+    expect((await searchCities('seo', signal))[0]).toEqual({
+      name: 'Seoul',
+      country: country('KR'),
+    })
+    expect(await searchCities('Anyigba', signal)).toContainEqual({
+      name: 'Anyigba',
+      country: country('NG'),
+    })
+    expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  test('searches the city part of a typed "city, country"', async () => {
-    const fetchMock = stubFetch([])
-
-    await searchCities('Lagos, Nigeri', signal)
-
-    expect(requestedUrl(fetchMock).searchParams.get('q')).toBe('Lagos')
+  test('ignores case and accents and searches the city part before a comma', async () => {
+    expect((await searchCities(' SAO PAULO, Brazil ', signal))[0]).toEqual({
+      name: 'São Paulo',
+      country: country('BR'),
+    })
   })
 
-  test('keeps one suggestion per city and offered country, carrying the label', async () => {
-    stubFetch([
-      { name: 'Seoul', countryCode: 'KR', country: 'South Korea' },
-      { name: 'Seoul', countryCode: 'KR', country: 'South Korea' },
-      { name: 'Lagos', countryCode: 'NG', country: 'Nigeria' },
-      { name: 'Nowhere', countryCode: 'QQ', country: 'Nowhere' },
-    ])
-
-    expect(await searchCities('seo', signal)).toEqual([
-      { name: 'Seoul', country: KOREA.label },
-      { name: 'Lagos', country: NIGERIA.label },
-    ])
+  test('returns the canonical city for a local spelling or a district', async () => {
+    expect(await searchCities('Lisboa', signal)).toContainEqual({
+      name: 'Lisbon',
+      country: country('PT'),
+    })
+    expect(await searchCities('Vaugirard', signal)).toContainEqual({
+      name: 'Paris',
+      country: country('FR'),
+    })
   })
 
-  test('resolves to no suggestions when the request fails', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => {
-        throw new TypeError('Failed to fetch')
-      })
+  test('keeps distinct countries and removes duplicate city-country suggestions', async () => {
+    const results = await searchCities('London', signal)
+    expect(results).toEqual(
+      expect.arrayContaining([
+        { name: 'London', country: country('GB') },
+        { name: 'London', country: country('CA') },
+      ])
     )
-    expect(await searchCities('seo', signal)).toEqual([])
+    expect(
+      new Set(results.map(({ name, country }) => `${name}|${country}`)).size
+    ).toBe(results.length)
+  })
 
-    stubFetch([], { status: 429 })
-    expect(await searchCities('seo', signal)).toEqual([])
+  test('still finds a city with one typo in the first letter', async () => {
+    expect(await searchCities('Xeoul', signal)).toEqual([
+      { name: 'Seoul', country: country('KR') },
+    ])
+  })
+
+  test('returns no suggestions when the caller has cancelled the search', async () => {
+    const controller = new AbortController()
+    const result = searchCities('Seoul', controller.signal)
+    controller.abort()
+    expect(await result).toEqual([])
   })
 })
 
 test('every country option has its own ISO code', () => {
   const codes = COUNTRY_OPTIONS.map((option) => option.code)
-
   expect(codes.every((code) => /^[A-Z]{2}$/.test(code))).toBe(true)
   expect(new Set(codes).size).toBe(codes.length)
 })
