@@ -36,6 +36,10 @@ The Nedu card on [`/choices`](src/routes/choices/+page.svelte) opens [`/choices/
 
 At mobile widths, the Nedu card opens directly with Enter; touch users tap the card, then its action. Nedu's mute control covers both film audio and sound effects. During playback, the hidden desktop navigation is excluded from keyboard focus and restored when leaving Nedu.
 
+## Museum exhibits
+
+The museum keeps its original 27 timeline exhibits in [`museum-of-civil-liberties/+page.svelte`](src/routes/museum-of-civil-liberties/+page.svelte). [`museum-community-exhibits.js`](src/lib/museum-community-exhibits.js) adds 10 community exhibits from the [December update spreadsheet](https://docs.google.com/spreadsheets/d/19-0KluR7WC3TqHHMVgAWcMy8fihzfHIqFweA4MEXhaA/edit). Each uses the reviewed description and contributor credit, retains the supplied source and year, and stores its supplied image in [`static/museum/`](static/museum/). Entries appear newest first within their existing exhibition. The community entries carry their own image paths so adding them does not shift the original image mapping.
+
 ## Museum exhibit submissions
 
 The museum's hero and footer buttons open [`ExhibitSubmissionModal.svelte`](src/lib/components/ExhibitSubmissionModal.svelte). The form collects an optional name (50 characters) and X handle (15), an exhibition, a historic event (300) and a primary source HTTP/HTTPS URL (100). Escape, the close button and the backdrop close the modal; unsent answers are retained while the page stays open.
