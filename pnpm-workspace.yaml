@@ -3,6 +3,9 @@ packages:
   - "packages/*"
   - "e2e"
 
+overrides:
+  "payload@3.90.2>undici": "7.30.5"
+
 allowBuilds:
   "@parcel/watcher": true
   "@swc/core": true
