@@ -73,11 +73,6 @@ the same PR.
 saved a newer change since you loaded the page, the CMS asks you to refresh and review the PR again
 before merging.
 
-Nobody merges their own change. The change request records the id of every editor who saved into
-the PR in `contributors`, and **Merge** is refused for any of them, so a second editor has to merge
-it. A change request with no recorded author (rows from before this check, when `createdBy` was not
-set) cannot be merged from the CMS at all; a maintainer reviews and merges that PR on GitHub.
-
 The Content Change Requests collection mirrors these PRs. Signed-in editors can view its records,
 but only the CMS workflow creates, edits or deletes them. Each record also keeps the audit trail:
 `mergedBy` and `mergedAt` when the CMS merges it, `promotedBy` and `promotedAt` when a CMS
@@ -125,8 +120,7 @@ but without them the fast-forward cannot run and people can still push by hand.
 - `master`: require a pull request with 1 approval, block deletions and force pushes, include
   administrators, and add the CMS GitHub App as the only bypass actor.
 - `develop`: require a pull request with 0 approvals, block deletions and force pushes, no actor
-  restriction. A required approval would stop the CMS App merging content PRs; the two-person rule
-  for content is the merge check above.
+  restriction. A required approval would stop the CMS App merging content PRs.
 
 Never use the GitHub merge button on a release PR: the repo only allows squash and rebase merges,
 and either one makes `master` diverge from `develop`, after which every fast-forward fails. As a

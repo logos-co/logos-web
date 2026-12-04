@@ -2846,12 +2846,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "contributors": {
-          "name": "contributors",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
         "merged_by_id": {
           "name": "merged_by_id",
           "type": "integer",

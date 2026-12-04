@@ -18,13 +18,7 @@ const createPayload = (docs: Record<string, unknown>[] = []) => {
         limit: number
       }) => ({
         docs: docs
-          .map((doc) => ({
-            status: 'open',
-            pullRequestNumber: 123,
-            createdBy: 1,
-            contributors: [1],
-            ...doc,
-          }))
+          .map((doc) => ({ status: 'open', pullRequestNumber: 123, ...doc }))
           .filter((doc: Record<string, unknown>) =>
             Object.entries(where).every(
               ([key, condition]) => doc[key] === condition.equals
@@ -173,54 +167,4 @@ describe('createMergeContentPullRequest', () => {
     )
     assert.equal(updates.length, 0)
   })
-
-  const refusedMerge = async (
-    doc: Record<string, unknown>,
-    userId: number,
-    message: RegExp
-  ) => {
-    const { payload, updates } = createPayload([
-      {
-        id: 'ccr-1',
-        branchName: 'content/home',
-        commitSha: 'saved-sha',
-        ...doc,
-      },
-    ])
-    const merge = createMergeContentPullRequest(
-      createDependencies({
-        mergePullRequestToBase: async () => assert.fail('must not merge'),
-      })
-    )
-    await assert.rejects(
-      merge({
-        payload: payload as never,
-        headSha: 'saved-sha',
-        pullRequestNumber: 123,
-        user: { id: userId },
-      }),
-      message
-    )
-    assert.equal(updates.length, 0)
-  }
-
-  it('refuses a merge by the author', () =>
-    refusedMerge({ createdBy: 1, contributors: [1] }, 1, /someone else/))
-
-  it('refuses a merge by any editor who saved into the change', () =>
-    refusedMerge({ createdBy: 1, contributors: [1, 2, 3] }, 2, /someone else/))
-
-  it('reads the author from a populated relation', () =>
-    refusedMerge(
-      { createdBy: { id: 5 }, contributors: null },
-      5,
-      /someone else/
-    ))
-
-  it('refuses a change with no recorded author', () =>
-    refusedMerge(
-      { createdBy: null, contributors: null },
-      2,
-      /maintainer has to review and merge the PR on GitHub/
-    ))
 })

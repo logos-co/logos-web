@@ -108,14 +108,6 @@ export const ContentChangeRequests: CollectionConfig = {
       },
     },
     {
-      name: 'contributors',
-      type: 'json',
-      admin: {
-        description:
-          'Ids of every Payload user who saved into this change request. None of them may merge it.',
-      },
-    },
-    {
       name: 'mergedBy',
       type: 'relationship',
       relationTo: 'users',
