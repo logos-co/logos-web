@@ -653,6 +653,12 @@ export interface ContentChangeRequest {
    * Payload user who triggered this change request.
    */
   createdBy?: (number | null) | User;
+  mergedBy?: (number | null) | User;
+  mergedAt?: string | null;
+  promotedBy?: (number | null) | User;
+  promotedAt?: string | null;
+  publishedBy?: (number | null) | User;
+  publishedAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1034,6 +1040,12 @@ export interface ContentChangeRequestsSelect<T extends boolean = true> {
   status?: T;
   commitSha?: T;
   createdBy?: T;
+  mergedBy?: T;
+  mergedAt?: T;
+  promotedBy?: T;
+  promotedAt?: T;
+  publishedBy?: T;
+  publishedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }

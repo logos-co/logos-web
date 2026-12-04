@@ -107,6 +107,24 @@ export const ContentChangeRequests: CollectionConfig = {
         description: 'Payload user who triggered this change request.',
       },
     },
+    {
+      name: 'mergedBy',
+      type: 'relationship',
+      relationTo: 'users',
+    },
+    { name: 'mergedAt', type: 'date' },
+    {
+      name: 'promotedBy',
+      type: 'relationship',
+      relationTo: 'users',
+    },
+    { name: 'promotedAt', type: 'date' },
+    {
+      name: 'publishedBy',
+      type: 'relationship',
+      relationTo: 'users',
+    },
+    { name: 'publishedAt', type: 'date' },
   ],
   timestamps: true,
 }

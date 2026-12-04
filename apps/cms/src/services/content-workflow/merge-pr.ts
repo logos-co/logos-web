@@ -14,6 +14,7 @@ export interface MergeContentPullRequestInput {
   headSha: string
   payload: Payload
   pullRequestNumber: number
+  user: { id: number }
 }
 
 export interface MergeContentPullRequestResult {
@@ -67,6 +68,8 @@ export const createMergeContentPullRequest =
       data: {
         commitSha: result.sha ?? undefined,
         status: 'merged',
+        mergedBy: input.user.id,
+        mergedAt: new Date().toISOString(),
       },
     })
 

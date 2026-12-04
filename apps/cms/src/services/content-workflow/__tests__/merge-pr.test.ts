@@ -69,6 +69,7 @@ describe('createMergeContentPullRequest', () => {
       payload: payload as never,
       headSha: 'saved-sha',
       pullRequestNumber: 123,
+      user: { id: 2 },
     })
 
     assert.equal(result.contentChangeRequestId, 'ccr-1')
@@ -78,6 +79,8 @@ describe('createMergeContentPullRequest', () => {
       data: {
         commitSha: 'merge-sha',
         status: 'merged',
+        mergedBy: 2,
+        mergedAt: (updates[0] as { data: { mergedAt: string } }).data.mergedAt,
       },
     })
   })
@@ -94,6 +97,7 @@ describe('createMergeContentPullRequest', () => {
         payload: payload as never,
         headSha: 'saved-sha',
         pullRequestNumber: 123,
+        user: { id: 2 },
       }),
       /No matching open CMS change/
     )
@@ -114,6 +118,7 @@ describe('createMergeContentPullRequest', () => {
       payload: payload as never,
       pullRequestNumber: 123,
       headSha: 'saved-sha',
+      user: { id: 2 },
     })
     assert.equal(result.contentChangeRequestId, 'correct')
     assert.equal(updates.length, 1)
@@ -133,6 +138,7 @@ describe('createMergeContentPullRequest', () => {
         payload: payload as never,
         pullRequestNumber: 123,
         headSha: 'old-head',
+        user: { id: 2 },
       }),
       /Refresh/
     )
@@ -155,6 +161,7 @@ describe('createMergeContentPullRequest', () => {
         payload: payload as never,
         headSha: 'saved-sha',
         pullRequestNumber: 123,
+        user: { id: 2 },
       }),
       /merge failed/
     )
