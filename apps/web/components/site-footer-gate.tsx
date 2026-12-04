@@ -22,7 +22,8 @@ export default function SiteFooterGate({ children }: { children: ReactNode }) {
   }
   if (
     route?.endsWith(ROUTES.muster) ||
-    route?.endsWith(ROUTES.fieldStationCaseStudy)
+    route?.endsWith(ROUTES.fieldStationCaseStudy) ||
+    route?.endsWith(ROUTES.gateway)
   ) {
     return <div data-header-tone="dark">{children}</div>
   }
