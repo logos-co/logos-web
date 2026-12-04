@@ -30,6 +30,7 @@ apps/web/test-results/
 .vercel
 
 # Build Outputs
+/apps/web/lib/data/cities/
 .next/
 out/
 build
