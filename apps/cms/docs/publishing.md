@@ -106,21 +106,20 @@ Requests list works like this:
 The response's `promotion.kind` says which path ran: `fast-forward`, `release-pr` (just opened),
 `release-pr-pending`, `release-pr-fast-forward` or `release-pr-refused`. When a fast-forward is
 refused, the CMS logs GitHub's error and tells the editor to ask an admin to enable content
-promotion; it never falls back to a merge. Until the rulesets below exist, every promotion ends as a
-release PR that cannot be released.
+promotion; it never falls back to a merge. A refused fast-forward usually means the branch rules
+below have changed.
 
 The request has to come from the CMS admin itself: a same-origin JSON `POST`, like **Merge** and the
 publish buttons.
 
-### Required admin setup
+### Branch rules
 
-These are GitHub rulesets an org admin has to create; the code does not depend on them for safety,
-but without them the fast-forward cannot run and people can still push by hand.
-
-- `master`: require a pull request with 1 approval, block deletions and force pushes, include
-  administrators, and add the CMS GitHub App as the only bypass actor.
-- `develop`: require a pull request with 0 approvals, block deletions and force pushes, no actor
-  restriction. A required approval would stop the CMS App merging content PRs.
+Repository rulesets protect both branches; the code does not depend on them for safety. `master`
+needs an approved pull request and blocks direct updates, deletions and force pushes. Only the CMS
+GitHub App and repository admins bypass it, which is what lets the CMS fast-forward it. `develop`
+needs a pull request with no required approval, so the CMS App can merge content PRs, and blocks
+deletions and force pushes. Keep `master` free of classic branch protection: it applies on top of the
+rulesets, and the App's bypass does not cover it.
 
 Never use the GitHub merge button on a release PR: the repo only allows squash and rebase merges,
 and either one makes `master` diverge from `develop`, after which every fast-forward fails. As a
