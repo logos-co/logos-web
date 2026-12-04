@@ -142,18 +142,20 @@ minimum length and keys are described with the
 hook.
 
 The footer and the Connect forms use the same `searchCities` function in
-[`apps/web/lib/city-search.ts`](../../apps/web/lib/city-search.ts). The static
-export includes the city JSON under `apps/web/lib/data/cities/`. The browser
-loads only the matching partition after the visitor types. Searches work across
-countries with no request to admin-acid. Each result maps its country code to
-a `COUNTRY_OPTIONS` label, and places with the same city and country become one
-suggestion. Canonical names take priority over aliases, and district names map
+[`apps/web/lib/city-search.ts`](../../apps/web/lib/city-search.ts). The repository
+keeps one snapshot in `apps/web/lib/data/cities.snapshot.json`. The web build
+generates ignored JSON partitions under `apps/web/lib/data/cities/` and bundles
+them into the static export. The browser loads the matching partition after the
+visitor types. Searches work across countries with no request to admin-acid.
+Each result maps its country code to a `COUNTRY_OPTIONS` label, and places with
+the same city and country become one suggestion. Canonical names take priority
+over aliases, and district names map
 to their parent city. Regions and single-character typos in large cities are
 checked when there are no prefix matches.
 
 The snapshot uses [GeoNames](https://www.geonames.org/export/) data (CC BY 4.0)
 from admin-acid's `data-static/geonames/cities.tsv.gz` at revision `1c26da1`,
-with the app's extra city `Anyigba, NG`. Refresh the checked-in JSON from an
+with the app's extra city `Anyigba, NG`. Refresh `cities.snapshot.json` from an
 updated admin-acid snapshot when city data changes:
 
 ```sh

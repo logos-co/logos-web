@@ -1,5 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 
 import {
@@ -8,29 +7,21 @@ import {
   citySearchShard,
 } from '../lib/city-search'
 
-const input = process.argv[2]
-if (!input) {
-  throw new Error(
-    'Usage: tsx scripts/build-city-snapshot.ts /path/to/cities.tsv.gz'
-  )
-}
+type CityRow = [
+  name: string,
+  countryCode: string,
+  population: number,
+  names: string[],
+  districts: string[],
+  regions: string[],
+]
 
+type CitySnapshot = { source: string; cities: CityRow[] }
+
+const snapshot = new URL('../lib/data/cities.snapshot.json', import.meta.url)
 const output = new URL('../lib/data/cities/', import.meta.url)
-const source = 'GeoNames (https://www.geonames.org/), CC BY 4.0'
-const rows = gunzipSync(readFileSync(input))
-  .toString('utf8')
-  .trimEnd()
-  .split('\n')
-const shards = new Map<string, string[]>()
-for (let id = 0; id < CITY_SHARD_COUNT; id++) {
-  shards.set(String(id), [])
-}
-shards.set('typos', [])
 
-// Regional Newsletter also recognises this city in admin-acid's EXTRA_PLACES.
-rows.push('Anyigba\tNG\t0\tanyigba\t\t')
-
-function parseRow(row: string) {
+function parseRow(row: string): CityRow {
   const [
     name,
     countryCode,
@@ -42,30 +33,61 @@ function parseRow(row: string) {
   if (!name || !countryCode || population === undefined) {
     throw new Error(`Invalid city row: ${row}`)
   }
-  return {
+  return [
     name,
     countryCode,
-    population: Number(population),
-    names: [...new Set([citySearchKey(name), ...names.split('|')])].filter(
-      Boolean
-    ),
-    districts: districts
+    Number(population),
+    [...new Set([citySearchKey(name), ...names.split('|')])].filter(Boolean),
+    districts
       .split('|')
       .filter(Boolean)
       .map((key) => key.split(':')[0]!),
-    regions: regions.split('|').filter(Boolean),
-  }
+    regions.split('|').filter(Boolean),
+  ]
 }
 
-const places = rows.map(parseRow).sort((a, b) => b.population - a.population)
-for (const {
+function writeCities(file: URL, source: string, rows: string[]) {
+  const temporary = new URL(`${file.href}.${process.pid}.tmp`)
+  writeFileSync(
+    temporary,
+    `{\n  "source": ${JSON.stringify(source)},\n  "cities": [\n    ${rows.join(',\n    ')}\n  ]\n}\n`
+  )
+  renameSync(temporary, file)
+}
+
+const input = process.argv[2]
+if (input) {
+  const rows = gunzipSync(readFileSync(input))
+    .toString('utf8')
+    .trimEnd()
+    .split('\n')
+  // Regional Newsletter also recognises this city in admin-acid's EXTRA_PLACES.
+  rows.push('Anyigba\tNG\t0\tanyigba\t\t')
+  const cities = rows.map(parseRow).sort((a, b) => b[2] - a[2])
+  writeCities(
+    snapshot,
+    'GeoNames (https://www.geonames.org/), CC BY 4.0',
+    cities.map((city) => JSON.stringify(city))
+  )
+}
+
+const { source, cities } = JSON.parse(
+  readFileSync(snapshot, 'utf8')
+) as CitySnapshot
+const shards = new Map<string, string[]>()
+for (let id = 0; id < CITY_SHARD_COUNT; id++) {
+  shards.set(String(id), [])
+}
+shards.set('typos', [])
+
+for (const [
   name,
   countryCode,
   population,
   names,
   districts,
   regions,
-} of places) {
+] of cities) {
   const keys = [...names, ...districts, ...regions]
   const cityShards = new Set(keys.map(citySearchShard))
   for (const shard of cityShards) {
@@ -89,10 +111,7 @@ for (const {
   }
 }
 
-mkdirSync(fileURLToPath(output), { recursive: true })
-for (const [shard, cities] of shards) {
-  writeFileSync(
-    new URL(`${shard}.json`, output),
-    `{\n  "source": ${JSON.stringify(source)},\n  "cities": [\n    ${cities.join(',\n    ')}\n  ]\n}\n`
-  )
+mkdirSync(output, { recursive: true })
+for (const [shard, rows] of shards) {
+  writeCities(new URL(`${shard}.json`, output), source, rows)
 }

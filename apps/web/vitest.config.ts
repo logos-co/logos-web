@@ -2,7 +2,7 @@
  * Vitest configuration for `apps/web`.
  *
  * Pure-function lib tests run here. Use Playwright for browser flows.
- * Run with `pnpm --filter web exec vitest run`.
+ * Run with `pnpm --filter web test`.
  */
 import { defineConfig } from 'vitest/config'
 import { fileURLToPath } from 'node:url'
