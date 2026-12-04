@@ -5,11 +5,9 @@
  * Site footer. Dark-green bg, off-white text.
  *
  * Desktop uses absolute positions from Figma's footer component so page-height
- * audits can compare the shared footer directly against the frame. Mobile (base,
- * below 1025px) compacts those offsets to ~663px so the whole footer — newsletter
- * title through legal links — fits within a single phone viewport without scrolling.
- * Those heights are minimums: the legal links sit in normal flow, so a longer
- * list makes the footer taller rather than being clipped.
+ * audits can compare the shared footer directly against the frame. Below 1025px,
+ * the footer uses two columns and tighter offsets. The legal links sit in normal
+ * flow and extend the footer as needed.
  */
 import type { ReactNode } from 'react'
 
@@ -205,7 +203,7 @@ export function Footer({
       <div
         data-footer-motion="right"
         data-footer-part="research"
-        className="absolute top-[460px] left-3 lg:top-[322px] lg:left-[calc(50%+8px)]"
+        className="absolute top-[481px] left-3 lg:top-[322px] lg:left-[calc(50%+8px)]"
       >
         <LinkList label="Research" links={researchLinks} />
       </div>
@@ -213,21 +211,16 @@ export function Footer({
       <div
         data-footer-motion="right"
         data-footer-part="infrastructure"
-        className="absolute top-[460px] left-[calc(50%+6px)] lg:top-[322px] lg:left-[calc(83.33%+3px)]"
+        className="absolute top-[481px] left-[calc(50%+6px)] lg:top-[322px] lg:left-[calc(83.33%+3px)]"
       >
         <LinkList label="Infrastructure" links={infrastructureLinks} />
       </div>
 
-      {/*
-        29px below the four-link Research list, the gap that sits above it.
-        Kept in normal flow (not absolute) so the footer grows with the list:
-        three links land exactly on Figma's 663px / 688px heights, and any
-        extra links extend the footer instead of being clipped.
-      */}
+      {/* Match the gap above Research on mobile and let the legal list extend the footer. */}
       <div
         data-footer-motion="right"
         data-footer-part="legal"
-        className="pt-[591px] pb-3.5 pl-3 lg:pt-[617px] lg:pb-[13px] lg:pl-[calc(50%+6px)]"
+        className="pt-[612px] pb-3.5 pl-3 lg:pt-[617px] lg:pb-[13px] lg:pl-[calc(50%+6px)]"
       >
         <LinkList links={legalLinks} />
       </div>

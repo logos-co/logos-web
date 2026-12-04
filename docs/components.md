@@ -59,7 +59,7 @@ Figma: desktop node `40009046:22948`, mobile node `40009046:22697`.
 
 Background is `bg-brand-dark-green` with `text-brand-off-white`. From `lg` (1025px) up the footer is three columns: image and "Built by IFT" on the left, logo with the primary, research and legal links in the middle, tagline with social and infrastructure links on the right. Below that it is two columns, with the image above the logo and tagline.
 
-The Figma heights are minimums (663px mobile, 688px desktop). The legal links sit in normal flow, so three of them land exactly on those heights and a longer list makes the footer taller instead of clipping it. On desktop the image stays pinned 12px above the bottom edge.
+On mobile, the Research and Infrastructure row has about 29px of space above and below it. The footer has minimum heights of 663px on mobile and 688px on desktop. The legal links sit in normal flow and extend the footer as needed. On desktop the image stays pinned 12px above the bottom edge.
 
 ### Newsletter form
 
