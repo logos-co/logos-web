@@ -7,16 +7,16 @@ import { pageCopySchema } from '../pages'
 const content = JSON.parse(
   await readFile(
     new URL(
-      '../../../../../content/pages/en/logos-node-referral-programme.json',
+      '../../../../../content/pages/en/node-programme.json',
       import.meta.url
     ),
     'utf8'
   )
 )
 
-test('the standalone node referral page parses through the page schema', () => {
+test('the node programme page parses through the page schema', () => {
   const page = pageCopySchema.parse(content)
-  assert.equal(page.route, '/logos-node-referral-programme')
+  assert.equal(page.route, '/node-programme')
   assert.equal(page.sections[0]?.componentType, 'nodeReferralProgrammeCopy')
 })
 

@@ -1,13 +1,36 @@
-import { submitNewsletterSignup } from '@/lib/newsletter-signup'
+import { env } from '@/lib/env'
+import { NEWSLETTER_IDS, submitNewsletterSignup } from '@/lib/newsletter-signup'
 
-interface NodeProgrammeSignupInput {
+export interface NodeProgrammeSignupInput {
   email: string
-  role: string
+  captchaToken?: string
+  captchaSitekey?: string
 }
 
-export function submitNodeProgrammeSignup({
+export async function submitNodeProgrammeSignup({
   email,
-  role,
-}: NodeProgrammeSignupInput): Promise<void> {
-  return submitNewsletterSignup({ email, role })
+  captchaToken,
+  captchaSitekey,
+}: NodeProgrammeSignupInput) {
+  const endpoint = env.NEXT_PUBLIC_NODE_PROGRAMME_SIGNUP_API_URL
+  if (endpoint) {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, captchaToken, captchaSitekey }),
+      redirect: 'error',
+    })
+    const data = (await response.json().catch(() => null)) as {
+      success?: boolean
+    } | null
+    if (!response.ok || data?.success !== true)
+      throw new Error('Node programme signup failed')
+    return
+  }
+
+  await submitNewsletterSignup({
+    email,
+    newsletterId: NEWSLETTER_IDS.nodeProgramme,
+    note: 'Source: Node programme',
+  })
 }

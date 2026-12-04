@@ -1,14 +1,16 @@
 import { createHmac } from 'node:crypto'
 
+import { NEWSLETTER_IDS } from '@repo/funnel'
+
 const GHOST_MEMBERS_URL = 'https://news.logos.co/ghost/api/admin/members/'
-const NEWSLETTER = { id: '6b119d375687d1000837383a' }
-const SOURCE_NOTE = 'Source: Node programme'
+type NewsletterId = (typeof NEWSLETTER_IDS)[keyof typeof NEWSLETTER_IDS]
 
 interface GhostMember {
   id: string
   email: string
   newsletters: { id: string }[]
   note: string | null
+  labels?: { id?: string; name: string }[]
 }
 
 interface GhostMembersResponse {
@@ -35,10 +37,22 @@ function ghostAuthorization(key: string): string {
   return `Ghost ${unsigned}.${signature}`
 }
 
-export async function subscribeToNodeProgramme(
-  email: string,
+interface LogosNewsletterSignup {
+  email: string
   key: string
-): Promise<void> {
+  newsletterId: NewsletterId
+  note?: string
+  cityLabel?: string
+}
+
+export async function subscribeToLogosNewsletter({
+  email,
+  key,
+  newsletterId,
+  note,
+  cityLabel,
+}: LogosNewsletterSignup): Promise<void> {
+  const newsletter = { id: newsletterId }
   const request = (url: URL | string, init?: RequestInit) =>
     fetch(url, {
       ...init,
@@ -70,7 +84,14 @@ export async function subscribeToNodeProgramme(
     const response = await request(GHOST_MEMBERS_URL, {
       method: 'POST',
       body: JSON.stringify({
-        members: [{ email, newsletters: [NEWSLETTER], note: SOURCE_NOTE }],
+        members: [
+          {
+            email,
+            newsletters: [newsletter],
+            note,
+            labels: cityLabel ? [{ name: cityLabel }] : undefined,
+          },
+        ],
       }),
     })
     if (response.ok) return
@@ -82,13 +103,18 @@ export async function subscribeToNodeProgramme(
   }
 
   const alreadySubscribed = member.newsletters.some(
-    ({ id }) => id === NEWSLETTER.id
+    ({ id }) => id === newsletterId
   )
   const existingNote = member.note?.trim()
-  const hasSourceNote = existingNote
-    ?.split('\n\n')
-    .some((entry) => entry.trim() === SOURCE_NOTE)
-  if (alreadySubscribed && hasSourceNote) return
+  const needsNote =
+    note && !existingNote?.split('\n\n').some((entry) => entry.trim() === note)
+  const existingLabels = member.labels ?? []
+  const needsLabel =
+    cityLabel &&
+    !existingLabels.some(
+      ({ name }) => name.toLowerCase() === cityLabel.toLowerCase()
+    )
+  if (alreadySubscribed && !needsNote && !needsLabel) return
 
   const response = await request(
     new URL(`${encodeURIComponent(member.id)}/`, GHOST_MEMBERS_URL),
@@ -100,21 +126,32 @@ export async function subscribeToNodeProgramme(
             ...(alreadySubscribed
               ? {}
               : {
-                  newsletters: [...member.newsletters, NEWSLETTER].map(
+                  newsletters: [...member.newsletters, newsletter].map(
                     ({ id }) => ({ id })
                   ),
                 }),
-            ...(hasSourceNote
-              ? {}
-              : {
-                  note: [existingNote, SOURCE_NOTE]
-                    .filter(Boolean)
-                    .join('\n\n'),
-                }),
+            ...(needsNote
+              ? { note: [existingNote, note].filter(Boolean).join('\n\n') }
+              : {}),
+            ...(needsLabel
+              ? { labels: [...existingLabels, { name: cityLabel }] }
+              : {}),
           },
         ],
       }),
     }
   )
   if (!response.ok) throw new Error('Ghost member update failed')
+}
+
+export function subscribeToNodeProgramme(
+  email: string,
+  key: string
+): Promise<void> {
+  return subscribeToLogosNewsletter({
+    email,
+    key,
+    newsletterId: NEWSLETTER_IDS.nodeProgramme,
+    note: 'Source: Node programme',
+  })
 }

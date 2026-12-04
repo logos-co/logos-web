@@ -11,7 +11,9 @@ Notion database schema and the option maps both sides share. The code is in
 validates, its env vars and CORS are in
 [apps/api/docs/architecture.md](../../apps/api/docs/architecture.md).
 
-The standalone [Node Referral Programme email form](../../apps/web/docs/logos-node-referral-programme.md) has its own signup endpoint when configured to use `logos-web-api`.
+The [Node Programme email form](../../apps/web/docs/node-programme.md) has its own signup endpoint when configured to use `logos-web-api`.
+
+The [temporary shared newsletter route](../../apps/api/docs/architecture.md#temporary-shared-newsletter-signup) can receive the funnel's newsletter opt-ins and the other shared signup forms while admin-acid is unavailable.
 
 ## Forms
 

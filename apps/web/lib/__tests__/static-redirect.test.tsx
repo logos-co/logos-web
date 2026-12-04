@@ -37,6 +37,7 @@ const REDIRECT_PAGES = [
   'circles',
   'contact',
   'farewell-to-westphalia',
+  'logos-node-referral-programme',
   'podcast',
   'podcasts',
   'search',
@@ -55,7 +56,11 @@ const readPage = (route: string) =>
 describe('static redirect metadata', () => {
   test('preserves listing filters and detail anchors when requested', async () => {
     const { StaticRedirect } = await loadStaticRedirect('production')
-    for (const target of ['/rfp', '/rfp/curated-lending-vaults']) {
+    for (const target of [
+      '/rfp',
+      '/rfp/curated-lending-vaults',
+      '/node-programme',
+    ]) {
       const html = renderToStaticMarkup(
         await StaticRedirect({
           target,
