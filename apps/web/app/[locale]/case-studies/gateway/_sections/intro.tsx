@@ -1,9 +1,12 @@
 import type { GatewayCopySection } from '@repo/content/schemas'
+import { useTranslations } from 'next-intl'
 
 import { EXTERNAL_URLS, ROUTES } from '@/constants/routes'
 import { CaseStudyButton, Copy } from './shared'
 
 export function Intro({ copy }: { copy: GatewayCopySection['intro'] }) {
+  const localeNames = useTranslations('locale')
+
   return (
     <section
       className="gateway-section gateway-intro gateway-dark"
@@ -30,11 +33,28 @@ export function Intro({ copy }: { copy: GatewayCopySection['intro'] }) {
           </div>
         </div>
       </div>
-      <div className="gateway-recording gateway-mono">
-        <p>
+      <figure className="gateway-recording">
+        <video
+          src="/videos/gateway/lez-btc-ui-swap-demo.mp4"
+          poster="/videos/gateway/lez-btc-ui-swap-demo.jpg"
+          width={1920}
+          height={1080}
+          aria-labelledby="gateway-recording-caption"
+          controls
+          playsInline
+          preload="none"
+        >
+          <track
+            kind="captions"
+            src="/videos/gateway/lez-btc-ui-swap-demo.en.vtt"
+            srcLang="en"
+            label={localeNames('en')}
+          />
+        </video>
+        <figcaption id="gateway-recording-caption" className="sr-only">
           <Copy value={copy.recording} />
-        </p>
-      </div>
+        </figcaption>
+      </figure>
       <dl className="gateway-stats">
         {copy.stats.map(({ label, body }, index) => {
           const count =

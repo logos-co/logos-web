@@ -335,16 +335,17 @@
   font-size: clamp(26px, 7.63vw, 30px);
 }
 
-.gateway-recording {
-  display: grid;
-  aspect-ratio: 16 / 9;
-  place-items: center;
+.gateway .gateway-recording {
   margin-top: 46px;
-  padding: 12px;
+}
+
+.gateway-recording video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   border-radius: 12px;
   background: #223330;
-  color: color-mix(in srgb, var(--gateway-paper) 65%, transparent);
-  text-align: center;
 }
 
 .gateway-stats {
@@ -634,9 +635,8 @@
   .gateway-intro-copy .gateway-actions {
     margin-top: 32px;
   }
-  .gateway-recording {
+  .gateway .gateway-recording {
     margin-top: 105px;
-    background: #22332e;
   }
   .gateway-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
