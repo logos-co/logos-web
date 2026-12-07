@@ -9,9 +9,9 @@
  * other field the submitting form collected -- the upstream forwards those to
  * the auto-reply filters. There is no per-field allowlist here.
  *
- * The upstream (`admin-acid.logos.co`) restricts CORS to an allowlist of
- * Logos-owned origins, so direct calls succeed on production domains
- * (logos.co, dev.logos.co, *.vercel.app) but are blocked on `localhost`.
+ * The upstream (`admin-acid.logos.co`) restricts CORS to `https://logos.co`
+ * and `https://*.logos.co`, so direct calls succeed on those domains. Vercel
+ * previews and `localhost` get a 403 outside `next dev`.
  */
 import { NEWSLETTER_IDS } from '@repo/funnel'
 
@@ -59,7 +59,7 @@ export type DefaultNewsletterSignupInput = Pick<
 
 type SignupResponse = {
   error?: unknown
-  success?: unknown
+  message?: unknown
 }
 
 function getSubscribeEndpoint(): string {
@@ -92,7 +92,8 @@ function trimmedField(
 }
 
 function getErrorMessage(data: SignupResponse): string | null {
-  return typeof data.error === 'string' ? data.error : null
+  if (typeof data.error === 'string') return data.error
+  return typeof data.message === 'string' ? data.message : null
 }
 
 /**
@@ -115,32 +116,26 @@ export async function submitNewsletterSignup({
 
   const note = noteOverride ?? buildNote(role, city, country)
 
-  const proxyEndpoint = env.NEXT_PUBLIC_NEWSLETTER_SIGNUP_API_URL
-  const signup = {
+  const body = JSON.stringify({
+    // Submitted fields first, so the resolved keys below win a name clash.
+    ...formFields,
+    ...trimmedField('role', role),
     ...trimmedField('city', city),
     ...trimmedField('country', country),
     email,
     type: 'logos',
     newsletter: newsletterId ?? DEFAULT_NEWSLETTER_ID,
+    // `undefined` drops the key, so an empty note omits it rather than
+    // letting a forwarded `note` stand in.
     note: note || undefined,
-  }
-  const body = JSON.stringify(
-    proxyEndpoint
-      ? signup
-      : {
-          // Submitted fields first, so the resolved keys below win a name clash.
-          ...formFields,
-          ...trimmedField('role', role),
-          // `undefined` drops the key, so an empty note omits it rather than
-          // letting a forwarded `note` stand in.
-          ...signup,
-          sendAutoReply,
-        }
-  )
+    sendAutoReply,
+  })
 
-  const endpoint = proxyEndpoint ?? getSubscribeEndpoint()
+  const endpoint = getSubscribeEndpoint()
+  // Parsed back so the log is exactly what goes over the wire.
   logger.debug('Newsletter subscribe request', {
     endpoint,
+    payload: JSON.parse(body) as unknown,
   })
 
   const response = await fetch(endpoint, {
@@ -150,12 +145,11 @@ export async function submitNewsletterSignup({
       'Content-Type': 'application/json',
     },
     body,
-    ...(proxyEndpoint ? { redirect: 'error' } : {}),
   })
 
   const data = (await response.json().catch(() => ({}))) as SignupResponse
 
-  if (!response.ok || (proxyEndpoint && data.success !== true)) {
+  if (!response.ok) {
     throw new Error(getErrorMessage(data) ?? 'Failed to subscribe.')
   }
 }

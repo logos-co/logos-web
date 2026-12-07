@@ -45,13 +45,6 @@ export function isPublicCorsOriginAllowed(origin: string): boolean {
   return builtInOriginPatterns().some((pattern) => pattern.test(origin))
 }
 
-export function isNewsletterSignupOriginAllowed(origin: string): boolean {
-  return (
-    extraAllowedOrigins().includes(origin) ||
-    SITE_ORIGIN_PATTERNS.some((pattern) => pattern.test(origin))
-  )
-}
-
 export function getPublicCorsHeaders(origin: string | null): HeadersInit {
   if (!origin || !isPublicCorsOriginAllowed(origin)) {
     return {}

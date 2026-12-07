@@ -41,7 +41,6 @@ export type Env = {
    * REST/GraphQL API at runtime (preview tokens, draft fetches). The default
    * content pipeline reads from local files, not this URL.
    */
-  NEXT_PUBLIC_CMS_URL: string | undefined
   /** Server-side calendar API origin used only by the snapshot build step. */
   ADMIN_ACID_API_URL: string | undefined
   /** Optional Authorization header accepted by the calendar API's proxy. */
@@ -74,8 +73,6 @@ export type Env = {
    * hCaptcha public sitekey for connect forms.
    */
   NEXT_PUBLIC_HCAPTCHA_SITEKEY: string | undefined
-  NEXT_PUBLIC_NODE_PROGRAMME_SIGNUP_API_URL: string | undefined
-  NEXT_PUBLIC_NEWSLETTER_SIGNUP_API_URL: string | undefined
   /** Allow manual city and country entry while the cities API is unavailable. */
   NEXT_PUBLIC_FUNNEL_MANUAL_LOCATION: boolean
   /**
@@ -144,7 +141,6 @@ export const env: Env = {
     true
   ),
   BASE_PATH: readOptionalString(process.env.BASE_PATH),
-  NEXT_PUBLIC_CMS_URL: readOptionalString(process.env.NEXT_PUBLIC_CMS_URL),
   ADMIN_ACID_API_URL: readOptionalString(process.env.ADMIN_ACID_API_URL),
   ADMIN_ACID_API_AUTHORIZATION: readOptionalString(
     process.env.ADMIN_ACID_API_AUTHORIZATION
@@ -169,12 +165,6 @@ export const env: Env = {
   ),
   NEXT_PUBLIC_HCAPTCHA_SITEKEY: readOptionalString(
     process.env.NEXT_PUBLIC_HCAPTCHA_SITEKEY
-  ),
-  NEXT_PUBLIC_NODE_PROGRAMME_SIGNUP_API_URL: readOptionalString(
-    process.env.NEXT_PUBLIC_NODE_PROGRAMME_SIGNUP_API_URL
-  ),
-  NEXT_PUBLIC_NEWSLETTER_SIGNUP_API_URL: readOptionalString(
-    process.env.NEXT_PUBLIC_NEWSLETTER_SIGNUP_API_URL
   ),
   NEXT_PUBLIC_FUNNEL_MANUAL_LOCATION:
     assertOneOf(
