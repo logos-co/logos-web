@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import type { PrifiCopySection } from '@repo/content/schemas'
 
@@ -10,6 +9,7 @@ import CivilSocietyAccordion, {
 import { DragScroll } from '@/components/ui'
 
 import { TRIM } from './atoms'
+import GraphImage from './graph-image'
 
 type SupplyChainCopy = PrifiCopySection['supplyChain']
 type ChainLink = SupplyChainCopy['links'][number]
@@ -280,14 +280,10 @@ function Graph({ link }: { link: ChainLink }) {
             : 'aspect-[803/409] desktop:aspect-auto desktop:h-[409px]'
         }`}
       >
-        <Image
+        <GraphImage
           key={link.graph.src}
           src={link.graph.src}
           alt={link.graph.alt}
-          fill
-          loading="lazy"
-          sizes="(min-width: 1440px) 803px, 100vw"
-          className="object-cover object-top"
         />
       </div>
     </DragScroll>

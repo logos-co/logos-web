@@ -236,6 +236,11 @@ describe('prifi page render', () => {
     )
 
     expect(mountedDiagrams).toEqual([SUPPLY_CHAIN.links[0]])
+
+    const stem = SUPPLY_CHAIN.links[0].graph.src.replace(/\.webp$/, '')
+    expect(html).toContain(
+      `${stem}-803.webp 803w, ${stem}-1606.webp 1606w, ${stem}-2400.webp 2400w`
+    )
   })
 
   test('below 1024px lists every supply chain link as a closed accordion row', async () => {
@@ -279,6 +284,10 @@ describe('prifi page render', () => {
         SUPPLY_CHAIN.statLabels.length
       )
       expect(existsSync(publicFile(link.graph.src)), link.graph.src).toBe(true)
+      for (const width of [803, 1606, 2400]) {
+        const variant = link.graph.src.replace(/\.webp$/, `-${width}.webp`)
+        expect(existsSync(publicFile(variant)), variant).toBe(true)
+      }
       expect(link.graph.alt.length, link.label).toBeGreaterThan(0)
     }
   })

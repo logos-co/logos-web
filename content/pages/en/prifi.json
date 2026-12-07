@@ -68,7 +68,7 @@
               ]
             ],
             "graph": {
-              "src": "/images/prifi/logos-discovery-illustration-web.png",
+              "src": "/images/prifi/supply-chain-discovery.webp",
               "alt": "Identity leakage. Each leak looks small. Together they're a graph.",
               "tall": false
             }
@@ -98,7 +98,7 @@
               ]
             ],
             "graph": {
-              "src": "/images/prifi/logos-diligence-illustration-web.png",
+              "src": "/images/prifi/supply-chain-diligence.webp",
               "alt": "Diligence. Two hazards, one request.",
               "tall": true
             }
@@ -124,7 +124,7 @@
               ]
             ],
             "graph": {
-              "src": "/images/prifi/logos-negotiation-illustration-web.png",
+              "src": "/images/prifi/supply-chain-negotiation.webp",
               "alt": "Negotiation. Leaked terms don't wait for the deal to close.",
               "tall": false
             }
@@ -154,7 +154,7 @@
               ]
             ],
             "graph": {
-              "src": "/images/prifi/logos-contracting-illustration-web.png",
+              "src": "/images/prifi/supply-chain-contracting.webp",
               "alt": "Contracting. The interface can lie. The signature can't take it back.",
               "tall": true
             }
@@ -180,7 +180,7 @@
               ]
             ],
             "graph": {
-              "src": "/images/prifi/logos-ordering-illustration-web.png",
+              "src": "/images/prifi/supply-chain-ordering.webp",
               "alt": "Ordering. Public order flow exposes transactions to frontrunning.",
               "tall": false
             }
@@ -206,7 +206,7 @@
               ]
             ],
             "graph": {
-              "src": "/images/prifi/logos-settlement-illustration-web.png",
+              "src": "/images/prifi/supply-chain-settlement.webp",
               "alt": "Settlement. The chain executes exactly what it's given.",
               "tall": false
             }
@@ -232,7 +232,7 @@
               ]
             ],
             "graph": {
-              "src": "/images/prifi/logos-enforcement-illustration-web.png",
+              "src": "/images/prifi/supply-chain-enforcement.webp",
               "alt": "Enforcement and recourse. Dispute resolution exposes transaction participants and validators.",
               "tall": false
             }
