@@ -16,7 +16,6 @@ import {
 } from 'react'
 
 import { Button } from '@/components/ui/button'
-import { env } from '@/lib/env'
 import {
   buildFormSchema,
   MAX_TEXT_LENGTH,
@@ -95,21 +94,10 @@ export function ConnectFormSection({
   className,
 }: Props) {
   const t = useTranslations('connectForm')
-  const manualLocation = env.NEXT_PUBLIC_FUNNEL_MANUAL_LOCATION
 
   const formFieldsWithKeys = useMemo(
-    () =>
-      (afform.fields ?? [])
-        .filter((f) => f.formKey && f.inputType)
-        .flatMap<AfformField>((field) =>
-          manualLocation && field.formKey === 'city'
-            ? [
-                field,
-                { formKey: 'country', label: 'country', inputType: 'select' },
-              ]
-            : [field]
-        ),
-    [afform.fields, manualLocation]
+    () => (afform.fields ?? []).filter((f) => f.formKey && f.inputType),
+    [afform.fields]
   )
 
   const { schema: formSchema, requiredFields: REQUIRED_FIELDS } = useMemo(
@@ -459,10 +447,7 @@ export function ConnectFormSection({
           const hasFieldError = hasError(field.formKey)
           const isOverLimit =
             typeof value === 'string' && value.length > MAX_TEXT_LENGTH
-          const label =
-            field.formKey === 'country'
-              ? t('countryLabel')
-              : capitalizeLabel(field.label)
+          const label = capitalizeLabel(field.label)
           const placeholder =
             field.inputType === 'select' ? t('selectPlaceholder') : ''
 
@@ -760,7 +745,7 @@ export function ConnectFormSection({
 
           return (
             <div key={field.formKey} className="w-full">
-              {field.formKey === 'city' && !manualLocation ? (
+              {field.formKey === 'city' ? (
                 <CityField
                   {...inputProps}
                   value={String(value ?? '')}
