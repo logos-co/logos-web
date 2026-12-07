@@ -13,19 +13,12 @@ and pnpm 11.1, like the rest of the repo.
 apps/api/
 ├── src/
 │   ├── app/api/public/
-│   │   ├── afform-submit/
-│   │   │   ├── route.ts            # validation, captcha, calls the writers
-│   │   │   └── __tests__/route.test.ts
-│   │   ├── node-programme-signup/
-│   │   │   ├── route.ts            # captcha, then the Node Programme Ghost signup
-│   │   │   └── __tests__/route.test.ts
-│   │   └── newsletter-signup/
-│   │       ├── route.ts            # temporary shared Ghost signup, rate limited
+│   │   └── afform-submit/
+│   │       ├── route.ts            # validation, captcha, calls the writers
 │   │       └── __tests__/route.test.ts
 │   ├── lib/
 │   │   ├── hcaptcha.ts             # site keys, token verification, client IP
 │   │   ├── intake-submit-flags.ts  # FUNNEL_INTAKE_NOTION_DISABLED
-│   │   ├── logos-newsletter.ts     # Ghost member writer for the Logos newsletters
 │   │   ├── public-cors.ts          # allowed origins for /api/public/*
 │   │   ├── notion/                 # property builder, page POST, template blocks
 │   │   └── n8n/                    # steward payload and webhook POST
@@ -37,8 +30,7 @@ apps/api/
 
 ## Request handling
 
-`POST /api/public/afform-submit` takes the funnel forms. The newsletter routes
-are described [below](#node-programme-signup). The funnel handler runs these
+`POST /api/public/afform-submit` takes the funnel forms. The handler runs these
 steps in order:
 
 1. Parse the JSON body, reject one that is not an object, and reject a
@@ -111,39 +103,19 @@ anything listed in `CORS_ALLOWED_ORIGINS`. Production means
 disallowed origin gets no `Access-Control-Allow-Origin` at all, because
 `next.config.mjs` sets no headers of its own.
 
-Both newsletter routes also check the request origin with
-`isNewsletterSignupOriginAllowed` and answer `403` to any origin that is not a
-configured site origin or listed in `CORS_ALLOWED_ORIGINS`.
-
 ## Environment variables
 
 [`apps/api/.env.example`](../.env.example) holds the same list with comments.
 
-| Variable                                | Purpose                                                             |
-| --------------------------------------- | ------------------------------------------------------------------- |
-| `HCAPTCHA_SECRET`                       | Secret used to verify tokens; required in deployments               |
-| `HCAPTCHA_SITEKEYS`                     | Accepted site keys, comma separated; defaults to the production key |
-| `NOTION_API_TOKEN`, `NOTION_DB_ID`      | Notion intake target                                                |
-| `NOTION_DATA_SOURCE_ID`                 | Pins writes when the database holds multiple data sources           |
-| `FUNNEL_INTAKE_NOTION_DISABLED`         | Skip the Notion write                                               |
-| `N8N_STEWARD_WEBHOOK_TOKEN`             | `X-Webhook-Token` for the steward webhook; unset = forward skipped  |
-| `CORS_ALLOWED_ORIGINS`                  | Extra comma-separated origins for `/api/public/*`                   |
-| `LOGOS_ADMIN_API_KEY`                   | Server-only Ghost key for both newsletter routes                    |
-| `LOGOS_NEWSLETTER_SIGNUP_RATE_LIMIT_ID` | Vercel Firewall rule for the shared route; unset = route disabled   |
-
-## Node Programme signup
-
-[`POST /api/public/node-programme-signup`](../src/app/api/public/node-programme-signup/route.ts) verifies hCaptcha and subscribes the given email to the Node Programme Sign-ups newsletter in Ghost. It calls `subscribeToNodeProgramme` in `src/lib/logos-newsletter.ts`, which passes the `nodeProgramme` id and the note `Source: Node programme` to the shared Ghost writer `subscribeToLogosNewsletter`. Set `LOGOS_ADMIN_API_KEY` as a server-only Secret on `logos-web-api`. Reuse its `HCAPTCHA_SECRET` and `HCAPTCHA_SITEKEYS` settings. Add the exact web preview origin to `CORS_ALLOWED_ORIGINS` on the matching API preview branch. The configured site origins can call the endpoint without a CORS override.
-
-## Temporary shared newsletter signup
-
-[`POST /api/public/newsletter-signup`](../src/app/api/public/newsletter-signup/route.ts) accepts the four Logos newsletter IDs in [the shared list](../../../packages/funnel/src/newsletter-ids.ts). It writes through the same `subscribeToLogosNewsletter` as the Node Programme route. It keeps existing subscriptions, notes and labels, and requires a city and country for the Regional newsletter. It writes the submitted city and country code in the same Ghost label format (`City: <city>, <country code>`) and drops `City:` and `Country:` lines from the note. City autocomplete still calls admin-acid separately. The temporary route sends no admin-acid auto-reply.
-
-The route checks the origin, then answers `503` if `LOGOS_ADMIN_API_KEY` or `LOGOS_NEWSLETTER_SIGNUP_RATE_LIMIT_ID` is unset, then validates the body (`400` for a bad email, an unknown newsletter or `type`, a note over 5000 characters, or a Regional signup without a city and a known country). Only then does it call the rate limit, with a three-second timeout: a limited or blocked request gets `429`, and any other Firewall error `503`. A Ghost failure is a `502`.
-
-In `logos-web-api`, configure a Vercel Firewall SDK rate-limit rule for the endpoint and set its ID as `LOGOS_NEWSLETTER_SIGNUP_RATE_LIMIT_ID`. The endpoint rejects requests if the rule is unavailable. It uses the existing `LOGOS_ADMIN_API_KEY` Secret. An approved preview needs its exact web origin in `CORS_ALLOWED_ORIGINS`.
-
-Build the web app with `NEXT_PUBLIC_NEWSLETTER_SIGNUP_API_URL` set to the full API endpoint to route the footer, circles, funnel newsletter opt-ins and other shared Ghost signups through it. To roll back, unset that URL and redeploy the web app. Unset the rate-limit ID and redeploy `logos-web-api` to disable the temporary route after the web rollback.
+| Variable                           | Purpose                                                             |
+| ---------------------------------- | ------------------------------------------------------------------- |
+| `HCAPTCHA_SECRET`                  | Secret used to verify tokens; required in deployments               |
+| `HCAPTCHA_SITEKEYS`                | Accepted site keys, comma separated; defaults to the production key |
+| `NOTION_API_TOKEN`, `NOTION_DB_ID` | Notion intake target                                                |
+| `NOTION_DATA_SOURCE_ID`            | Pins writes when the database holds multiple data sources           |
+| `FUNNEL_INTAKE_NOTION_DISABLED`    | Skip the Notion write                                               |
+| `N8N_STEWARD_WEBHOOK_TOKEN`        | `X-Webhook-Token` for the steward webhook; unset = forward skipped  |
+| `CORS_ALLOWED_ORIGINS`             | Extra comma-separated origins for `/api/public/*`                   |
 
 ## Checks
 
