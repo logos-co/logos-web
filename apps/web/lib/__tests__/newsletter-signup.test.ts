@@ -58,24 +58,6 @@ describe('submitNewsletterSignup', () => {
     )
   })
 
-  test('sends the captcha token and sitekey when present', async () => {
-    const fetchMock = stubFetch()
-
-    await submitNewsletterSignup({
-      email: 'reader@example.com',
-      captchaToken: 'token',
-      captchaSitekey: 'sitekey',
-    })
-
-    expect(bodyOf(fetchMock)).toEqual({
-      email: 'reader@example.com',
-      type: 'logos',
-      newsletter: LOGOS_NEWSLETTER,
-      captchaToken: 'token',
-      captchaSitekey: 'sitekey',
-    })
-  })
-
   test('sends the role and city as fields as well as in the note', async () => {
     const fetchMock = stubFetch()
 

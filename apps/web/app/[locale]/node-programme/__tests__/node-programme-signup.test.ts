@@ -37,32 +37,16 @@ describe('submitNodeProgrammeSignup', () => {
     })
   })
 
-  test('sends the captcha token and sitekey', async () => {
-    const fetchMock = vi.fn(async () => Response.json({ ok: true }))
-    vi.stubGlobal('fetch', fetchMock)
-
-    await submitNodeProgrammeSignup({
-      email: 'node@example.com',
-      captchaToken: 'token',
-      captchaSitekey: 'sitekey',
-    })
-
-    expect(bodyOf(fetchMock).body).toMatchObject({
-      captchaToken: 'token',
-      captchaSitekey: 'sitekey',
-    })
-  })
-
   test('rejects when admin-acid refuses the signup', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(async () =>
-        Response.json({ message: 'Captcha failed.' }, { status: 400 })
+        Response.json({ message: 'Invalid newsletter.' }, { status: 400 })
       )
     )
 
     await expect(
       submitNodeProgrammeSignup({ email: 'node@example.com' })
-    ).rejects.toThrow('Captcha failed.')
+    ).rejects.toThrow('Invalid newsletter.')
   })
 })

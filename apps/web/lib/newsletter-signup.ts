@@ -50,8 +50,6 @@ export type NewsletterSignupInput = {
   formFields?: Record<string, unknown>
   /** `false` skips the upstream auto-reply email. Defaults to sending it. */
   sendAutoReply?: boolean
-  captchaToken?: string
-  captchaSitekey?: string
 }
 
 export type DefaultNewsletterSignupInput = Pick<
@@ -111,8 +109,6 @@ export async function submitNewsletterSignup({
   note: noteOverride,
   formFields,
   sendAutoReply,
-  captchaToken,
-  captchaSitekey,
 }: NewsletterSignupInput): Promise<void> {
   if (!EMAIL_PATTERN.test(email)) {
     throw new Error('Please enter a valid email address.')
@@ -133,8 +129,6 @@ export async function submitNewsletterSignup({
     // letting a forwarded `note` stand in.
     note: note || undefined,
     sendAutoReply,
-    ...(captchaToken ? { captchaToken } : {}),
-    ...(captchaSitekey ? { captchaSitekey } : {}),
   })
 
   const endpoint = getSubscribeEndpoint()
