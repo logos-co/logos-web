@@ -41,7 +41,6 @@ export type Env = {
    * REST/GraphQL API at runtime (preview tokens, draft fetches). The default
    * content pipeline reads from local files, not this URL.
    */
-  NEXT_PUBLIC_CMS_URL: string | undefined
   /** Server-side calendar API origin used only by the snapshot build step. */
   ADMIN_ACID_API_URL: string | undefined
   /** Optional Authorization header accepted by the calendar API's proxy. */
@@ -142,7 +141,6 @@ export const env: Env = {
     true
   ),
   BASE_PATH: readOptionalString(process.env.BASE_PATH),
-  NEXT_PUBLIC_CMS_URL: readOptionalString(process.env.NEXT_PUBLIC_CMS_URL),
   ADMIN_ACID_API_URL: readOptionalString(process.env.ADMIN_ACID_API_URL),
   ADMIN_ACID_API_AUTHORIZATION: readOptionalString(
     process.env.ADMIN_ACID_API_AUTHORIZATION
