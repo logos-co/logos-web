@@ -12,12 +12,15 @@ import type {
 import { prepareCmsLinks } from './html-links'
 import { defaultMediaAnchorPrefix } from './media-anchors'
 import { mediaAnchorScope, type MediaHtmlTree } from './media-html-anchors'
+import { rehypeMediaMath, rehypeRecoverMediaMath } from './media-math'
+import { rehypeMediaContentRepairs } from './media-content-repairs'
 
 const anchorId: [string, RegExp] = ['id', /^\S+$/u]
 const widthStyle: [string, RegExp] = ['style', /^width:\s*\d+(?:\.\d+)?%;?$/]
 
 const mediaHtml = rehype()
   .data('settings', { fragment: true })
+  .use(rehypeRecoverMediaMath)
   .use(rehypeSanitize, {
     ...defaultSchema,
     tagNames: [
@@ -104,6 +107,8 @@ const mediaHtml = rehype()
       'template',
     ],
   })
+  .use(rehypeMediaContentRepairs)
+  .use(rehypeMediaMath)
   .use(rehypeHighlight, {
     detect: true,
     plainText: ['text', 'txt', 'plain', 'plaintext'],
