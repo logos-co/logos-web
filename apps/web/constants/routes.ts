@@ -43,6 +43,7 @@ export const ROUTES = {
   buildersHub: '/builders-hub',
   ideas: '/builders-hub/ideas',
   rfps: '/rfp',
+  atomicSwapsRfp: '/rfp/atomic-swaps',
   lambdaPrize: '/lambda-prize',
   developerProgrammes: '/developer-programmes',
 
@@ -153,6 +154,8 @@ export const EXTERNAL_URLS = {
     'https://docs.logos.co/basecamp/install-logos-basecamp#apps-available-on-windows',
   communityIdeas: 'https://github.com/logos-co/ideas',
   scaffold: 'https://github.com/logos-co/scaffold',
+  gatewayAtomicSwapsRepository:
+    'https://github.com/gateway-fm/lez-atomic-swaps',
   atomicSwaps: 'https://github.com/logos-co/eth-lez-atomic-swaps',
   multisig: 'https://github.com/logos-co/lez-multisig',
   workshopsPlaylist:
