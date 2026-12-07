@@ -65,6 +65,7 @@ export function PodcastFooter({ copy, podcast }: PodcastFooterProps) {
                     {footnote.refValue.replace('[', '').replace(']', '')}.
                   </a>
                   <span
+                    className="min-w-0 flex-1 [overflow-wrap:anywhere]"
                     dangerouslySetInnerHTML={{ __html: footnote.valueHTML }}
                   />
                 </div>

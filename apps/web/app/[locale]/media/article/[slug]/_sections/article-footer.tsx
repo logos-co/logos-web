@@ -99,7 +99,7 @@ export function ArticleFooter({
                   {footnote.refValue}
                 </a>
                 <span
-                  className="break-words"
+                  className="min-w-0 flex-1 [overflow-wrap:anywhere]"
                   dangerouslySetInnerHTML={{ __html: footnote.valueHTML }}
                 />
               </div>
