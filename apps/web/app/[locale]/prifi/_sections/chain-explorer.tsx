@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import type { PrifiCopySection } from '@repo/content/schemas'
 
@@ -10,24 +9,10 @@ import CivilSocietyAccordion, {
 import { DragScroll } from '@/components/ui'
 
 import { TRIM } from './atoms'
+import GraphImage from './graph-image'
 
 type SupplyChainCopy = PrifiCopySection['supplyChain']
 type ChainLink = SupplyChainCopy['links'][number]
-
-const GRAPH_WIDTHS = [803, 1606, 2400]
-const GRAPH_SIZES = '(min-width: 1440px) 803px, 100vw'
-
-const responsiveGraphs = new Set(
-  [
-    'discovery',
-    'diligence',
-    'negotiation',
-    'contracting',
-    'ordering',
-    'settlement',
-    'enforcement',
-  ].map((link) => `/images/prifi/supply-chain-${link}.webp`)
-)
 
 /**
  * Below 1440px the link cards and the graph scroll sideways. The scrollbar is
@@ -302,32 +287,5 @@ function Graph({ link }: { link: ChainLink }) {
         />
       </div>
     </DragScroll>
-  )
-}
-
-function GraphImage({ src, alt }: { src: string; alt: string }) {
-  const optimised = responsiveGraphs.has(src)
-  const stem = src.replace(/\.webp$/, '')
-
-  return (
-    <picture>
-      {optimised && (
-        <source
-          type="image/webp"
-          sizes={GRAPH_SIZES}
-          srcSet={GRAPH_WIDTHS.map(
-            (width) => `${stem}-${width}.webp ${width}w`
-          ).join(', ')}
-        />
-      )}
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        loading="lazy"
-        sizes={GRAPH_SIZES}
-        className={optimised ? 'object-cover' : 'object-cover object-top'}
-      />
-    </picture>
   )
 }
