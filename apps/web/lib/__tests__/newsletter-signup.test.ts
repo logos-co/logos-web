@@ -10,9 +10,8 @@ const REGIONAL_NEWSLETTER = '6a672fa7d5b09400014fffa1'
 
 vi.mock('@/lib/env', () => ({
   env: {
-    NEXT_PUBLIC_API_MODE: 'production',
-    get NEXT_PUBLIC_NEWSLETTER_SIGNUP_API_URL() {
-      return process.env.NEXT_PUBLIC_NEWSLETTER_SIGNUP_API_URL
+    get NEXT_PUBLIC_API_MODE() {
+      return process.env.NEXT_PUBLIC_API_MODE
     },
   },
 }))
@@ -36,26 +35,44 @@ describe('submitNewsletterSignup', () => {
     vi.unstubAllEnvs()
   })
 
-  test('switches only the shared transport and sends Ghost fields to the configured API', async () => {
-    const endpoint = 'https://api.example.com/api/public/newsletter-signup'
-    vi.stubEnv('NEXT_PUBLIC_NEWSLETTER_SIGNUP_API_URL', endpoint)
-    const fetchMock = vi.fn(async () => Response.json({ success: true }))
-    vi.stubGlobal('fetch', fetchMock)
+  test.each([
+    [undefined, 'https://admin-acid.logos.co/api/admin/newsletters/subscribe'],
+    [
+      'production',
+      'https://admin-acid.logos.co/api/admin/newsletters/subscribe',
+    ],
+    [
+      'staging',
+      'https://dev-admin-acid.logos.co/api/admin/newsletters/subscribe',
+    ],
+    ['development', 'http://localhost:3003/api/admin/newsletters/subscribe'],
+  ])('posts to the admin-acid endpoint for API mode %s', async (mode, url) => {
+    vi.stubEnv('NEXT_PUBLIC_API_MODE', mode)
+    const fetchMock = stubFetch()
+
+    await submitNewsletterSignup({ email: 'reader@example.com' })
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      url,
+      expect.objectContaining({ method: 'POST' })
+    )
+  })
+
+  test('sends the captcha token and sitekey when present', async () => {
+    const fetchMock = stubFetch()
 
     await submitNewsletterSignup({
       email: 'reader@example.com',
-      role: 'Builder',
-      formFields: { privateAnswer: 'Not needed for Ghost' },
+      captchaToken: 'token',
+      captchaSitekey: 'sitekey',
     })
-    expect(fetchMock).toHaveBeenCalledWith(
-      endpoint,
-      expect.objectContaining({ redirect: 'error' })
-    )
+
     expect(bodyOf(fetchMock)).toEqual({
       email: 'reader@example.com',
       type: 'logos',
       newsletter: LOGOS_NEWSLETTER,
-      note: 'Role: Builder',
+      captchaToken: 'token',
+      captchaSitekey: 'sitekey',
     })
   })
 
@@ -190,17 +207,22 @@ describe('submitNewsletterSignup', () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  test('surfaces the upstream error message', async () => {
+  test.each([
+    [
+      { error: 'Already subscribed.', message: 'Ignored.' },
+      'Already subscribed.',
+    ],
+    [{ message: 'Invalid newsletter.' }, 'Invalid newsletter.'],
+    [{}, 'Failed to subscribe.'],
+  ])('surfaces the upstream error message from %o', async (data, expected) => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () =>
-        Response.json({ error: 'Already subscribed.' }, { status: 400 })
-      )
+      vi.fn(async () => Response.json(data, { status: 400 }))
     )
 
     await expect(
       submitNewsletterSignup({ email: 'activist@example.com' })
-    ).rejects.toThrow('Already subscribed.')
+    ).rejects.toThrow(expected)
   })
 })
 

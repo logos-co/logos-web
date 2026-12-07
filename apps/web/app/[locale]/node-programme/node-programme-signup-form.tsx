@@ -28,10 +28,7 @@ export function NodeProgrammeSignupForm({
   const [error, setError] = useState('')
   const captcha = useRef<HCaptcha>(null)
   const [captchaReady, setCaptchaReady] = useState(false)
-  const usesSignupApi = Boolean(env.NEXT_PUBLIC_NODE_PROGRAMME_SIGNUP_API_URL)
-  const captchaSitekey = usesSignupApi
-    ? env.NEXT_PUBLIC_HCAPTCHA_SITEKEY
-    : undefined
+  const captchaSitekey = env.NEXT_PUBLIC_HCAPTCHA_SITEKEY
   const isLoading = status === 'loading'
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -50,9 +47,8 @@ export function NodeProgrammeSignupForm({
 
     try {
       let captchaToken: string | undefined
-      if (usesSignupApi) {
-        if (!captcha.current || !captchaSitekey)
-          throw new Error('Captcha unavailable')
+      if (captchaSitekey) {
+        if (!captcha.current) throw new Error('Captcha unavailable')
         const verification = await captcha.current.execute({ async: true })
         captchaToken = verification.response
       }

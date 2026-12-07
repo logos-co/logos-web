@@ -74,8 +74,6 @@ export type Env = {
    * hCaptcha public sitekey for connect forms.
    */
   NEXT_PUBLIC_HCAPTCHA_SITEKEY: string | undefined
-  NEXT_PUBLIC_NODE_PROGRAMME_SIGNUP_API_URL: string | undefined
-  NEXT_PUBLIC_NEWSLETTER_SIGNUP_API_URL: string | undefined
   /** Allow manual city and country entry while the cities API is unavailable. */
   NEXT_PUBLIC_FUNNEL_MANUAL_LOCATION: boolean
   /**
@@ -169,12 +167,6 @@ export const env: Env = {
   ),
   NEXT_PUBLIC_HCAPTCHA_SITEKEY: readOptionalString(
     process.env.NEXT_PUBLIC_HCAPTCHA_SITEKEY
-  ),
-  NEXT_PUBLIC_NODE_PROGRAMME_SIGNUP_API_URL: readOptionalString(
-    process.env.NEXT_PUBLIC_NODE_PROGRAMME_SIGNUP_API_URL
-  ),
-  NEXT_PUBLIC_NEWSLETTER_SIGNUP_API_URL: readOptionalString(
-    process.env.NEXT_PUBLIC_NEWSLETTER_SIGNUP_API_URL
   ),
   NEXT_PUBLIC_FUNNEL_MANUAL_LOCATION:
     assertOneOf(
