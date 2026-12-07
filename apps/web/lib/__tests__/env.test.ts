@@ -27,7 +27,6 @@ describe('env', () => {
       ADMIN_ACID_API_AUTHORIZATION: '',
       BROADCAST_EVENTS_SNAPSHOT: '',
       NEXT_PUBLIC_API_MODE: '',
-      NEXT_PUBLIC_FUNNEL_MANUAL_LOCATION: '',
       NODE_ENV: '',
     })
 
@@ -37,7 +36,6 @@ describe('env', () => {
       ADMIN_ACID_API_AUTHORIZATION: undefined,
       BROADCAST_EVENTS_SNAPSHOT: undefined,
       NEXT_PUBLIC_API_MODE: undefined,
-      NEXT_PUBLIC_FUNNEL_MANUAL_LOCATION: false,
     })
   })
 
@@ -58,25 +56,5 @@ describe('env', () => {
         NODE_ENV: 'production',
       })
     ).rejects.toThrow(/NEXT_PUBLIC_API_MODE="prod" is invalid/)
-  })
-
-  test.each([
-    { value: undefined, expected: false },
-    { value: '0', expected: false },
-    { value: '1', expected: true },
-  ])(
-    'manual location flag $value resolves to $expected',
-    async ({ value, expected }) => {
-      const { env } = await loadEnv({
-        NEXT_PUBLIC_FUNNEL_MANUAL_LOCATION: value,
-      })
-      expect(env.NEXT_PUBLIC_FUNNEL_MANUAL_LOCATION).toBe(expected)
-    }
-  )
-
-  test('rejects an invalid manual location flag', async () => {
-    await expect(
-      loadEnv({ NEXT_PUBLIC_FUNNEL_MANUAL_LOCATION: 'true' })
-    ).rejects.toThrow(/NEXT_PUBLIC_FUNNEL_MANUAL_LOCATION="true" is invalid/)
   })
 })

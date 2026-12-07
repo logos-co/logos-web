@@ -175,14 +175,6 @@ country on the `city` field. The form shows the `cityPickRequired` message
 ("Pick a city from the list.") under the city field. `country` stays in
 `REQUIRED_FIELDS_BY_FORM` because the intake still requires it.
 
-### Outage recovery
-
-Set `NEXT_PUBLIC_FUNNEL_MANUAL_LOCATION=1` for `apps/web` before building to switch
-the three Connect forms to plain city input and a country dropdown. Remove the
-variable (or set it to `0`) and rebuild to return to the static autocomplete.
-hCaptcha, form submissions and newsletter opt-ins still call their respective
-services. The steward webhook timeout applies in both location modes.
-
 ## Code layout
 
 | Path                                                       | Role                                                                                 |
