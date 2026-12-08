@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "slug": "lan-03",
+  "title": "Local Area Network",
+  "shortTitle": "LAN 03",
+  "edition": "Issue 03, December 2026",
+  "description": "A record of the parallel society, published by Logos. Read, search and explore the December 2026 issue of Local Area Network.",
+  "pdf": "/zine/lan-issue-03.pdf",
+  "trim": 9,
+  "pageCount": 24,
+  "pageNumberOffset": 1,
+  "sections": [
+    {
+      "title": "Understanding Whole Systems",
+      "entries": [
+        {
+          "page": 3,
+          "title": "Open Source Everything"
+        },
+        {
+          "page": 4,
+          "title": "The Revenge of the Hackers"
+        }
+      ]
+    },
+    {
+      "title": "Parallel Infrastructure",
+      "entries": [
+        {
+          "page": 5,
+          "title": "Forkability"
+        },
+        {
+          "page": 6,
+          "title": "Monthly Highlights"
+        },
+        {
+          "page": 7,
+          "title": "Paid by Phone, Counted by Hand"
+        },
+        {
+          "page": 7,
+          "title": "Scanning for Safety in Ilorin",
+          "startWord": 256
+        }
+      ]
+    },
+    {
+      "title": "Parallel Economy",
+      "entries": [
+        {
+          "page": 8,
+          "title": "Open Source Seed Initiative"
+        },
+        {
+          "page": 9,
+          "title": "Open Books, Private Balances"
+        }
+      ]
+    },
+    {
+      "title": "Parallel Action",
+      "entries": [
+        {
+          "page": 10,
+          "title": "The marriage of developers and local communities"
+        },
+        {
+          "page": 11,
+          "title": "A Bag for the Way Down"
+        },
+        {
+          "page": 11,
+          "title": "A One-Day Clinic in Ajilari",
+          "startWord": 236
+        },
+        {
+          "page": 12,
+          "title": "Back for the Second Dose"
+        },
+        {
+          "page": 12,
+          "title": "No Wait, No Fee, No Name",
+          "startWord": 280
+        },
+        {
+          "page": 13,
+          "title": "Unprecedented in Aba: Landlords, Tenants, and Rent Relief"
+        },
+        {
+          "page": 13,
+          "title": "Genotype Testing Comes to Kwami",
+          "startWord": 266
+        }
+      ]
+    },
+    {
+      "title": "Parallel Education",
+      "entries": [
+        {
+          "page": 14,
+          "title": "Guerilla Open Access Manifesto"
+        },
+        {
+          "page": 15,
+          "title": "No Child Singled Out"
+        },
+        {
+          "page": 15,
+          "title": "Meaningful Connections: Redesigning Career Talks in Schools",
+          "startWord": 278
+        },
+        {
+          "page": 16,
+          "title": "Pads, Plain Talk, and Where to Turn for Support"
+        },
+        {
+          "page": 17,
+          "title": "Fees, Books, and a Lesson in Saving"
+        }
+      ]
+    },
+    {
+      "title": "Parallel Culture",
+      "entries": [
+        {
+          "page": 18,
+          "title": "Yes, Give It Away"
+        },
+        {
+          "page": 19,
+          "title": "Running for a Cause"
+        }
+      ]
+    },
+    {
+      "title": "Profiles",
+      "entries": [
+        {
+          "page": 20,
+          "title": "From Noticing to Acting"
+        },
+        {
+          "page": 20,
+          "title": "Bringing Solidity to Logos",
+          "startWord": 387
+        },
+        {
+          "page": 21,
+          "title": "Arrivals"
+        }
+      ]
+    }
+  ],
+  "pageTitles": {
+    "0": "Cover",
+    "1": "Editorial",
+    "2": "Index",
+    "22": "Artwork",
+    "23": "Back Cover"
+  }
+}

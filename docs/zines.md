@@ -19,7 +19,7 @@ interface ZineEdition {
 }
 ```
 
-An edition with `reader: true` links to its reader. Without a reader it links to `href` if it has one, and otherwise shows as a plain cover. All six current editions, from `reformatting` (May 2022) to `lan-02` (October 2026), have readers.
+An edition with `reader: true` links to its reader. Without a reader it links to `href` if it has one, and otherwise shows as a plain cover. All seven current editions, from `reformatting` (May 2022) to `lan-03` (December 2026), have readers.
 
 `ROUTES.zines` and `ROUTES.zine(slug)` build the paths. The sitemap lists the catalogue and every edition with `reader: true`, and the Explore menu links to the catalogue as `Zine` (`content/site/en/navigation.json`).
 
