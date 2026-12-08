@@ -4,7 +4,7 @@ The [`/node-programme` page](../app/[locale]/node-programme/page.tsx) reads its 
 
 The page has a responsive photo hero, a Basecamp product screenshot, an email-only update form, a Discord link, Basecamp installation links and eight FAQ accordions. All answers start collapsed. Opening another question closes the previous answer. FAQ buttons support Enter and Space, expose their expanded state and keep closed answer links out of the tab order. Question rows keep the same height and title position in both states. Answers expand downwards and fade over 280ms using the shared ease-out curve. Reduced motion disables these transitions, including preference changes while the page is open. The site header and footer remain shared.
 
-The form calls the [shared newsletter signup](../lib/newsletter-signup.ts), which posts to admin-acid's `/api/admin/newsletters/subscribe`, and subscribes the email to the Node Programme Sign-ups newsletter with `Source: Node programme` in the note.
+The form calls the [shared newsletter signup](../lib/newsletter-signup.ts), the same route the footer form uses. It posts to admin-acid's `/api/admin/newsletters/subscribe` and subscribes the email to the Node Programme Sign-ups newsletter with `Source: Node programme` in the note. The form has no hCaptcha step. Admin-acid only accepts requests from `https://logos.co` and `https://*.logos.co`, so a signup from a Vercel preview or `localhost` gets a 403 outside `next dev`. To test on a preview, replay the request body with `-H 'Origin: https://logos.co'` and expect a 2xx.
 
 After signup, the form displays "Thank you for signing up. Join the #node-operators channel." and links the channel name to the shared Logos Discord invite.
 
