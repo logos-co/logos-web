@@ -13,7 +13,10 @@ import { prepareCmsLinks } from './html-links'
 import { defaultMediaAnchorPrefix } from './media-anchors'
 import { mediaAnchorScope, type MediaHtmlTree } from './media-html-anchors'
 import { rehypeMediaMath, rehypeRecoverMediaMath } from './media-math'
-import { rehypeMediaContentRepairs } from './media-content-repairs'
+import {
+  rehypeMediaContentRepairs,
+  replaceRetiredDiscordInvites,
+} from './media-content-repairs'
 
 const anchorId: [string, RegExp] = ['id', /^\S+$/u]
 const widthStyle: [string, RegExp] = ['style', /^width:\s*\d+(?:\.\d+)?%;?$/]
@@ -142,7 +145,13 @@ function codeBlockHtml(block: BlogDynamicCodeBlock): string {
 }
 
 function mapSummary<T extends BlogPostMeta>(post: T, transform: HtmlTransform) {
-  return { ...post, summaryHtml: transform(post.summaryHtml) }
+  return {
+    ...post,
+    ...(post.summary && {
+      summary: replaceRetiredDiscordInvites(post.summary),
+    }),
+    summaryHtml: transform(post.summaryHtml),
+  }
 }
 
 function mapContent(

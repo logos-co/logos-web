@@ -6,6 +6,14 @@ type HtmlNode = MediaHtmlTree['children'][number]
 type HtmlElement = Extract<HtmlNode, { type: 'element' }>
 type HtmlChild = HtmlElement['children'][number]
 
+const logosDiscordInvite = 'https://discord.gg/z4nHdb858t'
+const retiredDiscordInvite =
+  /https?:\/\/(?:discord\.com\/invite|discord\.gg)\/logosnetwork(?![\w-])/gi
+
+export function replaceRetiredDiscordInvites(text: string): string {
+  return text.replace(retiredDiscordInvite, logosDiscordInvite)
+}
+
 const unavailableVideos = new Set(['BUYzSmIPvnk', 'PtzjQNtDfWQ', 'IMZRFVQ9Ysg'])
 const documentReplacements = new Map([
   [
@@ -34,6 +42,13 @@ function repairHref(href: string): string | null {
   } catch {
     return href
   }
+  const path = url.pathname.replace(/\/$/, '')
+  if (
+    (url.hostname === 'discord.com' && path === '/invite/logosnetwork') ||
+    (url.hostname === 'discord.gg' && path === '/logosnetwork')
+  ) {
+    return logosDiscordInvite
+  }
   const replacement = documentReplacements.get(url.origin + url.pathname)
   if (replacement) return replacement + url.hash
 
@@ -56,6 +71,9 @@ function repairHref(href: string): string | null {
 }
 
 function rewrite(node: HtmlChild, insideTableWrapper = false): HtmlChild[] {
+  if (node.type === 'text') {
+    return [{ ...node, value: replaceRetiredDiscordInvites(node.value) }]
+  }
   if (node.type !== 'element') return [node]
   if (
     node.tagName === 'iframe' &&

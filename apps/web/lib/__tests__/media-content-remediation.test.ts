@@ -71,6 +71,27 @@ describe('media mathematics', () => {
 })
 
 describe('media content repairs', () => {
+  it('replaces retired Discord invites in CMS links and summaries', () => {
+    const current = 'https://discord.gg/z4nHdb858t'
+    const old = 'https://discord.com/invite/logosnetwork'
+    const alternate = 'http://discord.gg/logosnetwork'
+    const other = 'https://discord.gg/logosnetwork-other'
+    const result = sanitiseMediaArticle({
+      ...article(
+        `<a href="${old}?ref=press">Discord</a><a href="${alternate}">${alternate}</a><a href="${other}">Another server</a>`
+      ),
+      summary: `Join at ${old}.`,
+      summaryHtml: `<p>Join at ${alternate}.</p>`,
+    })
+
+    expect(result.bodyHtml?.split(`href="${current}"`)).toHaveLength(3)
+    expect(result.bodyHtml).toContain(`>${current}</a>`)
+    expect(result.bodyHtml).toContain(`href="${other}"`)
+    expect(result.summary).toBe(`Join at ${current}.`)
+    expect(result.summaryHtml).toBe(`<p>Join at ${current}.</p>`)
+    expect(sanitiseMediaArticle(result)).toEqual(result)
+  })
+
   it('removes unavailable players and their empty wrappers while preserving neighbouring copy and working videos', () => {
     const result = sanitiseMediaArticle(
       article(
