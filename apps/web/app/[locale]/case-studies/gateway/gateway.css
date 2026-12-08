@@ -1,3 +1,12 @@
+.gateway,
+.gateway-footer-theme {
+  --gateway-purple: #1d2137;
+}
+
+.gateway-footer-theme > footer {
+  background-color: var(--gateway-purple);
+}
+
 .gateway {
   --gateway-paper: var(--color-brand-off-white);
   --gateway-ink: var(--color-brand-dark-green);
@@ -101,7 +110,7 @@
 }
 
 .gateway-dark {
-  background: var(--gateway-ink);
+  background: var(--gateway-purple);
   color: var(--gateway-paper);
 }
 
@@ -185,7 +194,7 @@
 }
 
 .gateway .gateway-button-primary {
-  background: var(--gateway-ink);
+  background: var(--gateway-purple);
   color: var(--gateway-paper);
 }
 
@@ -207,7 +216,7 @@
   }
 
   .gateway .gateway-button-secondary:hover {
-    background: var(--gateway-ink);
+    background: var(--gateway-purple);
     color: var(--gateway-paper);
   }
 
@@ -336,22 +345,20 @@
 }
 
 .gateway .gateway-recording {
-  margin-top: 46px;
+  margin-block-start: 30px;
+  margin-inline: calc(-1 * var(--gateway-gap));
 }
 
-.gateway-recording video {
+.gateway-recording img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
-  border-radius: 12px;
-  background: #223330;
 }
 
 .gateway-stats {
   display: grid;
   gap: 48px var(--gateway-gap);
-  padding-top: 60px;
+  padding-top: 55px;
 }
 
 .gateway-stats dt {
@@ -636,11 +643,11 @@
     margin-top: 32px;
   }
   .gateway .gateway-recording {
-    margin-top: 105px;
+    margin-block-start: 94px;
   }
   .gateway-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-top: 101px;
+    padding-top: 70px;
   }
   .gateway-stats dt {
     font-size: clamp(72px, 8.333vw, 120px);

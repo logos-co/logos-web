@@ -1,12 +1,10 @@
 import type { GatewayCopySection } from '@repo/content/schemas'
-import { useTranslations } from 'next-intl'
+import Image from 'next/image'
 
 import { EXTERNAL_URLS, ROUTES } from '@/constants/routes'
-import { CaseStudyButton, Copy } from './shared'
+import { CaseStudyButton, Copy, imagePath } from './shared'
 
 export function Intro({ copy }: { copy: GatewayCopySection['intro'] }) {
-  const localeNames = useTranslations('locale')
-
   return (
     <section
       className="gateway-section gateway-intro gateway-dark"
@@ -34,24 +32,14 @@ export function Intro({ copy }: { copy: GatewayCopySection['intro'] }) {
         </div>
       </div>
       <figure className="gateway-recording">
-        <video
-          src="/videos/gateway/lez-btc-ui-swap-demo.mp4"
-          poster="/videos/gateway/lez-btc-ui-swap-demo.jpg"
-          width={1920}
-          height={1080}
-          aria-labelledby="gateway-recording-caption"
-          controls
-          playsInline
-          preload="none"
-        >
-          <track
-            kind="captions"
-            src="/videos/gateway/lez-btc-ui-swap-demo.en.vtt"
-            srcLang="en"
-            label={localeNames('en')}
-          />
-        </video>
-        <figcaption id="gateway-recording-caption" className="sr-only">
+        <Image
+          src={`${imagePath}/maker-desk.png`}
+          width={2926}
+          height={1704}
+          sizes="100vw"
+          alt=""
+        />
+        <figcaption className="sr-only">
           <Copy value={copy.recording} />
         </figcaption>
       </figure>

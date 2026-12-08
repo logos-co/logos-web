@@ -272,7 +272,7 @@
 }
 
 .gateway-witness-bars > :nth-child(2) .gateway-bar::after {
-  background: var(--gateway-ink);
+  background: var(--gateway-purple);
 }
 .gateway-witness-bars > :last-child .gateway-bar::after {
   border: 1px dashed var(--gateway-ink);
@@ -416,6 +416,7 @@
   margin-inline: -12px;
   padding-inline: 12px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-padding-inline: 12px;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;

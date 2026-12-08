@@ -6,6 +6,6 @@ Each chapter has its own component and reads the [Gateway page copy](../../../co
 
 The page uses the [shared site shell](../components/site-shell.tsx) for navigation and the footer, and the [shared case study motion](../components/case-study-motion.tsx) for the cover, stat counts and section entrances. The six swap tabs support click, tap and arrow keys. The narrow comparison uses native horizontal scrolling and starts with the Gateway card.
 
-The demo player serves [Gateway's Basecamp screen recording and English captions](https://github.com/gateway-fm/lez-atomic-swaps/tree/5518daa94a1a1367ca012247affb0a5ccf1cfb69/media) from [the site's public video assets](../public/videos/gateway). It uses the original soundtrack and attribution. [Bit Quest by Kevin MacLeod](https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1500073) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The upstream edit synchronises, trims, fades and adjusts the volume of the track.
+The intro uses the full-width [Maker Desk screenshot from Figma](https://www.figma.com/design/MALNxrjLTCy0TA9vaWEwBs/Logos-Designs?node-id=4759-17525) as the Basecamp demo. The page and shared footer use the Gateway palette.
 
 The route is marked `noindex` and stays out of the [sitemap](../app/sitemap.ts) during review.
