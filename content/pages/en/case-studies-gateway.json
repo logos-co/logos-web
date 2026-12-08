@@ -40,7 +40,7 @@
         },
         "rfpLabel": "Read RFP-003",
         "repositoryLabel": "View the repository",
-        "recording": "Gateway's Maker Desk in Basecamp, showing an offer to swap 1,000 LEZ for 0.01 BTC.",
+        "recording": "Gateway's Maker and Taker desks in Basecamp, demonstrating a Bitcoin-to-LEZ atomic swap.",
         "stats": [
           {
             "label": {

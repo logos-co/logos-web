@@ -1,8 +1,8 @@
 import type { GatewayCopySection } from '@repo/content/schemas'
-import Image from 'next/image'
 
 import { EXTERNAL_URLS, ROUTES } from '@/constants/routes'
-import { CaseStudyButton, Copy, imagePath } from './shared'
+import { DemoVideo } from './demo-video'
+import { CaseStudyButton, Copy } from './shared'
 
 export function Intro({ copy }: { copy: GatewayCopySection['intro'] }) {
   return (
@@ -31,18 +31,7 @@ export function Intro({ copy }: { copy: GatewayCopySection['intro'] }) {
           </div>
         </div>
       </div>
-      <figure className="gateway-recording">
-        <Image
-          src={`${imagePath}/maker-desk.png`}
-          width={2926}
-          height={1704}
-          sizes="100vw"
-          alt=""
-        />
-        <figcaption className="sr-only">
-          <Copy value={copy.recording} />
-        </figcaption>
-      </figure>
+      <DemoVideo caption={copy.recording} />
       <dl className="gateway-stats">
         {copy.stats.map(({ label, body }, index) => {
           const count =

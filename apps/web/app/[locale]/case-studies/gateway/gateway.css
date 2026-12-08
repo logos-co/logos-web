@@ -345,14 +345,31 @@
 }
 
 .gateway .gateway-recording {
+  position: relative;
   margin-block-start: 30px;
-  margin-inline: calc(-1 * var(--gateway-gap));
+  margin-inline: max(calc(-1 * var(--gateway-gap)), calc((100% - 1440px) / 2));
 }
 
-.gateway-recording img {
+.gateway-recording video {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 2926 / 1704;
+  object-fit: contain;
+  background: var(--gateway-purple);
+}
+
+.gateway .gateway-recording-play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  min-height: 44px;
+  padding-inline: 20px;
+  translate: -50% -50%;
+}
+
+.gateway .gateway-recording-play > span > span {
+  font-size: 12px;
+  white-space: nowrap;
 }
 
 .gateway-stats {
