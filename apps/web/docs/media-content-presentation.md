@@ -14,6 +14,8 @@ Bare HTML tables receive a scroll container. CKEditor table figures retain their
 
 ## Unavailable content
 
+Media builds replace the retired `logosnetwork` Discord invite in article and podcast links and summaries with the current Logos invite.
+
 [The content repair transform](../lib/media-content-repairs.ts) applies the verified repairs from the December 2026 migration audit. It replaces two missing PDF destinations with the same papers at their author or publisher's working address. It removes three unavailable YouTube players and their empty wrappers, retaining surrounding prose, images and working videos. A private live-set link that includes the original playlist now opens that playlist.
 
 Links to the 18 migrated Waku articles point to their local article, including dated legacy aliases. A link to the retired blog homepage opens the article archive. Other dead Waku links retain their text without a hyperlink; they are not redirected to unrelated content. Their original URLs and Markdown remain in the source CMS. Restore a link only after finding and verifying the same source at a working address.
