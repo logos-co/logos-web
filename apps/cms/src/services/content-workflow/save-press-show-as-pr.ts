@@ -22,7 +22,7 @@ import {
   pressRichTextHtml,
   slugsById,
   toPressImage,
-  wasPublished,
+  findPreviousPublished,
   type RelationValue,
 } from './press-records'
 import {
@@ -119,13 +119,16 @@ const label = 'Press show'
 
 export const savePressShowAsPullRequest = async ({
   doc,
-  previousDoc,
   payload,
   req,
   editor,
 }: SaveContentAsPullRequestInput<PressShowDocLike>): Promise<SaveAsPullRequestResult> => {
-  const previous =
-    previousDoc && wasPublished(previousDoc) ? previousDoc : undefined
+  const previous = await findPreviousPublished<typeof doc>(
+    payload,
+    req,
+    'press-shows',
+    doc.id
+  )
   const renamed = previous !== undefined && previous.slug !== doc.slug
   if (renamed) await assertEpisodesUnreferenced(payload, req, doc)
   const moves = renamed ? await moveShowEpisodes(previous.slug, doc.slug) : []

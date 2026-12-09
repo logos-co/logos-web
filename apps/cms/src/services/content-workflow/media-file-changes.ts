@@ -18,6 +18,8 @@ const isWriteChange = (
 const collectStrings = (value: unknown, out: Set<string>): void => {
   if (typeof value === 'string') {
     if (value.startsWith(CMS_UPLOAD_PREFIX)) out.add(value)
+    for (const match of value.matchAll(HTML_UPLOAD_REFERENCE))
+      out.add(match[1]!)
     return
   }
 
