@@ -644,6 +644,12 @@ export interface PressArticle {
   publishedAt: string;
   featured?: boolean | null;
   coverImage?: (number | null) | Media;
+  /**
+   * Leave empty to use the alt text of the media item.
+   */
+  coverImageAlt?: string | null;
+  coverImageCaption?: string | null;
+  coverImageDecorative?: boolean | null;
   summary?: {
     root: {
       type: string;
@@ -693,6 +699,12 @@ export interface PressArticle {
    * Shown when the post is shared. Leave empty and the site build generates one from the title, authors, date and cover.
    */
   ogImage?: (number | null) | Media;
+  /**
+   * Leave empty to use the alt text of the media item.
+   */
+  ogImageAlt?: string | null;
+  ogImageCaption?: string | null;
+  ogImageDecorative?: boolean | null;
   /**
    * Rendered after the body. Interactive embeds hold a full HTML document.
    */
@@ -753,6 +765,12 @@ export interface PressAuthor {
   slug: string;
   avatar?: (number | null) | Media;
   /**
+   * Leave empty to use the alt text of the media item.
+   */
+  avatarAlt?: string | null;
+  avatarCaption?: string | null;
+  avatarDecorative?: boolean | null;
+  /**
    * Kept so RSS readers do not see imported posts as new.
    */
   legacyId?: number | null;
@@ -792,6 +810,12 @@ export interface PressEpisode {
   episodeNumber?: number | null;
   featured?: boolean | null;
   coverImage?: (number | null) | Media;
+  /**
+   * Leave empty to use the alt text of the media item.
+   */
+  coverImageAlt?: string | null;
+  coverImageCaption?: string | null;
+  coverImageDecorative?: boolean | null;
   summary?: {
     root: {
       type: string;
@@ -879,6 +903,12 @@ export interface PressEpisode {
    */
   ogImage?: (number | null) | Media;
   /**
+   * Leave empty to use the alt text of the media item.
+   */
+  ogImageAlt?: string | null;
+  ogImageCaption?: string | null;
+  ogImageDecorative?: boolean | null;
+  /**
    * Rendered after the body. Interactive embeds hold a full HTML document.
    */
   blocks?:
@@ -937,6 +967,12 @@ export interface PressShow {
   title: string;
   slug: string;
   logo?: (number | null) | Media;
+  /**
+   * Leave empty to use the alt text of the media item.
+   */
+  logoAlt?: string | null;
+  logoCaption?: string | null;
+  logoDecorative?: boolean | null;
   description?: {
     root: {
       type: string;
@@ -1397,6 +1433,9 @@ export interface PressArticlesSelect<T extends boolean = true> {
   publishedAt?: T;
   featured?: T;
   coverImage?: T;
+  coverImageAlt?: T;
+  coverImageCaption?: T;
+  coverImageDecorative?: T;
   summary?: T;
   body?: T;
   authors?: T;
@@ -1404,6 +1443,9 @@ export interface PressArticlesSelect<T extends boolean = true> {
   relatedPosts?: T;
   discourseTopicId?: T;
   ogImage?: T;
+  ogImageAlt?: T;
+  ogImageCaption?: T;
+  ogImageDecorative?: T;
   blocks?:
     | T
     | {
@@ -1454,6 +1496,9 @@ export interface PressEpisodesSelect<T extends boolean = true> {
   episodeNumber?: T;
   featured?: T;
   coverImage?: T;
+  coverImageAlt?: T;
+  coverImageCaption?: T;
+  coverImageDecorative?: T;
   summary?: T;
   body?: T;
   credits?: T;
@@ -1470,6 +1515,9 @@ export interface PressEpisodesSelect<T extends boolean = true> {
   relatedPosts?: T;
   discourseTopicId?: T;
   ogImage?: T;
+  ogImageAlt?: T;
+  ogImageCaption?: T;
+  ogImageDecorative?: T;
   blocks?:
     | T
     | {
@@ -1515,6 +1563,9 @@ export interface PressShowsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   logo?: T;
+  logoAlt?: T;
+  logoCaption?: T;
+  logoDecorative?: T;
   description?: T;
   hosts?: T;
   episodes?: T;
@@ -1532,6 +1583,9 @@ export interface PressAuthorsSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   avatar?: T;
+  avatarAlt?: T;
+  avatarCaption?: T;
+  avatarDecorative?: T;
   legacyId?: T;
   updatedAt?: T;
   createdAt?: T;

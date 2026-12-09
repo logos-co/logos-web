@@ -57,14 +57,37 @@ export const pressHtmlSourcesField = (): Field => ({
   admin: { hidden: true },
 })
 
-export const pressImageField = (name: string, label: string): Field => ({
-  name,
-  label,
-  type: 'upload',
-  relationTo: 'media',
-  filterOptions: { mimeType: { like: 'image/' } },
-  admin: { className: 'press-cover' },
-})
+export const pressImageField = (
+  name: string,
+  label: string,
+  description?: string
+): Field[] => [
+  {
+    name,
+    label,
+    type: 'upload',
+    relationTo: 'media',
+    filterOptions: { mimeType: { like: 'image/' } },
+    admin: { className: 'press-cover', ...(description && { description }) },
+  },
+  pressRow(
+    {
+      name: `${name}Alt`,
+      label: `${label} alt text`,
+      type: 'text',
+      admin: {
+        description: 'Leave empty to use the alt text of the media item.',
+      },
+    },
+    { name: `${name}Caption`, label: `${label} caption`, type: 'text' }
+  ),
+  {
+    name: `${name}Decorative`,
+    label: `${label} is decorative (empty alt text)`,
+    type: 'checkbox',
+    defaultValue: false,
+  },
+]
 
 export const pressRelations = (
   name: 'authors' | 'tags' | 'hosts' | 'relatedPosts',
@@ -150,7 +173,7 @@ const postFields = (kind: 'article' | 'episode'): Field[] => [
       },
     },
   },
-  pressImageField('coverImage', 'Cover image'),
+  ...pressImageField('coverImage', 'Cover image'),
   writingField('summary'),
   writingField('body'),
   ...(kind === 'episode'
@@ -204,14 +227,11 @@ const postFields = (kind: 'article' | 'episode'): Field[] => [
     type: 'number',
     admin: { step: 1 },
   },
-  {
-    ...pressImageField('ogImage', 'Social image'),
-    admin: {
-      className: 'press-cover',
-      description:
-        'Shown when the post is shared. Leave empty and the site build generates one from the title, authors, date and cover.',
-    },
-  } as Field,
+  ...pressImageField(
+    'ogImage',
+    'Social image',
+    'Shown when the post is shared. Leave empty and the site build generates one from the title, authors, date and cover.'
+  ),
   {
     name: 'blocks',
     label: 'Embedded blocks',
