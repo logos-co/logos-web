@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "slug": "pr433-test-article",
+  "title": "PR433 test article",
+  "publishedAt": "2026-12-09T10:00:00.000Z",
+  "authors": [],
+  "tags": [],
+  "coverImage": {
+    "src": "/cms/uploads/cover433.png",
+    "alt": "Cover alt",
+    "width": 1200,
+    "height": 630
+  },
+  "ogImage": {
+    "src": "/cms/uploads/cover433.png",
+    "alt": "cover433 alt",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}
