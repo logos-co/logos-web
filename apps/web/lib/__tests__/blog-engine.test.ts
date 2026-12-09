@@ -9,6 +9,19 @@ const { contentMock } = vi.hoisted(() => ({
   },
 }))
 
+vi.mock('../media-image-manifest', () => ({
+  readMediaImageManifest: () => ({
+    '/cms/uploads/june-2026.jpg': {
+      width: 1600,
+      height: 900,
+      variants: [
+        { width: 750, file: 'june-2026-0123abcd-750.webp' },
+        { width: 1400, file: 'june-2026-0123abcd-1400.webp' },
+      ],
+    },
+  }),
+}))
+
 vi.mock('../blog-content', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../blog-content')>()),
   ...contentMock,
@@ -25,7 +38,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-const CMS = 'https://cms-press.logos.co/uploads'
+const CMS = '/cms/uploads'
 
 const article = (
   slug: string,
@@ -163,8 +176,8 @@ describe('getLatestBlogArticles', () => {
       author: 'Ada, Lin',
       description: 'Monthly roundup',
       image: `${CMS}/june-2026.jpg`,
-      thumbnailImage: `${CMS}/thumbnail_june-2026.jpg`,
-      galleryImage: `${CMS}/small_june-2026.jpg`,
+      thumbnailImage: '/media-images/june-2026-0123abcd-750.webp',
+      galleryImage: '/media-images/june-2026-0123abcd-750.webp',
       cardImage: `${CMS}/june-2026.jpg`,
       featuredImage: `${CMS}/june-2026.jpg`,
       href: '/media/article/june-2026',

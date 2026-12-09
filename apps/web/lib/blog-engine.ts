@@ -1,6 +1,10 @@
 import { ROUTES } from '@/constants/routes'
+import { env } from '@/lib/env'
+import { readMediaImageManifest } from '@/lib/media-image-manifest'
+import { optimizeMediaImage } from '@/lib/media-images'
 import type {
   BlogArticleDetail,
+  BlogImage,
   BlogPodcastDetail,
   BlogPostMeta,
 } from '@repo/media/content'
@@ -80,44 +84,9 @@ const inferSerifPrefix = (title: string) => {
 const hasImage = <T extends { image: string }>(item: T) =>
   item.image.trim().length > 0
 
-type BlogImageVariant = 'thumbnail' | 'small' | 'large' | 'original'
-
-const PRESS_IMAGE_VARIANT_PREFIXES = [
-  'thumbnail_',
-  'small_',
-  'medium_',
-  'large_',
-] as const
-
-const blogImageVariantPrefix = (variant: BlogImageVariant) =>
-  variant === 'original' ? '' : `${variant}_`
-
-const getBlogImageVariantUrl = (
-  imageUrl: string,
-  variant: BlogImageVariant
-) => {
-  if (!imageUrl) return ''
-
-  try {
-    const url = new URL(imageUrl)
-    const slashIndex = url.pathname.lastIndexOf('/')
-    if (slashIndex === -1) return imageUrl
-
-    const directory = url.pathname.slice(0, slashIndex + 1)
-    const fileName = url.pathname.slice(slashIndex + 1)
-    const baseFileName =
-      PRESS_IMAGE_VARIANT_PREFIXES.find((prefix) =>
-        fileName.startsWith(prefix)
-      ) !== undefined
-        ? fileName.replace(/^(thumbnail_|small_|medium_|large_)/, '')
-        : fileName
-
-    url.pathname = `${directory}${blogImageVariantPrefix(variant)}${baseFileName}`
-    return url.toString()
-  } catch {
-    return imageUrl
-  }
-}
+const resizedImageUrl = (image: BlogImage | null): string =>
+  optimizeMediaImage(image, readMediaImageManifest(), env.BASE_PATH ?? '')
+    ?.url ?? ''
 
 export const repeatToLength = <T>(items: T[], length: number): T[] =>
   Array.from({ length }, (_, index) => items[index % items.length])
@@ -134,8 +103,8 @@ const hasTag = (post: BlogPostMeta, tag: string): boolean =>
   post.tags.some((item) => item.name.toLowerCase() === tag.toLowerCase())
 
 const toArticleRow = (article: BlogArticleDetail): BlogArticleRow => {
-  const coverImage = article.coverImage?.url ?? ''
-  const featuredImage = getBlogImageVariantUrl(coverImage, 'original')
+  const featuredImage = article.coverImage?.url ?? ''
+  const resizedImage = resizedImageUrl(article.coverImage)
 
   return {
     title: article.title,
@@ -145,8 +114,8 @@ const toArticleRow = (article: BlogArticleDetail): BlogArticleRow => {
     author: article.authors.map((author) => author.name).join(', ') || 'Logos',
     description: stripHtml(article.subtitle || article.summary || ''),
     image: featuredImage,
-    thumbnailImage: getBlogImageVariantUrl(coverImage, 'thumbnail'),
-    galleryImage: getBlogImageVariantUrl(coverImage, 'small'),
+    thumbnailImage: resizedImage,
+    galleryImage: resizedImage,
     cardImage: featuredImage,
     featuredImage,
     href: ROUTES.mediaArticle(article.slug),
