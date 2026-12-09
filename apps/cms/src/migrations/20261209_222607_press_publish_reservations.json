@@ -3217,13 +3217,6 @@
           "notNull": false,
           "default": false
         },
-        "from_waku_blog": {
-          "name": "from_waku_blog",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false,
-          "default": false
-        },
         "cover_image_id": {
           "name": "cover_image_id",
           "type": "integer",
@@ -4119,13 +4112,6 @@
         },
         "version_featured": {
           "name": "version_featured",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false,
-          "default": false
-        },
-        "version_from_waku_blog": {
-          "name": "version_from_waku_blog",
           "type": "boolean",
           "primaryKey": false,
           "notNull": false,
@@ -8974,6 +8960,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "f60c0d9a-4f15-4f45-9c43-6645743fc948",
+  "id": "47901620-0cac-4761-9c50-eb8d74beadf2",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }
