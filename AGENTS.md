@@ -14,6 +14,7 @@ pnpm + Turborepo monorepo. Node 24, pnpm 11.1.
 | `apps/past-present-future` | SvelteKit app, prerendered.        |
 | `packages/content`         | Content schemas and loaders.       |
 | `packages/funnel`          | Shared funnel form values.         |
+| `packages/media`           | Media article and episode views.   |
 | `packages/ui`              | React primitives + SVG icons.      |
 | `packages/tokens`          | Design tokens.                     |
 | `packages/types`           | Shared types, Payload-generated.   |
@@ -58,7 +59,7 @@ Schemas are in `packages/content/src/schemas/` (Zod), loaders in `packages/conte
 
 ## Testing
 
-Vitest runs the tests in `apps/web` and `apps/api`; `apps/cms` and `packages/content` use `node --test`. Put tests in `__tests__/` folders beside the code.
+Vitest runs the tests in `apps/web`, `apps/api` and `packages/media`; `apps/cms` and `packages/content` use `node --test`. Put tests in `__tests__/` folders beside the code.
 
 Do not add UI contract tests for Tailwind classes, Figma measurements, spacing, motion or hover states; check those in a browser.
 

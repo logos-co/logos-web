@@ -1,6 +1,6 @@
 # Architecture
 
-How the workspaces depend on each other and how a content edit reaches the live site. It covers [`pnpm-workspace.yaml`](../pnpm-workspace.yaml), [`turbo.json`](../turbo.json), the four apps in [`apps/`](../apps) and the six packages in [`packages/`](../packages). The list of workspaces, with ports, is in the [root README](../README.md#workspaces).
+How the workspaces depend on each other and how a content edit reaches the live site. It covers [`pnpm-workspace.yaml`](../pnpm-workspace.yaml), [`turbo.json`](../turbo.json), the four apps in [`apps/`](../apps) and the seven packages in [`packages/`](../packages). The list of workspaces, with ports, is in the [root README](../README.md#workspaces).
 
 ## Workspace dependencies
 
@@ -8,12 +8,13 @@ Apps are entrypoints; anything two apps need goes in a package. Internal package
 
 | Workspace          | Depends on                                                                                               |
 | ------------------ | -------------------------------------------------------------------------------------------------------- |
-| `apps/web`         | `@acid-info/logos-ui`, `@acid-info/logos-tokens`, `@repo/content`, `@repo/funnel`, `past-present-future` |
+| `apps/web`         | `@acid-info/logos-ui`, `@acid-info/logos-tokens`, `@repo/content`, `@repo/funnel`, `@repo/media`, `past-present-future` |
 | `apps/cms`         | `@repo/content`                                                                                          |
 | `apps/api`         | `@repo/funnel`                                                                                           |
 | `packages/ui`      | `@acid-info/logos-tokens` (peer)                                                                         |
+| `packages/media`   | `@acid-info/logos-ui`                                                                                    |
 
-`packages/ui` is the only package that compiles: `tsup` writes `dist/`, and apps import that output through the package's `exports` map. The others ship source. `@repo/content` and `@repo/types` point at their TypeScript files, `@acid-info/logos-tokens` at its CSS, `@repo/config` at the shared ESLint, TypeScript and Prettier files.
+`packages/ui` is the only package that compiles: `tsup` writes `dist/`, and apps import that output through the package's `exports` map. The others ship source. `@repo/content`, `@repo/media` and `@repo/types` point at their TypeScript files, `@acid-info/logos-tokens` at its CSS, `@repo/config` at the shared ESLint, TypeScript and Prettier files.
 
 This works only because `dev`, `build`, `test` and `check-types` all depend on `^build` in [`turbo.json`](../turbo.json), so `dist/` exists before any app starts. Start an app directly with `next dev` and you have to build `@acid-info/logos-ui` yourself.
 
