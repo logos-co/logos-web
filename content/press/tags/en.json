@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "items": [
+    {
+      "slug": "privacy",
+      "name": "Privacy",
+      "legacyId": 12
+    }
+  ]
+}
