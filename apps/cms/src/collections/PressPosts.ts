@@ -75,14 +75,20 @@ export const pressHtmlSourcesField = (): Field => ({
   admin: { hidden: true },
 })
 
-export const pressImageField = (name: string, label: string): Field[] => [
+export const pressImageField = (
+  name: string,
+  label: string,
+  description?: string
+): Field[] => [
   {
     name,
     label,
     type: 'upload',
     relationTo: 'media',
     filterOptions: { mimeType: { like: 'image/' } },
-    admin: { className: 'press-cover' },
+    admin: description
+      ? { className: 'press-cover', description }
+      : { className: 'press-cover' },
   },
   pressRow(
     {
@@ -241,7 +247,11 @@ const postFields = (kind: 'article' | 'episode'): Field[] => [
     type: 'number',
     admin: { step: 1 },
   },
-  ...pressImageField('ogImage', 'Social image'),
+  ...pressImageField(
+    'ogImage',
+    'Social image',
+    'Shown when the post is shared. Leave empty and the site build generates one from the title, authors, date and cover.'
+  ),
   {
     name: 'blocks',
     label: 'Embedded blocks',

@@ -21,6 +21,10 @@ Bodies and transcripts are HTML files with one block per line, so a PR diff show
 
 The schema and loader live in [`packages/content/src/schemas/press.ts`](../../../packages/content/src/schemas/press.ts) and [`packages/content/src/loaders/press.ts`](../../../packages/content/src/loaders/press.ts).
 
+## OG images
+
+The share image of an article or episode is its **Social image** when set. Leave it empty and the site build generates one from the title, authors, publish date and cover (for episodes, the cover or the show logo), in the same design as the old Strapi images; see [`generate:press-og-images`](../../web/README.md). Changing any of those regenerates it on the next build. Nothing is written back to the CMS or the record's files.
+
 ## Imported HTML
 
 The archive comes from Strapi through the import described in [docs/press-import.md](../../../docs/press-import.md). `pnpm sync-from-content` seeds the press collections from `content/press/` and converts each HTML field into the editor format ([`html-to-lexical.ts`](../src/services/press/html-to-lexical.ts)). The original HTML is kept beside the record. Until you edit a field, publishing writes that original HTML back byte for byte. Some imported markup has no editor equivalent (image captions, column widths, iframes, `<details>`, custom heading ids, Ghost cards). Such fields show a warning naming the markup; editing the field rewrites it from the editor ([`lexical-to-html.ts`](../src/services/press/lexical-to-html.ts)) and drops that markup. The sync leaves alone any record that has an unpublished draft.
