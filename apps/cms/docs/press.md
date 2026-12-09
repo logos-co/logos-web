@@ -1,6 +1,6 @@
 # Press articles and episodes
 
-How editors write press articles, podcast episodes, shows, authors and tags in the admin, and how the [press collections](../src/collections/PressPosts.ts) turn them into files under `content/press/`. The site builds /media from those files, so this is where press is written; Strapi is frozen.
+How editors write press articles, podcast episodes, shows, authors and tags in the admin, and how the [press collections](../src/collections/PressPosts.ts) turn them into files under `content/press/`. The site builds /media from those files, so this is where press is written.
 
 ## Writing
 
@@ -25,7 +25,7 @@ You do not need a second editor: any signed-in editor can publish and retract, a
 
 **Unpublish** in the document header also opens the PR that deletes the record's files, but it stops there: merge it with **Merge**, or use a Retract button to finish the job. **Save Draft** on a published record never touches the site.
 
-The Discord message keeps the wording of the old Strapi notification ("Post published" with the logos.co link, or "Post unpublished") and needs `PRESS_DISCORD_WEBHOOK_URL`, see [environment.md](environment.md#press-publishing).
+The Discord message keeps the wording of the notification editors had before the CMS ("Post published" with the logos.co link, or "Post unpublished") and needs `PRESS_DISCORD_WEBHOOK_URL`, see [environment.md](environment.md#press-publishing).
 
 ## Preview
 
@@ -50,8 +50,8 @@ The schema and loader live in [`packages/content/src/schemas/press.ts`](../../..
 
 ## OG images
 
-The share image of an article or episode is its **Social image** when set. Leave it empty and the site build generates one from the title, authors, publish date and cover (for episodes, the cover or the show logo), in the same design as the old Strapi images; see [`generate:press-og-images`](../../web/README.md). Changing any of those regenerates it on the next build. Nothing is written back to the CMS or the record's files.
+The share image of an article or episode is its **Social image** when set. Leave it empty and the site build generates one from the title, authors, publish date and cover (for episodes, the cover or the show logo), in the same design as the earlier press share images; see [`generate:press-og-images`](../../web/README.md). Changing any of those regenerates it on the next build. Nothing is written back to the CMS or the record's files.
 
 ## Imported HTML
 
-The archive comes from Strapi through the import described in [docs/press-import.md](../../../docs/press-import.md). `pnpm sync-from-content` seeds the press collections from `content/press/` and converts each HTML field into the editor format ([`html-to-lexical.ts`](../src/services/press/html-to-lexical.ts)). The original HTML is kept beside the record. Until you edit a field, publishing writes that original HTML back byte for byte. Some imported markup has no editor equivalent (image captions, column widths, iframes, `<details>`, custom heading ids, Ghost cards). Such fields show a warning naming the markup; editing the field rewrites it from the editor ([`lexical-to-html.ts`](../src/services/press/lexical-to-html.ts)) and drops that markup. The sync leaves alone any record that has an unpublished draft.
+The archive was imported once from the previous press CMS; each record's `legacyId` is its old post id, which the feeds use as the guid so subscribers see no repeats. `pnpm sync-from-content` seeds the press collections from `content/press/` and converts each HTML field into the editor format ([`html-to-lexical.ts`](../src/services/press/html-to-lexical.ts)). The original HTML is kept beside the record. Until you edit a field, publishing writes that original HTML back byte for byte. Some imported markup has no editor equivalent (image captions, column widths, iframes, `<details>`, custom heading ids, Ghost cards). Such fields show a warning naming the markup; editing the field rewrites it from the editor ([`lexical-to-html.ts`](../src/services/press/lexical-to-html.ts)) and drops that markup. The sync leaves alone any record that has an unpublished draft.
