@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 157,
+  "slug": "motivational-imperative-commitment-prifi",
+  "title": "From Motivational to Imperative: Strengthening Commitments with PriFi",
+  "subtitle": "Making commitments credible through structural design choices",
+  "summary": "<p>Institutions have spent centuries developing ways to inspire faith in the promises they make about future conduct. Typically, these have involved incentives. However, cryptonetworks demonstrated an alternative: strengthening commitments by incorporating them into a system’s architecture.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-09-24T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "prifi",
+    "privacy",
+    "tech"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Pri_Fi_Blog_9_91b43ba82d.png",
+    "alt": "",
+    "width": 1800,
+    "height": 945
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_motivational_imperative_commitment_prifi_4a0d6aa713.jpg",
+    "alt": "og-motivational-imperative-commitment-prifi.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "pri-fi-securing-transaction-supply-chain"
+    },
+    {
+      "type": "article",
+      "slug": "private-local-first-coordination-tools"
+    },
+    {
+      "type": "article",
+      "slug": "basecamp-v02"
+    }
+  ],
+  "blocks": []
+}

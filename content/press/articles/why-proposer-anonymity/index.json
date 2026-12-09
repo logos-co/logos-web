@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 103,
+  "slug": "why-proposer-anonymity",
+  "title": "The Importance of Proposer Anonymity",
+  "subtitle": "Why neutral consensus depends on hiding who proposes blocks",
+  "summary": "<p>Identifiable block proposers enable censorship, coercion, and stake inference in proof-of-stake systems. Logos prevents this through private leadership elections and anonymous broadcasting.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-02-02T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "tech",
+    "blockchain",
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_blockchain_validator_privacy_573a42819c.png",
+    "alt": "",
+    "width": 1536,
+    "height": 1024
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    },
+    {
+      "type": "article",
+      "slug": "2025-dev-retrospective"
+    },
+    {
+      "type": "article",
+      "slug": "bitcoin-governance-logos"
+    }
+  ],
+  "blocks": []
+}

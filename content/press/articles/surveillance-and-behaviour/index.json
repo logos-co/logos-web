@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 121,
+  "slug": "surveillance-and-behaviour",
+  "title": "Surveillance and Behaviour: The Impact of Being Watched",
+  "subtitle": "Surveillance isn't about protecting us from \"bad guys\"; it quietly reshapes how we think, speak, and act",
+  "summary": "<p>Mass surveillance is often justified as a tool for safety, but evidence shows it does little to prevent harm while subtly altering human behaviour. Local-first tech with strong privacy offers a path to reclaim agency, autonomy, and a more open society.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-04-14T00:00:00.000Z",
+  "authors": [
+    "bathang"
+  ],
+  "tags": [
+    "surveillance",
+    "privacy",
+    "civil-liberties"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/surveillance_behaviour_logos_press_engine_765b760f7c.jpg",
+    "alt": "",
+    "width": 2816,
+    "height": 1536
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_surveillance_and_behaviour_6826d7c858.jpg",
+    "alt": "og-surveillance-and-behaviour.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "metadata-ai-inference"
+    },
+    {
+      "type": "article",
+      "slug": "browser-betrayed-you"
+    },
+    {
+      "type": "article",
+      "slug": "why-proposer-anonymity"
+    }
+  ],
+  "blocks": []
+}

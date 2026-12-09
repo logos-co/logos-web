@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 192,
+  "slug": "message-encapsulation-in-the-nomos-blend-network",
+  "title": "Message Encapsulation in the Nomos Blend Network",
+  "summary": "Encapsulation lies at the heart of how the Blend Network protects proposers against deanonymisation.",
+  "publishedAt": "2025-11-10T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "blend",
+    "bedrock-services"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/2597f7168c77fe37_Frame_28_min_9f6d0a376a.png",
+    "alt": "",
+    "width": 1440,
+    "height": 960
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

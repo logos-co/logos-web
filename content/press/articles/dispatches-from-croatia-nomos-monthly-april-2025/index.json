@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 204,
+  "slug": "dispatches-from-croatia-nomos-monthly-april-2025",
+  "title": "Dispatches from Croatia - Nomos Monthly April 2025",
+  "summary": "After a dynamic offsite in Croatia, the Nomos Team is now squarely on track to launch its initial version.",
+  "publishedAt": "2025-05-07T00:00:00.000Z",
+  "authors": [
+    "logos-team"
+  ],
+  "tags": [
+    "news",
+    "offsite"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/263e35e19946ad99_nomos_header070525_565d0ee707.png",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

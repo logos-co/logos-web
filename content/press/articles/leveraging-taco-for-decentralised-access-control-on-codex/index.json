@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 234,
+  "slug": "leveraging-taco-for-decentralised-access-control-on-codex",
+  "title": "Leveraging TACo for decentralised access control on Codex",
+  "summary": "Codex and TACo are two decentralised technologies working towards a common goal: restoring user sovereignty over data.",
+  "publishedAt": "2025-06-18T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "codex",
+    "taco"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/e17cbdef4bcf9392_codex_blog_120625_b624d428c1.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

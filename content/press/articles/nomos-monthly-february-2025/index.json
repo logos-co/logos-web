@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 208,
+  "slug": "nomos-monthly-february-2025",
+  "title": "Nomos Monthly February 2025",
+  "summary": "February was a month of great progress for the Nomos project, with advancements in research, development, and infrastructure.",
+  "publishedAt": "2025-03-06T00:00:00.000Z",
+  "authors": [
+    "logos-team"
+  ],
+  "tags": [
+    "news"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/6e09ba2f762dba15_nomos_blog_frebruary_updates_8a650d5f56.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

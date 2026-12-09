@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 264,
+  "slug": "what-is-depin",
+  "title": "What is DePIN? Cloudless Data Storage for Collaborative Consumption",
+  "summary": "Society's vital infrastructure is centralised, prone to failures, and enriches the few at the expense of the many. This infrastructure includes supply chains, energy grids, and data storage facilities. However, only a few solutions exist to replace centralised providers due to technological shortcomings or professed belief in the utility of centralisation. There are legitimate uses for centralised infrastructure, but a more decentralised layout would provide more benefits overall. ",
+  "publishedAt": "2024-07-04T00:00:00.000Z",
+  "authors": [
+    "sterlin-lujan"
+  ],
+  "tags": [
+    "codex",
+    "depin",
+    "prn",
+    "drn",
+    "rachel-botsman",
+    "data-storage"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/c28f3f7327ebe0b8_codex_blog_consumption_2f374449f4.png",
+    "alt": "",
+    "width": 1200,
+    "height": 800,
+    "caption": "codex.storage"
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

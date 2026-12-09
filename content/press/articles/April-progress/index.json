@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 177,
+  "slug": "April-progress",
+  "title": "April Progress Report",
+  "summary": "Highlights from the Waku team in April 2024.",
+  "publishedAt": "2024-05-06T00:00:00.000Z",
+  "authors": [
+    "amelia-trapp"
+  ],
+  "tags": [
+    "waku",
+    "progress"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/waku_3ae5003f9014_black_waku_logo_with_name_27fa70829e.png",
+    "alt": "",
+    "width": 2040,
+    "height": 885
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

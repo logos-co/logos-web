@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 166,
+  "slug": "future-of-waku-network",
+  "title": "The Future of Waku Network: Scaling, Incentivization, and Heterogeneity",
+  "summary": "Learn how the Waku Network is evolving through scaling, incentivization, and diverse ecosystem development and what the future might look like.",
+  "publishedAt": "2023-04-03T00:00:00.000Z",
+  "authors": [
+    "franck"
+  ],
+  "tags": [
+    "waku",
+    "platform",
+    "operator",
+    "network"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/waku_3ae5003f9014_black_waku_logo_with_name_27fa70829e.png",
+    "alt": "",
+    "width": 2040,
+    "height": 885
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

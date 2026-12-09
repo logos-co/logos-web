@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 213,
+  "slug": "nomosda-vs-other-data-availability-solutions",
+  "title": "NomosDA vs Other Data Availability Solutions",
+  "summary": "This article will compare NomosDA with the data availability solutions provided by Ethereum, Celestia, and Avail.",
+  "publishedAt": "2025-01-03T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "nomosda",
+    "data-availability"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/710ba87b58ff91b2_nomos_blog_comparing_nomos_DA_24d8ee98d7.png",
+    "alt": "",
+    "width": 1200,
+    "height": 800
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

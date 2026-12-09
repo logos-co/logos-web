@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 31,
+  "slug": "tech-is-neutral-how-you-use-it-is-not",
+  "title": "Tech Is Neutral: How You Use It Is Not",
+  "summary": "<p>In a Logos Press Engine crossover, Jarrad Hope brings Corey Petty - Logos Program Lead &amp; Hashing It Out host - to discuss the political and technological motivations behind their work and their aim of building infrastructure that supports civil liberties and resists centralisation of power, using open-source tech.</p><p>They question if the nature of technology is inherently neutral or not, the ethics of building technology, and how it relates to political structures.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2024-03-14T00:00:00.000Z",
+  "authors": [],
+  "tags": [
+    "technology",
+    "privacy",
+    "application",
+    "politics"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/LSP_Corey_Petty_0006_8008515ad9.png",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": [],
+  "show": "logos-state",
+  "episodeNumber": 6,
+  "channels": [
+    {
+      "name": "Youtube",
+      "url": "https://youtu.be/5XMZqE8uNRU"
+    },
+    {
+      "name": "Apple_Podcasts",
+      "url": "https://podcasts.apple.com/us/podcast/logos-podcast-with-jarrad-hope/id1000457699?i=1000649198793"
+    },
+    {
+      "name": "Spotify",
+      "url": "https://open.spotify.com/episode/5TyR2QgEM9sFFwA5otAEAO?si=64656679b5d84bd7"
+    }
+  ],
+  "credits": "<p>Episode host - Jarrad Hope</p><p>Produced by - Christian Noguera&nbsp;</p><p>Edited by - Christian Noguera</p><section class=\"footnotes-container\">&nbsp;</section>"
+}

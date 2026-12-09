@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 277,
+  "slug": "dev-update-nov-2026",
+  "title": "Logos Dev Update: November 2026",
+  "subtitle": "Your monthly update on the development of the Logos technology stack.",
+  "summary": "<p>November saw the launch of Testnet v0.4, which brought a new programming model for the LEZ, self-healing group chats, and support in Basecamp for Bitcoin and Zcash nodes.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-12-09T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/November_dev_updates_banner_926c4829ed.jpg",
+    "alt": "",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

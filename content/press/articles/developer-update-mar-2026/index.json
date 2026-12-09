@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 120,
+  "slug": "developer-update-mar-2026",
+  "title": "Logos Dev Update: March 2026",
+  "subtitle": "Your monthly update on the development of the Logos technology stack.",
+  "summary": "<p>March saw the launch of Logos Testnet v0.1, the first release that packages the Logos stack into a unified, modular system.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-04-09T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos-stack",
+    "logos"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/LPE_Dev_Update_March_c6748e310d.jpg",
+    "alt": "",
+    "width": 2000,
+    "height": 1050
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_developer_update_mar_2026_76fc28fa17.jpg",
+    "alt": "og-developer-update-mar-2026.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

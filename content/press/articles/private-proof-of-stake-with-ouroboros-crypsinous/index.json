@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 211,
+  "slug": "private-proof-of-stake-with-ouroboros-crypsinous",
+  "title": "Private Proof of Stake with Ouroboros Crypsinous",
+  "summary": "Even though Private PoS appears to be a contradiction in terms, Ouroboros Crypsinous was able to make it work.",
+  "publishedAt": "2025-01-31T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "consensus",
+    "ouroboros"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/5121931688d24f4b_nomos_blog_header_290125_1_49f166e98f.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 189,
+  "slug": "logos-blockchain-monthly-november-2025",
+  "title": "Logos Blockchain Monthly November 2025",
+  "summary": "Learn about advancements on the Logos Blockchain over the month of November 2025.",
+  "publishedAt": "2025-12-03T00:00:00.000Z",
+  "authors": [
+    "logos-team"
+  ],
+  "tags": [
+    "news"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/e5ecd9f85caa9dbb_Chat_GPT_Image_Dec_3_2025_01_21_40_PM_min_7c776b2632.png",
+    "alt": "",
+    "width": 1536,
+    "height": 1024
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

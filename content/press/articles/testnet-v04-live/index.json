@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 274,
+  "slug": "testnet-v04-live",
+  "title": "Logos Testnet v0.4 – Outpost is Now Live",
+  "subtitle": "Testnet v0.4 introduces a range of new features, including a new transactional actor model for the LEZ.",
+  "summary": "<p>Testnet v0.4 introduces a transactional actor model for the Logos Execution Zone, atomic deposits from the base layer, self-healing group chats, and Bitcoin and Zcash wallets and nodes in Basecamp.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-12-01T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/v0_4_banner_0725ab68c1.jpg",
+    "alt": "",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

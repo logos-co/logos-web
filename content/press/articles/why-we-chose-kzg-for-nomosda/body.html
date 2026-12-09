@@ -1,0 +1,141 @@
+<p><strong>The conclusion of a Series on Polynomial Commitment Schemes for NomosDA. Read Part 1 </strong><a href="/media/article/commitment-schemes-for-data-availability" rel="noopener noreferrer"><strong>here</strong></a><strong>, Part 2 </strong><a href="/media/article/kzg-commitments-for-data-availability" rel="noopener noreferrer"><strong>here</strong></a><strong>, Part 3 </strong><a href="/media/article/inner-product-arguments-for-data-availability" rel="noopener noreferrer"><strong>here</strong></a><strong>, and Part 4 </strong><a href="/media/article/fri-based-commitments-for-data-availability" rel="noopener noreferrer"><strong>here</strong></a><strong>.</strong></p>
+<hr>
+<p>While designing the Nomos blockchain’s tailor-made data availability solution, known as <strong>NomosDA</strong>, our research team had to make a decision as to which polynomial commitment scheme (PCS) NomosDA would use. To this end, we analysed a variety of PCSs, evaluating each one based on our four main criteria: setup mechanism, post-quantum security, performance, and ease of implementation. Three of these schemes were described in depth in the previous installments of this series. Ultimately, the team decided on the KZG scheme as the PCS of choice for NomosDA, for reasons that will be explained in this conclusion to the NomosDA PCS article series.</p>
+<h2 id="summary-of-analysis">Summary of Analysis</h2>
+<p>In total, we analysed nine different schemes for use in NomosDA. The three main candidates (<a href="/media/article/kzg-commitments-for-data-availability">KZG</a>, <a href="/media/article/inner-product-arguments-for-data-availability">IPAs</a>, and <a href="/media/article/fri-based-commitments-for-data-availability" rel="noreferrer">FRI-based</a>) were discussed in previous articles on this blog. The remainder will be briefly discussed below.</p>
+<h3 id="the-hyrax-family-of-schemes">The Hyrax Family of Schemes</h3>
+<h4 id="hyrax-commitment-scheme">Hyrax Commitment Scheme</h4>
+<p><em>Hyrax</em> was introduced in a <a href="https://eprint.iacr.org/2017/1132.pdf">2017 paper</a> as a zkSNARK, and its protocol includes a commitment scheme for multilinear polynomials. The PCS used in Hyrax (henceforth <em>Hyrax-commit</em>) combines matrix commitments with inner product arguments to yield a scheme with attractive prover costs and a transparent setup.</p>
+<p>Paraphrasing <a href="https://eprint.iacr.org/2023/1216.pdf">Setty, Thaler, and Wahby (2023)</a>, Hyrax-commit’s performance can be summarised as follows:</p>
+<p>To commit to an \(\ell\)-variate multilinear polynomial that has \(N = 2^{\ell}\) coefficients, the prover performs \(\sqrt{N}\) multi-exponentiations - each of length \(\sqrt{N}\). To compute an evaluation proof, the prover performs \(\mathcal{O}(N)\) field operations and \(\sqrt{N}\) exponentiations by applying Bulletproofs to prove an inner product instance consisting of length \(\sqrt{N}\) vectors. This process results in an evaluation proof consisting of \(\mathcal{O}(\log N)\) group elements.</p>
+<p>The downside of Hyrax-commit is that the verification costs are large: commitments consist of \(\sqrt{N}\) group elements, and to verify an evaluation proof, the verifier has to perform two multi-exponentiations of size \(\sqrt{N}\). Hyrax-commit, as well as the other schemes derived from it, is also not post-quantum secure.</p>
+<h4 id="dory-commitment-scheme">Dory Commitment Scheme</h4>
+<p><em>Dory</em> was introduced in a <a href="https://eprint.iacr.org/2020/1274.pdf">2020 paper</a> as an improvement of the Hyrax-commit scheme. It can be thought of as reducing the Hyrax verifier’s costs from \(\mathcal{O}(\sqrt{N})\) to \(\mathcal{O}(\log N)\). However, this improvement comes at the cost of requiring the use of elliptic curve pairings. Dory also requires the verifier to perform a logarithmic number of operations in the target group of a pairing-friendly group.</p>
+<h4 id="sona-commitment-scheme">Sona Commitment Scheme</h4>
+<p>The above-mentioned 2023 paper by Setty, Thaler, and Wahby improved on Hyrax-commit by creating <em>Sona</em>. Sona combines the commitment time of Hyrax and evaluation proof computation involving sublinear cryptographic work, with the lower verification costs of Nova. This makes it the most attractive of the Hyrax family of commitment schemes. Unfortunately, implementations of the Sona scheme available at the time of writing are limited or optimised for specific purposes, which means that NomosDA would require a custom implementation of this scheme.</p>
+<h3 id="dark-commitment-scheme">DARK Commitment Scheme</h3>
+<p><em>Diophantine ARgument of Knowledge (DARK)</em> is a polynomial commitment scheme introduced in a <a href="https://eprint.iacr.org/2019/1229.pdf">2019 paper</a>. It is intended for univariate and multivariate polynomials over finite fields, with logarithmic size evaluation proofs and verification time, measured in the number of coefficients of the polynomial. The underlying technique involves leveraging integer representations of polynomials and groups of unknown order. DARK has a transparent setup and is not post-quantum secure.</p>
+<h3 id="behemoth-commitment-scheme">Behemoth Commitment Scheme</h3>
+<p><em>Behemoth</em> is a constant-size polynomial commitment scheme introduced in a <a href="https://eprint.iacr.org/2023/670.pdf">2023 paper</a>. It has constant-size opening proofs and a constant-time verifier, as well as a transparent setup. The disadvantage of Behemoth is that it employs a cubic prover in the degree of the committed polynomial and is not post-quantum secure. There is no implementation at the time of writing.</p>
+<h3 id="lattice-based-schemes">Lattice-Based Schemes</h3>
+<p>In recent years, polynomial commitment schemes based on algebraic <a href="https://mathworld.wolfram.com/Lattice.html">lattices</a> have been introduced, often conceptualised as operating on polynomials over <a href="https://hackmd.io/@rishotics/Hk4tLmPRT">power-of-two cyclotomic rings</a> which are transformed into polynomials over finite fields. Their major advantage consists of their post-quantum security. However, even recent lattice-based PCSs such as SLAP (<a href="https://eprint.iacr.org/2023/1469.pdf">2023</a>) feature long concrete proof sizes and proof and verification times due to the logarithmic cost of cyclotomic ring operations. Additionally, many of these schemes use a trusted setup or rely on new security assumptions that have not been sufficiently tested.</p>
+<p>A new lattice-based PCS known as <em>Greyhound</em> has been proposed in a freshly-published <a href="https://eprint.iacr.org/2024/1293.pdf">2024 paper</a>. It claims to have excellent performance, with \(\mathcal{O}(\sqrt{N})\) verification time and concrete proof sizes \(10^4\) times smaller than those of SLAP, all while using a transparent setup, being post-quantum secure, and relying on standard lattice security assumptions. Because it is so new, our team has not yet been able to fully investigate this option.</p>
+<h3 id="comparison-table">Comparison Table</h3>
+<p>Our findings for the schemes we surveyed are summarised in the table below, based on the four criteria we evaluated.</p>
+<!--kg-card-begin: html-->
+<div class="media-detail-table"><table>
+<thead>
+<tr>
+<th><strong>Scheme</strong></th>
+<th><strong>Mathematical Basis</strong></th>
+<th><strong>Setup Mechanism</strong></th>
+<th><strong>Verifier Time</strong></th>
+<th><strong>Proof Size</strong></th>
+<th><strong>Prover Time</strong></th>
+<th><strong>PQ Security</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KZG</td>
+<td>Pairing Group</td>
+<td>Trusted Setup</td>
+<td>\(\mathcal{O}(1)\)</td>
+<td>\(\mathcal{O}(1)\)</td>
+<td>\(\mathcal{O}(N)\)</td>
+<td>Not Secure</td>
+</tr>
+<tr>
+<td>IPA</td>
+<td>Discrete Logarithm Group</td>
+<td>Transparent Setup</td>
+<td>\(\mathcal{O}(N)\)</td>
+<td>\(\mathcal{O}(\log N)\)</td>
+<td>\(\mathcal{O}(N)\)</td>
+<td>Not Secure</td>
+</tr>
+<tr>
+<td>FRI</td>
+<td>Hash Functions</td>
+<td>Transparent Setup</td>
+<td>\(\mathcal{O}(\log^2 N)\)</td>
+<td>\(\mathcal{O}(\log^2 N)\)</td>
+<td>\(\mathcal{O}(N)\)</td>
+<td>Secure</td>
+</tr>
+<tr>
+<td>Hyrax</td>
+<td>Discrete Logarithm Group</td>
+<td>Transparent Setup</td>
+<td>\(\mathcal{O}(\sqrt{N})\)</td>
+<td>\(\mathcal{O}(\sqrt{N})\)</td>
+<td>\(\mathcal{O}(N \log N)\)</td>
+<td>Not Secure</td>
+</tr>
+<tr>
+<td>Sona</td>
+<td>Discrete Logarithm Group</td>
+<td>Transparent Setup</td>
+<td>\(\mathcal{O}(\sqrt{N})\)</td>
+<td>\(\mathcal{O}(1)\)</td>
+<td>\(\mathcal{O}(N)\)</td>
+<td>Not Secure</td>
+</tr>
+<tr>
+<td>Dory</td>
+<td>Pairing Group</td>
+<td>Transparent Setup</td>
+<td>\(\mathcal{O}(\log N)\)</td>
+<td>\(\mathcal{O}(\log N)\)</td>
+<td>\(\mathcal{O}(N \log N)\)</td>
+<td>Not Secure</td>
+</tr>
+<tr>
+<td>DARK</td>
+<td>Unknown Group Order</td>
+<td>Transparent Setup</td>
+<td>\(\mathcal{O}(\log N)\)</td>
+<td>\(\mathcal{O}(\log N)\)</td>
+<td>\(\mathcal{O}(N)\)</td>
+<td>Not Secure</td>
+</tr>
+<tr>
+<td>Behemoth</td>
+<td>Unknown Group Order</td>
+<td>Transparent Setup</td>
+<td>\(\mathcal{O}(1)\)</td>
+<td>\(\mathcal{O}(1)\)</td>
+<td>\(\mathcal{O}(N^3/\log N)\)</td>
+<td>Not Secure</td>
+</tr>
+<tr>
+<td>SLAP</td>
+<td>Module-SIS</td>
+<td>Trusted Setup</td>
+<td>\(\mathcal{O}(\log^2 N)\)*</td>
+<td>\(\mathcal{O}(\log^2 N)\)*</td>
+<td>\(\mathcal{O}(N)\)*</td>
+<td>Secure</td>
+</tr>
+</tbody>
+</table></div>
+<!--kg-card-end: html-->
+<p>* These times and sizes are with respect to the cyclotomic ring operations, each of which is actually \(\log N\) with respect to the degree of the polynomial.</p>
+<h2 id="why-we-chose-kzg">Why We Chose KZG</h2>
+<p>Based on the criteria mentioned throughout the series, our choice of KZG for NomosDA may seem strange. After all, it is the only scheme surveyed that requires a trusted setup, and is one of only two that rely on complex elliptic curve pairing operations. As a result, it’s not even post-quantum secure! While all that is true, it is important to understand that some of our criteria are more important than others. Evaluating the relative weight of each criterion will clear up the reasons behind our decision.</p>
+<h3 id="setup-mechanism">Setup Mechanism</h3>
+<p>While a trusted setup involves some trust assumptions (as the name implies), this is not nearly as big an issue as it may appear at first glance. For KZG, this setup generates the public elliptic curve points, known as the <em>powers of tau</em>, that are calculated based on a secret value \(\tau\). Due to the properties of the multiparty computation (MPC) process used to generate these points, the setup will be secure even if only one participant is honest. Therefore, using a trusted setup with a large amount of participants will make it extremely unlikely for the scheme to be compromised. This likelihood can also be improved by using powers of tau generated by a third-party’s MPC process, such as Ethereum’s <a href="https://ceremony.ethereum.org/">KZG Summoning Ceremony</a>, and adding our own contributions to it. In practice, a trusted setup mechanism with such a large and diverse group of contributors will not be any less secure than a scheme with a transparent setup.</p>
+<h3 id="ease-of-implementation">Ease of Implementation</h3>
+<p>The relative ease of implementing a particular scheme played a major factor in our decision. However, evaluating schemes based on the ease of implementing their mathematical building blocks from scratch is not entirely accurate, as many schemes already have open-source implementations ready for us to use - or needing only minor modifications. This is particularly true in the case of KZG, which, due to its popularity, has many robust implementations despite its theoretically complex basis. These implementations give KZG a major edge over many of the other schemes surveyed, some of which had few or no implementations available and would require the team to implement them from the ground up or make major modifications.</p>
+<h3 id="performance">Performance</h3>
+<p>The most important criterion for our decision was the performance of each scheme. Any unnecessary delay in the time spent creating or verifying proofs increases the time it takes for validators to attest to the availability of the data. Additionally, a larger proof size requires greater bandwidth and increases the cost of data availability sampling. Proof size in particular was determined by our team to be the most critical of the performance criteria.</p>
+<p>Some schemes, such as IPAs, had qualities that made them especially unsuitable for use in data availability sampling. Other schemes, such as the Hyrax family and Lattice-based schemes, had very inefficient performance in at least one area. Some schemes, like FRI and DARK, had reasonable verification times and proof sizes. However, with constant verification time and proof size, as well as linear proof time, no other PCS comes close to KZG. Vitalik Buterin reached a <a href="https://notes.ethereum.org/@vbuterin/proto_danksharding_faq#Couldn%E2%80%99t-we-use-some-other-commitment-scheme-without-a-trusted-setup">similar conclusion</a> in support of Ethereum’s use of KZG in their Danksharding data availability solution.</p>
+<h3 id="post-quantum-security">Post-Quantum Security</h3>
+<p>One final area that needs addressing is the issue of post-quantum security. A recently-published <a href="https://csrc.nist.gov/pubs/ir/8547/ipd">draft paper</a> from the National Institute of Standards and Technology (NIST) predicts an imminent threat to quantum-vulnerable cryptographic standards from rapidly improving quantum computing technology. In particular, the authors suggest replacing elliptic curve cryptography, upon which KZG is based, by 2035. With this looming vulnerability on the horizon, choosing anything but a FRI-based or Lattice-based scheme may seem short-sighted.</p>
+<p>However, there are some nuances to our specific use case that should not be missed. For data availability sampling, unlike many other applications of polynomial commitment schemes, privacy is not strictly necessary. In NomosDA, the PCS is used to verify that some data chunk sent by an executor matches the data they committed to earlier - that is, for the PCS’s binding property. The hiding property, that a verifier cannot read the rest of the committed data, is not relevant for our application. Intuitively, the goal of data availability sampling is to reduce the information burden on validator nodes, not to hide information from them. Commitment schemes used for privacy could become vulnerable to “store now, decrypt later” attacks, where the attacker will store commitment values now and break them with a quantum computer 10 years down the line to reveal information. In the case of NomosDA, such an attacker would not gain anything, since that data’s usage period will have already expired.</p>
+<p>Another thing to keep in mind is that the NomosDA solution is not tied to any particular scheme. Our implementation will work the same whether it is implemented with KZG, FRI, or some other scheme. This quality opens up the possibility of switching PCSs further down the line. Rather than committing to KZG forever, NomosDA can be updated to use FRI or some other scheme whenever quantum computing breaks KZG.</p>
+<p>In short, since we can always change which PCS NomosDA uses, and there is no issue of breaking the privacy of previous KZG blob commitments, we have decided to use KZG for its exceptional performance until the time that it becomes obsolete.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>A major tension in our analysis above can be described briefly as “theory” vs “reality”. While there may be some schemes with better qualities “on paper” (such as transparent setup), the priorities of the Nomos research team have been to choose a PCS that would best enable a viable data availability solution. From this angle, KZG’s major advantages in performance metrics, as well as the plethora of existing implementations, make it a clear winner for use in NomosDA. That said, the choice is not final - as long the world of cryptographic research continues inventing new and better polynomial commitment schemes, NomosDA may be updated to use the most cutting edge technology with the best qualities for our use case.</p>
+<h2 id="sources-and-further-reading">Sources and Further Reading</h2>
+<ul><li><a href="https://eprint.iacr.org/2017/1132.pdf">Doubly-efficient zkSNARKs without trusted setup (2017)</a></li><li><a href="https://eprint.iacr.org/2020/1274.pdf">Dory: Efficient, Transparent arguments for Generalised Inner Products and Polynomial Commitments (2020)</a></li><li><a href="https://eprint.iacr.org/2023/1216.pdf">Unlocking the lookup singularity with Lasso (2023)</a></li><li><a href="https://eprint.iacr.org/2019/1229.pdf">Transparent SNARKs from DARK Compilers (2019)</a></li><li><a href="https://eprint.iacr.org/2023/670.pdf">Behemoth: transparent polynomial commitment scheme with constant opening proof size and verifier time (2023)</a></li><li><a href="https://notes.ethereum.org/@vbuterin/proto_danksharding_faq#Couldn%E2%80%99t-we-use-some-other-commitment-scheme-without-a-trusted-setup">Vitalik Buterin - Proto-Danksharding FAQ</a></li><li><a href="https://csrc.nist.gov/pubs/ir/8547/ipd">Transition to Post-Quantum Cryptography Standards (2024)</a></li><li><a href="https://eprint.iacr.org/2023/1469.pdf">SLAP: Succinct Lattice-Based Polynomial Commitments from Standard Assumptions (2023)</a></li><li><a href="https://eprint.iacr.org/2023/846.pdf">Lattice-Based Polynomial Commitments: Towards Asymptotic and Concrete Efficiency (2023)</a></li><li><a href="https://eprint.iacr.org/2024/1293.pdf">Greyhound: Fast Polynomial Commitments from Lattices (2024)</a></li></ul>

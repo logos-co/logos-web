@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 107,
+  "slug": "social-institutions-blockchain-governance",
+  "title": "Social Institutions in the Era of Blockchain-Based Governance",
+  "subtitle": "Blockchain provides a new institutional architecture, reshaping how societies coordinate, govern, and build trust at scale",
+  "summary": "<p>Beyond finance, blockchain is changing how collective decisions are made and enforced. New forms of organisation are challenging traditional hierarchies and experimenting with more open governance models.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-02-19T00:00:00.000Z",
+  "authors": [
+    "mariana-carmona"
+  ],
+  "tags": [
+    "polycentric-law",
+    "governance",
+    "philosophy"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_social_era_blockchain_institutions_672077831a.jpg",
+    "alt": "",
+    "width": 1280,
+    "height": 853
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

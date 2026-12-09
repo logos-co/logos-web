@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 1,
+  "slug": "logos-state",
+  "title": "Logos Podcast",
+  "description": "<p>Logos Podcast is a bi-weekly interview show about building sovereign communities: the people, philosophies, challenges, and solutions. We invite the world's foremost experts and radical thinkers to discuss how to emancipate from repressive systems through new social, political, and economic institutions.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "logo": {
+    "src": "/cms/uploads/Logos_logo_black_71416f4fde.avif",
+    "alt": "",
+    "width": 120,
+    "height": 120
+  },
+  "hosts": [
+    "jarrad-hope"
+  ]
+}

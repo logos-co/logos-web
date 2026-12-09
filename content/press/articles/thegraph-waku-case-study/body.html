@@ -1,0 +1,72 @@
+<p>Learn more about how The Graph uses Waku to build a decentralised data querying layer for blockchains</p>
+<p><img src="/cms/uploads/waku_0e5db3f443c9_thegraph_7fe6f53112.png" alt="TheGraph Case Study"/></p>
+<p>Indexing blockchain data can be challenging for projects with complex smart contracts. Managing and querying the vast data generated has become a significant challenge as the blockchain ecosystem proliferates.</p>
+<p>The inherent properties of blockchain pose unique challenges when it comes to retrieving and querying data effectively. Some of the challenges include:</p>
+<ul>
+<li>
+<p><strong>Blockchain finality</strong>: refers to the irreversible acceptance of a transaction or block into the canonical chain, which can complicate the querying process.</p>
+</li>
+<li>
+<p><strong>Chain reorganisations</strong> refer to situations where the canonical chain is revised due to competing blocks. This block revision, in turn, introduces uncertainties that must be accounted for.</p>
+</li>
+<li>
+<p><strong>Uncled blocks</strong> refer to valid blocks not included in the canonical chain. These blocks complicate retrieving accurate and consistent query results from blockchain data.</p>
+</li>
+</ul>
+<p>These peculiarities of blockchain architecture make querying data time-consuming and conceptually complex, requiring specialised solutions to navigate seamlessly.</p>
+<p>What is our solution? The Graph.</p>
+<h2 id="gateway-to-querying-web3-data---the-graph">Gateway to querying web3 data - The Graph</h2>
+<p>The Graph aims to be the querying layer for blockchains. It intends to create a decentralised protocol for indexing and querying blockchain data. The Graph is similar to a middleware layer that indexes data from blockchains and storage networks, making it easily accessible and queryable without much hassle.</p>
+<p>There are various segments within The Graph Protocol:</p>
+<h3 id="1-data-indexing-segment">1. Data Indexing Segment:</h3>
+<ul>
+<li><strong>Subgraphs:</strong> The open-source GraphQL schemas that define the data requirements and mapping rules.</li>
+<li><strong>Indexers:</strong> The nodes responsible for processing blockchain data based on the subgraph specifications and storing the indexed data in a queryable format.</li>
+<li><strong>Curators:</strong> The participants who signal the importance of specific subgraphs by staking tokens and incentivising indexers to prioritise indexing those subgraphs.</li>
+</ul>
+<h3 id="2-data-querying-segment">2. Data Querying Segment:</h3>
+<ul>
+<li><strong>Query Node:</strong> The stateless component that serves as the entry point for querying the indexed data routing GraphQL queries to the appropriate indexers.</li>
+<li><strong>Graph Explorer:</strong> The graphical user interface allowing developers and users to explore and interact with the indexed data, execute GraphQL queries, and visualise the subgraph schemas.</li>
+</ul>
+<h3 id="3-network-and-governance-segment">3. Network and Governance Segment:</h3>
+<ul>
+<li><strong>The Graph Network:</strong> The decentralised network of indexers, curators, and other participants contributing to indexing and querying blockchain data, operating on the Waku messaging protocol.</li>
+</ul>
+<h2 id="proof-of-indexing">Proof of Indexing</h2>
+<p>Proof of Indexing is a mechanism The Graph uses to ensure the integrity and reliability of the indexed data within its ecosystem. It is closely related to the core functionality of The Graph Protocol.</p>
+<p>Proof of Indexing works by having indexers periodically submit a proof that they have correctly indexed the data specified by the assigned subgraphs. These proofs are cryptographic hashes that summarise the indexed data, allowing other nodes in the network to verify the correctness of the indexing process without having to re-index the entire data themselves.</p>
+<p>The role of Proof of Indexing is twofold:</p>
+<ol>
+<li>
+<p><strong>Data Integrity:</strong> By requiring indexers to submit proofs, The Graph ensures that the indexed data is accurate and consistent across the decentralised network of indexers. This helps maintain the reliability and trustworthiness of the indexed data, which is crucial for applications built on top of The Graph.</p>
+</li>
+<li>
+<p><strong>Indexer Accountability:</strong> Proof of Indexing holds indexers accountable for their work. Indexers who fail to submit valid proofs or are caught submitting incorrect proofs can face penalties, such as slashing their staked tokens or removal from the indexing pool. This incentivises indexers to perform their indexing duties honestly and accurately.</p>
+</li>
+</ol>
+<h2 id="core-developer-teams-in-the-graph-ecosystem">Core developer teams in The Graph ecosystem</h2>
+<p>Multiple teams work on various focus areas within The Graph. <a href="https://graphops.xyz">GraphOps</a> is one of the teams focusing on data indexing. GraphOps leverages Waku for a unique use case in <a href="https://thegraph.com/blog/subgraph-radio-information-exchange/">&#x27;subgraph radios&#x27;</a>, which we will explain in detail.</p>
+<p>Subgraph radios are a feature introduced by Graphcast that allows real-time streaming of data updates and events from The Graph&#x27;s indexed subgraphs. They bridge The Graph&#x27;s indexed data and Graphcast&#x27;s event processing framework, making subgraph radios a key component of Graphcast&#x27;s real-time data streaming and event processing capabilities.</p>
+<h2 id="what-is-graphcast">What is Graphcast?</h2>
+<p>The Graph is a decentralised indexing layer that does not rely on centralised communications. Graphcast was introduced to provide uncompromised communications in The Graph&#x27;s indexing solution.</p>
+<p>Before the GraphOps team introduced Graphcast, the majority of the indexing solutions used three ways to communicate:</p>
+<p><strong>1. Onchain communications:</strong> Expensive and inefficient regarding scalability as the users need to pay gas for every state change.</p>
+<p><strong>2. Old-fashioned group chat:</strong> It is highly dependent on Web2 communications, which have a single point of failure and higher security risks.</p>
+<p><strong>3. Automated bots:</strong> Several indexer bots running on centralised servers to automate communication on event signalling.</p>
+<p>All three solutions listed above could have been more efficient. Hence, we wanted a more robust and decentralised communications infrastructure to fix several issues. The core contributors of GraphOps mention that Waku is an obvious choice for solving this problem. Continue reading to learn more about how Graphcast uses Waku.</p>
+<h2 id="how-does-the-graph-use-waku">How does The Graph use Waku?</h2>
+<p>Waku is one of the foundational technologies used to build Graphcast, a domain-specific gossip network for indexers.</p>
+<h3 id="waku-as-an-infrastructure-for-decentralised-indexing">Waku as an infrastructure for decentralised indexing</h3>
+<p>To maintain the decentralised nature of its infrastructure, The Graph leverages <a href="https://waku.org">Waku</a>, a family of decentralised Web3 communications protocols, for communication between its indexers. Indexers are responsible for processing blockchain data and creating queryable subgraphs.</p>
+<p>Waku enables indexers to communicate and sync data peer-to-peer, eliminating the need for centralised servers or intermediaries. This approach aligns with the decentralisation principles and censorship resistance underpinning Web3.</p>
+<p>By utilising Waku, The Graph ensures that its indexing infrastructure remains decentralised, resilient, and resistant to single points of failure. This not only enhances the security and reliability of The Graph&#x27;s services but also upholds the core values of Web3, fostering a truly decentralised ecosystem for data indexing and querying.</p>
+<h3 id="the-waku-implementation-used-for-graphcast">The Waku implementation used for Graphcast</h3>
+<p>Waku provides <a href="https://docs.waku.org/">several implementations</a> that apply to various use cases based on resource availability. Graphcast uses Waku&#x27;s Rust bindings. In Graphcast&#x27;s Waku integration, all downstream radios act as Waku relay nodes. Graphcast uses its unique pubsub topic. The GraphOps team also operates their own <code>nwaku</code> fleet in addition to the already-existing Waku nodes that support Graphcast&#x27;s pubsub topic.</p>
+<h3 id="subgraph-versioning-with-waku">Subgraph versioning with Waku</h3>
+<p>GraphOps core contributors also mentioned they face difficulties with subgraph versioning. These difficulties revolve around syncing the subgraph data based on the correct versions.</p>
+<p>The core contributors are also interested in exploring <code>js-waku</code>- a light node implementation of Waku - to create a web interface that allows sending messages to the Graphcast network to sync the subgraph data based on the correct versions.</p>
+<p>This is another fantastic use case that Waku provides to Graphcast, providing private, robust, and reliable communication.</p>
+<h2 id="closing-words">Closing words</h2>
+<p>The Graph is one of the most widely used projects in the Web3 space. Waku&#x27;s unique use case of decentralising their indexers with a peer-to-peer network is one of a kind, and only a limited number of Web3 infrastructure projects implement such a high degree of decentralisation in their indexers. <a href="https://thegraph.com">TheGraph</a> has introduced a novel use case to the space, and the Waku team is happy to help other projects decentralise their communications infrastructure.</p>
+<p>Join our <a href="https://discord.waku.org">Discord community</a>, and our core contributors will be happy to assist you in getting started with Waku.</p>

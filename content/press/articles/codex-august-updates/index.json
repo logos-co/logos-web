@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 260,
+  "slug": "codex-august-updates",
+  "title": "Codex August Updates",
+  "summary": "Level up with the Codex decentralised storage protocol newsletter. Each month, we will explore key developments, updates, and insights. Together, we will craft a future where you own your data. It is time to end censorship. ",
+  "publishedAt": "2024-09-06T00:00:00.000Z",
+  "authors": [
+    "sterlin-lujan"
+  ],
+  "tags": [
+    "archival-data",
+    "codex",
+    "data-censorship"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/6a959c50597ce237_l2_article_8056b735bc.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280,
+    "caption": "codex.storage"
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

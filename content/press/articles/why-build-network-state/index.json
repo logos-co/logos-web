@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 84,
+  "slug": "why-build-network-state",
+  "title": "Why Build a Network State?",
+  "subtitle": "Upgrading governance would unlock trillions in value and protect the rights of billions underserved by the incumbent nation-state system",
+  "summary": "<p>Network states are digital-first communities that form around shared goals and establish a degree of sovereign governance. These political formations offer significant advantages over the nation-state system at a time when trust in the latter is declining. They incentivise competition, encouraging optimisations that provide real value to their citizens, and participation in them requires explicit consent, giving them a far greater claim to legitimacy than the implied consent of the incumbent system.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2025-07-11T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos",
+    "governance",
+    "network-state",
+    "learn"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/lpe_test_123_7c84a65da8.png",
+    "alt": "",
+    "width": 2088,
+    "height": 1096
+  },
+  "featured": true,
+  "discourseTopicId": 543,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "what-is-a-network-state"
+    },
+    {
+      "type": "article",
+      "slug": "what-is-polycentric-law"
+    },
+    {
+      "type": "article",
+      "slug": "how-to-ethically-build-public-goods-infrastructure"
+    }
+  ],
+  "blocks": []
+}

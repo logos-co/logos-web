@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 267,
+  "slug": "decentralised-data-for-a-decentralised-future",
+  "title": "Decentralised Data For a Decentralised Future",
+  "summary": "The Codex organisation is innovating around decentralised data storage. The org and the blockchain community are building solutions to decentralise data storage and guarantee robust data durability. This article examines the current problem with modern data storage techniques, including their weaknesses and challenges. The piece further explores solutions in the form of decentralised data storage and erasure coding, the hurdles of implementing it, and what the future holds in an era of a more decentralised, open, and fault-tolerant internet landscape.",
+  "publishedAt": "2023-12-06T00:00:00.000Z",
+  "authors": [
+    "sterlin-lujan"
+  ],
+  "tags": [],
+  "coverImage": {
+    "src": "/cms/uploads/c7615ebfdf728cf4_Frame_9_084a6b79c2.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "ogImage": {
+    "src": "/cms/uploads/39f80cafdf014f36_shubham_dhage_Il_Uq1ruyv0_Q_unsplash_2_919e4c70c2.jpg",
+    "alt": "",
+    "width": 2000,
+    "height": 1125
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

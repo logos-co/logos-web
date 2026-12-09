@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 54,
+  "slug": "mark-lutter-charter-cities-logos-podcast",
+  "title": "Mark Lutter: Charter Cities",
+  "summary": "<p><a href=\"https://www.marklutter.com/\">Mark Lutter</a> of the <a href=\"https://chartercitiesinstitute.org/\">Charter Cities Institute</a> and <a href=\"https://braavos.cc/\">Braavos Cities</a> discusses focusing on tangible, actionable research to help make better decisions for developing charter cities. Lutter explains the significant challenges in city development, including the necessity of political buy-in and complex stakeholder coordination amidst increasing global uncertainty. He notes that younger, growing populations often drive city growth. Alongside Jarrad Hope, they explore topics such as urbanization patterns, financing mechanisms for low-income housing, and economic development strategies essential for successful charter city projects.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2024-07-18T00:00:00.000Z",
+  "authors": [],
+  "tags": [
+    "charter-cities",
+    "special-economic-zones",
+    "development"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/LSP_Mark_Lutter_0011_1_fef4e61a99.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": [],
+  "show": "logos-state",
+  "episodeNumber": 11,
+  "channels": [
+    {
+      "name": "Youtube",
+      "url": "https://youtu.be/vtH2nvDABj8"
+    },
+    {
+      "name": "Simplecast",
+      "url": "https://the-bitcoin-podcast-network.simplecast.com/episodes/mark-lutter-charter-cities-logos-podcast-with-jarrad-hope"
+    },
+    {
+      "name": "Spotify",
+      "url": "https://open.spotify.com/episode/266zndGFvgmqMogq4yee21?si=Ocwo-HzcSKqPAvO1RgT1UQ"
+    },
+    {
+      "name": "Apple_Podcasts",
+      "url": "https://podcasts.apple.com/us/podcast/logos-podcast-with-jarrad-hope/id1000457699?i=1000662635210"
+    }
+  ],
+  "credits": "<p>Episode host - Jarrad Hope</p><p>Produced by - Christian Noguera&nbsp;</p><p>Edited by - Christian Noguera</p><section class=\"footnotes-container\">&nbsp;</section>"
+}

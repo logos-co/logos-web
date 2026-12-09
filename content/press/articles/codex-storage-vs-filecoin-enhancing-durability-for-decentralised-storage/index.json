@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 241,
+  "slug": "codex-storage-vs-filecoin-enhancing-durability-for-decentralised-storage",
+  "title": "Codex Storage vs Filecoin: Enhancing Durability for Decentralised Storage",
+  "summary": "As the demand for resilient, censorship-resistant data storage continues to grow, decentralised storage networks (DSNs) have become an increasingly vital part of the digital infrastructure. ",
+  "publishedAt": "2025-04-17T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "codex"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/826583e163221604_codex_blog_160425_67c7bddb8d.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

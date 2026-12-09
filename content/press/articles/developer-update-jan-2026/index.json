@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 104,
+  "slug": "developer-update-jan-2026",
+  "title": "Logos Dev Update: January 2026",
+  "subtitle": "Your monthly update on the development of the Logos technology stack.",
+  "summary": "<p>Over the past month, focus centred on Logos Testnet v0.1 and the development of Logos Core, while steady progress was made across the core components of the technology stack.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-02-05T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos",
+    "logos-stack",
+    "tech"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/dev_update_banner_68d54bd300.jpg",
+    "alt": "",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

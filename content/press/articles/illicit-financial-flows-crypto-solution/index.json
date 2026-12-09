@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 47,
+  "slug": "illicit-financial-flows-crypto-solution",
+  "title": "Illicit Financial Flows: Crypto Is the Solution, Not the Problem",
+  "subtitle": "How centralisation contributes to IFFs and how blockchain technology mitigates the problem",
+  "summary": "<p>Trillions of dollars in illicit financial flows slosh around our financial system today, facilitated by the most powerful centralised institutions. Current efforts to address IFFs are ineffective and result in harmful side effects for some of the most vulnerable in society. In this article, we investigate the causes and impact of IFFs. Despite what certain bankers and politicians might have told you, the transparency and programmability of cryptocurrencies are a solution to, not a cause of, the problem.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2024-06-10T00:00:00.000Z",
+  "authors": [
+    "peter-ludlow",
+    "jarrad-hope"
+  ],
+  "tags": [
+    "governance",
+    "crypto",
+    "blockchain-44",
+    "corruption",
+    "illicit-financial-flows"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/iffs_crypto_solution_1_7e249eb066.jpg",
+    "alt": "",
+    "width": 2912,
+    "height": 1632
+  },
+  "featured": false,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    },
+    {
+      "type": "article",
+      "slug": "logos-a-declaration-of-independence-in-cyberspace"
+    },
+    {
+      "type": "article",
+      "slug": "obsessed-with-archives"
+    }
+  ],
+  "blocks": []
+}

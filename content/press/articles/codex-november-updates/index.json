@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 254,
+  "slug": "codex-november-updates",
+  "title": "Codex November Updates",
+  "summary": "Welcome to the Codex newsletter. Our monthly update offers a regular look into the development of the decentralised durability engine and peer-to-peer storage protocol.",
+  "publishedAt": "2024-12-05T00:00:00.000Z",
+  "authors": [
+    "sterlin-lujan"
+  ],
+  "tags": [
+    "codex",
+    "codex-storage",
+    "data-storage",
+    "long-term-storage",
+    "newsletter"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/874c4401c45afea2_codex_blog_041224_a721f84980.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280,
+    "caption": "codex.storage"
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

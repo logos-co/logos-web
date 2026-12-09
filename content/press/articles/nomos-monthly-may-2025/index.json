@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 202,
+  "slug": "nomos-monthly-may-2025",
+  "title": "Nomos Monthly May 2025",
+  "summary": "New whitepaper, research updates, and use cases developed. Read all about it!",
+  "publishedAt": "2025-06-06T00:00:00.000Z",
+  "authors": [
+    "logos-team"
+  ],
+  "tags": [
+    "news"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/eab6fe108434169c_nomos_blog_060625_6947ec89c8.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

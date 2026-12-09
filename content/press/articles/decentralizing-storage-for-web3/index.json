@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 273,
+  "slug": "decentralizing-storage-for-web3",
+  "title": "Decentralising Storage for Web3",
+  "summary": "How to address fault tolerance in Byzantine environments",
+  "publishedAt": "2022-07-05T00:00:00.000Z",
+  "authors": [
+    "leonardo-bautista-gomez"
+  ],
+  "tags": [],
+  "coverImage": {
+    "src": "/cms/uploads/e50a05507d703642_Frame_10_d75f3044f6.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

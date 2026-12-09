@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 131,
+  "slug": "logos-dev-update-may-2026",
+  "title": "Logos Dev Update: May 2026",
+  "subtitle": "Your monthly update on the development of the Logos technology stack.",
+  "summary": "<p>May was a month of preparation for the next Logos testnet release, anchored by the publication of release candidates for Testnet v0.1.3 and the live-streamed testnet retrospective and stake distribution event.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-06-09T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Logos_Dev_Update_May_219956b127.png",
+    "alt": "",
+    "width": 2000,
+    "height": 1050
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_logos_dev_update_may_2026_2ecf10b5fb.jpg",
+    "alt": "og-logos-dev-update-may-2026.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 127,
+  "slug": "developer-update-apr-2026",
+  "title": "Logos Dev Update: April 2026",
+  "subtitle": "Your monthly update on the development of the Logos technology stack.",
+  "summary": "<p>April saw the launch of Logos Testnet v0.1.2, the second iteration of the unified Logos stack, the publication of the Testnet v0.1 retrospective, and the launch of the λPrize builder programme.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-05-06T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Logos_Tech_Article_2f82978969.jpg",
+    "alt": "",
+    "width": 2000,
+    "height": 1050
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_developer_update_apr_2026_2c58ac9d36.jpg",
+    "alt": "og-developer-update-apr-2026.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "discourseTopicId": 1641,
+  "relatedPosts": [],
+  "blocks": []
+}

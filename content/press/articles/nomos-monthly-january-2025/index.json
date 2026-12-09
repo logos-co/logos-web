@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 210,
+  "slug": "nomos-monthly-january-2025",
+  "title": "Nomos Monthly January 2025",
+  "summary": "Welcome to the January 2025 update for the Nomos project!",
+  "publishedAt": "2025-02-03T00:00:00.000Z",
+  "authors": [
+    "logos-team"
+  ],
+  "tags": [
+    "news"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/3d36962e85b77d22_nomos_blog_january_updates_dedf5e4147.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

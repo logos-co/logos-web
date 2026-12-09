@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 118,
+  "slug": "march-2026",
+  "title": "State of the Logos Network: March 2026",
+  "subtitle": "Your roundup of recent developments from the Logos social movement and tech stack",
+  "summary": "<p>Logos Testnet v0.1 launches, Parallel Society occupies Lisbon, Logos Builder Hub now live, Privacy Builders Bootcamp coming soon. Logos Press Engine recaps the movement’s progress during March.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-04-06T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "movement",
+    "tech",
+    "activism"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Logos_march_monthly_2026_db86c51c3a.jpg",
+    "alt": "",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "feb-2026"
+    },
+    {
+      "type": "article",
+      "slug": "decentralise-log-not-server"
+    },
+    {
+      "type": "article",
+      "slug": "metadata-ai-inference"
+    }
+  ],
+  "blocks": []
+}

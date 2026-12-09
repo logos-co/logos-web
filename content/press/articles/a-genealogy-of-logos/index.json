@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 5,
+  "slug": "a-genealogy-of-logos",
+  "title": "From Offline to Online Piracy: A Genealogy of Logos",
+  "subtitle": "Considering the origins of Logos, the rationale behind each protocol of its technology stack, and its potential to reshape the social order",
+  "summary": "<p>Many lines of thought have led me to&nbsp;Logos&nbsp;and its intended application. Although I will surely omit some crucial aspects, here I will construct its history and convey what Logos is and why it matters.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2024-01-24T00:00:00.000Z",
+  "authors": [
+    "jarrad-hope"
+  ],
+  "tags": [
+    "logos",
+    "storage",
+    "blockchain",
+    "messaging",
+    "cypherpunk"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/genealogy_logos_featured_de04a58dc9.jpg",
+    "alt": "",
+    "width": 1999,
+    "height": 1333
+  },
+  "featured": false,
+  "discourseTopicId": 1357,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "state-of-the-logos-network-october-2023"
+    },
+    {
+      "type": "article",
+      "slug": "logos-a-declaration-of-independence-in-cyberspace"
+    },
+    {
+      "type": "article",
+      "slug": "how-to-ethically-build-public-goods-infrastructure"
+    }
+  ],
+  "blocks": []
+}

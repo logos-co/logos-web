@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 130,
+  "slug": "may-2026",
+  "title": "State of the Logos Network: May 2026",
+  "subtitle": "Your roundup of recent developments from the Logos social movement and tech stack",
+  "summary": "<p>Funding internet freedom with Tor and FTC; Logos LAN comes online in Berlin; Parallel Society live streams now available; and sharing the stack in Lisbon, Cluj, and Prague. We recap everything that happened in May 2026.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-06-08T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "activism",
+    "movement",
+    "circles"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_monthly_may26_featured_892eada066.png",
+    "alt": "",
+    "width": 1280,
+    "height": 853
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_may_2026_fbf0296850.jpg",
+    "alt": "og-may-2026.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "radical-humility"
+    },
+    {
+      "type": "article",
+      "slug": "logos-basecamp"
+    },
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    }
+  ],
+  "blocks": []
+}

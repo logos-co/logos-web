@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 216,
+  "slug": "a-zkvm-survey-for-the-nomos-coordination-layer",
+  "title": "A zkVM Survey for the Nomos Coordination Layer",
+  "summary": "The Nomos research team carried out a survey of the top zkVMs earlier this year, and the results are summarised in this article.",
+  "publishedAt": "2024-12-13T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "coordination-layer",
+    "zkvm"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/470ee47c24a23b55_nomos_blog_1_111224_249b369471.jpg",
+    "alt": "",
+    "width": 1200,
+    "height": 800
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 63,
+  "slug": "federico-ast-kleros",
+  "title": "Federico Ast, Kleros: Decentralised Arbitration System",
+  "summary": "<p>In this Logos Podcast episode, <a href=\"https://twitter.com/jarradhope_\">Jarrad Hope</a> interviews <a href=\"https://x.com/federicoast\">Federico Ast</a>, founder of <a href=\"https://x.com/Kleros_io\">Kleros</a>, a decentralised arbitration service.</p><p>&nbsp;</p><p>Federico shares his journey into the crypto world, influenced by Argentina's economic challenges, and describes how he envisioned Kleros as a tool to globally democratise access to justice through low-cost arbitration.&nbsp;</p><p>&nbsp;</p><p>They explore the mechanics of Kleros, emphasising its use of blockchain for transparency and economic incentives to ensure fair decision-making. The conversation also highlights Federico's thoughts on the necessity of blending historical governance insights with modern decentralised systems to create efficient and legitimate solutions.</p><p>&nbsp;</p><p>READING &amp; COURSES:&nbsp;</p><p><a href=\"https://parents.simonandschuster.com/9781797103389\">The Sovereign Individual: Mastering the Transition to the Information Age</a>&nbsp;</p><p><a href=\"https://online.yale.edu/courses/introduction-political-philosophy\">Yale Introduction to Political Philosophy&nbsp;</a></p><p><a href=\"https://online.yale.edu/courses/power-and-politics-todays-world\">Yale Power and Politics in Today’s world</a>&nbsp;</p><p><a href=\"https://global.oup.com/academic/content/series/v/very-short-introductions-vsi/?type=listing&amp;subjectcode1=1805239%7CSOC00010&amp;subjectcode1=1805239%7CSOC00010&amp;subjectcode2=1806191%7CSOC02270&amp;lang=en&amp;cc=us \">Oxford Very Short Introduction series</a>&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2024-09-18T00:00:00.000Z",
+  "authors": [],
+  "tags": [],
+  "coverImage": {
+    "src": "/cms/uploads/LSP_Federico_Ast_0014_cb00860ef7.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_federico_ast_kleros_17be7be1c7.jpg",
+    "alt": "og-federico-ast-kleros.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": [],
+  "show": "logos-state",
+  "episodeNumber": 14,
+  "channels": [
+    {
+      "name": "Apple_Podcasts",
+      "url": "https://podcasts.apple.com/us/podcast/logos-podcast-with-jarrad-hope/id1000457699?i=1000669944915"
+    },
+    {
+      "name": "Spotify",
+      "url": "https://open.spotify.com/episode/34Q4YG4bidD4vvPuYJwa0z?si=U7it77XxR-STmLNc24cA8g&t=45"
+    }
+  ],
+  "credits": "<p>Hosted by Jarrad Hope</p><p>Produced &amp; Edited by Christian Noguera</p><section class=\"footnotes-container\">&nbsp;</section>"
+}

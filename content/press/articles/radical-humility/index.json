@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 129,
+  "slug": "radical-humility",
+  "title": "Community is Infra: Radical Humility and Parallel Futures",
+  "subtitle": "The real stress test for the future isn't the tech; it was the humans building it",
+  "summary": "<p><i>As we pursue decentralisation and sovereignty, we often ignore human relationships. This community submission explores why trust, emotional safety, and social infra are just as critical as the code itself.</i></p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-05-21T00:00:00.000Z",
+  "authors": [
+    "g-irl"
+  ],
+  "tags": [
+    "movement",
+    "activism",
+    "community-84"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Logos_press_engine_community_infrastructure_ad3e6f60cf.jpg",
+    "alt": "",
+    "width": 2000,
+    "height": 1050
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_radical_humility_1dbbab433d.jpg",
+    "alt": "og-radical-humility.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "exit-as-survival"
+    },
+    {
+      "type": "article",
+      "slug": "social-institutions-blockchain-governance"
+    },
+    {
+      "type": "article",
+      "slug": "freedom-without-gatekeepers"
+    }
+  ],
+  "blocks": []
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 149,
+  "slug": "basecamp-on-hodl-up",
+  "title": "Running Logos Basecamp is Easy, as the HodlUp Podcast Found Out",
+  "subtitle": "Dr Corey Petty on how to run Basecamp and why Logos is going after full-stack privacy with zero compromises",
+  "summary": "<p>In a recent interview, Dr Corey Petty explains why privacy must be built into a tech stack from the ground up. Logos Basecamp makes that vision practical by making it easy for anyone to run the stack on accessible hardware they control.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-08-13T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "tech",
+    "logos"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/basecamp_corey_hodlup_logos_5b51bebe54.jpg",
+    "alt": "",
+    "width": 1800,
+    "height": 945
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_basecamp_on_hodl_up_04cff49f96.jpg",
+    "alt": "og-basecamp-on-hodl-up.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

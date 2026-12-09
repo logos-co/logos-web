@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 172,
+  "slug": "february-roundup",
+  "title": "February EcoDev Roundup",
+  "summary": "Updates from the EcoDev team in February 2024, plus highlights from the community call.",
+  "publishedAt": "2024-03-01T00:00:00.000Z",
+  "authors": [
+    "amelia-trapp"
+  ],
+  "tags": [
+    "waku",
+    "progress"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/waku_3ae5003f9014_black_waku_logo_with_name_27fa70829e.png",
+    "alt": "",
+    "width": 2040,
+    "height": 885
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

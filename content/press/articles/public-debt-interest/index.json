@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 132,
+  "slug": "public-debt-interest",
+  "title": "Public Debt Interest: Past Excesses and Their Chokehold on Our Future",
+  "subtitle": "Debt interest is a claim on all of our futures that we didn’t ask for and never voted on",
+  "summary": "<p>Debt interest produces nothing new while limiting choice and freedom. The recurring costs of past excesses centralise our institutions and enshrine bond market confidence as our governments’ number one priority.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-06-12T00:00:00.000Z",
+  "authors": [
+    "bathang"
+  ],
+  "tags": [
+    "activism",
+    "circles",
+    "debt"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_featured_debt_interest_ecdbc5d8ef.png",
+    "alt": "",
+    "width": 1535,
+    "height": 1024
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_national_debt_interest_1d7c212b44.jpg",
+    "alt": "og-public-debt-interest.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    },
+    {
+      "type": "article",
+      "slug": "radical-humility"
+    },
+    {
+      "type": "article",
+      "slug": "stepped-reckoner-to-smart-contracts"
+    }
+  ],
+  "blocks": []
+}

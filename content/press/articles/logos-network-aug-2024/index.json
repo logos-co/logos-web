@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 61,
+  "slug": "logos-network-aug-2024",
+  "title": "State of the Logos Network: August 2024",
+  "subtitle": "Your roundup of recent developments from the Logos ecosystem",
+  "summary": "<p>Logos Operators are uncovering their archetypes in Exit game, Codex Devnet was showcased during EthCC week, and Status, powered by Waku, has released updates for mobile and desktop beta. Dive into this month’s community update for all the details!</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2024-09-06T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos",
+    "storage",
+    "messaging",
+    "blockchain"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Header1_2edf4920b5.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "logos-network-april-2024"
+    },
+    {
+      "type": "article",
+      "slug": "state-of-the-logos-network-october-2023"
+    }
+  ],
+  "blocks": []
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 195,
+  "slug": "nomos-monthly-september-2025",
+  "title": "Nomos Monthly September 2025",
+  "summary": "September was a month of intensive engineering progress across Nomos. Read the update to learn more.",
+  "publishedAt": "2025-10-03T00:00:00.000Z",
+  "authors": [
+    "logos-team"
+  ],
+  "tags": [
+    "news"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/15baafe0f6ee78e2_Property_1_light1_min_6c32c6fcad.png",
+    "alt": "",
+    "width": 1151,
+    "height": 673
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

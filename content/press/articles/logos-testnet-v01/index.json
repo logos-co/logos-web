@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 112,
+  "slug": "logos-testnet-v01",
+  "title": "Logos Testnet v0.1: A Convergence Milestone",
+  "subtitle": "The first iteration of a unified, modular stack to revitalise civil society.",
+  "summary": "<p>Logos Testnet v0.1 marks a convergence milestone towards a socio-economic system powered by private-by-default infrastructure.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-03-16T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos",
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Logos_Testnet_v01_header_609bf646f0.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": true,
+  "discourseTopicId": 1563,
+  "relatedPosts": [],
+  "blocks": []
+}
