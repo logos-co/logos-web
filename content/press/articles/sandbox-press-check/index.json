@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "slug": "sandbox-press-check",
   "title": "Sandbox press check",
+  "subtitle": "Checked end to end",
   "summary": "<p>A short sandbox summary.</p>",
   "publishedAt": "2026-09-12T12:00:00.000Z",
   "authors": [
