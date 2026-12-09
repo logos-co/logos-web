@@ -802,7 +802,7 @@
           "windowsUnavailableNote": "No Windows build for {app} yet.",
           "linuxNote": "On Linux, open the AppImage once first to register basecamp:// links.",
           "installPrompt": "Don't have Basecamp?",
-          "installLink": "Get Basecamp →",
+          "installLink": "Get Basecamp",
           "closeLabel": "Close"
         },
         "installCard": {

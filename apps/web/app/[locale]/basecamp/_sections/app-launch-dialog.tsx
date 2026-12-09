@@ -122,7 +122,7 @@ export function AppLaunchDialog({
         aria-labelledby={titleId}
       >
         <div className="bc-launch-header">
-          <div>
+          <div className="bc-launch-heading">
             <h3 id={titleId} className="bc-launch-title">
               {heading}
             </h3>
