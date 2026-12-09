@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "slug": "sandbox-press-check",
+  "title": "Sandbox press check",
+  "summary": "<p>A short sandbox summary.</p>",
+  "publishedAt": "2026-09-12T12:00:00.000Z",
+  "authors": [
+    "jarrad-hope"
+  ],
+  "tags": [
+    "privacy"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/e2e-cover.jpg",
+    "alt": "Green sandbox cover",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}
