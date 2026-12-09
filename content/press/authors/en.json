@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "items": [
+    {
+      "slug": "jarrad-hope",
+      "name": "Jarrad Hope",
+      "legacyId": 3,
+      "avatar": {
+        "src": "/cms/uploads/jarrad-hope.webp",
+        "alt": "Jarrad Hope",
+        "width": 400,
+        "height": 400
+      }
+    }
+  ]
+}
