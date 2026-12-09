@@ -62,7 +62,7 @@ export const buildPressShowChange = async (
     slug: doc.slug,
     title: doc.title,
     description: pressRichTextHtml(doc, 'description', media),
-    logo: toPressImage(doc.logo, media),
+    logo: toPressImage(doc, 'logo', media),
     hosts,
   })
   return toJsonFileChange(pressShowPath(doc.slug), show)

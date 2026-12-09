@@ -65,6 +65,12 @@ export interface PressPostDocLike {
   legacyId?: number | null
   discourseTopicId?: number | null
   coverImage?: RelationValue
+  coverImageAlt?: string | null
+  coverImageCaption?: string | null
+  ogImageAlt?: string | null
+  ogImageCaption?: string | null
+  coverImageDecorative?: boolean | null
+  ogImageDecorative?: boolean | null
   ogImage?: RelationValue
   summary?: unknown
   body?: unknown
@@ -178,17 +184,27 @@ export const loadPressMedia = async (
 }
 
 export const toPressImage = (
-  value: RelationValue,
+  doc: object,
+  field: string,
   media: PressMediaLookup
 ): PressImage | undefined => {
-  const id = relationId(value)
+  const values = doc as Record<string, unknown>
+  const id = relationId(values[field] as RelationValue)
   const file = id ? media.get(id) : undefined
   if (!file) return undefined
+  const alt = values[`${field}Alt`]
+  const caption = values[`${field}Caption`]
   return pressImageSchema.parse({
     src: file.publicPath,
-    alt: file.alt,
+    alt:
+      values[`${field}Decorative`] === true
+        ? ''
+        : typeof alt === 'string' && alt !== ''
+          ? alt
+          : file.alt,
     width: file.width,
     height: file.height,
+    ...(typeof caption === 'string' && caption !== '' && { caption }),
   })
 }
 
