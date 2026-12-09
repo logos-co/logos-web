@@ -689,6 +689,9 @@ export interface PressArticle {
       )[]
     | null;
   discourseTopicId?: number | null;
+  /**
+   * Shown when the post is shared. Leave empty and the site build generates one from the title, authors, date and cover.
+   */
   ogImage?: (number | null) | Media;
   /**
    * Rendered after the body. Interactive embeds hold a full HTML document.
@@ -871,6 +874,9 @@ export interface PressEpisode {
       )[]
     | null;
   discourseTopicId?: number | null;
+  /**
+   * Shown when the post is shared. Leave empty and the site build generates one from the title, authors, date and cover.
+   */
   ogImage?: (number | null) | Media;
   /**
    * Rendered after the body. Interactive embeds hold a full HTML document.
