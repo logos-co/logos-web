@@ -61,15 +61,22 @@ export const createScopedAppAuth = (
 
   const scopedAuth = ((authOptions: Record<string, unknown>) => {
     if (authOptions.type === 'installation') {
+      const hasRepositoryIds =
+        'repositoryIds' in authOptions &&
+        authOptions.repositoryIds !== undefined
       return baseAuth({
         ...authOptions,
         type: 'installation',
         installationId:
           (authOptions.installationId as number | string | undefined) ??
           options.installationId,
-        repositoryNames:
-          (authOptions.repositoryNames as string[] | undefined) ??
-          repositoryNames,
+        ...(!hasRepositoryIds
+          ? {
+              repositoryNames:
+                (authOptions.repositoryNames as string[] | undefined) ??
+                repositoryNames,
+            }
+          : {}),
         permissions:
           (authOptions.permissions as Record<string, string> | undefined) ??
           permissions,
@@ -108,7 +115,11 @@ export const createScopedAppAuth = (
 
     for (let attempt = 0; ; attempt += 1) {
       try {
-        return await request({ ...endpoint, url })
+        return await request({
+          ...endpoint,
+          headers: { ...endpoint.headers },
+          url,
+        })
       } catch (error) {
         const withinReplicationWindow =
           Number.isFinite(createdAtMs) &&
