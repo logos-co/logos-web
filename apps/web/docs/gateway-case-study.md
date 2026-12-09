@@ -6,6 +6,6 @@ Each chapter has its own component and reads the [Gateway page copy](../../../co
 
 The page uses the [shared site shell](../components/site-shell.tsx) for navigation and the footer, and the [shared case study motion](../components/case-study-motion.tsx) for the cover, stat counts and section entrances. The six swap tabs support click, tap and arrow keys. The narrow comparison uses native horizontal scrolling and starts with the Gateway card.
 
-The [Basecamp demo player](../app/[locale]/case-studies/gateway/_sections/demo-video.tsx) uses the [Maker Desk screenshot from Figma](https://www.figma.com/design/MALNxrjLTCy0TA9vaWEwBs/Logos-Designs?node-id=4759-17525) as a poster. It plays [Gateway's silent recording](https://github.com/gateway-fm/lez-atomic-swaps/blob/5518daa94a1a1367ca012247affb0a5ccf1cfb69/media/lez-btc-ui-swap-demo-silent.mp4) when a visitor taps or clicks the picture or uses the browser controls. The player offers English captions and is capped at the 1440px desktop design width. The page and shared footer use the Gateway palette.
+The intro uses the Maker Desk screenshot (`maker-desk.png`), capped at the 1440px desktop design width, as the Basecamp demo visual. The page and shared footer use the Gateway palette.
 
 The route is marked `noindex` and stays out of the [sitemap](../app/sitemap.ts) during review.

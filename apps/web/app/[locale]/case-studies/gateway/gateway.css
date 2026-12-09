@@ -349,13 +349,10 @@
   margin-inline: max(calc(-1 * var(--gateway-gap)), calc((100% - 1440px) / 2));
 }
 
-.gateway-recording video {
+.gateway-recording img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2926 / 1704;
-  object-fit: contain;
-  background: var(--gateway-purple);
 }
 
 .gateway-stats {

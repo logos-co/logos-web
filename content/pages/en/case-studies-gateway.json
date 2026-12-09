@@ -28,19 +28,19 @@
       },
       "intro": {
         "title": {
-          "desktop": "Atomic swaps is a non‑custodial swap application between the Logos Execution Zone and Bitcoin, Zcash and Monero, built by Gateway under RFP-003.",
-          "mobile": "Atomic swaps is a non-custodial swap application between the Logos Execution Zone and Bitcoin, Zcash and Monero, built by Gateway under RFP-003.",
-          "desktopLines": "Atomic swaps is a non‑custodial swap\napplication between the Logos Execution\nZone and Bitcoin, Zcash and Monero, built by\nGateway under RFP-003.",
-          "mobileLines": "Atomic swaps is a non-\ncustodial swap application\nbetween the Logos Execution\nZone and Bitcoin, Zcash and\nMonero, built by Gateway\nunder RFP-003."
+          "desktop": "Atomic swaps is a non‑custodial swap application between the Logos Execution Zone and Bitcoin, Zcash, and Monero, built by Gateway under RFP-003.",
+          "mobile": "Atomic swaps is a non-custodial swap application between the Logos Execution Zone and Bitcoin, Zcash, and Monero, built by Gateway under RFP-003.",
+          "desktopLines": "Atomic swaps is a non‑custodial swap\napplication between the Logos Execution\nZone and Bitcoin, Zcash, and Monero, built by\nGateway under RFP-003.",
+          "mobileLines": "Atomic swaps is a non-\ncustodial swap application\nbetween the Logos Execution\nZone and Bitcoin, Zcash,\nand Monero, built by Gateway\nunder RFP-003."
         },
         "body": {
-          "desktop": "Two people trade native coins directly. Each locks their side on its own chain, and either both are paid or both are refunded. There are no wrapped tokens, no bridge contracts and no custodian holding the coins in between.",
-          "desktopLines": "Two people trade native coins directly. Each locks their side on\nits own chain, and either both are paid or both are refunded.\nThere are no wrapped tokens, no bridge contracts and no\ncustodian holding the coins in between.",
-          "mobileLines": "Two people trade native coins directly. Each\nlocks their side on its own chain, and either\nboth are paid or both are refunded. There are\nno wrapped tokens, no bridge contracts and\nno custodian holding the coins in between."
+          "desktop": "Two people trade native coins directly. Each locks their side on its own chain, and either both are paid or both are refunded. There are no wrapped tokens, no bridge contracts, and no custodian holding the coins in between.",
+          "desktopLines": "Two people trade native coins directly. Each locks their side on\nits own chain, and either both are paid or both are refunded.\nThere are no wrapped tokens, no bridge contracts, and no\ncustodian holding the coins in between.",
+          "mobileLines": "Two people trade native coins directly. Each\nlocks their side on its own chain, and either\nboth are paid or both are refunded. There are\nno wrapped tokens, no bridge contracts, and\nno custodian holding the coins in between."
         },
         "rfpLabel": "Read RFP-003",
         "repositoryLabel": "View the repository",
-        "recording": "Gateway's Maker and Taker desks in Basecamp, demonstrating a Bitcoin-to-LEZ atomic swap.",
+        "recording": "Gateway's Maker Desk in Basecamp, showing an offer to swap 1,000 LEZ for 0.01 BTC.",
         "stats": [
           {
             "label": {
@@ -73,10 +73,10 @@
           {
             "label": "106",
             "body": {
-              "desktop": "end‑to‑end tests on local chains, covering completions, refunds, restarts and tampering.",
-              "mobile": "end-to-end tests on local chains, covering completions, refunds, restarts and tampering.",
-              "desktopLines": "end‑to‑end tests on local chains,\ncovering completions, refunds, restarts\nand tampering.",
-              "mobileLines": "end-to-end tests on local chains, covering\ncompletions, refunds, restarts\nand tampering."
+              "desktop": "end‑to‑end tests on local chains, covering completions, refunds, restarts, and tampering.",
+              "mobile": "end-to-end tests on local chains, covering completions, refunds, restarts, and tampering.",
+              "desktopLines": "end‑to‑end tests on local chains,\ncovering completions, refunds, restarts,\nand tampering.",
+              "mobileLines": "end-to-end tests on local chains, covering\ncompletions, refunds, restarts,\nand tampering."
             }
           }
         ]
@@ -93,37 +93,33 @@
           {
             "title": "Maker app",
             "body": {
-              "desktop": "For market makers. Set pairs and prices and publish offers. A headless daemon then locks, claims and refunds without a person at the keyboard.",
-              "mobile": "For market makers. Set pairs and prices and publish offers. A headless daemon then locks, claims and refunds without a person at the keyboard.",
-              "desktopLines": "For market makers. Set pairs and prices and publish offers.\nA headless daemon then locks, claims and refunds without\na person at the keyboard.",
-              "mobileLines": "For market makers. Set pairs and prices and\npublish offers. A headless daemon then\nlocks, claims and refunds without a person\nat the keyboard."
+              "desktop": "For market makers. Set pairs and prices and publish offers. A headless daemon then locks, claims, and refunds without a person at the keyboard.",
+              "mobile": "For market makers. Set pairs and prices and publish offers. A headless daemon then locks, claims, and refunds without a person at the keyboard.",
+              "desktopLines": "For market makers. Set pairs and prices and publish offers.\nA headless daemon then locks, claims, and refunds without\na person at the keyboard.",
+              "mobileLines": "For market makers. Set pairs and prices and\npublish offers. A headless daemon then\nlocks, claims, and refunds without a person\nat the keyboard."
             }
           },
           {
             "title": "Taker app",
             "body": {
-              "desktop": "For anyone taking an offer. Browse offers, then lock, claim or refund from inside Basecamp.",
-              "desktopLines": "For anyone taking an offer. Browse offers, then lock, claim or\nrefund from inside Basecamp.",
-              "mobileLines": "For anyone taking an offer. Browse offers,\nthen lock, claim or refund from\ninside Basecamp."
+              "desktop": "For anyone taking an offer. Browse offers, then lock, claim, or refund from inside Basecamp.",
+              "desktopLines": "For anyone taking an offer. Browse offers, then lock, claim, or\nrefund from inside Basecamp.",
+              "mobileLines": "For anyone taking an offer. Browse offers,\nthen lock, claim, or refund from\ninside Basecamp."
             }
           },
           {
             "title": "Swap SDK",
             "body": {
-              "desktop": "For developers building market‑making apps. The swap node checks every step against its own chain nodes, keeps state on disk and resumes after a restart.",
-              "mobile": "For developers building market-making apps. The swap node checks every step against its own chain nodes, keeps state on disk and resumes after a restart.",
-              "desktopLines": "For developers building market‑making apps. The swap node\nchecks every step against its own chain nodes, keeps state on\ndisk and resumes after a restart.",
-              "mobileLines": "For developers building market-making\napps. The swap node checks every step\nagainst its own chain nodes, keeps state on\ndisk and resumes after a restart."
+              "desktop": "For developers building market‑making apps. The swap node checks every step against its own chain nodes, keeps state on disk, and resumes after a restart.",
+              "mobile": "For developers building market-making apps. The swap node checks every step against its own chain nodes, keeps state on disk, and resumes after a restart.",
+              "desktopLines": "For developers building market‑making apps. The swap node\nchecks every step against its own chain nodes, keeps state on\ndisk, and resumes after a restart.",
+              "mobileLines": "For developers building market-making\napps. The swap node checks every step\nagainst its own chain nodes, keeps state on\ndisk, and resumes after a restart."
             }
           }
         ],
         "funding": {
           "title": "Funded milestone\nby milestone",
-          "body": {
-            "desktop": "Gateway answered RFP-003, an XL request in the Applications and Integrations category. Logos pays each milestone as the work is delivered, and acceptance happens in public on each milestone issue.",
-            "desktopLines": "Gateway answered RFP-003, an XL request in the Applications\nand Integrations category. Logos pays each milestone as the\nwork is delivered, and acceptance happens in public on each\nmilestone issue.",
-            "mobileLines": "Gateway answered RFP-003, an XL request\nin the Applications and Integrations category.\nLogos pays each milestone as the work is\ndelivered, and acceptance happens in public\non each milestone issue."
-          }
+          "body": "Gateway fulfils an XL request for the Logos RFP programme. Logos funds each milestone as the work is delivered, and each milestone’s solutions are accepted in public."
         },
         "milestones": [
           {
@@ -238,8 +234,8 @@
       },
       "witness": {
         "title": {
-          "desktop": "What the Bitcoin\nchain sees",
-          "mobile": "What the Bitcoin\nchain sees"
+          "desktop": "What appears on Bitcoin",
+          "mobile": "What appears\non Bitcoin"
         },
         "body": {
           "desktop": "A classic hash‑lock swap publishes a script and a hash that also appears on the other chain. This swap’s cooperative claim leaves a single signature.",
@@ -270,9 +266,9 @@
               "mobileLines": "This swap,\ncooperative claim"
             },
             "body": {
-              "desktop": "One signature, the same shape as an ordinary Taproot payment. No hash, script or secret reaches Bitcoin.",
-              "desktopLines": "One signature, the same shape as an ordinary Taproot payment. No hash, script\nor secret reaches Bitcoin.",
-              "mobileLines": "One signature, the same shape as an\nordinary Taproot payment. No hash, script or\nsecret reaches Bitcoin."
+              "desktop": "One signature, the same shape as an ordinary Taproot payment. No hash, script, or secret reaches Bitcoin.",
+              "desktopLines": "One signature, the same shape as an ordinary Taproot payment. No hash, script,\nor secret reaches Bitcoin.",
+              "mobileLines": "One signature, the same shape as an\nordinary Taproot payment. No hash, script,\nor secret reaches Bitcoin."
             },
             "witness": {
               "desktop": "witness:\n  <signature, 64 bytes>",
@@ -359,8 +355,8 @@
       },
       "cryptography": {
         "title": {
-          "desktop": "The same swap, with\nthe cryptography showing",
-          "mobile": "The same swap,\nwith the cryptography\nshowing"
+          "desktop": "The cryptography\nbeneath the swap",
+          "mobile": "The cryptography\nbeneath the swap"
         },
         "body": {
           "desktop": "Where the secret is created, when it is revealed, and what each side can do alone if the other disappears.",
@@ -533,10 +529,8 @@
           "mobile": "Five ways to move\nvalue across chains"
         },
         "body": {
-          "desktop": "Most cross‑chain value moves through someone who holds the coins in between. The last row is where this design is weakest today, and it stays in.",
-          "mobile": "Most cross-chain value moves through someone who holds the coins in between. The last row is where this design is weakest today, and it stays in.",
-          "desktopLines": "Most cross‑chain value moves through someone who holds the\ncoins in between. The last row is where this design is weakest\ntoday, and it stays in.",
-          "mobileLines": "Most cross-chain value moves through\nsomeone who holds the coins in between.\nThe last row is where this design is weakest\ntoday, and it stays in."
+          "desktop": "Most cross‑chain value moves through someone who holds the coins in between. Gateway brings non‑custodial swaps over peer‑to‑peer infrastructure.",
+          "mobile": "Most cross-chain value moves through someone who holds the coins in between. Gateway brings non-custodial swaps over peer-to-peer infrastructure."
         },
         "labels": [
           {
@@ -652,8 +646,8 @@
       },
       "prifi": {
         "title": {
-          "desktop": "One swap,\nall seven stages",
-          "mobile": "One swap,\nall seven stages"
+          "desktop": "Securing the\ntransaction lifecycle",
+          "mobile": "Securing the\ntransaction lifecycle"
         },
         "body": {
           "desktop": "A swap touches every stage of the transaction supply chain. The last stage, recourse, is built into the lock itself.",
@@ -681,10 +675,8 @@
               "mobileLines": "Logos Delivery and\nLogos Chat"
             },
             "body": {
-              "desktop": "Makers publish signed offers. A Taker checks one, then both countersign terms and pre‑sign. The nodes do this today over a local link; carrying it over Logos is the part still to come.",
-              "mobile": "Makers publish signed offers. A Taker checks one, then both countersign terms and pre-sign. The nodes do this today over a local link; carrying it over Logos is the part still to come.",
-              "desktopLines": "Makers publish signed offers. A Taker checks one, then both countersign terms and pre‑sign. The\nnodes do this today over a local link; carrying it over Logos is the part still to come.",
-              "mobileLines": "Makers publish signed offers. A Taker\nchecks one, then both countersign terms\nand pre-sign. The nodes do this today over a\nlocal link; carrying it over Logos is the part\nstill to come."
+              "desktop": "Makers publish signed offers. A Taker checks one, then both countersign terms and pre‑sign.",
+              "mobile": "Makers publish signed offers. A Taker checks one, then both countersign terms and pre-sign."
             }
           },
           {
@@ -759,17 +751,17 @@
         "left": "Native coins\nswap",
         "right": "without\na bridge.",
         "body": {
-          "desktop": "Atomic swaps shows what a trade looks like when neither side hands its coins to a custodian, a bridge or an operator in between.",
-          "mobile": "Atomic swaps shows what a trade looks like when neither side hands its coins to a custodian, a bridge or an operator in between.",
-          "desktopLines": "Atomic swaps shows what a trade looks like when neither side\nhands its coins to a custodian, a bridge or an operator\nin between.",
-          "mobileLines": "Atomic swaps shows what a trade looks like\nwhen neither side hands its coins to a\ncustodian, a bridge or an operator\nin between."
+          "desktop": "Atomic swaps shows what a trade looks like when neither side hands its coins to a custodian, a bridge, or an operator in between.",
+          "mobile": "Atomic swaps shows what a trade looks like when neither side hands its coins to a custodian, a bridge, or an operator in between.",
+          "desktopLines": "Atomic swaps shows what a trade looks like when neither side\nhands its coins to a custodian, a bridge, or an operator\nin between.",
+          "mobileLines": "Atomic swaps shows what a trade looks like\nwhen neither side hands its coins to a\ncustodian, a bridge, or an operator\nin between."
         },
         "cta": "Read RFP-003",
         "note": {
-          "desktop": "Atomic swaps is in development under RFP-003. Swaps have run on local and test networks only, and the code has not yet had a third‑party security review. Figures are Gateway’s own and await their sign‑off.",
-          "mobile": "Atomic swaps is in development under RFP-003. Swaps have run on local and test networks only, and the code has not yet had a third‑party security review. Figures are Gateway’s own and await their sign-off.",
-          "desktopLines": "Atomic swaps is in development under RFP-003. Swaps have run on local and\ntest networks only, and the code has not yet had a third‑party security review.\nFigures are Gateway’s own and await their sign‑off.",
-          "mobileLines": "Atomic swaps is in development under RFP-003. Swaps\nhave run on local and test networks only, and the code\nhas not yet had a third‑party security review. Figures are\nGateway’s own and await their sign-off."
+          "desktop": "Atomic swaps is in development under RFP-003. Swaps have run on local and test networks only, and the code has not yet had a third‑party security review.",
+          "mobile": "Atomic swaps is in development under RFP-003. Swaps have run on local and test networks only, and the code has not yet had a third‑party security review.",
+          "desktopLines": "Atomic swaps is in development under RFP-003. Swaps have run on local and\ntest networks only, and the code has not yet had a third‑party security review.",
+          "mobileLines": "Atomic swaps is in development under RFP-003. Swaps\nhave run on local and test networks only, and the code\nhas not yet had a third‑party security review."
         },
         "next": {
           "desktop": "Next case study",
