@@ -162,7 +162,9 @@ export const compareWithSnapshot = (
     const file = articles.get(snap.slug)
     if (!file) continue
     compared++
-    const body = file.bodyHtml ? normaliseMediaArticleHtml(file.bodyHtml) : undefined
+    const body = file.bodyHtml
+      ? normaliseMediaArticleHtml(file.bodyHtml)
+      : undefined
     const rendered = sanitiseMediaArticle({
       ...snap,
       ...filePostMeta(file, library),
@@ -195,7 +197,9 @@ export const compareWithSnapshot = (
     const file = episodes.get(`${snap.showSlug}/${snap.slug}`)
     if (!file) continue
     compared++
-    const body = file.bodyHtml ? normaliseMediaArticleHtml(file.bodyHtml) : undefined
+    const body = file.bodyHtml
+      ? normaliseMediaArticleHtml(file.bodyHtml)
+      : undefined
     const show = library.shows.find((entry) => entry.slug === file.show)
     const rendered = sanitiseMediaPodcast({
       ...snap,

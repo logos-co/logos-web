@@ -12,12 +12,12 @@ The Summary, Body, Credits, Transcript and show Description fields share one edi
 
 Once an article, episode or show is saved, its sidebar has a **Site** panel with four buttons. Each asks you to confirm, then lists every step with a tick, a dash for a step that was not needed, or a cross and the reason it stopped.
 
-| Button | What it does |
-| --- | --- |
-| **Publish to staging** | Publishes your changes (opening or updating the PR), merges the PR into `develop` and starts a staging build. |
-| **Publish to live** | Does the same merge, then moves `master` up to `develop`, starts a logos.co build and posts to Discord. |
+| Button                   | What it does                                                                                                   |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| **Publish to staging**   | Publishes your changes (opening or updating the PR), merges the PR into `develop` and starts a staging build.  |
+| **Publish to live**      | Does the same merge, then moves `master` up to `develop`, starts a logos.co build and posts to Discord.        |
 | **Retract from staging** | Moves the record back to draft, which opens a PR that deletes its files, merges it and starts a staging build. |
-| **Retract from live** | Does the same, then releases it to logos.co and posts to Discord. The record stays in the CMS as a draft. |
+| **Retract from live**    | Does the same, then releases it to logos.co and posts to Discord. The record stays in the CMS as a draft.      |
 
 You do not need a second editor: any signed-in editor can publish and retract, and the CMS merges its own PR. Publishing live also releases anything else already merged into `develop`. If a step fails, for example because another build is still running, fix the cause or wait and click the same button again; finished steps are skipped. The mechanics, the audit fields and the failure cases are in [publishing.md](publishing.md#publishing-a-press-record).
 
