@@ -15,9 +15,9 @@ describe('splitTopLevelBlocks', () => {
 
   it('never touches code, nested blocks or inline siblings', () => {
     const html =
-      '<pre><code>a</code></pre><blockquote><p>x</p><p>y</p></blockquote><a href="#">l</a><img src="/i.png"><p>z</p>'
+      '<pre><code>a</code></pre><blockquote><p>x</p><p>y</p></blockquote><a href="/l">l</a><img src="/i.png"><p>z</p>'
     expect(splitTopLevelBlocks(html)).toBe(
-      '<pre><code>a</code></pre>\n<blockquote><p>x</p><p>y</p></blockquote><a href="#">l</a><img src="/i.png"><p>z</p>'
+      '<pre><code>a</code></pre>\n<blockquote><p>x</p><p>y</p></blockquote><a href="/l">l</a><img src="/i.png"><p>z</p>'
     )
   })
 
