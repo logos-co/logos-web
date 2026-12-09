@@ -3,7 +3,7 @@ import { join } from 'node:path'
 
 import { writeFileAtomic } from './atomic-write'
 import { env } from './env'
-import type { BlogArticleDetail, BlogPodcastDetail } from './blog-content'
+import type { BlogArticleDetail, BlogPodcastDetail } from '@repo/media/content'
 import { sanitiseMediaArticle, sanitiseMediaPodcast } from './media-html'
 
 export interface PressSnapshot {

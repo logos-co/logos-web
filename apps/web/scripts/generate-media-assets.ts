@@ -1,14 +1,14 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
+import type { BlogArticleDetail, BlogPodcastDetail } from '@repo/media/content'
+
 import {
   getAllBlogArticles,
   getAllBlogPodcasts,
   getBlogPodcastShowSlugs,
   isCmsUnavailable,
   isUsingPressSnapshot,
-  type BlogArticleDetail,
-  type BlogPodcastDetail,
 } from '../lib/blog-content'
 import { recordContentSync } from '../lib/content-sync'
 import { env } from '../lib/env'
