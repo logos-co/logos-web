@@ -1,6 +1,5 @@
 import { appendFile, readFile } from 'node:fs/promises'
 import {
-  PRESS_SNAPSHOT_ARTIFACT,
   SITE_PUBLISH_RUN_PREFIX,
   SITE_PUBLISH_WORKFLOW,
 } from '../../packages/content/src/github/site-publish-settings.ts'
@@ -56,20 +55,6 @@ const prepareInfra = async (input: PublicationInput): Promise<string[]> => {
         ['repository_dispatch', 'workflow_dispatch'].includes(item.event)
     )
     validateReviewedRun(run, latest?.id)
-    const { artifacts } = await github<{
-      artifacts: Array<{ name: string; expired: boolean; expires_at: string }>
-    }>(`actions/runs/${input.previewBuild}/artifacts?per_page=100`)
-    if (
-      !artifacts.some(
-        (artifact) =>
-          artifact.name === PRESS_SNAPSHOT_ARTIFACT &&
-          !artifact.expired &&
-          Date.parse(artifact.expires_at) > Date.now()
-      )
-    )
-      throw new Error(
-        'The reviewed snapshot has expired. Build a new staging preview.'
-      )
     const staging = await github<{ object: { sha: string } }>(
       'git/ref/heads/deploy-develop'
     )
