@@ -15,7 +15,7 @@ import {
   pendingPressMove,
   pressRichTextHtml,
   showSlugFor,
-  wasPublished,
+  findPreviousPublished,
   type PressPostDocLike,
   type RelationValue,
 } from './press-records'
@@ -75,14 +75,17 @@ const label = 'Press episode'
 
 export const savePressEpisodeAsPullRequest = async ({
   doc,
-  previousDoc,
   payload,
   req,
   editor,
 }: SaveContentAsPullRequestInput<PressEpisodeDocLike>): Promise<SaveAsPullRequestResult> => {
   const show = await showSlugFor(payload, req, doc.show)
-  const previous =
-    previousDoc && wasPublished(previousDoc) ? previousDoc : undefined
+  const previous = await findPreviousPublished<typeof doc>(
+    payload,
+    req,
+    'press-episodes',
+    doc.id
+  )
   const previousDir = previous
     ? pressEpisodeDir(
         await showSlugFor(payload, req, previous.show),
