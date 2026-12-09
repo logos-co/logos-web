@@ -8,6 +8,8 @@ import {
 } from '@payloadcms/ui'
 import { useState, type CSSProperties } from 'react'
 
+export const PRESS_PUBLISH_DONE_EVENT = 'press-publish:done'
+
 type Target = 'staging' | 'live'
 type Action = 'publish' | 'retract'
 
@@ -180,6 +182,7 @@ export const PressPublishPanel = () => {
       )
     } finally {
       setRunning(false)
+      window.dispatchEvent(new Event(PRESS_PUBLISH_DONE_EVENT))
     }
   }
 
