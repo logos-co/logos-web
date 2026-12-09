@@ -135,3 +135,14 @@ export const listDirectories = async (parent: string): Promise<string[]> => {
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
 }
+
+export const listFiles = async (
+  parent: string,
+  extension: string
+): Promise<string[]> => {
+  if (!existsSync(parent)) return []
+  const entries = await readdir(parent, { withFileTypes: true })
+  return entries
+    .filter((entry) => entry.isFile() && entry.name.endsWith(extension))
+    .map((entry) => entry.name)
+}

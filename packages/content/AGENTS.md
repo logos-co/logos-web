@@ -14,7 +14,7 @@ This package owns the content schemas (Zod), the typed loaders for `content/**`,
 4. If the CMS edits this collection, update the Payload collection in `apps/cms/src/collections/` and the workflow helper in `apps/cms/src/services/content-workflow/`.
 5. Run `pnpm generate-types` (from the root) and `pnpm check-types`.
 
-These CMS collections write `content/**` through the GitHub PR workflow, so each one needs a schema and a loader here kept in step with it: pages, ideas, rfps, circles, circle-events, circle-initiatives, circle-resources, builder-resources, builder-hub-settings, builder-listing-settings, site-settings-content, site-navigation-content, site-footer-content. Users, media, content-change-requests and site-publish-reservations never mutate `content/**`.
+These CMS collections write `content/**` through the GitHub PR workflow, so each one needs a schema and a loader here kept in step with it: pages, ideas, rfps, circles, circle-events, circle-initiatives, circle-resources, builder-resources, builder-hub-settings, builder-listing-settings, site-settings-content, site-navigation-content, site-footer-content, press-articles, press-episodes, press-shows, press-authors, press-tags. Press bodies are HTML siblings of `index.json`; `verifyContentDiff` accepts `.html` only under `content/press/`. Users, media, content-change-requests and site-publish-reservations never mutate `content/**`.
 
 ## Rules
 
