@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "slug": "pr440-publish-test",
+  "title": "PR440 publish test",
+  "publishedAt": "2026-12-09T12:00:00.000Z",
+  "authors": [],
+  "tags": [],
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": [
+    {
+      "type": "rich-text",
+      "body": "<p>PR 440 sandbox test.</p>"
+    }
+  ]
+}
