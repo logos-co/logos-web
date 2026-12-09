@@ -1,6 +1,6 @@
 # Museum exhibit submissions
 
-How the museum's exhibit submission form picks its backend endpoint and what it expects back, covering [`vite.config.js`](../vite.config.js), [`src/lib/museum-submission.js`](../src/lib/museum-submission.js) and [`src/lib/components/ExhibitSubmissionModal.svelte`](../src/lib/components/ExhibitSubmissionModal.svelte).
+How the museum's exhibit submission form picks its backend endpoint and what it expects back, and how community exhibits are added to the museum, covering [`vite.config.js`](../vite.config.js), [`src/lib/museum-submission.js`](../src/lib/museum-submission.js), [`src/lib/components/ExhibitSubmissionModal.svelte`](../src/lib/components/ExhibitSubmissionModal.svelte) and [`src/lib/museum-community-exhibits.js`](../src/lib/museum-community-exhibits.js).
 
 ## Endpoint selection
 
@@ -44,6 +44,28 @@ NEXT_PUBLIC_API_MODE=staging pnpm --filter past-present-future build
 The limits above are enforced in the browser only. The backend has to apply its own.
 
 The modal shows its success state only when the response is 2xx and the JSON body contains `success: true`. A `429` shows "Too many submissions. Please try again in 15 minutes." Every other failure, including a timeout, a network error or a body without `success: true`, shows a generic "could not confirm delivery" message. The client does not retry, and the form keeps the answers so the person can send them again.
+
+## Community exhibits
+
+Community exhibits live in `COMMUNITY_EXHIBITS` in [`src/lib/museum-community-exhibits.js`](../src/lib/museum-community-exhibits.js), and you add one by editing that array. The museum page spreads the array after its original 27 exhibits, so each community exhibit shows up in the exhibition its `c` key names. The December batch adds 10 exhibits: 2 in Control of Money, 4 in Surveillance State, 3 in Censored World and 1 in Systems of Control. Failure of Voice has none yet.
+
+Each entry uses the same fields as the built-in exhibits, plus an image path:
+
+| Field   | Contents                                                        |
+| ------- | --------------------------------------------------------------- |
+| `y`     | Year of the event.                                              |
+| `c`     | Exhibition key: `d` Control of Money, `s` Surveillance State, `g` Censored World, `i` Systems of Control. |
+| `label` | One-word label, for example `Frozen`.                           |
+| `title` | Exhibit title.                                                  |
+| `t`     | Exhibit text, ending with the contributor credit.               |
+| `src`   | Source line.                                                    |
+| `img`   | Image path, for example `/past-present-future/museum/sopa-blackout.webp`. |
+
+End `t` with "(Exhibit curated by Name.)" for a named contributor, or "(Exhibit curated anonymously.)" for an anonymous one.
+
+Put the image in [`static/museum/`](../static/museum/) as a `.webp` file and reference it in `img` with the `/past-present-future/museum/` prefix. The exhibit cube uses `img` when an entry sets it, and falls back to the built-in image for that exhibit's index otherwise.
+
+The UK bulk surveillance exhibit uses the year 2018, while its cited Grand Chamber judgment is dated 25 May 2021. Both values are kept as supplied pending content review.
 
 ## Deploying
 
