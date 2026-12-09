@@ -6,13 +6,13 @@ How the workspaces depend on each other and how a content edit reaches the live 
 
 Apps are entrypoints; anything two apps need goes in a package. Internal packages are linked with `workspace:*` in each `package.json`:
 
-| Workspace          | Depends on                                                                                               |
-| ------------------ | -------------------------------------------------------------------------------------------------------- |
-| `apps/web`         | `@acid-info/logos-ui`, `@acid-info/logos-tokens`, `@repo/content`, `@repo/funnel`, `@repo/media`, `past-present-future` |
-| `apps/cms`         | `@repo/content`                                                                                          |
-| `apps/api`         | `@repo/funnel`                                                                                           |
-| `packages/ui`      | `@acid-info/logos-tokens` (peer)                                                                         |
-| `packages/media`   | `@acid-info/logos-ui`                                                                                    |
+| Workspace        | Depends on                                                                                                              |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `apps/web`       | `@acid-info/logos-ui`, `@acid-info/logos-tokens`, `@repo/content`, `@repo/funnel`, `@repo/media`, `past-present-future` |
+| `apps/cms`       | `@repo/content`                                                                                                         |
+| `apps/api`       | `@repo/funnel`                                                                                                          |
+| `packages/ui`    | `@acid-info/logos-tokens` (peer)                                                                                        |
+| `packages/media` | `@acid-info/logos-ui`                                                                                                   |
 
 `packages/ui` is the only package that compiles: `tsup` writes `dist/`, and apps import that output through the package's `exports` map. The others ship source. `@repo/content`, `@repo/media` and `@repo/types` point at their TypeScript files, `@acid-info/logos-tokens` at its CSS, `@repo/config` at the shared ESLint, TypeScript and Prettier files.
 
