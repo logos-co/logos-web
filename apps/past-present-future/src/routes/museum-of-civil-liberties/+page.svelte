@@ -3,6 +3,7 @@
 	import { SvelteSet } from "svelte/reactivity";
 	import WallModal from "$lib/components/WallModal.svelte";
 	import ExhibitSubmissionModal from "$lib/components/ExhibitSubmissionModal.svelte";
+	import { COMMUNITY_EXHIBITS } from "$lib/museum-community-exhibits.js";
 
 	const WINGS = {
 		d: {
@@ -326,6 +327,7 @@
 			t: "American banks became reporting intermediaries for the state, making private financial activity available for government monitoring and investigation.",
 			src: "Bank Secrecy Act, Public Law 91-508. 26 October 1970.",
 		},
+		...COMMUNITY_EXHIBITS,
 	];
 
 	
@@ -1676,7 +1678,7 @@
 						</div>
 						<div class="exhibit" aria-hidden="true">
 							{@render cubeFaces(
-								EVENT_IMG[item.idx],
+								item.f.img ?? EVENT_IMG[item.idx],
 								true,
 								EVENT_FIT_CONTAIN.has(item.idx),
 							)}
