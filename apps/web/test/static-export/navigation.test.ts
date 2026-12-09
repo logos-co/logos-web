@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
-import { mediaAnchorId, mediaFragmentId } from '../../lib/media-anchors'
+import { mediaAnchorId, mediaFragmentId } from '@repo/media/content'
 
 import {
   collectHtmlFiles,

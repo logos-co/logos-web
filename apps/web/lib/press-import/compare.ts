@@ -6,14 +6,14 @@ import type {
 import type { PressImage, PressPostRef } from '@repo/content/schemas'
 
 import {
-  normaliseArticleHtml,
+  normaliseMediaArticleHtml,
   normaliseSummaryHtml,
   stripBlogHtml,
   type BlogArticleDetail,
   type BlogImage,
   type BlogPodcastDetail,
   type BlogPostMeta,
-} from '../blog-content'
+} from '@repo/media/content'
 import { sanitiseMediaArticle, sanitiseMediaPodcast } from '../media-html'
 import type { PressSnapshot } from '../press-snapshot'
 import { blockBoundaryInsensitiveHtml } from './html-blocks'
@@ -162,7 +162,7 @@ export const compareWithSnapshot = (
     const file = articles.get(snap.slug)
     if (!file) continue
     compared++
-    const body = file.bodyHtml ? normaliseArticleHtml(file.bodyHtml) : undefined
+    const body = file.bodyHtml ? normaliseMediaArticleHtml(file.bodyHtml) : undefined
     const rendered = sanitiseMediaArticle({
       ...snap,
       ...filePostMeta(file, library),
@@ -195,7 +195,7 @@ export const compareWithSnapshot = (
     const file = episodes.get(`${snap.showSlug}/${snap.slug}`)
     if (!file) continue
     compared++
-    const body = file.bodyHtml ? normaliseArticleHtml(file.bodyHtml) : undefined
+    const body = file.bodyHtml ? normaliseMediaArticleHtml(file.bodyHtml) : undefined
     const show = library.shows.find((entry) => entry.slug === file.show)
     const rendered = sanitiseMediaPodcast({
       ...snap,
@@ -204,7 +204,7 @@ export const compareWithSnapshot = (
       bodyHtml: body?.html,
       footnotes: body?.footnotes ?? [],
       creditsHtml: file.credits
-        ? normaliseArticleHtml(file.credits).html
+        ? normaliseMediaArticleHtml(file.credits).html
         : undefined,
       blocks: file.blocks.length > 0 ? file.blocks : undefined,
       relatedEpisodes: [],

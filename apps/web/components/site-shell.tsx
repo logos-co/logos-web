@@ -9,7 +9,7 @@ import { ZineChromeGate } from '@/components/sections/zines/zine-chrome-gate'
 import SiteHeaderGate from '@/components/site-header/site-header-gate'
 import SiteFooterGate from '@/components/site-footer-gate'
 import UmamiButtonTracker from '@/components/umami-button-tracker'
-import { PodcastPlayerProvider } from '@/app/[locale]/media/_components/podcast-player-context'
+import { PodcastPlayerProvider } from '@repo/media'
 
 interface SiteShellProps {
   children: ReactNode

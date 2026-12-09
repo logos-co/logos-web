@@ -17,7 +17,7 @@ import {
   type PressPostRef,
 } from '@repo/content/schemas'
 
-import { stripBlogHtml } from '../blog-content'
+import { stripBlogHtml } from '@repo/media/content'
 import { toHtmlFile } from './html-blocks'
 
 export const STRAPI_ORIGIN = 'https://cms-press.logos.co'

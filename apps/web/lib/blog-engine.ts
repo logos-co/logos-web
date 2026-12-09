@@ -1,12 +1,14 @@
 import { isPressPreviewArticle } from '@/lib/press-preview'
 import { ROUTES } from '@/constants/routes'
+import type {
+  BlogArticleDetail,
+  BlogPodcastDetail,
+  BlogPostMeta,
+} from '@repo/media/content'
 import {
   getAllBlogArticles,
   getAllBlogPodcasts,
   isPublishedPost,
-  type BlogArticleDetail,
-  type BlogPodcastDetail,
-  type BlogPostMeta,
 } from '@/lib/blog-content'
 
 export type BlogArticleRow = {
