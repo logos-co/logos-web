@@ -31,6 +31,7 @@ After any collection or schema change, run `pnpm generate-types` from the root a
 - Never write published content straight to Postgres. The 18 content collections change `content/**` through the PR workflow in `src/services/content-workflow/`.
 - Reuse the existing PR helpers instead of writing a new PR flow: `save-as-pr.ts` plus the per-collection `save-page-as-pr.ts`, `save-idea-as-pr.ts`, `save-rfp-as-pr.ts`, `save-circle-as-pr.ts`, `save-circle-event-as-pr.ts`, `save-circle-initiative-as-pr.ts`, `save-circle-resource-as-pr.ts`, `save-builder-resource-as-pr.ts`, `save-builder-hub-settings-as-pr.ts`, `save-builder-listing-settings-as-pr.ts`, `save-site-content-as-pr.ts` and the `save-press-*-as-pr.ts` savers.
 - Press articles, episodes and shows have drafts: only a publish opens a PR (`isPublishedContent` in `content-pr-hooks.ts`). Their rich text is Lexical; convert with `src/services/press/` and keep the `pressHtmlSources` round-trip guard intact.
+- The press preview pages in `src/app/(frontend)/preview/` render with `@repo/media`. Every page and server action there checks the session through `preview/session.ts`; keep it that way. Their Tailwind and font imports stay in that layout so nothing reaches the admin.
 - When a collection edits `content/**`, keep the Payload collection, the `@repo/content` schema and loader, fixtures and generated types in sync. Follow `packages/content/AGENTS.md`.
 
 ## Caveats

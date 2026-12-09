@@ -69,6 +69,9 @@ importers:
       '@payloadcms/db-postgres':
         specifier: 3.90.2
         version: 3.90.2(payload@3.90.2(graphql@16.14.0)(typescript@6.0.3))
+      '@payloadcms/live-preview-react':
+        specifier: 3.90.2
+        version: 3.90.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@payloadcms/next':
         specifier: 3.90.2
         version: 3.90.2(@types/react@19.2.15)(graphql@16.14.0)(monaco-editor@0.55.1)(next@16.4.6(@playwright/test@1.65.2)(@types/node@24.12.4)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(sass@1.77.4))(payload@3.90.2(graphql@16.14.0)(typescript@6.0.3))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@6.0.3)
@@ -81,9 +84,15 @@ importers:
       '@repo/content':
         specifier: workspace:*
         version: link:../../packages/content
+      '@repo/media':
+        specifier: workspace:*
+        version: link:../../packages/media
       graphql:
         specifier: ^16.13.2
         version: 16.14.0
+      katex:
+        specifier: ^0.19.1
+        version: 0.19.1
       mrmime:
         specifier: 2.0.1
         version: 2.0.1
@@ -105,7 +114,13 @@ importers:
       sharp:
         specifier: ^0.35.5
         version: 0.35.5(@types/node@24.12.4)
+      tailwindcss:
+        specifier: ^4.2.2
+        version: 4.3.0
     devDependencies:
+      '@tailwindcss/postcss':
+        specifier: ^4.2.2
+        version: 4.3.0
       '@types/node':
         specifier: ^24.12.4
         version: 24.12.4
@@ -124,6 +139,9 @@ importers:
       pg:
         specifier: 8.20.0
         version: 8.20.0
+      postcss:
+        specifier: ^8.5.10
+        version: 8.5.34
       tsx:
         specifier: ^4.20.0
         version: 4.22.3
@@ -2073,6 +2091,15 @@ packages:
     peerDependencies:
       graphql: ^16.8.1
       payload: 3.90.2
+
+  '@payloadcms/live-preview-react@3.90.2':
+    resolution: {integrity: sha512-hMIlWbZ/WztaOoJi/bMClLVTIJ9jaBHVZammwqtxztjv9okg6xuIzmuZC4k/xBEVa/7nkQQOVig+dgX9fOODkw==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.1 || ^19.1.2 || ^19.2.1
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.1 || ^19.1.2 || ^19.2.1
+
+  '@payloadcms/live-preview@3.90.2':
+    resolution: {integrity: sha512-N9ryFbTPHgfHOBRK9jLDzR8Gb1OnZWP2JVW11m45Mh89b7eNW7ZDtRtOEMEWocJo7v6xRGBmiiMW6qXrThmR7A==}
 
   '@payloadcms/next@3.90.2':
     resolution: {integrity: sha512-ED5aP8LTG2S7jJl1v9zZMlcq9ZXgjWSVsUvILJsd2UwKNI5ingGsPuQVXxTFHicv2Zj9R0WFa+d6g6iqZWQcCg==}
@@ -6662,6 +6689,14 @@ snapshots:
       tsx: 4.22.4
     transitivePeerDependencies:
       - typescript
+
+  '@payloadcms/live-preview-react@3.90.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+    dependencies:
+      '@payloadcms/live-preview': 3.90.2
+      react: 19.2.6
+      react-dom: 19.2.6(react@19.2.6)
+
+  '@payloadcms/live-preview@3.90.2': {}
 
   '@payloadcms/next@3.90.2(@types/react@19.2.15)(graphql@16.14.0)(monaco-editor@0.55.1)(next@16.4.6(@playwright/test@1.65.2)(@types/node@24.12.4)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(sass@1.77.4))(payload@3.90.2(graphql@16.14.0)(typescript@6.0.3))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@6.0.3)':
     dependencies:
