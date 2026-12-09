@@ -73,7 +73,7 @@ export const PressShows: CollectionConfig = {
   fields: [
     pressPublishField(),
     pressRow({ name: 'title', type: 'text', required: true }, pressSlugField()),
-    pressImageField('logo', 'Logo'),
+    ...pressImageField('logo', 'Logo'),
     writingField('description'),
     pressRelations('hosts', 'Hosts', 'press-authors'),
     {
@@ -120,7 +120,7 @@ export const PressAuthors: CollectionConfig = {
   ),
   fields: [
     pressRow({ name: 'name', type: 'text', required: true }, pressSlugField()),
-    pressImageField('avatar', 'Avatar'),
+    ...pressImageField('avatar', 'Avatar'),
     pressLegacyIdField(),
   ],
   timestamps: true,

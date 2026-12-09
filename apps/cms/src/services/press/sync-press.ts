@@ -146,8 +146,18 @@ export const syncPressContent = async (
     const upload = await ensureMedia(payload, src, publicRoot, image)
     if (upload) uploads.set(src, upload)
   }
-  const mediaId = (image?: PressImage) =>
-    image ? (uploads.get(image.src)?.id ?? null) : null
+  const imageData = (field: string, image?: PressImage) => {
+    const upload = image ? uploads.get(image.src) : undefined
+    return {
+      [field]: upload?.id ?? null,
+      [`${field}Alt`]:
+        image && upload && image.alt !== upload.alt ? image.alt : null,
+      [`${field}Caption`]: image?.caption ?? null,
+      [`${field}Decorative`]: Boolean(
+        image && upload && image.alt === '' && upload.alt !== ''
+      ),
+    }
+  }
 
   const rich = (sources: PressHtmlSources, field: string, html?: string) => {
     if (html === undefined || html === '') return null
@@ -243,7 +253,7 @@ export const syncPressContent = async (
         slug: author.slug,
         name: author.name,
         legacyId: author.legacyId ?? null,
-        avatar: mediaId(author.avatar),
+        ...imageData('avatar', author.avatar),
       },
       false
     )
@@ -266,7 +276,7 @@ export const syncPressContent = async (
         slug: show.slug,
         title: show.title,
         legacyId: show.legacyId ?? null,
-        logo: mediaId(show.logo),
+        ...imageData('logo', show.logo),
         description,
         hosts: show.hosts.map((host) => idOf('press-authors', host)),
         pressHtmlSources: sources,
@@ -288,8 +298,8 @@ export const syncPressContent = async (
     featured: post.featured,
     legacyId: post.legacyId ?? null,
     discourseTopicId: post.discourseTopicId ?? null,
-    coverImage: mediaId(post.coverImage),
-    ogImage: mediaId(post.ogImage),
+    ...imageData('coverImage', post.coverImage),
+    ...imageData('ogImage', post.ogImage),
     summary: rich(sources, 'summary', post.summary),
     body: rich(sources, 'body', post.bodyHtml),
     authors: post.authors.map((slug) => idOf('press-authors', slug)),

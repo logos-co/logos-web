@@ -3223,6 +3223,25 @@
           "primaryKey": false,
           "notNull": false
         },
+        "cover_image_alt": {
+          "name": "cover_image_alt",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cover_image_caption": {
+          "name": "cover_image_caption",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cover_image_decorative": {
+          "name": "cover_image_decorative",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
         "summary": {
           "name": "summary",
           "type": "jsonb",
@@ -3246,6 +3265,25 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": false
+        },
+        "og_image_alt": {
+          "name": "og_image_alt",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "og_image_caption": {
+          "name": "og_image_caption",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "og_image_decorative": {
+          "name": "og_image_decorative",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
         },
         "legacy_id": {
           "name": "legacy_id",
@@ -4085,6 +4123,25 @@
           "primaryKey": false,
           "notNull": false
         },
+        "version_cover_image_alt": {
+          "name": "version_cover_image_alt",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_cover_image_caption": {
+          "name": "version_cover_image_caption",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_cover_image_decorative": {
+          "name": "version_cover_image_decorative",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
         "version_summary": {
           "name": "version_summary",
           "type": "jsonb",
@@ -4108,6 +4165,25 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": false
+        },
+        "version_og_image_alt": {
+          "name": "version_og_image_alt",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_og_image_caption": {
+          "name": "version_og_image_caption",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_og_image_decorative": {
+          "name": "version_og_image_decorative",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
         },
         "version_legacy_id": {
           "name": "version_legacy_id",
@@ -5117,6 +5193,25 @@
           "primaryKey": false,
           "notNull": false
         },
+        "cover_image_alt": {
+          "name": "cover_image_alt",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cover_image_caption": {
+          "name": "cover_image_caption",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cover_image_decorative": {
+          "name": "cover_image_decorative",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
         "summary": {
           "name": "summary",
           "type": "jsonb",
@@ -5152,6 +5247,25 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": false
+        },
+        "og_image_alt": {
+          "name": "og_image_alt",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "og_image_caption": {
+          "name": "og_image_caption",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "og_image_decorative": {
+          "name": "og_image_decorative",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
         },
         "legacy_id": {
           "name": "legacy_id",
@@ -6128,6 +6242,25 @@
           "primaryKey": false,
           "notNull": false
         },
+        "version_cover_image_alt": {
+          "name": "version_cover_image_alt",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_cover_image_caption": {
+          "name": "version_cover_image_caption",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_cover_image_decorative": {
+          "name": "version_cover_image_decorative",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
         "version_summary": {
           "name": "version_summary",
           "type": "jsonb",
@@ -6163,6 +6296,25 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": false
+        },
+        "version_og_image_alt": {
+          "name": "version_og_image_alt",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_og_image_caption": {
+          "name": "version_og_image_caption",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_og_image_decorative": {
+          "name": "version_og_image_decorative",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
         },
         "version_legacy_id": {
           "name": "version_legacy_id",
@@ -6714,6 +6866,25 @@
           "primaryKey": false,
           "notNull": false
         },
+        "logo_alt": {
+          "name": "logo_alt",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "logo_caption": {
+          "name": "logo_caption",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "logo_decorative": {
+          "name": "logo_decorative",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
         "description": {
           "name": "description",
           "type": "jsonb",
@@ -7020,6 +7191,25 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": false
+        },
+        "version_logo_alt": {
+          "name": "version_logo_alt",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_logo_caption": {
+          "name": "version_logo_caption",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_logo_decorative": {
+          "name": "version_logo_decorative",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
         },
         "version_description": {
           "name": "version_description",
@@ -7413,6 +7603,25 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": false
+        },
+        "avatar_alt": {
+          "name": "avatar_alt",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "avatar_caption": {
+          "name": "avatar_caption",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "avatar_decorative": {
+          "name": "avatar_decorative",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
         },
         "legacy_id": {
           "name": "legacy_id",
@@ -8751,6 +8960,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "6e92152f-a474-4968-b98c-e7c4a926923e",
+  "id": "47901620-0cac-4761-9c50-eb8d74beadf2",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

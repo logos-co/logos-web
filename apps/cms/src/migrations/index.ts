@@ -5,7 +5,8 @@ import * as migration_20261104_085127_resource_renames from './20261104_085127_r
 import * as migration_20261105_091120_user_roles from './20261105_091120_user_roles'
 import * as migration_20261125_164040_change_request_audit from './20261125_164040_change_request_audit'
 import * as migration_20261209_175452_press_collections from './20261209_175452_press_collections'
-import * as migration_20261209_181917_press_publish_reservations from './20261209_181917_press_publish_reservations'
+import * as migration_20261209_185916_press_image_overrides from './20261209_185916_press_image_overrides'
+import * as migration_20261209_222607_press_publish_reservations from './20261209_222607_press_publish_reservations'
 
 export const migrations = [
   {
@@ -44,8 +45,13 @@ export const migrations = [
     name: '20261209_175452_press_collections',
   },
   {
-    up: migration_20261209_181917_press_publish_reservations.up,
-    down: migration_20261209_181917_press_publish_reservations.down,
-    name: '20261209_181917_press_publish_reservations',
+    up: migration_20261209_185916_press_image_overrides.up,
+    down: migration_20261209_185916_press_image_overrides.down,
+    name: '20261209_185916_press_image_overrides',
+  },
+  {
+    up: migration_20261209_222607_press_publish_reservations.up,
+    down: migration_20261209_222607_press_publish_reservations.down,
+    name: '20261209_222607_press_publish_reservations',
   },
 ]
