@@ -268,7 +268,7 @@ const relatedMeta = (post: PressPost, library: PressLibrary): BlogPostMeta => ({
 })
 
 function readingTime(post: PressPost, bodyHtml: string | undefined): number {
-  if (bodyHtml) return estimateReadingTime(bodyHtml)
+  if (bodyHtml) return estimateReadingTime(bodyHtml.replace(/>\n</g, '><'))
   const document = post.blocks.find(
     (block) => block.type === 'interactive-embed' && block.fullHtml
   )

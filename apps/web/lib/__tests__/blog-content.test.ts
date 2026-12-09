@@ -8,6 +8,8 @@ const { envStub } = vi.hoisted(() => ({
   envStub: {
     NEXT_PUBLIC_API_MODE: undefined as string | undefined,
     SIMPLECAST_ACCESS_TOKEN: undefined as string | undefined,
+    ALLOW_CONTENT_FETCH_FAILURE: false,
+    ALLOW_SIMPLECAST_FETCH_FAILURE: false,
   },
 }))
 
@@ -165,6 +167,63 @@ describe('articles migrated from blog.waku.org', () => {
     const article = await getBlogArticleDetail('waku-roadmap')
     expect(article.id).toBe('')
     expect(article.bodyHtml).toContain('href="/media/article/waku-roadmap"')
+  })
+})
+
+describe('Simplecast audio', () => {
+  let root: string
+
+  beforeEach(async () => {
+    root = await mkdtemp(join(tmpdir(), 'press-content-'))
+    await mkdir(join(root, 'press/shows'), { recursive: true })
+    await writeFile(
+      join(root, 'press/shows/logos-state.json'),
+      JSON.stringify({ schemaVersion: 1, slug: 'logos-state', title: 'Show' })
+    )
+    const dir = join(root, 'press/podcasts/logos-state/episode')
+    await mkdir(dir, { recursive: true })
+    await writeFile(
+      join(dir, 'index.json'),
+      JSON.stringify({
+        schemaVersion: 1,
+        slug: 'episode',
+        title: 'Episode',
+        publishedAt: '2024-01-01T00:00:00.000Z',
+        show: 'logos-state',
+        channels: [
+          {
+            name: 'Simplecast',
+            url: 'https://player.simplecast.com/abc-123',
+          },
+        ],
+      })
+    )
+    vi.stubEnv('LOGOS_CONTENT_ROOT', root)
+    envStub.NEXT_PUBLIC_API_MODE = 'production'
+  })
+
+  afterEach(async () => {
+    envStub.NEXT_PUBLIC_API_MODE = undefined
+    envStub.ALLOW_SIMPLECAST_FETCH_FAILURE = false
+    await rm(root, { recursive: true, force: true })
+  })
+
+  it('fails a production build without the token', async () => {
+    const { getAllBlogPodcasts } = await loadBlogContent()
+
+    await expect(getAllBlogPodcasts()).rejects.toThrow(
+      /requires SIMPLECAST_ACCESS_TOKEN/
+    )
+  })
+
+  it('keeps the channel without audio data when allowed', async () => {
+    envStub.ALLOW_SIMPLECAST_FETCH_FAILURE = true
+    const { getAllBlogPodcasts } = await loadBlogContent()
+
+    const [episode] = await getAllBlogPodcasts()
+    expect(episode?.channels).toEqual([
+      { name: 'Simplecast', url: 'https://player.simplecast.com/abc-123' },
+    ])
   })
 })
 
