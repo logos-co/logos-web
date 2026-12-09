@@ -19,9 +19,7 @@ Deploy the /media pages to logos.co first and check a few of them, then turn the
 
 ## What logos.co needs from the old blog
 
-Nothing in production. The media pages, the article cards across the site and the media search (a static index written at build time) read the CMS at cms-press.logos.co directly, and there is no fallback to the old blog.
-
-Web builds read the current blog CMS through [the media loader](../apps/web/lib/blog-content.ts) when a press snapshot is not supplied. Live reads need `STRAPI_API_KEY`, and live production podcast reads also need `SIMPLECAST_ACCESS_TOKEN`. See [Deployment](deployment.md#static-site-appsweb) for which builds use snapshots.
+Nothing. The media pages, the article cards across the site and the media search (a static index written at build time) are built from `content/press/**` and the uploads in `apps/web/public/cms/uploads/`, written by the [press import](press-import.md) and then edited in the CMS ([apps/cms/docs/press.md](../apps/cms/docs/press.md)). No build reads Strapi at cms-press.logos.co. Production podcast pages still read audio data from Simplecast with `SIMPLECAST_ACCESS_TOKEN`; see [Deployment](deployment.md#static-site-appsweb).
 
 ## What stays on blog.logos.co for now
 
@@ -53,6 +51,6 @@ These infrastructure rules are managed outside this repository. Leave article an
 
 ## Nomos and Codex
 
-The 41 public Nomos articles and 46 public Codex articles captured on 26 November 2026 are published in `cms-press.logos.co`. Their 255 images and one PDF are stored in the CMS upload storage. The site reads them through the normal media loader and keeps published content in the standard outage snapshot. Article fragments and footnotes use the header offset in [the media styles](../packages/media/src/media-detail.css), keeping the target visible below the navigation. Temporary migration scripts, source files and asset directories are no longer site inputs.
+The 41 public Nomos articles and 46 public Codex articles captured on 26 November 2026 were published in Strapi and are now press files in `content/press/articles/`, with their 255 images and one PDF in `apps/web/public/cms/uploads/`. Article fragments and footnotes use the header offset in [the media styles](../packages/media/src/media-detail.css), keeping the target visible below the navigation. Temporary migration scripts, source files and asset directories are no longer site inputs.
 
 After verifying the production destinations, configure the old hosts to redirect `/<slug>` to `https://logos.co/media/article/<slug>` for the captured article map, preserving query strings. Redirect each blog home to `https://logos.co/media/articles`. Retain the external source capture, asset backup, import receipt and redirect map until the infrastructure redirects have been verified.

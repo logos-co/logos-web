@@ -1,7 +1,7 @@
 # Publishing articles and the site
 
-Editors publish articles in Strapi and then push the site live from the Payload dashboard, without
-touching Jenkins. This page covers the two dashboard buttons, the workflow behind them, the
+Editors write articles and episodes in Payload and push the site live from the Payload dashboard,
+or from the record itself, without touching Jenkins. This page covers the two dashboard buttons, the workflow behind them, the
 reservation that stops two publishes from running at once, the checks on merging content PRs and
 promoting `develop` to `master`.
 Code:
@@ -14,8 +14,9 @@ and the content PR workflow in
 
 ## How an editor publishes
 
-Write and publish the article in Strapi at <https://cms-press.logos.co/admin> first. Payload only
-builds the site, so an article that is still a draft there will not appear anywhere.
+Write the article or episode under **Press** in the admin ([press.md](press.md)). Its files only
+reach the site once its PR is merged into `develop`; the record's **Site** panel merges and builds in
+one click ([Publishing a press record](#publishing-a-press-record)). A draft never appears anywhere.
 
 The CMS uses the provider in
 [`provider.ts`](../src/services/site-publish/provider.ts). Both modes use the dashboard's
@@ -26,10 +27,10 @@ the Vercel branch preview. Confirming **Publish live** requests a new `master` d
 logos.co. Staging is optional. The dashboard follows the GitHub Actions run. The run verifies
 that the target serves a newer Vercel build. Use Vercel to inspect individual deployment logs.
 
-In infrastructure mode, **Build staging** captures the published media once, builds from
-`develop` and fast-forwards `deploy-develop`. **View staging** opens dev.logos.co. The live
-confirmation names the staging build. Live builds from `master` with the reviewed staging
-media and calendar snapshots. **View live** opens logos.co.
+In infrastructure mode, **Build staging** builds from `develop` and fast-forwards
+`deploy-develop`. **View staging** opens dev.logos.co. The live confirmation names the staging
+build. Live builds from `master`, which is a fast-forward of the reviewed `develop` commit, so it
+holds the same press files and calendar snapshot. **View live** opens logos.co.
 
 ## Set up the Vercel Deploy Hooks
 
@@ -47,7 +48,7 @@ media and calendar snapshots. **View live** opens logos.co.
 
 When infrastructure is available again, restore the domain routing and switch the provider
 in code to `infra`. The infrastructure workflow and its existing credentials remain available.
-Build a fresh staging snapshot before publishing live in infrastructure mode.
+Build staging again before publishing live in infrastructure mode.
 
 ## Merging content edits before a build
 
@@ -166,9 +167,8 @@ add `--force`.
 - The workflow merged to `develop` and the current CMS code deployed.
 - The CMS GitHub App with **Contents: read and write**, **Pull requests: read and write**,
   **Metadata: read** and **Actions: read**. Accept any installation permission update after
-  changing them. The dispatch itself uses Contents, and the status and snapshot checks use Actions.
-- The `STRAPI_API_KEY` and `SIMPLECAST_ACCESS_TOKEN` repository secrets, which the staging build
-  already uses. The App ID goes in the `SITE_PUBLISH_APP_ID` repository variable and a private key
+  changing them. The dispatch itself uses Contents, and the status checks use Actions.
+- The `SIMPLECAST_ACCESS_TOKEN` repository secret, which both builds use for podcast audio. The App ID goes in the `SITE_PUBLISH_APP_ID` repository variable and a private key
   for that App in the `SITE_PUBLISH_APP_PRIVATE_KEY` secret. No Vault or CMS host variables are
   involved.
 - The CMS App on the push allowlist of `deploy-master`, next to `status-im-auto` and every other
@@ -179,14 +179,6 @@ add `--force`.
 
 The workflow creates a short-lived installation token just before publishing and revokes it when
 the job ends. Jenkins code deployments are a separate path and keep working as before.
-
-## Infrastructure media snapshots
-
-A staging build saves the captured media as a private Actions artifact for 14 days. Live publishing
-restores that artifact, and only after checking that the run you picked is still the latest
-successful staging preview from this workflow and that its artifact has not expired. If either
-check fails, build staging again. The snapshot never lands in the public export, and remote media
-URLs stay remote: the snapshot records the list of published items, not copies of every file.
 
 ## Build request reservations
 

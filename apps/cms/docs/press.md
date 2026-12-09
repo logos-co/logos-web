@@ -1,10 +1,12 @@
 # Press articles and episodes
 
-How editors write press articles, podcast episodes, shows, authors and tags in the admin, and how the [press collections](../src/collections/PressPosts.ts) turn them into files under `content/press/`. logos.co still reads press from Strapi until the switch in logos-co/logos-web#373, so publishing here does not change the live site yet.
+How editors write press articles, podcast episodes, shows, authors and tags in the admin, and how the [press collections](../src/collections/PressPosts.ts) turn them into files under `content/press/`. The site builds /media from those files, so this is where press is written; Strapi is frozen.
 
 ## Writing
 
 Open **Press** in the admin sidebar. Articles, Episodes and Podcast shows keep drafts: **Save Draft** stores your work in the CMS only and opens no pull request. **Publish changes** opens (or updates) one content PR with the record's files, and the record page then shows the PR and a **Merge** button. To go further in one click, see [Publishing from the record](#publishing-from-the-record). Authors and Tags have no drafts; **Save** opens a PR straight away.
+
+Articles imported from blog.waku.org have **Migrated from blog.waku.org** ticked. Their body already starts with the cover and summary, so the page does not repeat them, and old blog.waku.org links to them point at logos.co. Leave it off for new articles.
 
 The Summary, Body, Credits, Transcript and show Description fields share one editor. Its toolbar covers headings, bold, italic, underline, strikethrough, inline code, sub and superscript, links, lists, quotes, horizontal rules, tables, code blocks, YouTube videos, footnotes and images from the media library. Images must be raster files uploaded to **Media**; the alt text comes from the media item unless you set one on the image itself.
 
