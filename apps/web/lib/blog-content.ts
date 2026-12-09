@@ -28,6 +28,7 @@ import {
 } from '@repo/media/content'
 
 import { mapWithConcurrency } from '@/lib/concurrency'
+import { allowContentFetchFailure } from '@/lib/content-fetch-fallback'
 import { fetchDiscourseTopic } from '@/lib/discourse-topic'
 import { env } from '@/lib/env'
 import { logger } from '@/lib/logger'
@@ -131,20 +132,26 @@ async function enrichSimplecastChannels(
       const episodeId = extractSimplecastEpisodeId(channel.url)
       if (!episodeId) return channel
 
-      if (!env.SIMPLECAST_ACCESS_TOKEN) {
-        if (env.NEXT_PUBLIC_API_MODE === 'production') {
+      try {
+        if (!env.SIMPLECAST_ACCESS_TOKEN) {
+          if (env.NEXT_PUBLIC_API_MODE !== 'production') return channel
           throw new Error(
             `Podcast ${podcast.slug} Simplecast channel requires SIMPLECAST_ACCESS_TOKEN`
           )
         }
+        const data = await fetchSimplecastEpisodeData(
+          episodeId,
+          `Podcast ${podcast.slug}`
+        )
+        return data ? { ...channel, data } : channel
+      } catch (error) {
+        allowContentFetchFailure(
+          `Simplecast (${podcast.slug})`,
+          error,
+          'ALLOW_SIMPLECAST_FETCH_FAILURE'
+        )
         return channel
       }
-
-      const data = await fetchSimplecastEpisodeData(
-        episodeId,
-        `Podcast ${podcast.slug}`
-      )
-      return data ? { ...channel, data } : channel
     })
   )
 

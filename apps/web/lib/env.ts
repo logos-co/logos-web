@@ -72,6 +72,8 @@ export type Env = {
   ALLOW_ACTIVE_CIRCLES_FETCH_FAILURE: boolean
   /** Allow the broadcast events sync alone to keep its committed snapshot. */
   ALLOW_BROADCAST_EVENTS_FETCH_FAILURE: boolean
+  /** Allow a production build without the Simplecast token or API. */
+  ALLOW_SIMPLECAST_FETCH_FAILURE: boolean
 }
 
 function assertOneOf<T extends string>(
@@ -164,6 +166,13 @@ export const env: Env = {
       process.env.ALLOW_BROADCAST_EVENTS_FETCH_FAILURE,
       ['0', '1'] as const,
       'ALLOW_BROADCAST_EVENTS_FETCH_FAILURE',
+      true
+    ) === '1',
+  ALLOW_SIMPLECAST_FETCH_FAILURE:
+    assertOneOf(
+      process.env.ALLOW_SIMPLECAST_FETCH_FAILURE,
+      ['0', '1'] as const,
+      'ALLOW_SIMPLECAST_FETCH_FAILURE',
       true
     ) === '1',
 }
