@@ -34,7 +34,7 @@ const nextConfig = {
     ? { output: 'export' }
     : { rewrites: pastPresentFutureDevRewrites }),
   reactStrictMode: true,
-  transpilePackages: ['@acid-info/logos-ui'],
+  transpilePackages: ['@acid-info/logos-ui', '@repo/media'],
   trailingSlash: false,
   turbopack: {
     root: workspaceRoot,
