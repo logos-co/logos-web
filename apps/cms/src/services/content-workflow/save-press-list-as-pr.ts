@@ -54,7 +54,7 @@ const lists = {
         slug,
         name: doc.name,
         ...(doc.legacyId && { legacyId: doc.legacyId }),
-        avatar: toPressImage(doc.avatar, media),
+        avatar: toPressImage(doc, 'avatar', media),
       })
     },
   },
