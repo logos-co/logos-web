@@ -9,6 +9,7 @@ import {
   extractBasecampAppPackage,
   findBasecampAppByPackage,
   formatLaunchCopy,
+  formatPlatformList,
 } from '../app-launch'
 import { AppLaunchDialog } from '../app-launch-dialog'
 
@@ -33,6 +34,13 @@ describe('Basecamp app launch helpers', () => {
   it('substitutes copy placeholders', () => {
     expect(formatLaunchCopy(launchDialog.title, { app: 'Chat' })).toBe(
       'Open Chat in Basecamp'
+    )
+  })
+
+  it('formats platform lists naturally without middots', () => {
+    expect(formatPlatformList(['macOS', 'Linux'])).toBe('macOS and Linux')
+    expect(formatPlatformList(['macOS', 'Linux', 'Windows'])).toBe(
+      'macOS, Linux and Windows'
     )
   })
 
@@ -61,7 +69,7 @@ describe('AppLaunchDialog', () => {
   const chatCard = findBasecampAppByPackage(cards, 'chat_ui')!
   const storageCard = findBasecampAppByPackage(cards, 'storage_ui')!
 
-  it('renders the launch link, platform summary, and install link on macOS without OS-specific notes', () => {
+  it('renders the launch link, natural platform sentence, and install link on macOS', () => {
     const html = renderToStaticMarkup(
       <AppLaunchDialog
         card={chatCard}
@@ -72,12 +80,12 @@ describe('AppLaunchDialog', () => {
     )
 
     expect(html).toContain('Open Chat in Basecamp')
-    expect(html).toContain('macOS · Linux')
+    expect(html).toContain('Runs on macOS and Linux.')
     expect(html).toContain('href="basecamp://app/chat_ui"')
     expect(html).toContain('href="#get-started"')
     expect(html).toContain(launchDialog.installLink)
     expect(html).not.toContain(launchDialog.linuxNote)
-    expect(html).not.toContain(launchDialog.windowsUnavailableNote)
+    expect(html).not.toContain('No Windows build')
   })
 
   it('shows the Linux AppImage note only on Linux', () => {
@@ -90,10 +98,11 @@ describe('AppLaunchDialog', () => {
       />
     )
 
+    expect(html).toContain('Runs on macOS and Linux.')
     expect(html).toContain(launchDialog.linuxNote)
   })
 
-  it('appends the Windows unavailability note on Windows only for apps without a Windows build', () => {
+  it('names the app in the Windows unavailability line only when the app has no Windows build', () => {
     const chatHtml = renderToStaticMarkup(
       <AppLaunchDialog
         card={chatCard}
@@ -111,8 +120,8 @@ describe('AppLaunchDialog', () => {
       />
     )
 
-    expect(chatHtml).toContain(`macOS · Linux · ${launchDialog.windowsUnavailableNote}`)
-    expect(storageHtml).toContain('macOS · Linux · Windows')
-    expect(storageHtml).not.toContain(launchDialog.windowsUnavailableNote)
+    expect(chatHtml).toContain('No Windows build for Chat yet.')
+    expect(storageHtml).toContain('Runs on macOS, Linux and Windows.')
+    expect(storageHtml).not.toContain('No Windows build')
   })
 })

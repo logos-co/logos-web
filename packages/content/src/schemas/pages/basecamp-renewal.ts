@@ -256,6 +256,7 @@ export const basecampRenewalSectionSchema = z.object({
     launchDialog: z.object({
       title: copy,
       openAction: copy,
+      platformsSummary: copy,
       platformNames: z.object({
         macos: copy,
         linux: copy,

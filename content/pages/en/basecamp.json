@@ -793,12 +793,13 @@
         "launchDialog": {
           "title": "Open {app} in Basecamp",
           "openAction": "Open {app} in Basecamp →",
+          "platformsSummary": "Runs on {platforms}.",
           "platformNames": {
             "macos": "macOS",
             "linux": "Linux",
             "windows": "Windows"
           },
-          "windowsUnavailableNote": "Not yet on Windows",
+          "windowsUnavailableNote": "No Windows build for {app} yet.",
           "linuxNote": "On Linux, open the AppImage once first to register basecamp:// links.",
           "installPrompt": "Don't have Basecamp?",
           "installLink": "Get Basecamp →",

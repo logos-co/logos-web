@@ -9,7 +9,7 @@ import {
 } from '@/lib/basecamp-download-target'
 
 import type { Renewal } from './atoms'
-import { formatLaunchCopy } from './app-launch'
+import { formatLaunchCopy, formatPlatformList } from './app-launch'
 
 type AppCard = Renewal['apps']['cards'][number]
 type LaunchDialogCopy = Renewal['apps']['launchDialog']
@@ -78,11 +78,15 @@ export function AppLaunchDialog({
 
   const heading = formatLaunchCopy(copy.title, { app: card.title })
   const openActionLabel = formatLaunchCopy(copy.openAction, { app: card.title })
-  const platformSummary = card.platforms
-    .map((platform) => copy.platformNames[platform])
-    .join(' · ')
   const showWindowsUnavailable =
     detectedPlatform === 'windows' && !card.platforms.includes('windows')
+  const platformLine = showWindowsUnavailable
+    ? formatLaunchCopy(copy.windowsUnavailableNote, { app: card.title })
+    : formatLaunchCopy(copy.platformsSummary, {
+        platforms: formatPlatformList(
+          card.platforms.map((platform) => copy.platformNames[platform])
+        ),
+      })
   const showLinuxNote = detectedPlatform === 'linux'
 
   function handleJumpToInstall(event: MouseEvent<HTMLAnchorElement>) {
@@ -122,12 +126,7 @@ export function AppLaunchDialog({
             <h3 id={titleId} className="bc-launch-title">
               {heading}
             </h3>
-            <p className="bc-launch-platforms">
-              {platformSummary}
-              {showWindowsUnavailable
-                ? ` · ${copy.windowsUnavailableNote}`
-                : null}
-            </p>
+            <p className="bc-launch-platforms">{platformLine}</p>
           </div>
           <button
             type="button"
