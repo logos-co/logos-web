@@ -136,18 +136,23 @@ const html = (
 }
 
 const toImage = (
-  value: unknown,
+  doc: Doc,
+  field: string,
   media: PreviewMedia,
   fallbackAlt: string
 ): BlogImage | null => {
-  const id = mediaKey(value)
+  const id = mediaKey(doc[field])
   const file = id ? media.get(id) : undefined
   if (!file) return null
+  const alt = text(doc[`${field}Alt`])
+  const caption = text(doc[`${field}Caption`])
   return {
     url: file.publicPath,
-    alt: file.alt || fallbackAlt,
+    alt:
+      doc[`${field}Decorative`] === true ? '' : alt || file.alt || fallbackAlt,
     width: file.width,
     height: file.height,
+    ...(caption && { caption }),
   }
 }
 
@@ -192,8 +197,8 @@ const postMeta = (
     createdAt: publishedAt,
     tags,
     authors,
-    coverImage: toImage(doc.coverImage, media, title),
-    ogImage: toImage(doc.ogImage, media, title),
+    coverImage: toImage(doc, 'coverImage', media, title),
+    ogImage: toImage(doc, 'ogImage', media, title),
     isDraft: doc._status !== 'published',
     discourseTopicId:
       typeof doc.discourseTopicId === 'number'
@@ -329,7 +334,7 @@ const showPreview = async (
       title: text(doc.title),
       description,
       descriptionText: stripBlogHtml(description),
-      logo: toImage(doc.logo, media, text(doc.title)),
+      logo: toImage(doc, 'logo', media, text(doc.title)),
       hosts,
     },
     media,
