@@ -90,8 +90,29 @@ export const relationId = (value: RelationValue): string | null =>
 const optional = <T>(value: T | null | undefined): T | undefined =>
   value === null || value === undefined || value === '' ? undefined : value
 
-export const wasPublished = (doc?: { _status?: string | null }): boolean =>
-  doc?._status === 'published'
+export const findPreviousPublished = async <TDoc>(
+  payload: Payload,
+  req: PayloadRequest | undefined,
+  collection: 'press-articles' | 'press-episodes' | 'press-shows',
+  id: string | number
+): Promise<TDoc | undefined> => {
+  const { docs } = await payload.findVersions({
+    collection,
+    req,
+    depth: 0,
+    limit: 2,
+    pagination: false,
+    sort: '-updatedAt',
+    overrideAccess: true,
+    where: {
+      and: [
+        { parent: { equals: id } },
+        { 'version._status': { equals: 'published' } },
+      ],
+    },
+  })
+  return docs[1]?.version as TDoc | undefined
+}
 
 type Docs = Array<Record<string, unknown> & { id: string | number }>
 
