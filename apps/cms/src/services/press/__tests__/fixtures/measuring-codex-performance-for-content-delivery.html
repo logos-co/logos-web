@@ -1,0 +1,199 @@
+<p>
+  One of the key aspects of storage systems is download (retrieval) performance.
+  Keeping tabs on performance and making sure we are at least on par with
+  existing, widely deployed peer-to-peer (P2P) content distribution systems is
+  therefore among one of our primary goals and, in that sense, Bittorrent
+  arguably makes for an excellent baseline: it has been deployed at scale, it is
+  fast, it has battle-tested open source implementations we can measure against,
+  and is a well-understood system.
+</p>
+<p>
+  With that in mind, we have put together our first performance measurements in
+  which we pit Codex against the
+  <a
+    target="_blank"
+    href="https://deluge-torrent.org/"
+    rel="noreferrer noopener"
+    >Deluge Bittorrent client</a
+  >. Deluge is a well-known, libtorrent-based (<a
+    target="_blank"
+    rel="noopener noreferrer"
+    href="https://github.com/airium/libtorrent-rasterbar"
+    >rasterbar</a
+  >) client which can be run as a daemon and exposes an RPC API that makes it
+  particularly convenient to control remotely. It is also written in Python,
+  which makes it easy to script and tinker with.
+</p>
+<p>
+  The experiments described in this post are
+  <a
+    target="_blank"
+    rel="noopener noreferrer"
+    href="https://github.com/codex-storage/bittorrent-benchmarks/"
+    >all open source</a
+  >
+  and you can reproduce them in any Kubernetes cluster. You can even run them
+  locally using
+  <a
+    target="_blank"
+    rel="noopener noreferrer"
+    href="https://minikube.sigs.k8s.io/"
+    >Minikube</a
+  >
+  if you want to, with the usual caveat that cramming dozens of nodes into a
+  single machine will lead to very different measurements than the ones you see
+  here as nodes contend for CPU and disk resources.
+</p>
+<h2 id="media-content-static-dissemination-experiments">
+  Static Dissemination Experiments
+</h2>
+<p>
+  For this first round of experiments, we have set up what we refer to as a
+  <a
+    target="_blank"
+    rel="noopener noreferrer"
+    href="https://github.com/codex-storage/bittorrent-benchmarks/blob/master/benchmarks/core/experiments/dissemination_experiment/static.py"
+    ><em>static dissemination experiment</em></a
+  >, in which we set up a static network of <em>n</em> nodes such that
+  <em>s &#x3C; n</em> of those nodes are selected as <em>seeders</em>, and the
+  remainder <em>l = n - s</em> are selected as <em>leechers </em>(or
+  downloaders)<em>.</em> We then:
+</p>
+<ol>
+  <li>generate a random file <em>F </em>of size <em>b;</em></li>
+  <li>upload <em>F</em> to each of the <em>s </em>seeders;</li>
+  <li>
+    ask, concurrently, for all <em>l</em> leechers to start downloading
+    <em>F</em>;
+  </li>
+  <li>
+    measure the time it takes for the downloads to complete at each leecher.
+  </li>
+</ol>
+<p>
+  We run this simple experiment for several combinations of
+  <em>network size (n), file size (b), </em>and <em>seeder ratios (r).</em> The
+  seeder ratio is defined as the fraction of nodes in the network that are
+  seeders; i.e. <em>r = s / n</em>. For this first batch of experiments, we have
+  ran experiments with:
+</p>
+<ul>
+  <li>file sizes <em>b </em>in {100MB, 1GB, 5GB};</li>
+  <li>network sizes <em>n</em> in {2, 8, 16, 32};</li>
+  <li>
+    seeder ratios <em>r</em> of 50%, 25%, 12.5%, 6.25%, and 3.125% (depending on
+    <em>n</em>).
+  </li>
+</ul>
+<p>
+  Each combination gets repeated 10 times so we get a sense of performance
+  variability. We also rotate the seeder set at random to account for
+  performance differences that might arise from lack of overlay homogeneity;
+  i.e., if you pick seeders in a large and perfectly random Erdős–Rényi graph
+  and all nodes are equal, then it should not really matter which seeders you
+  pick. But our networks are not large, perfectly random Erdős–Rényi graphs.
+</p>
+<p>
+  <strong>Hardware.</strong> Each node, Deluge or Codex, runs on the same
+  hardware: a standard
+  <a
+    target="_blank"
+    rel="noopener noreferrer"
+    href="https://www.hetzner.com/cloud"
+    >CPX31</a
+  >
+  Hetzner virtual machine with 4 shared vCPUs and 8GB RAM. Neither Deluge nor
+  Codex ever use all that RAM, so it is never a bottleneck.
+  <a target="_blank" rel="noopener noreferrer" href="https://iperf.fr/"
+    >iperf3</a
+  >
+  measurements taken across pairs of nodes in our cluster puts inter-node
+  network speed at around 4 Gbps (Gigabits/second).
+</p>
+<h2 id="media-content-results">Results</h2>
+<p>
+  Figure 1 shows the <em>median download speed</em> for each experiment, with
+  the 25th and 75th percentiles drawn as error bands so one can get an idea of
+  variability.
+</p>
+<figure class="">
+  <img
+    src="https://cms-press.logos.co/uploads/6d6ef0253b5d8760_image_2_2534a9107c.png"
+    alt=""
+    width="960"
+    height="1056"
+  />
+  <figcaption>
+    <b><strong>Figure 1. </strong></b
+    ><span>Median download speed for Deluge and Codex nodes.</span>
+  </figcaption>
+</figure>
+<p>
+  There are several interesting effects: the first is that Deluge is a lot
+  faster than Codex, with the exception of very small (2 node) networks where
+  Deluge seems to exhibit some performance abnormalities, likely due to the
+  single leecher getting
+  <a
+    target="_blank"
+    rel="noopener noreferrer"
+    href="https://www.bittorrent.org/beps/bep_0003.html"
+    >choked</a
+  >. Indeed, Deluge's download speeds are roughly between 10 to 30 MB/s
+  (Megabytes/second) for most experiments, whereas Codex is consistently below
+  10 MB/s. Performance does exhibit more variability in Deluge, though, with
+  percentiles landing farther from the medians.
+</p>
+<p>
+  Deluge also makes good use of the aggregate bandwidth afforded by larger
+  networks, with performance <em>increasing</em> with network size. Codex, on
+  the other hand, exhibits the opposite behavior, and this points out to issues
+  in the underlying protocol which we are currently addressing. To get a feeling
+  for just how faster Deluge is, we plotted the <em>relative performance</em> of
+  Deluge with respect to Codex by dividing the median download time seen in
+  Deluge by the one seen in Codex. The results are shown in Figure 2.
+</p>
+<figure class="">
+  <img
+    src="https://cms-press.logos.co/uploads/0fead8981d8a1946_image_3_9c14f08275.png"
+    alt=""
+    width="960"
+    height="1056"
+  />
+  <figcaption>
+    <b><strong>Figure 2. </strong></b
+    ><span>Relative performance of Deluge with respect to Codex.</span>
+  </figcaption>
+</figure>
+<p>
+  What we see is that Codex is anywhere between 2 to 12.5 slower than Deluge,
+  with the biggest gap happening in a 32 node network with a single seeder
+  (i.e., a 3.125% seeder ratio). The only situations in which Codex is faster is
+  in the two-node networks in which, as we pointed out earlier, Deluge is
+  abnormally slow. Finally, we plot the median download times with their 25th
+  and 75th percentiles in Figure 3 for completeness. They paint a picture that
+  is very similar to the one we had in Figure 1.
+</p>
+<figure class="">
+  <img
+    src="https://cms-press.logos.co/uploads/2c0dc2e7a171a959_image_4_6847e08266.png"
+    alt=""
+    width="960"
+    height="1056"
+  />
+  <figcaption>
+    <b><strong>Figure 3. </strong></b
+    ><span>Median download times for Codex and Deluge.</span>
+  </figcaption>
+</figure>
+<p>
+  We will be working to improve those numbers in the upcoming months - our goal
+  is to be at least as fast as Deluge - so stay tuned. If you want to check out
+  (and download!) the exact data we got from the experiments, make sure to check
+  out our
+  <a
+    target="_blank"
+    href="https://rpubs.com/giuliano_mega/1266876"
+    rel="noreferrer noopener"
+    >notebook in RPubs</a
+  >.
+</p>

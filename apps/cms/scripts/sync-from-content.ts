@@ -15,8 +15,9 @@
  *   cd apps/cms && set -a && source .env && set +a && \
  *     pnpm sync-from-content
  *
- * Skipped (out of scope for this script):
- *   - Press articles: fetched directly from Logos Press Engine
+ * Press records are seeded from content/press: HTML bodies are imported into
+ * Lexical with their source kept for the round-trip guard, and records with
+ * an unpublished draft are left alone.
  */
 import { getPayload } from 'payload'
 
@@ -53,6 +54,7 @@ import type {
 
 import config from '@payload-config'
 import { SKIP_CONTENT_PR_CONTEXT } from '../src/collections/content-pr-hooks'
+import { syncPressContent } from '../src/services/press/sync-press'
 
 type SyncResult = { created: number; updated: number; skipped: number }
 
@@ -530,6 +532,19 @@ const main = async (): Promise<void> => {
           () => getAllIdeas({ locale: 'en' }),
           mapIdea
         ),
+    },
+    {
+      name: 'press',
+      run: async (): Promise<SyncResult> => {
+        try {
+          return await syncPressContent(payload)
+        } catch (err) {
+          console.error(
+            `  ✗ press: ${err instanceof Error ? err.message : String(err)}`
+          )
+          return { created: 0, updated: 0, skipped: 1 }
+        }
+      },
     },
   ]
 

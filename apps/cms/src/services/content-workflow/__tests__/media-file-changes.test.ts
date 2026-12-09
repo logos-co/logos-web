@@ -12,6 +12,27 @@ afterEach(async () => {
 })
 
 describe('collectReferencedCmsUploadChanges', () => {
+  it('collects uploads referenced from a press HTML body', async () => {
+    await mkdir(join(publicRoot, 'cms/uploads'), { recursive: true })
+    await writeFile(join(publicRoot, 'cms/uploads/inline.webp'), 'fake-image')
+
+    const changes = await collectReferencedCmsUploadChanges({
+      changes: [
+        {
+          path: 'content/press/articles/a/body.html',
+          content:
+            '<figure class="image"><img src="/cms/uploads/inline.webp" alt=""></figure><p>/cms/uploads/not-a-reference.webp</p>',
+        },
+      ],
+      publicRoot,
+    })
+
+    assert.deepEqual(
+      changes.map((change) => change.path),
+      ['apps/web/public/cms/uploads/inline.webp']
+    )
+  })
+
   it('adds one binary FileChange per referenced CMS upload path', async () => {
     await mkdir(join(publicRoot, 'cms/uploads'), { recursive: true })
     await writeFile(join(publicRoot, 'cms/uploads/hero.webp'), 'fake-image')

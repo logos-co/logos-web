@@ -34,7 +34,10 @@ export async function findRecordPullRequest(
   branchStem: string,
   dependencies: Pick<
     SaveAsPullRequestDependencies,
-    'compareContentFiles' | 'verifyContentDiff' | 'readContentJson'
+    | 'compareContentFiles'
+    | 'verifyContentDiff'
+    | 'readContentJson'
+    | 'readContentText'
   >,
   cached: CachedPr | undefined,
   title: string
@@ -114,7 +117,7 @@ export async function recoverRemovedUploads(
   mediaChanges: FileChange[],
   dependencies: Pick<
     SaveAsPullRequestDependencies,
-    'readContentJson' | 'getFileBlobShas'
+    'readContentJson' | 'readContentText' | 'getFileBlobShas'
   >,
   hasMatchingMirror: boolean
 ): Promise<FileChange[]> {
@@ -150,14 +153,17 @@ export async function recoverRemovedUploads(
 async function referencedUploads(
   paths: string[],
   headSha: string,
-  dependencies: Pick<SaveAsPullRequestDependencies, 'readContentJson'>
+  dependencies: Pick<
+    SaveAsPullRequestDependencies,
+    'readContentJson' | 'readContentText'
+  >
 ) {
   const previous = await Promise.all(
     paths.map(async (path) => ({
       path,
-      content: JSON.stringify(
-        await dependencies.readContentJson(path, headSha)
-      ),
+      content: path.endsWith('.html')
+        ? ((await dependencies.readContentText(path, headSha)) ?? '')
+        : JSON.stringify(await dependencies.readContentJson(path, headSha)),
     }))
   )
   return new Set(
