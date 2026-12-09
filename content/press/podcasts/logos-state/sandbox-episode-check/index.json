@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "slug": "sandbox-episode-check",
+  "title": "Sandbox episode check",
+  "publishedAt": "2026-09-13T12:00:00.000Z",
+  "authors": [],
+  "tags": [],
+  "coverImage": {
+    "src": "/cms/uploads/e2e-cover.jpg",
+    "alt": "Green sandbox cover",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": [],
+  "show": "logos-state",
+  "episodeNumber": 99,
+  "channels": []
+}
