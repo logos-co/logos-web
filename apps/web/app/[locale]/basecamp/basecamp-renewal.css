@@ -3784,6 +3784,7 @@
   flex-direction: column;
   gap: 18px;
   cursor: default;
+  outline: none;
 }
 .bc-launch-header {
   display: flex;

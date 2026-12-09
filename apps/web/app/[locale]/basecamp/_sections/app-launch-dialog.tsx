@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { type MouseEvent, useEffect, useId, useRef, useState } from 'react'
 import Image from 'next/image'
 import { BasecampCheckIcon, XIcon } from '@acid-info/logos-ui'
 
@@ -39,7 +39,7 @@ export function AppLaunchDialog({
   detectedPlatformOverride,
 }: AppLaunchDialogProps) {
   const titleId = useId()
-  const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
   const [detectedPlatform, setDetectedPlatform] = useState<BasecampPlatform>(
     detectedPlatformOverride ?? 'unknown'
   )
@@ -68,7 +68,7 @@ export function AppLaunchDialog({
     }
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    closeButtonRef.current?.focus()
+    dialogRef.current?.focus()
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
@@ -101,8 +101,18 @@ export function AppLaunchDialog({
     app: card.title,
   })
 
-  function handleJumpToInstall() {
+  function handleJumpToInstall(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault()
     onClose({ restoreFocus: false })
+    window.requestAnimationFrame(() => {
+      const target = document.getElementById('get-started')
+      if (!target) {
+        return
+      }
+      const nextUrl = `${window.location.pathname}${window.location.search}#get-started`
+      window.history.replaceState(null, '', nextUrl)
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
   }
 
   return (
@@ -116,6 +126,8 @@ export function AppLaunchDialog({
       }}
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         className="bc-launch-dialog"
         role="dialog"
         aria-modal="true"
@@ -138,7 +150,6 @@ export function AppLaunchDialog({
             </div>
           </div>
           <button
-            ref={closeButtonRef}
             type="button"
             className="bc-launch-close cursor-pointer"
             aria-label={copy.closeLabel}
