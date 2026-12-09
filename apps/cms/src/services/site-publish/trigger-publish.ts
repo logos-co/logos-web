@@ -1,7 +1,9 @@
-import { PUBLISH_ENVIRONMENTS, type PublishEnvironment } from './environments'
+import type { PublishEnvironment } from './environments'
 import type { PublishStatusResult } from './load-publish-status'
 import { DispatchUncertainError } from './dispatch-error'
+import type { PublishProvider } from './provider'
 import {
+  blockedEnvironments,
   withPublishReservation,
   type PublishReservations,
 } from './reservations'
@@ -19,19 +21,25 @@ export interface TriggerPublishDependencies {
     previewBuild?: number
   ) => Promise<void>
   loadStatus: () => Promise<PublishStatusResult>
+  provider?: PublishProvider
   reservations: PublishReservations
 }
 
 export const createTriggerPublish = ({
   dispatch,
   loadStatus,
+  provider = 'infra',
   reservations,
 }: TriggerPublishDependencies): ((
   environment: PublishEnvironment,
   previewBuild?: number
 ) => Promise<{ environment: PublishEnvironment; label: string }>) => {
   return async (environment, previewBuild) => {
-    const initial = await withPublishReservation(loadStatus, reservations)()
+    const initial = await withPublishReservation(
+      loadStatus,
+      reservations,
+      provider
+    )()
     if (!initial.status[environment].canPublish) {
       throw new PublishBlockedError(
         initial.status[environment].blockedReason ??
@@ -48,6 +56,15 @@ export const createTriggerPublish = ({
         'A build request is already awaiting confirmation from GitHub Actions.'
       )
     try {
+      const competing = (await reservations.read()).some(
+        (other) =>
+          other.token !== reservation.token &&
+          blockedEnvironments(other.environment, provider).includes(environment)
+      )
+      if (competing)
+        throw new PublishBlockedError(
+          'A build request is already awaiting confirmation from GitHub Actions.'
+        )
       const { status } = await loadStatus()
       if (status[environment].latestRun?.id !== latest?.id) {
         throw new PublishBlockedError(
@@ -61,6 +78,7 @@ export const createTriggerPublish = ({
         )
       }
       if (
+        provider === 'infra' &&
         environment === 'production' &&
         (!Number.isSafeInteger(previewBuild) ||
           previewBuild !== status.dev.latestRun?.id)
@@ -71,9 +89,11 @@ export const createTriggerPublish = ({
       }
       await dispatch(
         environment,
-        environment === 'production' ? previewBuild : undefined
+        provider === 'infra' && environment === 'production'
+          ? previewBuild
+          : undefined
       )
-      return { environment, label: PUBLISH_ENVIRONMENTS[environment].label }
+      return { environment, label: status[environment].label }
     } catch (error) {
       if (!(error instanceof DispatchUncertainError)) {
         await reservations.release(reservation.token)
