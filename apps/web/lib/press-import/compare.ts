@@ -14,9 +14,15 @@ import {
   type BlogPodcastDetail,
   type BlogPostMeta,
 } from '@repo/media/content'
-import { sanitiseMediaArticle, sanitiseMediaPodcast } from '../media-html'
-import type { PressSnapshot } from '../press-snapshot'
+import { siteMediaHtmlSanitiser } from '../media-html'
 import { blockBoundaryInsensitiveHtml } from './html-blocks'
+
+export interface PressSnapshot {
+  version: 1 | 2
+  generatedAt?: string
+  articles: BlogArticleDetail[]
+  podcasts: BlogPodcastDetail[]
+}
 
 export type UploadKey = (url: string) => string | undefined
 
@@ -107,6 +113,11 @@ export const compareWithSnapshot = (
   snapshot: PressSnapshot,
   key: UploadKey
 ): ComparisonReport => {
+  const { sanitiseMediaArticle, sanitiseMediaPodcast } = siteMediaHtmlSanitiser(
+    library.articles
+      .filter((article) => article.fromWakuBlog)
+      .map((article) => article.slug)
+  )
   const mismatches: Mismatch[] = []
   const check = (
     post: string,

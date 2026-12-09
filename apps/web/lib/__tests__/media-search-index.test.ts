@@ -8,7 +8,7 @@ import {
   buildMediaSearchDocuments,
 } from '@/lib/media-search-index'
 
-const CMS = 'https://cms-press.logos.co/uploads'
+const CMS = '/cms/uploads'
 
 const manifest: MediaImageManifest = {
   [`${CMS}/cover.png`]: {

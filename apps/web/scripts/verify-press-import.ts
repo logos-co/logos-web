@@ -7,10 +7,9 @@ import { getPressLibrary } from '@repo/content/loaders'
 import sharp from 'sharp'
 
 import {
-  FALLBACK_PRESS_SNAPSHOT_PATH,
+  compareWithSnapshot,
   type PressSnapshot,
-} from '../lib/press-snapshot'
-import { compareWithSnapshot } from '../lib/press-import/compare'
+} from '../lib/press-import/compare'
 import { downloadUpload } from '../lib/press-import/strapi'
 
 const WEB_ROOT = process.cwd()
@@ -64,7 +63,9 @@ const diffAt = (mismatch: {
 }
 
 const main = async () => {
-  const snapshotPath = process.argv[2] ?? FALLBACK_PRESS_SNAPSHOT_PATH
+  const snapshotPath = process.argv[2]
+  if (!snapshotPath)
+    throw new Error('Usage: pnpm press:verify <press snapshot JSON>')
   const snapshotText = await readFile(snapshotPath, 'utf8')
   const snapshot = JSON.parse(snapshotText) as PressSnapshot
   const library = await getPressLibrary()

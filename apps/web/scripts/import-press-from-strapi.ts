@@ -48,8 +48,11 @@ const listFiles = async (dir: string): Promise<string[]> => {
 }
 
 const main = async () => {
-  const apiKey = process.env.STRAPI_API_KEY
-  if (!apiKey) throw new Error('STRAPI_API_KEY is not set (apps/web/.env)')
+  const apiKey = process.env.PRESS_IMPORT_STRAPI_API_KEY
+  if (!apiKey)
+    throw new Error(
+      'PRESS_IMPORT_STRAPI_API_KEY is not set (apps/web/.env.local)'
+    )
 
   const { archive, drafts } = await fetchStrapiArchive(apiKey)
   await mkdir(CACHE_DIR, { recursive: true })

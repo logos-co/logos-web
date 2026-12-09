@@ -47,21 +47,10 @@ export type Env = {
   ADMIN_ACID_API_AUTHORIZATION: string | undefined
   /** Reviewed calendar snapshot to reuse without fetching live events. */
   BROADCAST_EVENTS_SNAPSHOT: string | undefined
-  /**
-   * Server-side Strapi API token for legacy Logos Press Engine content.
-   */
-  STRAPI_API_KEY: string | undefined
   /** Optional server-side token for build-time public GitHub release queries. */
   GITHUB_TOKEN: string | undefined
-  /** Internal build artifact containing the reviewed media content. */
-  PRESS_CONTENT_SNAPSHOT: string | undefined
-  /** Set by `build:app` so `next build` reads the snapshot `generate:media-assets` wrote. */
-  PRESS_BUILD_SNAPSHOT: boolean
-  /** Local media inputs for a build that exercises image generation offline. */
-  PRESS_MEDIA_IMAGE_FIXTURES_DIR: string | undefined
   /**
-   * Server-side Simplecast API token for legacy Logos Press Engine podcast
-   * audio metadata.
+   * Server-side Simplecast API token for podcast audio metadata.
    */
   SIMPLECAST_ACCESS_TOKEN: string | undefined
   /**
@@ -74,8 +63,8 @@ export type Env = {
    */
   NEXT_PUBLIC_HCAPTCHA_SITEKEY: string | undefined
   /**
-   * Outage switch for build-time content fetches (blog CMS media, active
-   * circles and broadcast events). Failed fetches use committed snapshots
+   * Outage switch for build-time content fetches (active circles and
+   * broadcast events). Failed fetches use committed snapshots
    * in `lib/data/` instead of failing the build when enabled.
    */
   ALLOW_CONTENT_FETCH_FAILURE: boolean
@@ -146,15 +135,7 @@ export const env: Env = {
   BROADCAST_EVENTS_SNAPSHOT: readOptionalString(
     process.env.BROADCAST_EVENTS_SNAPSHOT
   ),
-  STRAPI_API_KEY: readOptionalString(process.env.STRAPI_API_KEY),
   GITHUB_TOKEN: readOptionalString(process.env.GITHUB_TOKEN),
-  PRESS_CONTENT_SNAPSHOT: readOptionalString(
-    process.env.PRESS_CONTENT_SNAPSHOT
-  ),
-  PRESS_BUILD_SNAPSHOT: process.env.PRESS_BUILD_SNAPSHOT === '1',
-  PRESS_MEDIA_IMAGE_FIXTURES_DIR: readOptionalString(
-    process.env.PRESS_MEDIA_IMAGE_FIXTURES_DIR
-  ),
   SIMPLECAST_ACCESS_TOKEN: readOptionalString(
     process.env.SIMPLECAST_ACCESS_TOKEN
   ),
