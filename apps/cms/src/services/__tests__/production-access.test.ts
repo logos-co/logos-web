@@ -53,6 +53,20 @@ describe('isProductionActionsAllowed', () => {
       }),
       false
     )
+    assert.equal(
+      isProductionActionsAllowed({
+        NEXT_PUBLIC_SERVER_URL: 'https://cms.logos.co',
+        CMS_ALLOW_PRODUCTION: '0',
+      }),
+      false
+    )
+    assert.equal(
+      isProductionActionsAllowed({
+        NEXT_PUBLIC_SERVER_URL: 'https://cms.logos.co',
+        CMS_ALLOW_PRODUCTION: 'no',
+      }),
+      false
+    )
   })
 })
 

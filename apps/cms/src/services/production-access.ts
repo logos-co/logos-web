@@ -22,8 +22,7 @@ export const isProductionActionsAllowed = (
   env: Readonly<Record<string, string | undefined>> = process.env
 ): boolean => {
   const flag = env.CMS_ALLOW_PRODUCTION?.trim().toLowerCase()
-  if (flag === 'true') return true
-  if (flag === 'false') return false
+  if (flag) return flag === 'true'
   if (env.VERCEL) return false
   if (isStagingServerUrl(env.NEXT_PUBLIC_SERVER_URL)) return false
   return true

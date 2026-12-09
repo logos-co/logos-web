@@ -8,7 +8,7 @@ import { CMS_INSTALLATION_PERMISSIONS, createScopedAppAuth } from '../client'
 
 type AppAuthInterface = ReturnType<typeof createAppAuth>
 
-const createStubAuth = () => {
+const createStubAuth = (createdAt = new Date().toISOString()) => {
   const authCalls: unknown[] = []
   const hookCalls: unknown[] = []
 
@@ -18,6 +18,7 @@ const createStubAuth = () => {
       type: 'token',
       tokenType: 'installation',
       token: 'ghs_scoped_token',
+      createdAt,
       installationId: 67890,
       permissions: CMS_INSTALLATION_PERMISSIONS,
       repositorySelection: 'selected',
@@ -100,5 +101,45 @@ describe('createScopedAppAuth', () => {
     assert.equal(authCalls.length, 0)
     assert.equal(hookCalls.length, 1)
     assert.equal(data?.slug, 'logos-cms')
+  })
+
+  it('retries a 401 once during the fresh installation token replication window', async () => {
+    const { stub } = createStubAuth()
+    let attempts = 0
+
+    const octokit = new Octokit({
+      authStrategy: createScopedAppAuth,
+      auth: {
+        appId: '12345',
+        privateKey:
+          '-----BEGIN RSA PRIVATE KEY-----\nabc\n-----END RSA PRIVATE KEY-----',
+        installationId: 67890,
+        repositoryNames: ['logos-web'],
+        permissions: { ...CMS_INSTALLATION_PERMISSIONS },
+        createAuth: () => stub,
+        retryDelayMs: () => 0,
+      },
+      request: {
+        fetch: async () => {
+          attempts += 1
+          if (attempts === 1) {
+            return new Response(
+              JSON.stringify({ message: 'Bad credentials' }),
+              {
+                status: 401,
+                headers: { 'content-type': 'application/json' },
+              }
+            )
+          }
+          return new Response(JSON.stringify([]), {
+            status: 200,
+            headers: { 'content-type': 'application/json' },
+          })
+        },
+      },
+    })
+
+    await octokit.pulls.list({ owner: 'logos-co', repo: 'logos-web' })
+    assert.equal(attempts, 2)
   })
 })
