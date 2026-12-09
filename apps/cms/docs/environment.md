@@ -58,6 +58,15 @@ The Admin "Create PR" action needs these. It authenticates as a GitHub App insta
 | `GITHUB_CONTENT_BRANCH_PREFIX`  | `content/` | Prefix for every branch the CMS creates.                                               |
 | `CONTENT_DIRECT_COMMIT_ENABLED` | `false`    | While false, the CMS refuses direct commits to the staging or production branch. Only set `true` in local dev. |
 
+## Press publishing
+
+| Variable                     | Default | Notes |
+| ---------------------------- | ------- | ----- |
+| `PRESS_DISCORD_WEBHOOK_URL`  | none    | Discord webhook that gets a message when a press record is published to or retracted from logos.co, see [press.md](press.md#publishing-from-the-record). Unset means no message. Treat it as a secret: the CMS never logs it. |
+| `SITE_PUBLISH_DISPATCH_STUB` | none    | Local runs only. `true` makes every staging and live build request a no-op that only logs a line, so you can try the publish buttons against sandbox branches without starting a deployment. Ignored when `NODE_ENV=production` or on Vercel. |
+
+Both are read in [`src/config/env.ts`](../src/config/env.ts).
+
 ## Docker Compose
 
 `docker-compose.prod.yml` reads these from `.env.docker` at the repo root.

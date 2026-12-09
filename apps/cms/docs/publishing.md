@@ -43,7 +43,7 @@ media and calendar snapshots. **View live** opens logos.co.
    messages and logs.
 4. Once the workflow is merged to `develop` and the updated CMS is deployed, start a staging
    build and verify that Vercel rebuilds `develop`. The CMS uses the existing
-   GitHub App and needs no new runtime configuration or database migration.
+   GitHub App.
 
 When infrastructure is available again, restore the domain routing and switch the provider
 in code to `infra`. The infrastructure workflow and its existing credentials remain available.
@@ -79,6 +79,40 @@ but only the CMS workflow creates, edits or deletes them. Each record also keeps
 fast-forward (content-only or an approved release PR) takes it to `master`, and `publishedBy` and
 `publishedAt` when a live publish follows that promotion. A push to `master` made outside the CMS is
 not recorded there.
+
+## Publishing a press record
+
+Press articles, episodes and shows can go all the way to the site from their record page, without
+the dashboard. The record page has **Publish to staging**, **Publish to live**, **Retract from
+staging** and **Retract from live** in the sidebar. Any signed-in editor can use them; the CMS merges
+its own PR, as **Merge** already does. The editor workflow is in [press.md](press.md#publishing-from-the-record).
+
+The buttons call `POST /api/press-publish` with `collection`, `id`, `target` (`staging` or `live`)
+and `action` (`publish` or `retract`), a same-origin JSON request like the other buttons
+([`publish-record.ts`](../src/services/press-publish/publish-record.ts)). The route reuses the
+existing services and stops at the first step that fails:
+
+1. Retract only: if the record is published, it moves it back to draft. Unpublishing a published
+   press record opens a PR that deletes all of its files (the same PR an Unpublish click opens).
+2. It merges the record's open content PR into the PR base branch through the **Merge** path, which
+   sets `mergedBy`. With no open PR it skips the merge.
+3. It reads the staging branch: a published record must have its `index.json` there, a retracted one
+   must have none of its files. Otherwise it stops and says why.
+4. Staging: it requests a staging build through the site publish service and stops there.
+5. Live: it runs **Sync production** (setting `promotedBy` when `master` moves), checks the files on
+   the production branch the same way, requests a live build (setting `publishedBy`) and posts to
+   Discord when `PRESS_DISCORD_WEBHOOK_URL` is set. A live publish does not request a staging build,
+   because a running build blocks the next request in Vercel mode.
+
+Steps that are already done are skipped, so after a failure the editor clicks the same button again.
+Sync production promotes everything already merged into `develop`, not just this record; the live
+confirmation says so. A release PR stops the live publish with the same message as Sync production.
+Publishing live from a record is refused in infrastructure mode, which needs a reviewed staging
+build; use the dashboard there.
+
+For local runs, `SITE_PUBLISH_DISPATCH_STUB=true` turns the build request into a log line (see
+[environment.md](environment.md#press-publishing)). The reservation it takes is never confirmed,
+so the next request for that environment waits for the 10 minute expiry.
 
 ## Promoting `develop` to `master`
 
@@ -154,17 +188,25 @@ successful staging preview from this workflow and that its artifact has not expi
 check fails, build staging again. The snapshot never lands in the public export, and remote media
 URLs stay remote: the snapshot records the list of published items, not copies of every file.
 
-## Infrastructure deployment reservations
+## Build request reservations
 
-The infrastructure workflow runs in a single `site-publish` concurrency group. The CMS also uses a
-row in `payload.site_publish_reservations` with a unique `key` of `site`, inserted in Postgres, which
-serialises the two environments across all CMS replicas. The row stays until GitHub Actions reports
-a newer run, so a request whose response got lost keeps its reservation rather than inviting a
-retry that GitHub may have already accepted. A dispatch the CMS can see was rejected releases it
-straight away.
+Every build request, from the dashboard or from a press record, first takes a row in
+`payload.site_publish_reservations` ([`reservations.ts`](../src/services/site-publish/reservations.ts)).
+There is one row per environment (`key` is `dev` or `production`), inserted in Postgres, so two
+requests for the same environment never both reach GitHub, across all CMS replicas. In Vercel mode a
+pending staging request does not hold up a live one; in infrastructure mode a pending request for
+either environment blocks both, and a request that finds the other environment reserved gives up.
+The infrastructure workflow also runs in a single `site-publish` concurrency group.
 
-Infrastructure reservations never expire. If a request was interrupted and no run ever appeared, check that no
-site publish workflow is pending or running before deleting the row by hand.
+The row stays until GitHub Actions reports a newer run for that environment, so a request whose
+response got lost keeps its reservation rather than inviting a retry that GitHub may have already
+accepted. A dispatch the CMS can see was rejected releases it straight away. While a row is held the
+card says a build request is awaiting confirmation.
+
+Each row expires 10 minutes after it was taken. A dispatch GitHub accepted shows up as a queued run
+within seconds, so a row that old belongs to a request that never started, and the next request takes
+it over. Nobody has to delete rows by hand; if a build seems lost, wait out the 10 minutes and check
+the Actions tab before you retry.
 
 ## Why an infrastructure publish can be refused
 

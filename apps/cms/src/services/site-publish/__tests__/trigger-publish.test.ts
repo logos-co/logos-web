@@ -33,7 +33,7 @@ describe('GitHub App publishing', () => {
       },
     })
     await assert.rejects(() => trigger('dev'), DispatchUncertainError)
-    assert.ok(await reservations.read())
+    assert.equal((await reservations.read()).length, 1)
     await assert.rejects(() => trigger('dev'), PublishBlockedError)
   })
   it('rejects changed build history before dispatch', async () => {
@@ -138,6 +138,77 @@ describe('GitHub App publishing', () => {
       },
     })
     await assert.rejects(() => trigger('dev'), PublishBlockedError)
-    assert.equal(await reservations.read(), null)
+    assert.deepEqual(await reservations.read(), [])
+  })
+  it('accepts a new request once a lost request has expired', async () => {
+    const clock = { now: 0 }
+    const reservations = memoryReservations(clock, 1_000)
+    let lose = true
+    const dispatched: unknown[] = []
+    const trigger = createTriggerPublish({
+      reservations,
+      loadStatus: async () => ({
+        fetchedAt: '',
+        status: buildPublishStatus({ dev: [], production: [] }),
+      }),
+      dispatch: async (...args) => {
+        if (lose) throw new DispatchUncertainError(new Error('timeout'))
+        dispatched.push(args)
+      },
+    })
+    await assert.rejects(() => trigger('dev'), DispatchUncertainError)
+    clock.now = 500
+    await assert.rejects(() => trigger('dev'), PublishBlockedError)
+    clock.now = 1_000
+    lose = false
+    await trigger('dev')
+    assert.deepEqual(dispatched, [['dev', undefined]])
+  })
+  it('refuses a concurrent request for the other environment on infrastructure', async () => {
+    const reservations = memoryReservations()
+    let reads = 0
+    const trigger = createTriggerPublish({
+      reservations: {
+        ...reservations,
+        read: async () => {
+          if (++reads === 1) {
+            await reservations.acquire('production', 10)
+            return []
+          }
+          return reservations.read()
+        },
+      },
+      loadStatus: async () => ({
+        fetchedAt: '',
+        status: buildPublishStatus({ dev: [], production: [] }),
+      }),
+      dispatch: async () => {
+        assert.fail('must not dispatch')
+      },
+    })
+    await assert.rejects(() => trigger('dev'), /already awaiting/)
+    assert.equal((await reservations.read()).length, 1)
+  })
+  it('publishes live on Vercel without a staging build and alongside a pending staging request', async () => {
+    const reservations = memoryReservations()
+    await reservations.acquire('dev', 0)
+    const dispatched: unknown[] = []
+    const trigger = createTriggerPublish({
+      provider: 'vercel',
+      reservations,
+      loadStatus: async () => ({
+        fetchedAt: '',
+        status: buildPublishStatus({ dev: [], production: [] }, 'vercel'),
+      }),
+      dispatch: async (...args) => {
+        dispatched.push(args)
+      },
+    })
+    await assert.rejects(() => trigger('dev'), PublishBlockedError)
+    assert.deepEqual(await trigger('production'), {
+      environment: 'production',
+      label: 'logos.co',
+    })
+    assert.deepEqual(dispatched, [['production', undefined]])
   })
 })
