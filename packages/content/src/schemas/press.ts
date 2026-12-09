@@ -86,7 +86,12 @@ const pressPostIndexShape = {
   blocks: z.array(pressBlockSchema).default([]),
 }
 
-export const pressArticleIndexSchema = z.object(pressPostIndexShape).strict()
+export const pressArticleIndexSchema = z
+  .object({
+    ...pressPostIndexShape,
+    fromWakuBlog: z.literal(true).optional(),
+  })
+  .strict()
 export type PressArticleIndex = z.infer<typeof pressArticleIndexSchema>
 
 export const pressChannelNameSchema = z.enum([

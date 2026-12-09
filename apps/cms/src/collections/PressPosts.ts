@@ -225,6 +225,20 @@ const postFields = (kind: 'article' | 'episode'): Field[] => [
       },
     },
   },
+  ...(kind === 'article'
+    ? [
+        {
+          name: 'fromWakuBlog',
+          label: 'Migrated from blog.waku.org',
+          type: 'checkbox',
+          defaultValue: false,
+          admin: {
+            description:
+              'The body already starts with the cover and summary, so the page does not repeat them, and old blog.waku.org links to this post point here.',
+          },
+        } satisfies Field,
+      ]
+    : []),
   ...pressImageField('coverImage', 'Cover image'),
   writingField('summary'),
   writingField('body'),
