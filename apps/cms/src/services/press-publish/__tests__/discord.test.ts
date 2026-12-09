@@ -45,7 +45,7 @@ const listen = async (status: number) => {
 }
 
 describe('press Discord notifications', () => {
-  it('keeps the Strapi message with logos.co links', () => {
+  it('keeps the old notification wording with logos.co links', () => {
     assert.equal(
       buildPressDiscordMessage('published', episode),
       [
