@@ -5,8 +5,8 @@ import {
   mediaAnchorId,
   mediaFragmentHref,
   mediaFragmentId,
-  normaliseYoutubeFrameUrl,
-} from '@repo/media/content'
+} from './media-anchors'
+import { normaliseYoutubeFrameUrl } from './media-embed'
 
 export type MediaHtmlTree = ReturnType<typeof rehype.parse>
 type HtmlNode = MediaHtmlTree['children'][number]

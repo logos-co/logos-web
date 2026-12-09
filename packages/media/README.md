@@ -10,7 +10,7 @@ The article and episode renderer behind `/media/article/<slug>` and `/media/podc
 - `MediaRendererProvider`, which every page using the components must sit inside. Its `MediaRenderer` value carries the `Link` component, the `MediaRoutes`, the forum URL and an optional `refreshDiscussion` loader for live forum replies.
 - `PodcastPlayerProvider`, the site-wide player, and `MediaRichContent` and `MediaImage` for other callers.
 
-`@repo/media/content` holds the post types (`BlogArticleDetail`, `BlogPodcastDetail` and the types they use) and the pure helpers: anchors, embeds, link preparation (`prepareCmsLinks`), interactive embeds and `stripBlogHtml`.
+`@repo/media/content` holds the post types (`BlogArticleDetail`, `BlogPodcastDetail` and the types they use) and the pure helpers: anchors, embeds, link preparation (`prepareCmsLinks`), interactive embeds and `stripBlogHtml`. It also holds the HTML normalisation both apps run on a post body before render: `normaliseMediaArticleHtml` (heading ids and the table of contents, footnotes, YouTube oEmbeds), `estimateReadingTime`, `normaliseSummaryHtml`, and `createMediaHtmlSanitiser`, which sanitises every HTML field of a post, repairs known dead links, renders maths and highlights code. The sanitiser takes the caller's `MediaRoutes` and the slugs of the Waku posts migrated to logos.co.
 
 `@repo/media/media-detail.css` is the stylesheet. The caller imports it and adds `packages/media/src` to its Tailwind `@source` list.
 
