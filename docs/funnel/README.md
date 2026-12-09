@@ -95,8 +95,9 @@ options, so to reword either you rename the property or option in Notion first.
 
 `src/form-options.ts` has `SKILLS_OPTIONS`, `CHAT_SERVICE_OPTIONS` and
 `COUNTRY_OPTIONS`, the option lists all three forms share. `apps/web` reads them
-through `AFFORM_OPTIONS` (`lib/funnel-forms/afform-options.ts`); city and country
-entry are described under [city suggestions](#city-suggestions). `apps/api`
+through `AFFORM_OPTIONS` (`lib/funnel-forms/afform-options.ts`); the forms have
+no country field, and the city picker sets `country` as described under
+[city suggestions](#city-suggestions). `apps/api`
 turns ids back into labels with `SKILLS_MAP`, `CHAT_SERVICE_MAP`, `COUNTRY_MAP`
 and `HEAR_ABOUT_MAP`, each built by `toLabelMap()` from the same array. The
 maps have a null prototype, so an id such as `constructor` or `__proto__`
@@ -132,8 +133,9 @@ the `skills` are ids from `COUNTRY_OPTIONS` and `SKILLS_OPTIONS`. Unknown ids in
 
 ## City suggestions
 
-The `city` field in `ConnectFormSection` renders as `CityField`, which suggests
-cities as the visitor types. It is built on the
+The `city` field in `ConnectFormSection` always renders as `CityField`, which
+suggests cities as the visitor types; the forms have no separate country input.
+It is built on the
 `useCityAutocomplete` hook from `@acid-info/logos-ui/client`; its debounce,
 minimum length and keys are described with the
 [footer newsletter form](../components.md#newsletter-form), which uses the same

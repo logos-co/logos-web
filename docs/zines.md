@@ -19,7 +19,7 @@ interface ZineEdition {
 }
 ```
 
-An edition with `reader: true` links to its reader. Without a reader it links to `href` if it has one, and otherwise shows as a plain cover. All seven current editions, from `reformatting` (May 2022) to `lan-03` (December 2026), have readers.
+An edition with `reader: true` links to its reader. Without a reader it links to `href` if it has one, and otherwise shows as a plain cover. All seven current editions, from `reformatting` (May 2022) to `lan-03` (December 2026), have readers. The newest edition goes first in `editions`, so `lan-03` sits at the top of the catalogue.
 
 `ROUTES.zines` and `ROUTES.zine(slug)` build the paths. The sitemap lists the catalogue and every edition with `reader: true`, and the Explore menu links to the catalogue as `Zine` (`content/site/en/navigation.json`).
 
@@ -145,4 +145,4 @@ To fix an OCR spelling mistake, edit `pages[page].words[word].text` in the layer
 
 ## Tests
 
-`apps/web/lib/zines/__tests__/` covers reader state and navigation, search, article titles on shared pages, PDF text extraction (including a subprocess run with system font loading disabled), page splitting, OCR parsing and the reviewed Open Source Everything text. `packages/content/src/loaders/__tests__/zines.test.ts` covers the catalogue, issues, page counts, slug rejection and the print guide.
+`apps/web/lib/zines/__tests__/` covers reader state and navigation, search, article titles on shared pages, PDF text extraction (including a subprocess run with system font loading disabled), page splitting, OCR parsing and the reviewed Open Source Everything text. `packages/content/src/loaders/__tests__/zines.test.ts` covers the catalogue (including that `lan-03` is the first edition), issues, page counts, slug rejection and the print guide.
