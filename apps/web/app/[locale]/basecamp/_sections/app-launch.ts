@@ -1,11 +1,3 @@
-export type BasecampAppPlatform = 'macos' | 'linux' | 'windows'
-
-export const BASECAMP_APP_PLATFORMS: readonly BasecampAppPlatform[] = [
-  'macos',
-  'linux',
-  'windows',
-]
-
 export const BASECAMP_APP_QUERY_PARAM = 'app'
 
 const BASECAMP_APP_URI_PREFIX = 'basecamp://app/'

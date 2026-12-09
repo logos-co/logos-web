@@ -1,8 +1,7 @@
 'use client'
 
 import { type MouseEvent, useEffect, useId, useRef, useState } from 'react'
-import Image from 'next/image'
-import { BasecampCheckIcon, XIcon } from '@acid-info/logos-ui'
+import { XIcon } from '@acid-info/logos-ui'
 
 import {
   detectBasecampPlatform,
@@ -10,11 +9,7 @@ import {
 } from '@/lib/basecamp-download-target'
 
 import type { Renewal } from './atoms'
-import {
-  BASECAMP_APP_PLATFORMS,
-  formatLaunchCopy,
-} from './app-launch'
-import { InstallLink } from './install-link'
+import { formatLaunchCopy } from './app-launch'
 
 type AppCard = Renewal['apps']['cards'][number]
 type LaunchDialogCopy = Renewal['apps']['launchDialog']
@@ -43,7 +38,6 @@ export function AppLaunchDialog({
   const [detectedPlatform, setDetectedPlatform] = useState<BasecampPlatform>(
     detectedPlatformOverride ?? 'unknown'
   )
-  const [hasAttemptedLaunch, setHasAttemptedLaunch] = useState(false)
 
   useEffect(() => {
     if (detectedPlatformOverride) {
@@ -57,10 +51,6 @@ export function AppLaunchDialog({
     })
     setDetectedPlatform(platform)
   }, [detectedPlatformOverride])
-
-  useEffect(() => {
-    setHasAttemptedLaunch(false)
-  }, [card?.action.href])
 
   useEffect(() => {
     if (!card) {
@@ -86,20 +76,14 @@ export function AppLaunchDialog({
     return null
   }
 
-  const isWindowsSupported = card.platforms.includes('windows')
-  const showWindowsWarning =
-    detectedPlatform === 'windows' && !isWindowsSupported
-  const isLinuxClient = detectedPlatform === 'linux'
-  const isBlockchainApp = card.categories.includes('blockchain')
-
   const heading = formatLaunchCopy(copy.title, { app: card.title })
   const openActionLabel = formatLaunchCopy(copy.openAction, { app: card.title })
-  const launchFeedback = formatLaunchCopy(copy.launchFeedback, {
-    uri: card.action.href,
-  })
-  const windowsWarning = formatLaunchCopy(copy.windowsUnavailableNote, {
-    app: card.title,
-  })
+  const platformSummary = card.platforms
+    .map((platform) => copy.platformNames[platform])
+    .join(' · ')
+  const showWindowsUnavailable =
+    detectedPlatform === 'windows' && !card.platforms.includes('windows')
+  const showLinuxNote = detectedPlatform === 'linux'
 
   function handleJumpToInstall(event: MouseEvent<HTMLAnchorElement>) {
     event.preventDefault()
@@ -134,20 +118,16 @@ export function AppLaunchDialog({
         aria-labelledby={titleId}
       >
         <div className="bc-launch-header">
-          <div className="bc-launch-app">
-            <div
-              className={`bc-launch-icon ${
-                card.iconBackground === 'dark' ? 'bc-app-icon-dark' : ''
-              }`}
-            >
-              <Image src={card.icon} alt="" width={44} height={44} />
-            </div>
-            <div>
-              <span className="bc-launch-eyebrow">{copy.eyebrow}</span>
-              <h3 id={titleId} className="bc-launch-title">
-                {heading}
-              </h3>
-            </div>
+          <div>
+            <h3 id={titleId} className="bc-launch-title">
+              {heading}
+            </h3>
+            <p className="bc-launch-platforms">
+              {platformSummary}
+              {showWindowsUnavailable
+                ? ` · ${copy.windowsUnavailableNote}`
+                : null}
+            </p>
           </div>
           <button
             type="button"
@@ -159,90 +139,25 @@ export function AppLaunchDialog({
           </button>
         </div>
 
-        <p className="bc-launch-subtitle">{copy.subtitle}</p>
+        <a
+          href={card.action.href}
+          className="bc-button bc-button-orange bc-launch-primary cursor-pointer"
+        >
+          {openActionLabel}
+        </a>
 
-        <div className="bc-launch-platforms">
-          <span className="bc-launch-platforms-label">
-            {copy.platformsLabel}
-          </span>
-          <ul className="bc-launch-platform-list">
-            {BASECAMP_APP_PLATFORMS.map((platform) => {
-              const supported = card.platforms.includes(platform)
-              const label = copy.platformNames[platform]
-              const isCurrent = detectedPlatform === platform
-              return (
-                <li
-                  key={platform}
-                  className={`bc-launch-platform-pill ${
-                    supported ? 'is-supported' : 'is-unavailable'
-                  } ${isCurrent ? 'is-current' : ''}`}
-                >
-                  {supported ? (
-                    <BasecampCheckIcon className="bc-launch-platform-check" />
-                  ) : (
-                    <XIcon size={8} className="bc-launch-platform-x" />
-                  )}
-                  <span>{label}</span>
-                  {!supported && (
-                    <span className="bc-launch-platform-note">
-                      · {copy.unavailableSuffix}
-                    </span>
-                  )}
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-
-        {showWindowsWarning && (
-          <div className="bc-launch-warning" role="note">
-            {windowsWarning}
-          </div>
-        )}
-
-        <div className="bc-launch-primary-group">
+        <p className="bc-launch-fallback">
+          <span>{copy.installPrompt}</span>{' '}
           <a
-            href={card.action.href}
-            className={`bc-button bc-button-orange bc-launch-primary cursor-pointer ${
-              showWindowsWarning ? 'is-muted' : ''
-            }`}
-            onClick={() => setHasAttemptedLaunch(true)}
+            href="#get-started"
+            className="bc-launch-install-link cursor-pointer"
+            onClick={handleJumpToInstall}
           >
-            {openActionLabel}
+            {copy.installLink}
           </a>
-          <div
-            className={`bc-launch-feedback ${
-              hasAttemptedLaunch ? 'is-visible' : ''
-            }`}
-            aria-live="polite"
-          >
-            {hasAttemptedLaunch ? launchFeedback : null}
-          </div>
-        </div>
-
-        <p className={`bc-launch-linux-note ${isLinuxClient ? 'is-highlighted' : ''}`}>
-          {copy.linuxNote}
         </p>
 
-        <div className="bc-launch-fallback">
-          <span className="bc-launch-fallback-prompt">
-            {copy.installPrompt}
-          </span>
-          <div className="bc-launch-fallback-actions">
-            <InstallLink
-              cta={copy.installAction}
-              className="bc-launch-install-button"
-              purpose={isBlockchainApp ? 'blockchain' : undefined}
-            />
-            <a
-              href="#get-started"
-              className="bc-launch-install-section cursor-pointer"
-              onClick={handleJumpToInstall}
-            >
-              {copy.installSectionLink}
-            </a>
-          </div>
-        </div>
+        {showLinuxNote && <p className="bc-launch-note">{copy.linuxNote}</p>}
       </div>
     </div>
   )

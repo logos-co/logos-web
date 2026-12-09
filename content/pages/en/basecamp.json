@@ -791,28 +791,17 @@
           }
         ],
         "launchDialog": {
-          "eyebrow": "Requires Basecamp",
           "title": "Open {app} in Basecamp",
-          "subtitle": "This app runs locally inside the Logos Basecamp desktop client.",
           "openAction": "Open {app} in Basecamp →",
-          "launchFeedback": "Your browser was asked to open {uri}. If nothing happened, install Basecamp below.",
-          "platformsLabel": "Available on",
           "platformNames": {
-            "macos": "macOS (Apple silicon)",
+            "macos": "macOS",
             "linux": "Linux",
             "windows": "Windows"
           },
-          "unavailableSuffix": "Not yet available",
-          "windowsUnavailableNote": "{app} is not yet available on native Windows. Run Basecamp on Linux (including WSL2) or macOS to use it.",
-          "linuxNote": "On Linux, open the Basecamp AppImage at least once first so it registers basecamp:// links.",
+          "windowsUnavailableNote": "Not yet on Windows",
+          "linuxNote": "On Linux, open the AppImage once first to register basecamp:// links.",
           "installPrompt": "Don't have Basecamp?",
-          "installAction": {
-            "label": "Install Basecamp →",
-            "href": "https://github.com/logos-co/logos-basecamp/releases/latest",
-            "external": true,
-            "iconOverride": "download"
-          },
-          "installSectionLink": "All install options",
+          "installLink": "Get Basecamp →",
           "closeLabel": "Close"
         },
         "installCard": {

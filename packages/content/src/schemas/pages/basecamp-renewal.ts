@@ -254,23 +254,17 @@ export const basecampRenewalSectionSchema = z.object({
       })
     ),
     launchDialog: z.object({
-      eyebrow: copy,
       title: copy,
-      subtitle: copy,
       openAction: copy,
-      launchFeedback: copy,
-      platformsLabel: copy,
       platformNames: z.object({
         macos: copy,
         linux: copy,
         windows: copy,
       }),
-      unavailableSuffix: copy,
       windowsUnavailableNote: copy,
       linuxNote: copy,
       installPrompt: copy,
-      installAction: ctaSchema,
-      installSectionLink: copy,
+      installLink: copy,
       closeLabel: copy,
     }),
     installCard: z.object({
