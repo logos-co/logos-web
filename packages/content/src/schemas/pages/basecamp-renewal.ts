@@ -245,6 +245,7 @@ export const basecampRenewalSectionSchema = z.object({
         categories: z
           .array(z.enum(['blockchain', 'lez', 'messaging', 'storage', 'other']))
           .min(1),
+        platforms: z.array(z.enum(['macos', 'linux', 'windows'])).min(1),
         action: ctaSchema.extend({
           href: z.string().regex(/^basecamp:\/\/app\/[a-z][a-z0-9_]*$/),
           external: z.literal(false).optional(),
@@ -252,6 +253,26 @@ export const basecampRenewalSectionSchema = z.object({
         guide: ctaSchema,
       })
     ),
+    launchDialog: z.object({
+      eyebrow: copy,
+      title: copy,
+      subtitle: copy,
+      openAction: copy,
+      launchFeedback: copy,
+      platformsLabel: copy,
+      platformNames: z.object({
+        macos: copy,
+        linux: copy,
+        windows: copy,
+      }),
+      unavailableSuffix: copy,
+      windowsUnavailableNote: copy,
+      linuxNote: copy,
+      installPrompt: copy,
+      installAction: ctaSchema,
+      installSectionLink: copy,
+      closeLabel: copy,
+    }),
     installCard: z.object({
       eyebrow: copy,
       title: lines,

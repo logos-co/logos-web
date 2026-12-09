@@ -3,7 +3,7 @@ import { InstallLink } from './install-link'
 
 export function GetStarted({ copy }: { copy: Renewal['started'] }) {
   return (
-    <section className="bc-started">
+    <section id="get-started" className="bc-started">
       <h2>{copy.title}</h2>
       <div className="bc-started-grid">
         <article>

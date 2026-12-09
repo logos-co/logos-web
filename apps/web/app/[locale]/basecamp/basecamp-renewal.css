@@ -871,8 +871,19 @@
   font-size: 10px;
   text-transform: uppercase;
 }
-.bc-app-actions a:first-child {
+.bc-app-actions a:first-child,
+.bc-app-actions .bc-app-action-trigger {
   color: var(--bc-orange);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-transform: uppercase;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+.bc-app-actions .bc-app-action-trigger:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .bc-app-actions a:last-child {
   color: #15252180;
@@ -3744,5 +3755,274 @@
   }
   .bc-node-sync-ring strong {
     font-size: 20px;
+  }
+}
+
+.bc-launch-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgb(21 37 33 / 62%);
+  backdrop-filter: blur(4px);
+}
+.bc-launch-dialog {
+  width: 100%;
+  max-width: 500px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: var(--bc-paper);
+  color: var(--bc-green);
+  border: 1px solid rgb(26 26 26 / 14%);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 24px 64px rgb(0 0 0 / 28%);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  cursor: default;
+}
+.bc-launch-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bc-launch-app {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.bc-launch-icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: #ecebe2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bc-launch-icon.bc-app-icon-dark {
+  background: var(--bc-dark);
+}
+.bc-launch-icon img {
+  border-radius: 10px;
+  object-fit: contain;
+}
+.bc-launch-eyebrow {
+  display: block;
+  font-family: var(--next-font-mono), monospace;
+  font-size: 10px;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bc-orange);
+  margin-bottom: 4px;
+}
+.bc-launch-title {
+  font-family: var(--next-font-sans), sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--bc-green);
+}
+.bc-launch-close {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid rgb(26 26 26 / 14%);
+  background: transparent;
+  color: var(--bc-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.bc-launch-close:hover {
+  background: rgb(21 37 33 / 6%);
+  border-color: rgb(26 26 26 / 28%);
+}
+.bc-launch-close:focus-visible,
+.bc-launch-primary:focus-visible,
+.bc-launch-install-button:focus-visible,
+.bc-launch-install-section:focus-visible,
+.bc-app-actions .bc-app-action-trigger:focus-visible {
+  outline: 2px solid var(--bc-green);
+  outline-offset: 2px;
+}
+.bc-launch-subtitle {
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgb(21 37 33 / 72%);
+}
+.bc-launch-platforms {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bc-launch-platforms-label {
+  font-family: var(--next-font-mono), monospace;
+  font-size: 10px;
+  line-height: 1.35;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgb(21 37 33 / 60%);
+}
+.bc-launch-platform-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bc-launch-platform-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-family: var(--next-font-mono), monospace;
+  font-size: 10px;
+  line-height: 1.3;
+  border: 1px solid rgb(26 26 26 / 14%);
+  background: #fff;
+  color: var(--bc-green);
+}
+.bc-launch-platform-pill.is-current {
+  border-color: var(--bc-green);
+}
+.bc-launch-platform-pill.is-unavailable {
+  background: rgb(21 37 33 / 4%);
+  color: rgb(21 37 33 / 55%);
+  border-style: dashed;
+}
+.bc-launch-platform-check {
+  width: 12px;
+  height: 12px;
+  color: var(--bc-green);
+  flex-shrink: 0;
+}
+.bc-launch-platform-x {
+  color: rgb(21 37 33 / 48%);
+  flex-shrink: 0;
+}
+.bc-launch-platform-note {
+  color: rgb(21 37 33 / 62%);
+}
+.bc-launch-warning {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgb(255 103 62 / 12%);
+  border: 1px solid rgb(255 103 62 / 35%);
+  color: var(--bc-green);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.bc-launch-primary-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bc-launch-primary {
+  width: 100%;
+  min-height: 44px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  transition: opacity 0.15s ease;
+}
+.bc-launch-primary:hover {
+  opacity: 0.92;
+}
+.bc-launch-primary.is-muted {
+  opacity: 0.72;
+}
+.bc-launch-feedback {
+  display: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #ecebe2;
+  color: rgb(21 37 33 / 82%);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.bc-launch-feedback.is-visible {
+  display: block;
+}
+.bc-launch-linux-note {
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgb(21 37 33 / 62%);
+}
+.bc-launch-linux-note.is-highlighted {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #ecebe2;
+  border: 1px solid rgb(26 26 26 / 12%);
+  color: var(--bc-green);
+}
+.bc-launch-fallback {
+  border-top: 1px solid rgb(26 26 26 / 12%);
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.bc-launch-fallback-prompt {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--bc-green);
+}
+.bc-launch-fallback-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.bc-launch-install-button {
+  background: var(--bc-green);
+  color: var(--bc-paper);
+}
+.bc-launch-install-button:hover {
+  opacity: 0.9;
+}
+.bc-launch-install-section {
+  font-family: var(--next-font-mono), monospace;
+  font-size: 10px;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: rgb(21 37 33 / 72%);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bc-launch-install-section:hover {
+  color: var(--bc-green);
+}
+@media (max-width: 639px) {
+  .bc-launch-backdrop {
+    padding: 12px;
+    align-items: flex-end;
+  }
+  .bc-launch-dialog {
+    padding: 22px 20px;
+    border-radius: 18px;
+    gap: 14px;
+  }
+  .bc-launch-title {
+    font-size: 19px;
+  }
+  .bc-launch-fallback {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
