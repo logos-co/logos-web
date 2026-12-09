@@ -457,7 +457,7 @@ function uniqueSlug(base: string, used: Set<string>): string {
   return slug
 }
 
-function normaliseSummaryHtml(value: string): string | undefined {
+export function normaliseSummaryHtml(value: string): string | undefined {
   const html = value.replace(/<section\b[^>]*>[\s\S]*?<\/section>/gi, '').trim()
 
   return html || undefined
@@ -502,7 +502,7 @@ async function fetchDiscussion(
   }
 }
 
-function normaliseArticleHtml(rawHtml: string): {
+export function normaliseArticleHtml(rawHtml: string): {
   html: string
   toc: BlogTocItem[]
   footnotes: BlogFootnote[]

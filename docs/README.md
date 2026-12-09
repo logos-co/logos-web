@@ -9,6 +9,7 @@ Reference material for topics that span more than one workspace. Each file below
 - [components.md](components.md): shared UI components, their props and their Figma nodes
 - [funnel/README.md](funnel/README.md): the funnel forms, from `apps/web` through `apps/api` to Notion
 - [media-migration.md](media-migration.md): the redirect map for moving blog.logos.co to logos.co/media
+- [press-import.md](press-import.md): importing the press archive from Strapi into `content/press/**` and checking it against what the site renders
 - [oss-scanner.md](oss-scanner.md): the offline OSS Scanner image and what it builds and leaves out
 - [zines.md](zines.md): the `/zines` catalogue and reader, from `content/zines/**` and the print PDFs to the generated page assets
 
