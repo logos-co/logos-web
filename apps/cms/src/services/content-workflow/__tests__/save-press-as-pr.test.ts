@@ -61,6 +61,31 @@ describe('press savers', () => {
     assert.equal((body as { content: string }).content, source)
   })
 
+  it('uses per-use alt and caption over the media item', () => {
+    const [index] = buildPressArticleChanges(
+      {
+        ...doc,
+        ogImage: 3,
+        coverImageCaption: 'Photo: Logos',
+        ogImageAlt: 'Social card',
+      },
+      resolved
+    )
+    const json = JSON.parse((index as { content: string }).content)
+    assert.equal(json.coverImage.alt, 'Cover')
+    assert.equal(json.coverImage.caption, 'Photo: Logos')
+    assert.equal(json.ogImage.alt, 'Social card')
+    assert.equal(json.ogImage.caption, undefined)
+    const [decorative] = buildPressArticleChanges(
+      { ...doc, coverImageDecorative: true },
+      resolved
+    )
+    assert.equal(
+      JSON.parse((decorative as { content: string }).content).coverImage.alt,
+      ''
+    )
+  })
+
   it('deletes empty HTML siblings and writes episode files under the show', () => {
     assert.deepEqual(htmlFileChange('a/body.html', ''), {
       path: 'a/body.html',
