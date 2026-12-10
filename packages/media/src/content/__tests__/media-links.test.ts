@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
-import { prepareCmsLinks } from '..'
+import { createMediaHtmlSanitiser, prepareCmsLinks } from '..'
+import type { BlogArticleDetail } from '../types'
 import { TEST_ROUTES } from './routes'
 
 describe('prepareCmsLinks', () => {
@@ -106,5 +107,25 @@ describe('prepareCmsLinks', () => {
     expect(
       prepareCmsLinks(`<a class="x" href="${oldUrl}">Post</a>`, TEST_ROUTES)
     ).toBe(`<a class="x" href="${mediaPath}">Post</a>`)
+  })
+})
+
+describe('sanitised uploaded documents', () => {
+  test('keep their new tab after the content repairs', () => {
+    const { sanitiseMediaArticle } = createMediaHtmlSanitiser({
+      routes: TEST_ROUTES,
+      migratedWakuSlugs: [],
+    })
+    const article = {
+      type: 'article',
+      slug: 'report',
+      bodyHtml: '<p><a href="/cms/uploads/report.pdf">Report</a></p>',
+      footnotes: [],
+      toc: [],
+    } as unknown as BlogArticleDetail
+
+    expect(sanitiseMediaArticle(article).bodyHtml).toBe(
+      '<p><a target="_blank" rel="noopener noreferrer" href="/cms/uploads/report.pdf">Report</a></p>'
+    )
   })
 })
