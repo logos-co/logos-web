@@ -2,20 +2,20 @@
 
 blog.logos.co is moving to logos.co/media. The redirects live in Cloudflare, in the `logos.co` zone's dynamic redirect ruleset in [status-im/infra-sites](https://github.com/status-im/infra-sites/blob/master/redirects.tf). logos.co is served by nginx, so a `_redirects` file in this repo would do nothing. Inside the site, [`packages/media/src/content/media-links.ts`](../packages/media/src/content/media-links.ts) rewrites links to old blog URLs in CMS content to their new /media path.
 
-Every rule is a 301 that keeps the query string, and rules run top to bottom with the first match winning. The ruleset added on 23 October 2026 (status-im/infra-sites `d407f2fd`) covers articles, episodes, `/calendar` (to `/media/calendar`) and the catch-all, but answers 302 and has no rules for the feeds, `/security`, `/privacy-policy` or `/terms`, so those land on `/media` for now.
+The table below is the target: every rule is a 301 that keeps the query string, and rules run top to bottom with the first match winning. The ruleset deployed on 23 October 2026 (status-im/infra-sites `d407f2fd`) does not match it yet. It covers articles, episodes, `/calendar` and the catch-all, but answers 302, sends `/calendar` to `/media/calendar` instead of `/logos-broadcast-network`, and has no rules for the feeds, `/security`, `/privacy-policy` or `/terms`, so those land on `/media` for now.
 
 ## Where each old URL goes
 
 | Old URL on blog.logos.co                                      | New URL                                         | Why                                                                               |
 | ------------------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------- |
-| `/article/<slug>`                                             | `https://logos.co/media/article/<slug>`         | Same article, new home                                                            |
+| `/article/<slug>`, `/article/<slug>/id/<n>`                   | `https://logos.co/media/article/<slug>`         | Same article, new home                                                            |
 | `/podcasts/<show>/<slug>`                                     | `https://logos.co/media/podcasts/<show>/<slug>` | Same episode, new home                                                            |
 | `/rss/<feed>.xml`, `/rss.xml`, `/atom.xml`, `/atom_page2.xml` | Same path on logos.co                           | The build writes these feeds with the legacy guids, so subscribers see no repeats |
 | `/security`, `/privacy-policy`                                | Same path on logos.co                           | These pages already exist on logos.co                                             |
 | `/terms`                                                      | `https://logos.co/terms-and-conditions`         | logos.co has no `/terms`, it answers with the not found page                      |
 | `/podcasts`, `/podcasts/<show>`                               | `https://logos.co/media/podcasts`               | The podcast listing replaces the old index and show listings                      |
 | `/calendar`                                                   | `https://logos.co/logos-broadcast-network`      | That page shows the same events calendar                                          |
-| `/preview/*`, any path containing `/id/`                      | `https://logos.co/media`                        | Draft previews have no public page; editors preview in the CMS now                |
+| `/preview/*`, `/id/*`                                         | `https://logos.co/media`                        | Draft previews have no public page; editors preview in the CMS now                |
 | `/`, `/search`, `/about`, and any other path                  | `https://logos.co/media`                        | The media landing replaces the blog home, search and about page                   |
 
 ## What logos.co needs from the old blog
@@ -24,11 +24,11 @@ Nothing. The media pages, the article cards across the site and the media search
 
 ## Nothing is held back
 
-The old blog used to serve `/preview/*` and `/id/*` draft previews for editors, with their `/_next/*` assets. Editors now preview drafts in the CMS, so those paths redirect like any other page. A preview link was never public and named a draft that may not exist on logos.co, so it goes to the media landing rather than guessing an article URL. Asset paths, `robots.txt` and `sitemap.xml` fall through to the catch-all too; the old sitemap is no longer needed once the article URLs answer with a redirect. With every path redirected, the old blog and its CMS no longer need hosting.
+The old blog used to serve `/preview/*` and `/id/*` draft previews for editors, with their `/_next/*` assets. Editors now preview drafts in the CMS, so those paths redirect like any other page. Public article URLs of the form `/article/<slug>/id/<n>` match the article rule first and go to `/media/article/<slug>`. A preview link was never public and named a draft that may not exist on logos.co, so it goes to the media landing rather than guessing an article URL. Asset paths, `robots.txt` and `sitemap.xml` fall through to the catch-all too; the old sitemap is no longer needed once the article URLs answer with a redirect. With every path redirected, the old blog and its CMS no longer need hosting.
 
 ## After the switch
 
-`curl -sI https://blog.logos.co/article/june-2026` should answer 301 to `https://logos.co/media/article/june-2026`, and that page should answer 200 with a self canonical.
+`curl -sI https://blog.logos.co/article/june-2026` should answer 301 to (302 while the `d407f2fd` ruleset is live) `https://logos.co/media/article/june-2026`, and that page should answer 200 with a self canonical.
 
 Search Console's Change of Address tool only handles whole-site moves, so it does not apply to a subdomain moving into a path. Instead, confirm logos.co/sitemap.xml lists the /media pages and watch the blog.logos.co URLs move to "Page with redirect" in the page indexing report.
 
