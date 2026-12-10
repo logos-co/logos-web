@@ -304,3 +304,68 @@ export const compareWithSnapshot = (
     mismatches,
   }
 }
+
+type ComparedImage = { url: string; width: number; height: number } | undefined
+
+const MONTHS =
+  /^(?:January|February|March|April|May|June|July|August|September|October|November|December)$/
+
+const words = (value: unknown): string[] =>
+  (JSON.stringify(value) ?? '').split(/([^A-Za-z]+)/)
+
+export const isMonthNameFix = (expected: unknown, actual: unknown): boolean => {
+  const before = words(expected)
+  const after = words(actual)
+  if (before.length !== after.length) return false
+  const changed = before.flatMap((word, index) =>
+    word === after[index] ? [] : [[word, after[index]!] as const]
+  )
+  return (
+    changed.length > 0 &&
+    changed.every(([from, to]) => MONTHS.test(from) && MONTHS.test(to))
+  )
+}
+
+export interface MismatchClassification {
+  explained: {
+    ogImageIsNotAnImageInStrapi: Mismatch[]
+    imageDimensionsMissingInStrapi: Mismatch[]
+    monthNameFixedInFiles: Mismatch[]
+  }
+  unexplained: Mismatch[]
+}
+
+export const classifyMismatches = (
+  mismatches: readonly Mismatch[],
+  notImages: ReadonlySet<string>
+): MismatchClassification => {
+  const explained: MismatchClassification['explained'] = {
+    ogImageIsNotAnImageInStrapi: [],
+    imageDimensionsMissingInStrapi: [],
+    monthNameFixedInFiles: [],
+  }
+  const unexplained: Mismatch[] = []
+  for (const mismatch of mismatches) {
+    const expected = mismatch.expected as ComparedImage
+    const actual = mismatch.actual as ComparedImage
+    if (
+      mismatch.field === 'ogImage' &&
+      actual === undefined &&
+      expected !== undefined &&
+      notImages.has(expected.url)
+    )
+      explained.ogImageIsNotAnImageInStrapi.push(mismatch)
+    else if (
+      ['coverImage', 'ogImage', 'showLogo'].includes(mismatch.field) &&
+      expected?.width === 0 &&
+      expected.height === 0 &&
+      JSON.stringify({ ...expected, width: 0, height: 0 }) ===
+        JSON.stringify({ ...actual, width: 0, height: 0 })
+    )
+      explained.imageDimensionsMissingInStrapi.push(mismatch)
+    else if (isMonthNameFix(mismatch.expected, mismatch.actual))
+      explained.monthNameFixedInFiles.push(mismatch)
+    else unexplained.push(mismatch)
+  }
+  return { explained, unexplained }
+}

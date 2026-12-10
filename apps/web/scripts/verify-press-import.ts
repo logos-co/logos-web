@@ -7,6 +7,7 @@ import { getPressLibrary } from '@repo/content/loaders'
 import sharp from 'sharp'
 
 import {
+  classifyMismatches,
   compareWithSnapshot,
   type PressSnapshot,
 } from '../lib/press-import/compare'
@@ -95,27 +96,9 @@ const main = async () => {
   }
 
   const report = compareWithSnapshot(library, snapshot, (url) => keys.get(url))
-  type Image = { url: string; width: number; height: number } | undefined
-  const ogNotImage = report.mismatches.filter(
-    (mismatch) =>
-      mismatch.field === 'ogImage' &&
-      mismatch.actual === undefined &&
-      notImages.has((mismatch.expected as { url: string }).url)
-  )
-  const dimensionsFilled = report.mismatches.filter((mismatch) => {
-    const expected = mismatch.expected as Image
-    const actual = mismatch.actual as Image
-    return (
-      ['coverImage', 'ogImage', 'showLogo'].includes(mismatch.field) &&
-      expected?.width === 0 &&
-      expected.height === 0 &&
-      JSON.stringify({ ...expected, width: 0, height: 0 }) ===
-        JSON.stringify({ ...actual, width: 0, height: 0 })
-    )
-  })
-  const unexplained = report.mismatches.filter(
-    (mismatch) =>
-      !ogNotImage.includes(mismatch) && !dimensionsFilled.includes(mismatch)
+  const { explained, unexplained } = classifyMismatches(
+    report.mismatches,
+    notImages
   )
   const byField = (list: typeof report.mismatches) =>
     Object.fromEntries(
@@ -130,10 +113,12 @@ const main = async () => {
         compared: report.compared,
         notInSnapshot: report.notInSnapshot,
         notInFiles: report.notInFiles,
-        explained: {
-          ogImageIsNotAnImageInStrapi: ogNotImage.length,
-          imageDimensionsMissingInStrapi: dimensionsFilled.length,
-        },
+        explained: Object.fromEntries(
+          Object.entries(explained).map(([reason, list]) => [
+            reason,
+            list.length,
+          ])
+        ),
         unexplained: byField(unexplained),
         details: unexplained.slice(0, 20).map(diffAt),
       },
