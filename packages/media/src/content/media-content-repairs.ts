@@ -118,7 +118,7 @@ function rewrite(
         properties: {
           ...node.properties,
           href,
-          ...(href.startsWith('/')
+          ...(href.startsWith('/') && !href.startsWith('/cms/uploads/')
             ? { target: undefined, rel: undefined }
             : {}),
         },

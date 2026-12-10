@@ -1,5 +1,7 @@
 import {
+  compareProductionToStaging,
   getGithubConfig,
+  verifyContentDiff,
   loadGithubConfigFromEnv,
   readContentText,
   setGithubConfig,
@@ -15,10 +17,14 @@ import {
 } from '../content-workflow/record-release'
 import { syncProductionToStaging } from '../content-workflow/sync-production'
 import { logWorkflowError } from '../github-errors'
+import { isProductionActionsAllowed } from '../production-access'
 import { triggerPublish } from '../site-publish'
 import { SITE_PUBLISH_PROVIDER } from '../site-publish/provider'
 import { createDiscordNotifier } from './discord'
-import { createPressPublishPostHandler } from './handlers'
+import {
+  createPressPublishGetHandler,
+  createPressPublishPostHandler,
+} from './handlers'
 import { createPressPublish } from './publish-record'
 import { loadPressRecord } from './records'
 
@@ -59,8 +65,25 @@ export const publishPressRecord = createPressPublish({
   mergeContentPullRequest,
   readFile: readContentText,
   triggerPublish: (environment) => triggerPublish(environment),
-  syncProductionToStaging: () =>
+  productionAllowed: () => isProductionActionsAllowed(),
+  pendingPromotion: async () => {
+    const comparison = await compareProductionToStaging()
+    if (comparison.status === 'identical')
+      return { stagingSha: comparison.stagingSha, contentOnly: true, paths: [] }
+    if (comparison.status !== 'ahead') return null
+    const paths = await verifyContentDiff({
+      baseSha: comparison.productionSha,
+      headSha: comparison.stagingSha,
+    }).catch(() => null)
+    return {
+      stagingSha: comparison.stagingSha,
+      contentOnly: paths !== null,
+      paths: paths ?? [],
+    }
+  },
+  syncProductionToStaging: ({ expectedStagingSha }) =>
     syncProductionToStaging({
+      expectedStagingSha,
       onFastForwardRefused: (error) =>
         logWorkflowError('press-publish fast-forward refused', error),
     }),
@@ -72,11 +95,15 @@ export const publishPressRecord = createPressPublish({
     })(action, record),
 })
 
-export const pressPublishPost = createPressPublishPostHandler({
+const routeDependencies = {
   getPayload: async () => {
     const { default: config } = await import('@payload-config')
     return getPayload({ config })
   },
   configureGithub: () => setGithubConfig(loadGithubConfigFromEnv()),
   publish: publishPressRecord,
-})
+  productionAllowed: () => isProductionActionsAllowed(),
+}
+
+export const pressPublishGet = createPressPublishGetHandler(routeDependencies)
+export const pressPublishPost = createPressPublishPostHandler(routeDependencies)

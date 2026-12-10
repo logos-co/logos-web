@@ -98,9 +98,7 @@ export const pressImageField = (
     type: 'upload',
     relationTo: 'media',
     filterOptions: { mimeType: { like: 'image/' } },
-    admin: description
-      ? { className: 'press-cover', description }
-      : { className: 'press-cover' },
+    admin: { className: 'press-cover', ...(description && { description }) },
   },
   pressRow(
     {

@@ -22,6 +22,10 @@ The CMS uses the provider in
 [`provider.ts`](../src/services/site-publish/provider.ts). Both modes use the dashboard's
 **Staging** and **Live** cards. **Publish live** always opens a confirmation dialog.
 
+Only administrators can trigger **Publish live** or **Sync production**. Both actions are disabled
+by default on Vercel and `dev-*`/`staging-*` CMS instances unless `CMS_ALLOW_PRODUCTION=true` is
+set. Signed-in editors can still view status and trigger **Build staging**.
+
 In Vercel mode, **Build staging** requests a new `develop` deployment. **View staging** opens
 the Vercel branch preview. Confirming **Publish live** requests a new `master` deployment for
 logos.co. Staging is optional. The dashboard follows the GitHub Actions run. The run verifies
@@ -105,9 +109,16 @@ existing services and stops at the first step that fails:
    Discord when `PRESS_DISCORD_WEBHOOK_URL` is set. A live publish does not request a staging build,
    because a running build blocks the next request in Vercel mode.
 
+Live publish and live retraction follow the dashboard's instance rule: they are refused, and the
+buttons disabled, wherever `isProductionActionsAllowed` says no (Vercel and `dev-`/`staging-` hosts
+unless `CMS_ALLOW_PRODUCTION=true`). They do not need the admin role, but an editor who is not an
+admin can only move `master` when everything `master` lacks is this record's files, its old directory
+after a slug or show change (from `resource-renames`), plus CMS uploads; otherwise the route stops and
+asks for an admin's Sync production. The fast-forward is pinned to the `develop` commit that check
+read, even when `master` already matched `develop`. Admins get the full Sync production, as on the dashboard.
+
 Steps that are already done are skipped, so after a failure the editor clicks the same button again.
-Sync production promotes everything already merged into `develop`, not just this record; the live
-confirmation says so. A release PR stops the live publish with the same message as Sync production.
+A release PR stops the live publish with the same message as Sync production.
 Publishing live from a record is refused in infrastructure mode, which needs a reviewed staging
 build; use the dashboard there.
 

@@ -22,7 +22,7 @@ import {
   slugsById,
   toPressBlocks,
   toPressImage,
-  wasPublished,
+  findPreviousPublished,
   type PressPostDocLike,
 } from './press-records'
 import {
@@ -109,13 +109,16 @@ const label = 'Press article'
 
 export const savePressArticleAsPullRequest = async ({
   doc,
-  previousDoc,
   payload,
   req,
   editor,
 }: SaveContentAsPullRequestInput<PressArticleDocLike>): Promise<SaveAsPullRequestResult> => {
-  const previous =
-    previousDoc && wasPublished(previousDoc) ? previousDoc : undefined
+  const previous = await findPreviousPublished<typeof doc>(
+    payload,
+    req,
+    'press-articles',
+    doc.id
+  )
   if (previous && previous.slug !== doc.slug)
     await assertNotReferenced({
       payload,

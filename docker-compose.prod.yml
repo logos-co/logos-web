@@ -58,6 +58,8 @@ services:
       # Seed/refresh DB from git content/ on every boot. Set false to stop git
       # content from overwriting Admin-managed data.
       CMS_SYNC_ON_BOOT: ${CMS_SYNC_ON_BOOT:-true}
+      # Production publish/sync guard. Leave unset to auto-detect or set true/false.
+      CMS_ALLOW_PRODUCTION: ${CMS_ALLOW_PRODUCTION:-}
       # GitHub "Create PR" workflow (optional — admin feature).
       GITHUB_OWNER: ${GITHUB_OWNER:-}
       GITHUB_REPO: ${GITHUB_REPO:-}

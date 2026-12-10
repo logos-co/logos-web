@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
+import type { Payload } from 'payload'
+
 import { seedRichText } from '@/services/press/html-sources'
 
-import { htmlFileChange } from '../press-records'
+import { findPreviousPublished, htmlFileChange } from '../press-records'
 import { buildPressArticleChanges } from '../save-press-article-as-pr'
 import { buildPressEpisodeChanges } from '../save-press-episode-as-pr'
 
@@ -113,5 +115,37 @@ describe('press savers', () => {
         ],
       ]
     )
+  })
+
+  it('finds the last published state after Save Draft then Publish', async () => {
+    const versions = [
+      { version: { slug: 'b', _status: 'published' } },
+      { version: { slug: 'b', _status: 'draft' } },
+      { version: { slug: 'a', _status: 'published' } },
+    ]
+    let query: Record<string, unknown> | undefined
+    const payload = {
+      findVersions: async (args: Record<string, unknown>) => {
+        query = args
+        return {
+          docs: versions.filter(
+            (entry) => entry.version._status === 'published'
+          ),
+        }
+      },
+    } as unknown as Payload
+    const previous = await findPreviousPublished<{ slug: string }>(
+      payload,
+      undefined,
+      'press-articles',
+      1
+    )
+    assert.equal(previous?.slug, 'a')
+    assert.deepEqual(query?.where, {
+      and: [
+        { parent: { equals: 1 } },
+        { 'version._status': { equals: 'published' } },
+      ],
+    })
   })
 })

@@ -72,6 +72,19 @@ describe('media mathematics', () => {
       /<script|onclick=|href="javascript:|style="[^"]*javascript:/
     )
   })
+
+  it('keeps deeply nested and oversized formulas as plain text without failing the build', () => {
+    const nested = `${'x^{'.repeat(500)}y${'}'.repeat(500)}`
+    const oversized = `${'x + '.repeat(600)}1`
+    const input = article(
+      String.raw`<p>\(${nested}\) and \(${oversized}\) and \(\sqrt{N}\).</p>`
+    )
+    const result = sanitiseMediaArticle(input)
+    expect(result.bodyHtml).toContain(`\\(${nested}\\)`)
+    expect(result.bodyHtml).toContain(`\\(${oversized}\\)`)
+    expect(result.bodyHtml).toContain('<msqrt>')
+    expect(sanitiseMediaArticle(result)).toEqual(result)
+  })
 })
 
 describe('media content repairs', () => {

@@ -6,7 +6,7 @@ import {
   useFormFields,
   useFormModified,
 } from '@payloadcms/ui'
-import { useState, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 
 export const PRESS_PUBLISH_DONE_EVENT = 'press-publish:done'
 
@@ -64,11 +64,11 @@ const plannedSteps = (
 const CONFIRM: Record<`${Action}-${Target}`, string> = {
   'publish-staging': 'Publish this record to staging?',
   'publish-live':
-    'Publish to logos.co? This also releases every other change already merged into staging.',
+    'Publish to logos.co? For an admin this also releases every other change already merged into staging.',
   'retract-staging':
     'Remove this record from staging? It stays in the CMS as a draft.',
   'retract-live':
-    'Remove this record from logos.co? It stays in the CMS as a draft. This also releases every other change already merged into staging.',
+    'Remove this record from logos.co? It stays in the CMS as a draft. For an admin this also releases every other change already merged into staging.',
 }
 
 const buttonStyle = (disabled: boolean, tone: 'neutral' | 'danger') =>
@@ -110,6 +110,28 @@ export const PressPublishPanel = () => {
     null
   )
   const [retracted, setRetracted] = useState(false)
+  const [liveBlockedReason, setLiveBlockedReason] = useState<string | null>(
+    null
+  )
+
+  useEffect(() => {
+    let cancelled = false
+    void fetch('/api/press-publish', { credentials: 'same-origin' })
+      .then(async (response) => {
+        const json = (await response.json()) as {
+          liveAllowed?: boolean
+          liveBlockedReason?: string
+        }
+        if (!cancelled && response.ok && json.liveAllowed === false)
+          setLiveBlockedReason(
+            json.liveBlockedReason ?? 'Live publishing is disabled.'
+          )
+      })
+      .catch(() => undefined)
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   if (!collectionSlug || id === undefined || id === null) return null
 
@@ -206,9 +228,10 @@ export const PressPublishPanel = () => {
         </button>
         <button
           type="button"
-          disabled={running}
+          disabled={running || Boolean(liveBlockedReason)}
+          title={liveBlockedReason ?? undefined}
           onClick={() => ask('publish', 'live')}
-          style={buttonStyle(running, 'neutral')}
+          style={buttonStyle(running || Boolean(liveBlockedReason), 'neutral')}
         >
           Publish to live
         </button>
@@ -222,13 +245,17 @@ export const PressPublishPanel = () => {
         </button>
         <button
           type="button"
-          disabled={running}
+          disabled={running || Boolean(liveBlockedReason)}
+          title={liveBlockedReason ?? undefined}
           onClick={() => ask('retract', 'live')}
-          style={buttonStyle(running, 'danger')}
+          style={buttonStyle(running || Boolean(liveBlockedReason), 'danger')}
         >
           Retract from live
         </button>
       </div>
+      {liveBlockedReason ? (
+        <p style={{ fontSize: 13, margin: '8px 0 0' }}>{liveBlockedReason}</p>
+      ) : null}
       {confirming ? (
         <div
           role="alertdialog"

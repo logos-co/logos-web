@@ -1,12 +1,19 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import type { PublishProvider } from './provider'
 import { isPublishEnvironment } from './environments'
+import { applyProductionPublishGate } from './publish-status'
 import { PublishBlockedError } from './trigger-publish'
 import { getEditorErrorMessage, logWorkflowError } from '../github-errors'
+import {
+  isAdminUser,
+  isProductionActionsAllowed,
+  type ProductionActor,
+} from '../production-access'
 import type { loadPublishStatus, triggerPublish } from './index'
 
 export interface SitePublishRouteDependencies {
-  authenticate: (headers: Headers) => Promise<{ id: number } | null>
+  authenticate: (headers: Headers) => Promise<ProductionActor | null>
+  isProductionAllowed?: () => boolean
   loadPublishStatus: typeof loadPublishStatus
   recordProductionPublish: (userId: number) => Promise<void>
   triggerPublish: typeof triggerPublish
@@ -19,6 +26,8 @@ export const createSitePublishHandlers = (
   GET: (req: NextRequest) => Promise<NextResponse>
   POST: (req: NextRequest) => Promise<NextResponse>
 } => {
+  const isProductionAllowed =
+    dependencies.isProductionAllowed ?? isProductionActionsAllowed
   const unauthenticated = (): NextResponse =>
     NextResponse.json({ error: 'Unauthenticated' }, { status: 401 })
   const failure = (error: unknown): NextResponse =>
@@ -34,12 +43,22 @@ export const createSitePublishHandlers = (
     )
   return {
     GET: async (req) => {
-      if (!(await dependencies.authenticate(req.headers)))
-        return unauthenticated()
+      const user = await dependencies.authenticate(req.headers)
+      if (!user) return unauthenticated()
       try {
-        return NextResponse.json(await dependencies.loadPublishStatus(), {
-          headers: { 'Cache-Control': 'no-store' },
-        })
+        const result = await dependencies.loadPublishStatus()
+        return NextResponse.json(
+          {
+            ...result,
+            status: applyProductionPublishGate(result.status, {
+              isAdmin: isAdminUser(user),
+              productionAllowed: isProductionAllowed(),
+            }),
+          },
+          {
+            headers: { 'Cache-Control': 'no-store' },
+          }
+        )
       } catch (error) {
         return failure(error)
       }
@@ -69,6 +88,20 @@ export const createSitePublishHandlers = (
           { error: 'environment must be "dev" or "production"' },
           { status: 400 }
         )
+      }
+      if (body.environment === 'production') {
+        if (!isProductionAllowed()) {
+          return NextResponse.json(
+            { error: 'Live publishing is disabled on this CMS instance.' },
+            { status: 403 }
+          )
+        }
+        if (!isAdminUser(user)) {
+          return NextResponse.json(
+            { error: 'Only administrators can publish live.' },
+            { status: 403 }
+          )
+        }
       }
       const previewBuild =
         'previewBuild' in body ? body.previewBuild : undefined
