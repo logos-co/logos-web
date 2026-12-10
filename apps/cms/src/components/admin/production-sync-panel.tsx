@@ -39,6 +39,8 @@ type BranchPromotion =
     }
 
 type BranchSyncResponse = {
+  blockedReason?: string
+  canSync?: boolean
   comparison?: BranchSyncComparison
   decision?: BranchSyncDecision
   error?: string
@@ -138,6 +140,7 @@ export const ProductionSyncPanel = () => {
   }, [fetchStatus])
 
   const canSync =
+    response?.canSync !== false &&
     response?.decision?.kind === 'fast-forward' &&
     response.updated !== true &&
     !response.promotion
@@ -165,6 +168,11 @@ export const ProductionSyncPanel = () => {
         <div style={{ marginTop: 4, opacity: 0.78 }}>
           {getStatusText(response)}
         </div>
+        {response?.canSync === false && response.blockedReason && (
+          <div style={{ marginTop: 4, opacity: 0.78 }}>
+            {response.blockedReason}
+          </div>
+        )}
         {releasePullRequest && (
           <a
             href={releasePullRequest.pullRequestUrl}

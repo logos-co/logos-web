@@ -57,6 +57,7 @@ The Admin "Create PR" action needs these. It authenticates as a GitHub App insta
 | `GITHUB_PRODUCTION_BRANCH`      | `master`   | Production branch, see [publishing.md](publishing.md#promoting-develop-to-master).                             |
 | `GITHUB_CONTENT_BRANCH_PREFIX`  | `content/` | Prefix for every branch the CMS creates.                                                                       |
 | `CONTENT_DIRECT_COMMIT_ENABLED` | `false`    | While false, the CMS refuses direct commits to the staging or production branch. Only set `true` in local dev. |
+| `CMS_ALLOW_PRODUCTION`          | auto       | Controls live site publishing and production branch sync. Defaults to `false` on Vercel (`VERCEL` set) and `dev-*`/`staging-*` `NEXT_PUBLIC_SERVER_URL` hosts, and `true` otherwise. Set `true` or `false` to override. |
 
 ## Docker Compose
 
