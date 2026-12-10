@@ -3,7 +3,10 @@ import { describe, it } from 'node:test'
 import { NextRequest } from 'next/server'
 import type { Payload } from 'payload'
 
-import { createPressPublishPostHandler } from '../handlers'
+import {
+  createPressPublishGetHandler,
+  createPressPublishPostHandler,
+} from '../handlers'
 import type { PressPublishInput } from '../publish-record'
 
 const request = (body: unknown, headers: Record<string, string> = {}) =>
@@ -31,6 +34,7 @@ const setup = ({
     getPayload: async () =>
       ({ auth: async () => ({ user }) }) as unknown as Payload,
     configureGithub: configure,
+    productionAllowed: () => true,
     publish: async (input) => {
       published.push(input)
       return ok
@@ -109,5 +113,18 @@ describe('press publish route', () => {
     })
     assert.equal((await handler(request(body))).status, 500)
     assert.deepEqual(published, [])
+  })
+  it('tells the panel whether live actions are allowed', async () => {
+    const get = (allowed: boolean) =>
+      createPressPublishGetHandler({
+        getPayload: async () =>
+          ({ auth: async () => ({ user: { id: 1 } }) }) as unknown as Payload,
+        productionAllowed: () => allowed,
+      })(new NextRequest('https://cms.example.com/api/press-publish'))
+    assert.deepEqual(await (await get(true)).json(), { liveAllowed: true })
+    assert.deepEqual(await (await get(false)).json(), {
+      liveAllowed: false,
+      liveBlockedReason: 'Live publishing is disabled on this CMS instance.',
+    })
   })
 })

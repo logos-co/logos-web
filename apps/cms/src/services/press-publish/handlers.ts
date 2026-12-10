@@ -3,20 +3,42 @@ import type { Payload, TypedUser } from 'payload'
 
 import { githubConfigErrorResponse } from '../github-errors'
 import { isPressPublishCollection } from './records'
-import type {
-  PressPublishInput,
-  PressPublishResult,
-  PressPublishTarget,
+import {
+  LIVE_DISABLED_MESSAGE,
+  type PressPublishInput,
+  type PressPublishResult,
+  type PressPublishTarget,
 } from './publish-record'
 
 export interface PressPublishRouteDependencies {
   getPayload: () => Promise<Payload>
   configureGithub: () => void
   publish: (input: PressPublishInput) => Promise<PressPublishResult>
+  productionAllowed: () => boolean
 }
 
 const isTarget = (value: unknown): value is PressPublishTarget =>
   value === 'staging' || value === 'live'
+
+export const createPressPublishGetHandler =
+  ({
+    getPayload,
+    productionAllowed,
+  }: Pick<PressPublishRouteDependencies, 'getPayload' | 'productionAllowed'>) =>
+  async (req: NextRequest): Promise<NextResponse> => {
+    const payload = await getPayload()
+    const { user } = await payload.auth({ headers: req.headers })
+    if (!user)
+      return NextResponse.json({ error: 'unauthenticated' }, { status: 401 })
+    const liveAllowed = productionAllowed()
+    return NextResponse.json(
+      {
+        liveAllowed,
+        ...(!liveAllowed && { liveBlockedReason: LIVE_DISABLED_MESSAGE }),
+      },
+      { headers: { 'Cache-Control': 'no-store' } }
+    )
+  }
 
 export const createPressPublishPostHandler =
   ({ getPayload, configureGithub, publish }: PressPublishRouteDependencies) =>

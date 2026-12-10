@@ -1,4 +1,5 @@
 import {
+  getActionsOctokit,
   getGithubConfig,
   getOctokit,
   SITE_PUBLISH_EVENT,
@@ -95,11 +96,12 @@ export const getGithubPublishClient = (): ReturnType<
 > => {
   const { owner, repo, stagingBranch } = getGithubConfig()
   const octokit = getOctokit()
+  const actions = getActionsOctokit()
   return createGithubPublishClient(
     {
       listRuns: async () =>
         (
-          await octokit.rest.actions.listWorkflowRuns({
+          await actions.rest.actions.listWorkflowRuns({
             owner,
             repo,
             workflow_id: SITE_PUBLISH_WORKFLOW,
