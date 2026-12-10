@@ -16,17 +16,41 @@ const request = (body: unknown, headers: Record<string, string> = {}) =>
       ...headers,
     },
   })
-const setup = (authenticated = true, provider: PublishProvider = 'infra') => {
+const setup = (
+  authenticated = true,
+  provider: PublishProvider = 'infra',
+  {
+    role = 'admin',
+    productionAllowed = true,
+  }: { role?: string; productionAllowed?: boolean } = {}
+) => {
   const submitted: unknown[] = []
   return {
     submitted,
     handlers: createSitePublishHandlers(
       {
-        authenticate: async () => (authenticated ? { id: 1 } : null),
+        authenticate: async () => (authenticated ? { id: 1, role } : null),
+        isProductionAllowed: () => productionAllowed,
         recordProductionPublish: async () => undefined,
-        loadPublishStatus: async () => {
-          throw new Error('not configured')
-        },
+        loadPublishStatus: async () => ({
+          fetchedAt: '2026-12-10T00:00:00.000Z',
+          status: {
+            dev: {
+              canPublish: true,
+              estimatedDurationMs: null,
+              label: 'dev.logos.co',
+              latestRun: null,
+              siteUrl: 'https://dev.logos.co',
+            },
+            production: {
+              canPublish: true,
+              estimatedDurationMs: null,
+              label: 'logos.co',
+              latestRun: null,
+              siteUrl: 'https://logos.co',
+            },
+          },
+        }),
         triggerPublish: async (...args) => {
           submitted.push(args)
           return { environment: args[0], label: 'test' }
@@ -93,7 +117,8 @@ describe('site publish HTTP handlers', () => {
   })
   it('returns a conflict for a stale preview', async () => {
     const handlers = createSitePublishHandlers({
-      authenticate: async () => ({ id: 1 }),
+      authenticate: async () => ({ id: 1, role: 'admin' }),
+      isProductionAllowed: () => true,
       recordProductionPublish: async () => undefined,
       loadPublishStatus: setup().handlers.GET as never,
       triggerPublish: async () => {
@@ -172,7 +197,8 @@ describe('site publish HTTP handlers', () => {
   it('records who published a live build', async () => {
     const recorded: number[] = []
     const handlers = createSitePublishHandlers({
-      authenticate: async () => ({ id: 7 }),
+      authenticate: async () => ({ id: 7, role: 'admin' }),
+      isProductionAllowed: () => true,
       recordProductionPublish: async (userId) => {
         recorded.push(userId)
       },
@@ -186,5 +212,45 @@ describe('site publish HTTP handlers', () => {
     )
     assert.equal(response.status, 202)
     assert.deepEqual(recorded, [7])
+  })
+
+  it('blocks editors from publishing live while allowing staging builds', async () => {
+    const { handlers, submitted } = setup(true, 'vercel', { role: 'editor' })
+
+    const statusRes = await handlers.GET(request({}))
+    assert.equal(statusRes.status, 200)
+    const statusJson = await statusRes.json()
+    assert.equal(statusJson.status.dev.canPublish, true)
+    assert.equal(statusJson.status.production.canPublish, false)
+    assert.equal(statusJson.status.production.blockedReasonKey, 'adminRequired')
+
+    const liveRes = await handlers.POST(request({ environment: 'production' }))
+    assert.equal(liveRes.status, 403)
+    const devRes = await handlers.POST(request({ environment: 'dev' }))
+    assert.equal(devRes.status, 202)
+    assert.deepEqual(submitted, [['dev', undefined]])
+  })
+
+  it('blocks live publishing on staging and Vercel instances even for admins', async () => {
+    const { handlers, submitted } = setup(true, 'vercel', {
+      role: 'admin',
+      productionAllowed: false,
+    })
+
+    const statusRes = await handlers.GET(request({}))
+    assert.equal(statusRes.status, 200)
+    const statusJson = await statusRes.json()
+    assert.equal(statusJson.status.dev.canPublish, true)
+    assert.equal(statusJson.status.production.canPublish, false)
+    assert.equal(
+      statusJson.status.production.blockedReasonKey,
+      'productionDisabled'
+    )
+
+    const liveRes = await handlers.POST(request({ environment: 'production' }))
+    assert.equal(liveRes.status, 403)
+    const devRes = await handlers.POST(request({ environment: 'dev' }))
+    assert.equal(devRes.status, 202)
+    assert.deepEqual(submitted, [['dev', undefined]])
   })
 })
