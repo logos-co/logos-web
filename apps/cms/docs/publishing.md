@@ -21,6 +21,10 @@ The CMS uses the provider in
 [`provider.ts`](../src/services/site-publish/provider.ts). Both modes use the dashboard's
 **Staging** and **Live** cards. **Publish live** always opens a confirmation dialog.
 
+Only administrators can trigger **Publish live** or **Sync production**. Both actions are disabled
+by default on Vercel and `dev-*`/`staging-*` CMS instances unless `CMS_ALLOW_PRODUCTION=true` is
+set. Signed-in editors can still view status and trigger **Build staging**.
+
 In Vercel mode, **Build staging** requests a new `develop` deployment. **View staging** opens
 the Vercel branch preview. Confirming **Publish live** requests a new `master` deployment for
 logos.co. Staging is optional. The dashboard follows the GitHub Actions run. The run verifies
