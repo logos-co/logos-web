@@ -68,6 +68,8 @@ export const publishPressRecord = createPressPublish({
   productionAllowed: () => isProductionActionsAllowed(),
   pendingPromotion: async () => {
     const comparison = await compareProductionToStaging()
+    if (comparison.status === 'identical')
+      return { stagingSha: comparison.stagingSha, contentOnly: true, paths: [] }
     if (comparison.status !== 'ahead') return null
     const paths = await verifyContentDiff({
       baseSha: comparison.productionSha,
