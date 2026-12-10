@@ -120,7 +120,13 @@ describe('AppLaunchDialog', () => {
       />
     )
 
-    expect(chatHtml).toContain('No Windows build for Chat yet.')
+    expect(chatHtml).toContain(
+      'Chat isn&#x27;t on Windows yet. It runs on macOS and Linux.'
+    )
+    expect(chatHtml).not.toContain('basecamp://app/chat_ui')
+    expect(chatHtml).toContain('href="#get-started"')
+    expect(chatHtml).toContain(launchDialog.installLink)
+    expect(chatHtml).not.toContain(launchDialog.installPrompt)
     expect(storageHtml).toContain('Runs on macOS, Linux and Windows.')
     expect(storageHtml).not.toContain('No Windows build')
   })

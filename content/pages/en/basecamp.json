@@ -799,7 +799,7 @@
             "linux": "Linux",
             "windows": "Windows"
           },
-          "windowsUnavailableNote": "No Windows build for {app} yet.",
+          "windowsUnavailableNote": "{app} isn't on Windows yet. It runs on {platforms}.",
           "linuxNote": "On Linux, open the AppImage once first to register basecamp:// links.",
           "installPrompt": "Don't have Basecamp?",
           "installLink": "Get Basecamp",

@@ -80,13 +80,15 @@ export function AppLaunchDialog({
   const openActionLabel = formatLaunchCopy(copy.openAction, { app: card.title })
   const showWindowsUnavailable =
     detectedPlatform === 'windows' && !card.platforms.includes('windows')
+  const formattedPlatforms = formatPlatformList(
+    card.platforms.map((platform) => copy.platformNames[platform])
+  )
   const platformLine = showWindowsUnavailable
-    ? formatLaunchCopy(copy.windowsUnavailableNote, { app: card.title })
-    : formatLaunchCopy(copy.platformsSummary, {
-        platforms: formatPlatformList(
-          card.platforms.map((platform) => copy.platformNames[platform])
-        ),
+    ? formatLaunchCopy(copy.windowsUnavailableNote, {
+        app: card.title,
+        platforms: formattedPlatforms,
       })
+    : formatLaunchCopy(copy.platformsSummary, { platforms: formattedPlatforms })
   const showLinuxNote = detectedPlatform === 'linux'
 
   function handleJumpToInstall(event: MouseEvent<HTMLAnchorElement>) {
@@ -138,23 +140,35 @@ export function AppLaunchDialog({
           </button>
         </div>
 
-        <a
-          href={card.action.href}
-          className="bc-button bc-button-orange bc-launch-primary cursor-pointer"
-        >
-          {openActionLabel}
-        </a>
-
-        <p className="bc-launch-fallback">
-          <span>{copy.installPrompt}</span>{' '}
+        {showWindowsUnavailable ? (
           <a
             href="#get-started"
-            className="bc-launch-install-link cursor-pointer"
+            className="bc-button bc-button-orange bc-launch-primary cursor-pointer"
             onClick={handleJumpToInstall}
           >
             {copy.installLink}
           </a>
-        </p>
+        ) : (
+          <>
+            <a
+              href={card.action.href}
+              className="bc-button bc-button-orange bc-launch-primary cursor-pointer"
+            >
+              {openActionLabel}
+            </a>
+
+            <p className="bc-launch-fallback">
+              <span>{copy.installPrompt}</span>{' '}
+              <a
+                href="#get-started"
+                className="bc-launch-install-link cursor-pointer"
+                onClick={handleJumpToInstall}
+              >
+                {copy.installLink}
+              </a>
+            </p>
+          </>
+        )}
 
         {showLinuxNote && <p className="bc-launch-note">{copy.linuxNote}</p>}
       </div>
