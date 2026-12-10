@@ -18,6 +18,10 @@ import {
   githubConfigErrorResponse,
   logWorkflowError,
 } from '@/services/github-errors'
+import {
+  isAdminUser,
+  isProductionActionsAllowed,
+} from '@/services/production-access'
 
 type PayloadClient = Awaited<ReturnType<typeof getPayload>>
 
@@ -28,6 +32,7 @@ export interface SyncProductionRouteDependencies {
   ) => BranchSyncDecision
   getBranchSyncLinks: typeof getBranchSyncLinks
   getPayload: () => Promise<PayloadClient>
+  isProductionAllowed?: () => boolean
   loadGithubConfigFromEnv: typeof loadGithubConfigFromEnv
   recordPromotion: typeof recordPromotion
   setGithubConfig: typeof setGithubConfig
@@ -99,6 +104,7 @@ export const createSyncProductionHandlers = ({
   getBranchSyncDecision,
   getBranchSyncLinks,
   getPayload,
+  isProductionAllowed = isProductionActionsAllowed,
   loadGithubConfigFromEnv,
   recordPromotion,
   setGithubConfig,
@@ -107,8 +113,19 @@ export const createSyncProductionHandlers = ({
   GET: (req: NextRequest) => Promise<NextResponse>
   POST: (req: NextRequest) => Promise<NextResponse>
 } => {
+  const productionBlockReason = (user: unknown): string | null => {
+    if (!isProductionAllowed()) {
+      return 'Production branch sync is disabled on this CMS instance.'
+    }
+    if (!isAdminUser(user)) {
+      return 'Only administrators can sync production.'
+    }
+    return null
+  }
+
   const GET = async (req: NextRequest): Promise<NextResponse> => {
-    if (!(await authenticate({ getPayload, req }))) return unauthenticated()
+    const session = await authenticate({ getPayload, req })
+    if (!session) return unauthenticated()
 
     const githubConfigResponse = loadGithubConfigResponse({
       loadGithubConfigFromEnv,
@@ -118,6 +135,7 @@ export const createSyncProductionHandlers = ({
       return githubConfigResponse
     }
 
+    const blockedReason = productionBlockReason(session.user)
     try {
       const comparison = await compareProductionToStaging()
       const githubConfig = loadGithubConfigFromEnv()
@@ -130,6 +148,8 @@ export const createSyncProductionHandlers = ({
           productionBranch: comparison.productionBranch,
           stagingBranch: comparison.stagingBranch,
         }),
+        canSync: blockedReason === null,
+        ...(blockedReason && { blockedReason }),
       })
     } catch (error) {
       logWorkflowError('sync-production', error)
@@ -150,6 +170,11 @@ export const createSyncProductionHandlers = ({
 
     const session = await authenticate({ getPayload, req })
     if (!session) return unauthenticated()
+
+    const blockedReason = productionBlockReason(session.user)
+    if (blockedReason) {
+      return NextResponse.json({ error: blockedReason }, { status: 403 })
+    }
 
     const githubConfigResponse = loadGithubConfigResponse({
       loadGithubConfigFromEnv,
