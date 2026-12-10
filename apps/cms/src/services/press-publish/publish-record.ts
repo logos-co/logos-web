@@ -212,7 +212,10 @@ export const createPressPublish =
           if (
             !pending.contentOnly ||
             pending.paths.some(
-              (path) => !own.has(path) && !path.startsWith(CMS_UPLOAD_DIR)
+              (path) =>
+                !own.has(path) &&
+                !path.startsWith(CMS_UPLOAD_DIR) &&
+                !record.oldDirs.some((dir) => path.startsWith(`${dir}/`))
             )
           )
             throw new StepFailure(OTHER_CHANGES_MESSAGE)

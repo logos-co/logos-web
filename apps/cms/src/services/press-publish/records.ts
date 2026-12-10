@@ -34,6 +34,7 @@ export interface PressPublishRecord {
   kind: 'Post' | 'Podcast-show'
   targetPath: string
   files: string[]
+  oldDirs: string[]
   liveUrl: string
 }
 
@@ -48,13 +49,15 @@ interface StoredRecord {
 export const describePressRecord = (
   collection: PressPublishCollection,
   doc: StoredRecord,
-  showSlug?: string
+  showSlug?: string,
+  oldDirs: string[] = []
 ): PressPublishRecord => {
   const base = {
     collection,
     id: doc.id,
     published: doc._status === 'published',
     title: doc.title,
+    oldDirs,
   }
   if (collection === 'press-shows') {
     const path = pressShowPath(doc.slug)
@@ -103,5 +106,24 @@ export const loadPressRecord = async (
     collection === 'press-episodes'
       ? await showSlugFor(payload, undefined, doc.show)
       : undefined
-  return describePressRecord(collection, doc, showSlug)
+  const { docs: renames } =
+    collection === 'press-shows'
+      ? { docs: [] }
+      : await payload.find({
+          collection: 'resource-renames',
+          depth: 0,
+          limit: 1,
+          overrideAccess: true,
+          where: {
+            record: {
+              equals: `${collection === 'press-articles' ? 'press-article' : 'press-episode'}:${id}`,
+            },
+          },
+        })
+  return describePressRecord(
+    collection,
+    doc,
+    showSlug,
+    renames.map((rename) => rename.fromSlug)
+  )
 }

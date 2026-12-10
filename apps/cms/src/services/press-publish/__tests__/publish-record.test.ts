@@ -416,6 +416,47 @@ describe('press one-click publish', () => {
     )
   })
 
+  it('pins the checked commit when production already matches staging', async () => {
+    const { publish, calls } = setup({
+      pendingPromotion: async () => ({
+        stagingSha: 'f'.repeat(40),
+        contentOnly: true,
+        paths: [],
+      }),
+    })
+    assert.equal((await publish(input('live'))).ok, true)
+    assert.ok(
+      calls.some((call) => call[0] === 'sync' && call[1] === 'f'.repeat(40))
+    )
+  })
+
+  it('treats the old directory of a renamed record as its own', async () => {
+    const renamed = describePressRecord(
+      'press-articles',
+      {
+        id: 3,
+        _status: 'published',
+        slug: 'private-by-default',
+        title: 'Private by default',
+      },
+      undefined,
+      ['content/press/articles/old-slug']
+    )
+    const { publish } = setup({
+      loadRecord: async () => renamed,
+      pendingPromotion: async () => ({
+        stagingSha: 'f'.repeat(40),
+        contentOnly: true,
+        paths: [
+          'content/press/articles/private-by-default/index.json',
+          'content/press/articles/old-slug/index.json',
+          'content/press/articles/old-slug/body.mdx',
+        ],
+      }),
+    })
+    assert.equal((await publish(input('live'))).ok, true)
+  })
+
   it('refuses an editor when production is behind on other changes', async () => {
     for (const pending of [
       {

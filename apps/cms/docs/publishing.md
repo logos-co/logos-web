@@ -112,9 +112,10 @@ existing services and stops at the first step that fails:
 Live publish and live retraction follow the dashboard's instance rule: they are refused, and the
 buttons disabled, wherever `isProductionActionsAllowed` says no (Vercel and `dev-`/`staging-` hosts
 unless `CMS_ALLOW_PRODUCTION=true`). They do not need the admin role, but an editor who is not an
-admin can only move `master` when everything `master` lacks is this record's files plus CMS uploads;
-otherwise the route stops and asks for an admin's Sync production. The fast-forward is pinned to the
-`develop` commit that check read. Admins get the full Sync production, as on the dashboard.
+admin can only move `master` when everything `master` lacks is this record's files, its old directory
+after a slug or show change (from `resource-renames`), plus CMS uploads; otherwise the route stops and
+asks for an admin's Sync production. The fast-forward is pinned to the `develop` commit that check
+read, even when `master` already matched `develop`. Admins get the full Sync production, as on the dashboard.
 
 Steps that are already done are skipped, so after a failure the editor clicks the same button again.
 A release PR stops the live publish with the same message as Sync production.
