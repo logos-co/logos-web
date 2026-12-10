@@ -695,6 +695,9 @@ export interface PressArticle {
       )[]
     | null;
   discourseTopicId?: number | null;
+  /**
+   * Shown when the post is shared. Leave empty and the site build generates one from the title, authors, date and cover.
+   */
   ogImage?: (number | null) | Media;
   /**
    * Leave empty to use the alt text of the media item.
@@ -895,6 +898,9 @@ export interface PressEpisode {
       )[]
     | null;
   discourseTopicId?: number | null;
+  /**
+   * Shown when the post is shared. Leave empty and the site build generates one from the title, authors, date and cover.
+   */
   ogImage?: (number | null) | Media;
   /**
    * Leave empty to use the alt text of the media item.
