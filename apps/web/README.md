@@ -29,6 +29,8 @@ The [Basecamp release sync](scripts/sync-basecamp-release.ts) reads the latest f
 
 The [Basecamp platform sync](scripts/sync-basecamp-platforms.ts) reads the latest official catalog index on each build and checks each app and its transitive dependencies. It writes a snapshot used by the app cards; Linux is listed only when both supported architectures have builds. Missing apps, missing platform data or a failed catalog fetch fail the build. The snapshot records catalog declarations, not tested installation or runtime compatibility. Local development uses the committed snapshot.
 
+On phones and tablets, Basecamp app dialogs offer a link to copy and open on a supported desktop. The link retains the selected app in its `app` query parameter.
+
 [Article sharing metadata](app/[locale]/media/article/[slug]/page.tsx) uses the CMS OG image when it has positive width and height, otherwise the article cover. Open Graph, Twitter and Article JSON-LD use the same selection.
 
 The public origin comes from `canonicalUrl` in [site settings](../../content/site/en/settings.json), currently `https://logos.co`. Canonical links, social metadata, structured data, sitemap entries and production robots directives use this origin in every deployment. Deployment hostnames do not override it; staging builds remain closed to crawlers through `NEXT_PUBLIC_API_MODE`.

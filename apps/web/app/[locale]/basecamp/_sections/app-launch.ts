@@ -2,6 +2,17 @@ export const BASECAMP_APP_QUERY_PARAM = 'app'
 
 const BASECAMP_APP_URI_PREFIX = 'basecamp://app/'
 
+export function isMobileDevice(
+  platform: string,
+  userAgent: string,
+  maxTouchPoints: number
+): boolean {
+  return (
+    /android|iphone|ipad|ipod/i.test(`${platform} ${userAgent}`) ||
+    (platform === 'MacIntel' && maxTouchPoints > 1)
+  )
+}
+
 export function extractBasecampAppPackage(href: string): string | null {
   if (!href.startsWith(BASECAMP_APP_URI_PREFIX)) {
     return null
@@ -38,14 +49,17 @@ export function formatLaunchCopy(
   )
 }
 
-export function formatPlatformList(names: readonly string[]): string {
+export function formatPlatformList(
+  names: readonly string[],
+  conjunction = 'and'
+): string {
   if (names.length <= 1) {
     return names[0] ?? ''
   }
   if (names.length === 2) {
-    return `${names[0]} and ${names[1]}`
+    return `${names[0]} ${conjunction} ${names[1]}`
   }
-  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
+  return `${names.slice(0, -1).join(', ')} ${conjunction} ${names[names.length - 1]}`
 }
 
 export function buildAppQueryUrl(

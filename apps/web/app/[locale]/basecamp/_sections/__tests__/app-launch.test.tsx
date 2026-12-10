@@ -10,6 +10,7 @@ import {
   findBasecampAppByPackage,
   formatLaunchCopy,
   formatPlatformList,
+  isMobileDevice,
 } from '../app-launch'
 import { AppLaunchDialog } from '../app-launch-dialog'
 
@@ -42,6 +43,15 @@ describe('Basecamp app launch helpers', () => {
     expect(formatPlatformList(['macOS', 'Linux', 'Windows'])).toBe(
       'macOS, Linux and Windows'
     )
+    expect(formatPlatformList(['macOS', 'Linux'], 'or')).toBe('macOS or Linux')
+  })
+
+  it('recognises mobile devices, including iPads reporting a desktop user agent', () => {
+    expect(isMobileDevice('iPhone', 'iPhone', 5)).toBe(true)
+    expect(isMobileDevice('Linux armv8l', 'Android', 5)).toBe(true)
+    expect(isMobileDevice('MacIntel', 'Macintosh', 5)).toBe(true)
+    expect(isMobileDevice('MacIntel', 'Macintosh', 0)).toBe(false)
+    expect(isMobileDevice('Linux x86_64', 'Linux', 0)).toBe(false)
   })
 
   it('adds and clears the ?app query parameter while preserving other params and hash', () => {
@@ -59,15 +69,32 @@ describe('Basecamp app launch helpers', () => {
       )
     ).toBe('/basecamp?utm_source=x#run-apps')
 
-    expect(buildAppQueryUrl('https://logos.co/basecamp?app=chat_ui', null)).toBe(
-      '/basecamp'
-    )
+    expect(
+      buildAppQueryUrl('https://logos.co/basecamp?app=chat_ui', null)
+    ).toBe('/basecamp')
   })
 })
 
 describe('AppLaunchDialog', () => {
   const chatCard = findBasecampAppByPackage(cards, 'chat_ui')!
   const storageCard = findBasecampAppByPackage(cards, 'storage_ui')!
+
+  it('offers a link to copy on mobile without desktop launch or install actions', () => {
+    const html = renderToStaticMarkup(
+      <AppLaunchDialog
+        card={chatCard}
+        copy={launchDialog}
+        onClose={() => undefined}
+        detectedPlatformOverride="mobile"
+      />
+    )
+    expect(html).toContain(
+      'Basecamp is available on desktop. Copy this link and open it on macOS or Linux.'
+    )
+    expect(html).toContain('Copy link')
+    expect(html).not.toContain('basecamp://app/chat_ui')
+    expect(html).not.toContain('href="#get-started"')
+  })
 
   it('renders the launch link, natural platform sentence, and install link on macOS', () => {
     const html = renderToStaticMarkup(

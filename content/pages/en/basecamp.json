@@ -800,6 +800,10 @@
             "windows": "Windows"
           },
           "windowsUnavailableNote": "{app} isn't on Windows yet. It runs on {platforms}.",
+          "mobileNote": "Basecamp is available on desktop. Copy this link and open it on {platforms}.",
+          "copyLink": "Copy link",
+          "copied": "Copied!",
+          "copyError": "Couldn't copy the link. Please copy it from your browser's address bar.",
           "linuxNote": "On Linux, open the AppImage once first to register basecamp:// links.",
           "installPrompt": "Don't have Basecamp?",
           "installLink": "Get Basecamp",
