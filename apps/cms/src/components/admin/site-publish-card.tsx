@@ -14,7 +14,7 @@ interface SitePublishCardProps {
   title: string
   actionLabel: string
   viewLabel: string
-  unavailable: boolean
+  unavailable: string | null
 }
 
 const buttonStyle: CSSProperties = {
@@ -46,13 +46,15 @@ export const SitePublishCard = ({
   unavailable,
 }: SitePublishCardProps) => {
   const { t } = useSitePublishTranslation()
-  const disabled = busy || loading || unavailable || !environment.canPublish
+  const disabled =
+    busy || loading || unavailable !== null || !environment.canPublish
   const statusId = useId()
-  const blockedMessage = unavailable
-    ? t('sitePublish:unavailable')
-    : environment.blockedReasonKey
-      ? t(`sitePublish:${environment.blockedReasonKey}`)
-      : null
+  const blockedMessage =
+    unavailable !== null
+      ? unavailable
+      : environment.blockedReasonKey
+        ? t(`sitePublish:${environment.blockedReasonKey}`)
+        : null
   const runState = environment.latestRun?.state
 
   return (
