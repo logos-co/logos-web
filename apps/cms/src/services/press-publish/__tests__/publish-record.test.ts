@@ -8,6 +8,8 @@ import { DispatchUncertainError } from '../../site-publish/dispatch-error'
 import { PublishBlockedError } from '../../site-publish/trigger-publish'
 import {
   createPressPublish,
+  LIVE_DISABLED_MESSAGE,
+  OTHER_CHANGES_MESSAGE,
   type PressPublishDependencies,
   type PressPublishInput,
 } from '../publish-record'
@@ -93,8 +95,14 @@ const setup = (overrides: Partial<PressPublishDependencies> = {}) => {
         label: environment === 'dev' ? 'staging.example' : 'logos.co',
       }
     },
-    syncProductionToStaging: async () => {
-      calls.push(['sync'])
+    productionAllowed: () => true,
+    pendingPromotion: async () => null,
+    syncProductionToStaging: async (options) => {
+      calls.push(
+        options.expectedStagingSha
+          ? ['sync', options.expectedStagingSha]
+          : ['sync']
+      )
       files.set('master', new Set(files.get('develop')))
       return synced()
     },
@@ -379,5 +387,65 @@ describe('press one-click publish', () => {
       },
     ])
     assert.deepEqual(calls, [])
+  })
+  it('refuses live actions where production actions are disabled, without touching anything', async () => {
+    for (const action of ['publish', 'retract'] as const) {
+      const { publish, calls } = setup({ productionAllowed: () => false })
+      const result = await publish(input('live', action))
+      assert.equal(result.error, LIVE_DISABLED_MESSAGE)
+      assert.deepEqual(calls, [])
+    }
+    const { publish } = setup({ productionAllowed: () => false })
+    assert.equal((await publish(input('staging'))).ok, true)
+  })
+
+  it('lets an editor promote only this record and pins the checked commit', async () => {
+    const { publish, calls } = setup({
+      pendingPromotion: async () => ({
+        stagingSha: 'f'.repeat(40),
+        contentOnly: true,
+        paths: [
+          'content/press/articles/private-by-default/index.json',
+          'apps/web/public/cms/uploads/cover.png',
+        ],
+      }),
+    })
+    assert.equal((await publish(input('live'))).ok, true)
+    assert.ok(
+      calls.some((call) => call[0] === 'sync' && call[1] === 'f'.repeat(40))
+    )
+  })
+
+  it('refuses an editor when production is behind on other changes', async () => {
+    for (const pending of [
+      {
+        stagingSha: 'f',
+        contentOnly: true,
+        paths: ['content/pages/en/home.json'],
+      },
+      { stagingSha: 'f', contentOnly: false, paths: [] },
+    ]) {
+      const { publish, calls } = setup({
+        pendingPromotion: async () => pending,
+      })
+      const result = await publish(input('live'))
+      assert.equal(result.error, OTHER_CHANGES_MESSAGE)
+      assert.equal(result.steps.at(-1)?.key, 'promote')
+      assert.ok(!calls.some(([name]) => name === 'sync' || name === 'build'))
+    }
+  })
+
+  it('lets an admin run the full Sync production', async () => {
+    const { publish, calls } = setup({
+      pendingPromotion: async () => {
+        throw new Error('admins skip the check')
+      },
+    })
+    const result = await publish({
+      ...input('live'),
+      user: { id: 7, role: 'admin' } as unknown as TypedUser,
+    })
+    assert.equal(result.ok, true)
+    assert.ok(calls.some((call) => call.length === 1 && call[0] === 'sync'))
   })
 })

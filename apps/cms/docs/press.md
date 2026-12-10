@@ -19,7 +19,7 @@ Once an article, episode or show is saved, its sidebar has a **Site** panel with
 | **Retract from staging** | Moves the record back to draft, which opens a PR that deletes its files, merges it and starts a staging build. |
 | **Retract from live** | Does the same, then releases it to logos.co and posts to Discord. The record stays in the CMS as a draft. |
 
-You do not need a second editor: any signed-in editor can publish and retract, and the CMS merges its own PR. Publishing live also releases anything else already merged into `develop`. If a step fails, for example because another build is still running, fix the cause or wait and click the same button again; finished steps are skipped. The mechanics, the audit fields and the failure cases are in [publishing.md](publishing.md#publishing-a-press-record).
+You do not need a second editor: any signed-in editor can publish and retract, and the CMS merges its own PR. The live buttons are disabled on CMS instances where live publishing is off (staging and Vercel CMS hosts unless `CMS_ALLOW_PRODUCTION=true`). If `master` is also missing changes from other records, an editor's live action stops and asks an admin to run Sync production first; an admin's releases everything merged into `develop`. If a step fails, for example because another build is still running, fix the cause or wait and click the same button again; finished steps are skipped. The mechanics, the audit fields and the failure cases are in [publishing.md](publishing.md#publishing-a-press-record).
 
 **Unpublish** in the document header also opens the PR that deletes the record's files, but it stops there: merge it with **Merge**, or use a Retract button to finish the job. **Save Draft** on a published record never touches the site.
 

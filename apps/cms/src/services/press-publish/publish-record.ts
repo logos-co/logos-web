@@ -4,6 +4,7 @@ import type { Payload, TypedUser } from 'payload'
 import type { MergeContentPullRequestResult } from '../content-workflow/merge-pr'
 import { getPromotionMessage } from '../content-workflow/promotion-messages'
 import { getEditorErrorMessage, logWorkflowError } from '../github-errors'
+import { isAdminUser } from '../production-access'
 import type { PublishEnvironment } from '../site-publish/environments'
 import type { PublishProvider } from '../site-publish/provider'
 import type { PressNotifier } from './discord'
@@ -70,7 +71,15 @@ export interface PressPublishDependencies {
   triggerPublish: (
     environment: PublishEnvironment
   ) => Promise<{ environment: PublishEnvironment; label: string }>
-  syncProductionToStaging: () => Promise<BranchSyncResult>
+  productionAllowed: () => boolean
+  pendingPromotion: () => Promise<{
+    stagingSha: string
+    contentOnly: boolean
+    paths: string[]
+  } | null>
+  syncProductionToStaging: (options: {
+    expectedStagingSha?: string
+  }) => Promise<BranchSyncResult>
   recordPromotion: (input: {
     payload: Payload
     userId: number
@@ -81,6 +90,12 @@ export interface PressPublishDependencies {
   }) => Promise<void>
   notify: PressNotifier
 }
+
+export const LIVE_DISABLED_MESSAGE =
+  'Live publishing is disabled on this CMS instance.'
+export const OTHER_CHANGES_MESSAGE =
+  'Production is also behind on changes from other records. Ask an admin to click Sync production, then try again.'
+const CMS_UPLOAD_DIR = 'apps/web/public/cms/uploads/'
 
 class StepFailure extends Error {}
 
@@ -125,6 +140,8 @@ export const createPressPublish =
     }
 
     try {
+      if (input.target === 'live' && !dependencies.productionAllowed())
+        throw new StepFailure(LIVE_DISABLED_MESSAGE)
       if (input.target === 'live' && dependencies.provider !== 'vercel')
         throw new StepFailure(
           'Publishing live from a record needs the Vercel provider. Use the Site publish dashboard instead.'
@@ -187,7 +204,24 @@ export const createPressPublish =
       }
 
       current = 'promote'
-      const sync = await dependencies.syncProductionToStaging()
+      let expectedStagingSha: string | undefined
+      if (!isAdminUser(input.user)) {
+        const pending = await dependencies.pendingPromotion()
+        if (pending) {
+          const own = new Set(record.files)
+          if (
+            !pending.contentOnly ||
+            pending.paths.some(
+              (path) => !own.has(path) && !path.startsWith(CMS_UPLOAD_DIR)
+            )
+          )
+            throw new StepFailure(OTHER_CHANGES_MESSAGE)
+          expectedStagingSha = pending.stagingSha
+        }
+      }
+      const sync = await dependencies.syncProductionToStaging({
+        expectedStagingSha,
+      })
       if (sync.updated) {
         await dependencies
           .recordPromotion({ payload: input.payload, userId })
