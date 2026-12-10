@@ -131,6 +131,63 @@ export function createResourceChangePullRequestHook<TDoc>(
   }
 }
 
+const hasStatus = (doc: unknown, status: 'draft' | 'published'): boolean =>
+  typeof doc === 'object' &&
+  doc !== null &&
+  '_status' in doc &&
+  (doc as { _status: unknown })._status === status
+
+const publishedRowKey = (collection: string, id: unknown): string =>
+  `publishedRow:${collection}:${String(id)}`
+
+export const createUnpublishPullRequestHooks = <TDoc>({
+  collection,
+  save,
+}: CreateDeletePullRequestHookInput<TDoc>): {
+  beforeChange: CollectionBeforeChangeHook
+  afterChange: CollectionAfterChangeHook
+} => ({
+  beforeChange: async ({ context, data, operation, originalDoc, req }) => {
+    if (
+      operation !== 'update' ||
+      shouldSkipContentPr(context) ||
+      !req.user ||
+      !originalDoc ||
+      data._status !== 'draft'
+    )
+      return data
+    const stored: unknown = await req.payload.db.findOne({
+      collection,
+      where: { id: { equals: originalDoc.id } },
+      req,
+    })
+    if (hasStatus(stored, 'published'))
+      context[publishedRowKey(collection, originalDoc.id)] = stored
+    return data
+  },
+  afterChange: async ({ context, doc, req }) => {
+    const key = publishedRowKey(collection, (doc as { id: unknown }).id)
+    const published = context[key]
+    if (!published || !req.user) return doc
+    delete context[key]
+    const stored = await req.payload.db.findOne({
+      collection,
+      where: { id: { equals: (doc as { id: string | number }).id } },
+      select: { _status: true },
+      req,
+    })
+    if (!hasStatus(stored, 'draft')) return doc
+
+    await save({
+      doc: published as TDoc,
+      payload: req.payload,
+      req,
+      editor: getEditor(req.user),
+    })
+    return doc
+  },
+})
+
 export const createDeletePullRequestHook =
   <TDoc>({
     collection,

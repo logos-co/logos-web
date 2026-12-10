@@ -13,6 +13,7 @@ import {
 import {
   createChangePullRequestHook,
   createDeletePullRequestHook,
+  createUnpublishPullRequestHooks,
 } from './content-pr-hooks'
 import { writingField } from './press-editor'
 import { PRESS_HTML_SOURCES_FIELD, pruneEditedHtmlSources } from './press-hooks'
@@ -55,6 +56,17 @@ export const pressHtmlSourcesField = (): Field => ({
   name: PRESS_HTML_SOURCES_FIELD,
   type: 'json',
   admin: { hidden: true },
+})
+
+export const pressPublishField = (): Field => ({
+  name: 'sitePublish',
+  type: 'ui',
+  admin: {
+    position: 'sidebar',
+    components: {
+      Field: '@/components/admin/press-publish-panel.tsx#PressPublishPanel',
+    },
+  },
 })
 
 export const pressImageField = (name: string, label: string): Field[] => [
@@ -125,6 +137,7 @@ export const pressAdminComponents = {
 }
 
 const postFields = (kind: 'article' | 'episode'): Field[] => [
+  pressPublishField(),
   pressRow(
     { name: 'title', type: 'text', required: true },
     { name: 'subtitle', type: 'text' }
@@ -263,6 +276,11 @@ const postFields = (kind: 'article' | 'episode'): Field[] => [
   pressHtmlSourcesField(),
 ]
 
+const unpublishArticle = createUnpublishPullRequestHooks<PressArticleDocLike>({
+  collection: 'press-articles',
+  save: deletePressArticleAsPullRequest,
+})
+
 export const PressArticles: CollectionConfig = {
   slug: 'press-articles',
   labels: { singular: 'Article', plural: 'Articles' },
@@ -277,11 +295,12 @@ export const PressArticles: CollectionConfig = {
   access: authenticatedCollectionAccess,
   versions: { drafts: true },
   hooks: {
-    beforeChange: [pruneEditedHtmlSources],
+    beforeChange: [pruneEditedHtmlSources, unpublishArticle.beforeChange],
     afterChange: [
       createChangePullRequestHook<PressArticleDocLike>({
         save: savePressArticleAsPullRequest,
       }),
+      unpublishArticle.afterChange,
     ],
     beforeDelete: [
       createDeletePullRequestHook<PressArticleDocLike>({
@@ -293,6 +312,11 @@ export const PressArticles: CollectionConfig = {
   fields: postFields('article'),
   timestamps: true,
 }
+
+const unpublishEpisode = createUnpublishPullRequestHooks<PressEpisodeDocLike>({
+  collection: 'press-episodes',
+  save: deletePressEpisodeAsPullRequest,
+})
 
 export const PressEpisodes: CollectionConfig = {
   slug: 'press-episodes',
@@ -308,11 +332,12 @@ export const PressEpisodes: CollectionConfig = {
   access: authenticatedCollectionAccess,
   versions: { drafts: true },
   hooks: {
-    beforeChange: [pruneEditedHtmlSources],
+    beforeChange: [pruneEditedHtmlSources, unpublishEpisode.beforeChange],
     afterChange: [
       createChangePullRequestHook<PressEpisodeDocLike>({
         save: savePressEpisodeAsPullRequest,
       }),
+      unpublishEpisode.afterChange,
     ],
     beforeDelete: [
       createDeletePullRequestHook<PressEpisodeDocLike>({

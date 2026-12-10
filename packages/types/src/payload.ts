@@ -1061,6 +1061,7 @@ export interface SitePublishReservation {
   token: string;
   environment: string;
   baselineBuild: number;
+  expiresAt: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -1626,6 +1627,7 @@ export interface SitePublishReservationsSelect<T extends boolean = true> {
   token?: T;
   environment?: T;
   baselineBuild?: T;
+  expiresAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }

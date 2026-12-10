@@ -1,0 +1,290 @@
+import type { BranchSyncResult } from '@repo/content/github'
+import type { Payload, TypedUser } from 'payload'
+
+import type { MergeContentPullRequestResult } from '../content-workflow/merge-pr'
+import { getPromotionMessage } from '../content-workflow/promotion-messages'
+import { getEditorErrorMessage, logWorkflowError } from '../github-errors'
+import { isAdminUser } from '../production-access'
+import type { PublishEnvironment } from '../site-publish/environments'
+import type { PublishProvider } from '../site-publish/provider'
+import type { PressNotifier } from './discord'
+import type { PressPublishCollection, PressPublishRecord } from './records'
+
+export type PressPublishTarget = 'staging' | 'live'
+export type PressPublishAction = 'publish' | 'retract'
+
+export type PressPublishStepKey =
+  | 'unpublish'
+  | 'merge'
+  | 'staging-build'
+  | 'promote'
+  | 'live-build'
+  | 'notify'
+
+export interface PressPublishStep {
+  key: PressPublishStepKey
+  status: 'done' | 'skipped' | 'failed'
+  message: string
+  url?: string
+}
+
+export interface PressPublishResult {
+  ok: boolean
+  steps: PressPublishStep[]
+  error?: string
+}
+
+export interface PressPublishInput {
+  payload: Payload
+  user: TypedUser
+  collection: PressPublishCollection
+  id: string | number
+  target: PressPublishTarget
+  action: PressPublishAction
+}
+
+interface OpenChangeRequest {
+  pullRequestNumber: number
+  commitSha: string
+}
+
+export interface PressPublishDependencies {
+  provider: PublishProvider
+  branches: () => { staging: string; production: string }
+  loadRecord: (
+    payload: Payload,
+    collection: PressPublishCollection,
+    id: string | number
+  ) => Promise<PressPublishRecord>
+  unpublish: (input: PressPublishInput) => Promise<void>
+  findOpenChangeRequest: (
+    payload: Payload,
+    targetPath: string
+  ) => Promise<OpenChangeRequest | null>
+  mergeContentPullRequest: (input: {
+    payload: Payload
+    user: { id: number }
+    pullRequestNumber: number
+    headSha: string
+  }) => Promise<MergeContentPullRequestResult>
+  readFile: (path: string, branch: string) => Promise<string | null>
+  triggerPublish: (
+    environment: PublishEnvironment
+  ) => Promise<{ environment: PublishEnvironment; label: string }>
+  productionAllowed: () => boolean
+  pendingPromotion: () => Promise<{
+    stagingSha: string
+    contentOnly: boolean
+    paths: string[]
+  } | null>
+  syncProductionToStaging: (options: {
+    expectedStagingSha?: string
+  }) => Promise<BranchSyncResult>
+  recordPromotion: (input: {
+    payload: Payload
+    userId: number
+  }) => Promise<void>
+  recordProductionPublish: (input: {
+    payload: Payload
+    userId: number
+  }) => Promise<void>
+  notify: PressNotifier
+}
+
+export const LIVE_DISABLED_MESSAGE =
+  'Live publishing is disabled on this CMS instance.'
+export const OTHER_CHANGES_MESSAGE =
+  'Production is also behind on changes from other records. Ask an admin to click Sync production, then try again.'
+const CMS_UPLOAD_DIR = 'apps/web/public/cms/uploads/'
+
+class StepFailure extends Error {}
+
+const plain = (error: unknown, fallback: string): string =>
+  error instanceof StepFailure
+    ? error.message
+    : getEditorErrorMessage(error, fallback, 'press-publish')
+
+export const createPressPublish =
+  (dependencies: PressPublishDependencies) =>
+  async (input: PressPublishInput): Promise<PressPublishResult> => {
+    const steps: PressPublishStep[] = []
+    const userId = Number(input.user.id)
+    const retract = input.action === 'retract'
+    const branches = dependencies.branches()
+    let current: PressPublishStepKey = retract ? 'unpublish' : 'merge'
+    const step = (
+      key: PressPublishStepKey,
+      status: PressPublishStep['status'],
+      message: string,
+      url?: string
+    ) => {
+      steps.push({ key, status, message, ...(url && { url }) })
+    }
+    const checkFiles = async (
+      record: PressPublishRecord,
+      branch: string,
+      where: string
+    ) => {
+      const paths = retract ? record.files : [record.targetPath]
+      const found = await Promise.all(
+        paths.map((path) => dependencies.readFile(path, branch))
+      )
+      if (!retract && found[0] === null)
+        throw new StepFailure(
+          `The ${where} branch does not have this record yet. Click Publish changes to open a new PR, then try again.`
+        )
+      if (retract && found.some((file) => file !== null))
+        throw new StepFailure(
+          `The ${where} branch still has files for this record. Click Unpublish to open a PR that removes them, then try again.`
+        )
+    }
+
+    try {
+      if (input.target === 'live' && !dependencies.productionAllowed())
+        throw new StepFailure(LIVE_DISABLED_MESSAGE)
+      if (input.target === 'live' && dependencies.provider !== 'vercel')
+        throw new StepFailure(
+          'Publishing live from a record needs the Vercel provider. Use the Site publish dashboard instead.'
+        )
+      let record = await dependencies.loadRecord(
+        input.payload,
+        input.collection,
+        input.id
+      )
+      if (retract) {
+        if (record.published) {
+          await dependencies.unpublish(input)
+          record = { ...record, published: false }
+          step(
+            'unpublish',
+            'done',
+            'Moved the record back to draft and opened a PR that removes its files.'
+          )
+        } else {
+          step('unpublish', 'skipped', 'The record is already a draft.')
+        }
+      } else if (!record.published) {
+        throw new StepFailure(
+          'This record is a draft. Click Publish changes first.'
+        )
+      }
+
+      current = 'merge'
+      const open = await dependencies.findOpenChangeRequest(
+        input.payload,
+        record.targetPath
+      )
+      if (open) {
+        const merged = await dependencies.mergeContentPullRequest({
+          payload: input.payload,
+          user: { id: userId },
+          pullRequestNumber: open.pullRequestNumber,
+          headSha: open.commitSha,
+        })
+        step(
+          'merge',
+          'done',
+          `Merged PR #${merged.pullRequestNumber} into ${branches.staging}.`,
+          merged.pullRequestUrl
+        )
+      } else {
+        step(
+          'merge',
+          'skipped',
+          `No open PR for this record, so nothing to merge into ${branches.staging}.`
+        )
+      }
+      await checkFiles(record, branches.staging, 'staging')
+
+      if (input.target === 'staging') {
+        current = 'staging-build'
+        const build = await dependencies.triggerPublish('dev')
+        step('staging-build', 'done', `Requested a ${build.label} build.`)
+        return { ok: true, steps }
+      }
+
+      current = 'promote'
+      let expectedStagingSha: string | undefined
+      if (!isAdminUser(input.user)) {
+        const pending = await dependencies.pendingPromotion()
+        if (pending) {
+          const own = new Set(record.files)
+          if (
+            !pending.contentOnly ||
+            pending.paths.some(
+              (path) =>
+                !own.has(path) &&
+                !path.startsWith(CMS_UPLOAD_DIR) &&
+                !record.oldDirs.some((dir) => path.startsWith(`${dir}/`))
+            )
+          )
+            throw new StepFailure(OTHER_CHANGES_MESSAGE)
+          expectedStagingSha = pending.stagingSha
+        }
+      }
+      const sync = await dependencies.syncProductionToStaging({
+        expectedStagingSha,
+      })
+      if (sync.updated) {
+        await dependencies
+          .recordPromotion({ payload: input.payload, userId })
+          .catch((error: unknown) =>
+            logWorkflowError('press-publish promotion audit', error)
+          )
+      }
+      const promotionMessage = getPromotionMessage(sync.promotion)
+      if (promotionMessage) throw new StepFailure(promotionMessage)
+      if (sync.decision.kind === 'blocked')
+        throw new StepFailure(sync.decision.reason)
+      step(
+        'promote',
+        sync.updated ? 'done' : 'skipped',
+        sync.updated
+          ? `Moved ${branches.production} up to ${branches.staging}.`
+          : `${branches.production} already matches ${branches.staging}.`,
+        sync.links.productionBranchUrl
+      )
+      await checkFiles(record, branches.production, 'production')
+
+      current = 'live-build'
+      const build = await dependencies.triggerPublish('production')
+      await dependencies
+        .recordProductionPublish({ payload: input.payload, userId })
+        .catch((error: unknown) =>
+          logWorkflowError('press-publish audit', error)
+        )
+      step('live-build', 'done', `Requested a ${build.label} build.`)
+
+      current = 'notify'
+      try {
+        const sent = await dependencies.notify(
+          retract ? 'unpublished' : 'published',
+          record
+        )
+        step(
+          'notify',
+          sent === 'sent' ? 'done' : 'skipped',
+          sent === 'sent'
+            ? 'Posted to Discord.'
+            : 'Discord notifications are not set up.'
+        )
+      } catch (error) {
+        logWorkflowError('press-publish discord', error)
+        step(
+          'notify',
+          'failed',
+          plain(error, 'Discord did not accept the message.')
+        )
+      }
+      return { ok: true, steps }
+    } catch (error) {
+      if (!(error instanceof StepFailure))
+        logWorkflowError(`press-publish ${current}`, error)
+      const message = plain(
+        error,
+        'GitHub did not complete this step. Try again.'
+      )
+      step(current, 'failed', message)
+      return { ok: false, steps, error: message }
+    }
+  }

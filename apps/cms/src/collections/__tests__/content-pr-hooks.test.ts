@@ -13,6 +13,7 @@ import { Ideas } from '../Ideas'
 import {
   createChangePullRequestHook,
   createDeletePullRequestHook,
+  createUnpublishPullRequestHooks,
   isPublishedContent,
   lockResourceBeforeChange,
 } from '../content-pr-hooks'
@@ -58,7 +59,9 @@ describe('repo-backed content PR hooks', () => {
       assert.deepEqual(
         (collection.hooks?.beforeChange ?? []).filter(
           (hook) =>
-            hook !== lockResourceBeforeChange && hook !== pruneEditedHtmlSources
+            hook !== lockResourceBeforeChange &&
+            hook !== pruneEditedHtmlSources &&
+            !hook.name.startsWith('beforeChange')
         ),
         [],
         `${collection.slug} should not create content PRs before persistence`
@@ -124,5 +127,49 @@ describe('draft-aware content PR hooks', () => {
     assert.deepEqual(saved, [])
     await hook({ context: {}, id: 1, req: deleteRequest('published') } as never)
     assert.equal(saved.length, 1)
+  })
+
+  it('opens a removal PR for the published row when a record is unpublished', async () => {
+    const hooks = createUnpublishPullRequestHooks({
+      collection: 'press-articles',
+      save,
+    })
+    const run = async (before: string, after: string) => {
+      const rows = [
+        { id: 1, slug: 'old', _status: before },
+        { id: 1, slug: 'old', _status: after },
+      ]
+      const context: Record<string, unknown> = {}
+      const hookReq = {
+        ...req,
+        payload: { db: { findOne: async () => rows.shift() } },
+      }
+      await hooks.beforeChange({
+        context,
+        data: { _status: 'draft' },
+        operation: 'update',
+        originalDoc: { id: 1, slug: 'new-draft', _status: 'draft' },
+        req: hookReq,
+      } as never)
+      await hooks.afterChange({
+        context,
+        doc: { id: 1, slug: 'new-draft', _status: 'draft' },
+        req: hookReq,
+      } as never)
+    }
+    saved.length = 0
+    await run('published', 'published')
+    assert.deepEqual(saved, [], 'a draft save keeps the published row')
+    await run('draft', 'draft')
+    assert.deepEqual(saved, [])
+    await run('published', 'draft')
+    assert.deepEqual(saved, [{ id: 1, slug: 'old', _status: 'published' }])
+  })
+
+  it('wires the removal PR into every press collection with drafts', () => {
+    for (const collection of [PressArticles, PressEpisodes, PressShows]) {
+      assert.equal(collection.hooks?.afterChange?.length, 2, collection.slug)
+      assert.equal(collection.hooks?.beforeChange?.length, 2, collection.slug)
+    }
   })
 })

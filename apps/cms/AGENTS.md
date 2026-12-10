@@ -31,6 +31,7 @@ After any collection or schema change, run `pnpm generate-types` from the root a
 - Never write published content straight to Postgres. The 18 content collections change `content/**` through the PR workflow in `src/services/content-workflow/`.
 - Reuse the PR helpers instead of writing a new PR flow: `save-as-pr.ts` plus the per-collection `save-*-as-pr.ts` savers.
 - Press articles, episodes and shows open a PR only on publish (`isPublishedContent`). Keep the `pressHtmlSources` round-trip guard in `src/services/press/` intact.
+- Press one-click publish and retraction (`src/services/press-publish/`) only chain the existing merge, sync-production and site-publish services; keep it that way.
 - When a collection edits `content/**`, keep the Payload collection, the `@repo/content` schema and loader, fixtures and generated types in sync. Follow `packages/content/AGENTS.md`.
 
 ## Caveats
@@ -45,4 +46,4 @@ After any collection or schema change, run `pnpm generate-types` from the root a
 - [docs/environment.md](docs/environment.md): env vars and defaults
 - [docs/deployment.md](docs/deployment.md): Docker, migrations, first admin, health check
 - [docs/publishing.md](docs/publishing.md): site publish workflow and reservations
-- [docs/press.md](docs/press.md): press collections, files and imported HTML
+- [docs/press.md](docs/press.md): press collections, files, imported HTML and one-click publishing
