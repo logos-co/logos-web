@@ -9,6 +9,30 @@ type HtmlChild = HtmlElement['children'][number]
 
 const parser = rehype().data('settings', { fragment: true })
 const delimiters = /\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g
+const MAX_TEX_CHARS = 2_000
+
+function renderFormula(
+  source: string,
+  displayMode: boolean
+): HtmlChild[] | null {
+  if (source.length > MAX_TEX_CHARS) return null
+  try {
+    const html = katex.renderToString(source, {
+      displayMode,
+      output: 'htmlAndMathml',
+      trust: false,
+      strict: 'ignore',
+      throwOnError: false,
+      maxExpand: 1000,
+      maxSize: 10,
+    })
+    return parser
+      .parse(html)
+      .children.filter((child): child is HtmlChild => child.type !== 'doctype')
+  } catch {
+    return null
+  }
+}
 
 function text(node: HtmlChild): string {
   if (node.type === 'text') return node.value
@@ -60,22 +84,8 @@ function render(node: HtmlChild): HtmlChild[] {
         })
       }
       const source = match[1] ?? match[2]!
-      const html = katex.renderToString(source, {
-        displayMode: match[2] !== undefined,
-        output: 'htmlAndMathml',
-        trust: false,
-        strict: 'ignore',
-        throwOnError: false,
-        maxExpand: 1000,
-        maxSize: 10,
-      })
-      nodes.push(
-        ...parser
-          .parse(html)
-          .children.filter(
-            (child): child is HtmlChild => child.type !== 'doctype'
-          )
-      )
+      const rendered = renderFormula(source, match[2] !== undefined)
+      nodes.push(...(rendered ?? [{ type: 'text', value: match[0] }]))
       offset = match.index + match[0].length
     }
     if (offset === 0) return [node]

@@ -13,7 +13,12 @@ export interface PublishRun {
 
 export interface PublishEnvironmentStatus {
   blockedReason?: string
-  blockedReasonKey?: 'buildBusy' | 'previewRequired' | 'requestPending'
+  blockedReasonKey?:
+    | 'buildBusy'
+    | 'previewRequired'
+    | 'requestPending'
+    | 'productionDisabled'
+    | 'adminRequired'
   canPublish: boolean
   estimatedDurationMs: number | null
   label: string
@@ -77,4 +82,33 @@ export const buildPublishStatus = (
       blocked ? 'buildBusy' : needsPreview ? 'previewRequired' : undefined
     ),
   }
+}
+
+export const applyProductionPublishGate = (
+  status: PublishStatus,
+  gate: { isAdmin: boolean; productionAllowed: boolean }
+): PublishStatus => {
+  if (!gate.productionAllowed) {
+    return {
+      ...status,
+      production: {
+        ...status.production,
+        canPublish: false,
+        blockedReason: 'Live publishing is disabled on this CMS instance.',
+        blockedReasonKey: 'productionDisabled',
+      },
+    }
+  }
+  if (!gate.isAdmin) {
+    return {
+      ...status,
+      production: {
+        ...status.production,
+        canPublish: false,
+        blockedReason: 'Only administrators can publish live.',
+        blockedReasonKey: 'adminRequired',
+      },
+    }
+  }
+  return status
 }

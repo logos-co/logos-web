@@ -15,6 +15,8 @@
   "buildBusy": "A build is in progress.",
   "previewRequired": "Build staging first.",
   "requestPending": "Build requested.",
+  "productionDisabled": "Live publishing is disabled on this CMS instance.",
+  "adminRequired": "Only administrators can publish live.",
   "queued": "Queued...",
   "running": "Building...",
   "buildFailed": "Build failed. Try again."
