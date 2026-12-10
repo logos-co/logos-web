@@ -249,7 +249,6 @@
 
 .gateway-cover-brand {
   display: flex;
-  min-height: 24px;
   align-items: center;
   gap: 12px;
   padding: 0 12px;
@@ -261,27 +260,24 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-}
-
-.gateway-logos-lockup > svg:first-of-type {
-  inline-size: 24px;
-  block-size: 24px;
+  transform: translateY(-2px);
 }
 
 .gateway-logos-lockup > svg:last-of-type {
-  inline-size: 55px;
+  inline-size: 69.9px;
   block-size: auto;
+  transform: translateY(10.7%);
 }
 
 .gateway-project-lockup {
   display: block;
   inline-size: auto;
-  block-size: 21px;
+  block-size: 34px;
 }
 
 .gateway-cover-photo {
   position: relative;
-  margin-top: 37.77px;
+  margin-top: 27.77px;
   overflow: clip;
   aspect-ratio: 393 / 300;
 }
@@ -579,23 +575,15 @@
     padding-top: 72px;
   }
   .gateway-cover-brand {
-    min-height: 32.77px;
     gap: 16px;
     font-size: 24px;
   }
-  .gateway-logos-lockup > svg:first-of-type {
-    width: 32.77px;
-    height: 32.77px;
-  }
-  .gateway-logos-lockup > svg:last-of-type {
-    width: 76.79px;
-  }
   .gateway-project-lockup {
-    block-size: 28px;
+    block-size: 40px;
   }
   .gateway-cover-photo {
     aspect-ratio: 1440 / 377;
-    margin-top: 28.23px;
+    margin-top: 21px;
   }
   .gateway-cover-photo img {
     object-position: center;

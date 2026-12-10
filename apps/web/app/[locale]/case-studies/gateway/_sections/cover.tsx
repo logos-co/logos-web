@@ -14,7 +14,7 @@ export function Cover({ copy }: { copy: GatewayCopySection['cover'] }) {
       <div className="gateway-cover-brand">
         <span className="gateway-logos-lockup">
           <span className="sr-only">Logos</span>
-          <LogosMark />
+          <LogosMark size={18.8} />
           <LogosWordmark />
         </span>
         <span aria-hidden="true">×</span>
