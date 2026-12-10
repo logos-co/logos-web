@@ -333,7 +333,8 @@ describe('content workflow route contracts', () => {
         productionBranchUrl: '',
         stagingBranchUrl: '',
       }),
-      getPayload: async () => createPayload(),
+      getPayload: async () => createPayload({ user: { id: 1, role: 'admin' } }),
+      isProductionAllowed: () => true,
       loadGithubConfigFromEnv: () => ({ owner: 'logos-co' }) as never,
       recordPromotion: async () => undefined,
       setGithubConfig: () => undefined,
@@ -361,7 +362,7 @@ describe('content workflow route contracts', () => {
   it('records who promoted a fast-forward', async () => {
     const promoted: unknown[] = []
     const { POST } = syncHandlers({
-      getPayload: async () => createPayload({ user: { id: 4 } }),
+      getPayload: async () => createPayload({ user: { id: 4, role: 'admin' } }),
       recordPromotion: async ({ userId }) => {
         promoted.push(userId)
       },
@@ -414,7 +415,7 @@ describe('content workflow route contracts', () => {
   it('records who released an approved release PR', async () => {
     const promoted: unknown[] = []
     const { POST } = syncHandlers({
-      getPayload: async () => createPayload({ user: { id: 5 } }),
+      getPayload: async () => createPayload({ user: { id: 5, role: 'admin' } }),
       recordPromotion: async ({ userId }) => {
         promoted.push(userId)
       },
@@ -492,5 +493,50 @@ describe('content workflow route contracts', () => {
     } finally {
       console.error = originalError
     }
+  })
+
+  it('blocks editors from syncing production while still allowing status reads', async () => {
+    const { GET, POST } = syncHandlers({
+      getPayload: async () =>
+        createPayload({ user: { id: 2, role: 'editor' } }),
+    })
+
+    const getRes = await GET(
+      request('http://localhost/api/content-workflow/sync-production')
+    )
+    assert.equal(getRes.status, 200)
+    const getBody = await readJson(getRes)
+    assert.equal(getBody.canSync, false)
+    assert.match(String(getBody.blockedReason), /administrators/i)
+
+    const postRes = await POST(
+      syncPost({
+        'Sec-Fetch-Site': 'same-origin',
+        'Content-Type': 'application/json',
+      })
+    )
+    assert.equal(postRes.status, 403)
+  })
+
+  it('blocks sync production on staging and Vercel instances even for admins', async () => {
+    const { GET, POST } = syncHandlers({
+      isProductionAllowed: () => false,
+    })
+
+    const getRes = await GET(
+      request('http://localhost/api/content-workflow/sync-production')
+    )
+    assert.equal(getRes.status, 200)
+    const getBody = await readJson(getRes)
+    assert.equal(getBody.canSync, false)
+    assert.match(String(getBody.blockedReason), /disabled/i)
+
+    const postRes = await POST(
+      syncPost({
+        'Sec-Fetch-Site': 'same-origin',
+        'Content-Type': 'application/json',
+      })
+    )
+    assert.equal(postRes.status, 403)
   })
 })
