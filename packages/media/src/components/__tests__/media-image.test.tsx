@@ -50,7 +50,7 @@ describe('MediaImage', () => {
     const html = renderToStaticMarkup(
       <MediaImage
         image={{
-          url: 'https://cms-press.logos.co/uploads/chart.gif',
+          url: '/cms/uploads/chart.gif',
           alt: 'Chart',
           width: 0,
           height: 0,

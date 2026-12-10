@@ -28,7 +28,7 @@ Build through turbo, never `pnpm --filter web build`: `@acid-info/logos-ui` must
 - Don't move the four download URLs to `releases/latest/download/` until the Basecamp release workflow is live and all four assets are verified on the latest full release. Until then those URLs return 404, PR previews included.
 - Build the broadcast calendars from the reviewed snapshot. Keep calendar captures separate from builds and pass snapshot events from server pages.
 - Route build-time Active Circles, broadcast events and Simplecast fetch failures through `lib/content-fetch-fallback.ts`; `ALLOW_ACTIVE_CIRCLES_FETCH_FAILURE=1` and `ALLOW_SIMPLECAST_FETCH_FAILURE=1` permit fallback per source.
-- Read press only through the `@repo/content` loader in `lib/blog-content.ts`; the web build never calls Strapi.
+- Read press only through the `@repo/content` loader in `lib/blog-content.ts`; nothing in the web build may fetch press from a remote CMS.
 - City search for the footer and Connect forms (`lib/city-search.ts`) loads search chunks from `lib/data/cities/`, which `pnpm generate:city-chunks` (`scripts/build-city-snapshot.ts`) generates from the GeoNames snapshot in `lib/data/cities.snapshot.json`. Don't add calls to the admin-acid cities API. The chunks are gitignored; run `pnpm generate:city-chunks` before calling `vitest` directly. Keep the shard logic in `lib/city-search.ts` shared with the script.
 - Read env through `lib/env.ts`; add new variables there, not in feature code.
 - Locales come from `i18n/routing.ts`. UI chrome lives in `messages/<locale>.json`; page copy and structured data live in `content/**`. Every user-facing string goes through an i18n key or a content file.

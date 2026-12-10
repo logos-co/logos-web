@@ -61,7 +61,7 @@ export const pressSlugField = ({
 
 export const pressLegacyIdField = (): Field => ({
   name: 'legacyId',
-  label: 'Strapi ID',
+  label: 'Legacy ID',
   type: 'number',
   admin: {
     position: 'sidebar',

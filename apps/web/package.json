@@ -16,8 +16,6 @@
     "sync:basecamp-release": "tsx --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/sync-basecamp-release.ts",
     "sync:active-circles": "tsx --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/sync-active-circles.ts",
     "sync:broadcast-events": "tsx --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/sync-broadcast-events.ts",
-    "press:import": "tsx --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/import-press-from-strapi.ts",
-    "press:verify": "tsx --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/verify-press-import.ts",
     "generate:media-assets": "tsx --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/generate-media-assets.ts",
     "build:assets": "concurrently --kill-others-on-fail --success all --prefix \"[{name}]\" --names basecamp,circles,events,media,zines,cities,press-og \"pnpm sync:basecamp-release\" \"pnpm sync:active-circles\" \"pnpm sync:broadcast-events --use-snapshot\" \"pnpm generate:media-assets\" \"pnpm generate:zines\" \"pnpm generate:city-chunks\" \"pnpm generate:press-og-images\"",
     "generate:city-chunks": "tsx scripts/build-city-snapshot.ts",

@@ -1,6 +1,6 @@
 import { expect, test } from '@fixtures/site.fixture'
 
-// Media comes from the blog CMS (Strapi) and Simplecast at build time, so these
+// Media comes from content/press and Simplecast at build time, so these
 // tests catch a build that shipped with an empty or broken feed.
 test.describe('logos.co media', () => {
   test('the article list links to articles that open', async ({ page }) => {
