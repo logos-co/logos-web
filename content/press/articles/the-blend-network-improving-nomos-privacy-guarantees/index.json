@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 198,
+  "slug": "the-blend-network-improving-nomos-privacy-guarantees",
+  "title": "The Blend Network: Improving Nomos’ Privacy Guarantees",
+  "summary": "The Blend Network adds privacy to Nomos by hiding the link between block proposers and their proposals.",
+  "publishedAt": "2025-08-28T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "blend"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/9656890414c23d3f_communication_net_2_1_0bd9682d1b.png",
+    "alt": "",
+    "width": 1023,
+    "height": 593
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

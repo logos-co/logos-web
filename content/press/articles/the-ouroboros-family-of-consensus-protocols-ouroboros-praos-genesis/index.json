@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 212,
+  "slug": "the-ouroboros-family-of-consensus-protocols-ouroboros-praos-genesis",
+  "title": "The Ouroboros Family of Consensus Protocols: Ouroboros, Praos, Genesis",
+  "summary": "In this article, we will discuss the original Ouroboros protocol, as well as its descendants Praos and Genesis.",
+  "publishedAt": "2025-01-17T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "consensus",
+    "ouroboros"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/c0b3492de3b3cbab_nomos_blog_150124_19f8981990.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

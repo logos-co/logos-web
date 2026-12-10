@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 200,
+  "slug": "the-ghost-fork-choice-rule-and-why-nomos-doesnt-use-it",
+  "title": "The GHOST Fork Choice Rule - And Why Nomos Doesn’t Use It",
+  "summary": "An analysis of the security of GHOST fork choice variants compared to the longest-chain rule.",
+  "publishedAt": "2025-08-04T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "consensus"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/6586e279f8562682_Property_1_nomos_nodes_01_2_2e6c0be6d4.png",
+    "alt": "",
+    "width": 2000,
+    "height": 1089
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

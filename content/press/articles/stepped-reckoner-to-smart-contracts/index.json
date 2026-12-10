@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 38,
+  "slug": "stepped-reckoner-to-smart-contracts",
+  "title": "From the Stepped Reckoner to Smart Contracts",
+  "subtitle": "How a 358-year-old idea may finally have its day, and how it may revolutionise human governance",
+  "summary": "<p>In 1666, Gottfried Wilhelm Leibniz proposed the idea of ‘proving’ important governmental actions using deductions within a universal language. One way to develop his idea would be to say that we can computationally automate these government actions. Here, we push this idea further using Nick Szabo’s idea of ‘smart contracts’. We propose that one can automate key government actions on the blockchain, where they will be reliable, corruption resistant, and transparent to all citizens.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2024-05-13T00:00:00.000Z",
+  "authors": [
+    "peter-ludlow",
+    "jarrad-hope"
+  ],
+  "tags": [
+    "governance",
+    "smart-contracts",
+    "blockchain-44"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/LPE_Stepped_Reckoner_01_Cover_2cc219257a.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

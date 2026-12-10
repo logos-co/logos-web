@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 184,
+  "slug": "infrastructure-for-private-contracts",
+  "title": "Building Infrastructure to Privately Create and Sign Transactions",
+  "subtitle": "A contract is only as secure as the interface within which it is presented.",
+  "summary": "<p>Logos modules and a local-first interface ensure minimal exposure when creating and signing transactions.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-11-03T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "logos"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/prifi_banner_83928e901a.jpg",
+    "alt": "",
+    "width": 1672,
+    "height": 941
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

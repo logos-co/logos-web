@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 179,
+  "slug": "permissionless-community-creation",
+  "title": "Permissionless Community Creation",
+  "summary": "An overview of the foundational requirements of permissionless communities and Waku's research on autosharding to enhance decentralisation, privacy, and scalability.",
+  "publishedAt": "2024-05-20T00:00:00.000Z",
+  "authors": [
+    "amelia-trapp",
+    "franck"
+  ],
+  "tags": [
+    "waku"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/waku_3ae5003f9014_black_waku_logo_with_name_27fa70829e.png",
+    "alt": "",
+    "width": 2040,
+    "height": 885
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

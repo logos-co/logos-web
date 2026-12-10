@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 269,
+  "slug": "data-availability-sampling",
+  "title": "Data Availability Sampling",
+  "summary": "The Codex team is busy building a new web3 decentralized storage platform with the latest advances in erasure coding and verification systems. Part of the challenge of deploying decentralized storage infrastructure is to guarantee that the data that has been stored and is available for retrieval from the beginning until the end of the contract. This requires a verification system that scrubs the data, making sure that it is indeed available. ",
+  "publishedAt": "2023-07-28T00:00:00.000Z",
+  "authors": [
+    "leonardo-bautista-gomez"
+  ],
+  "tags": [],
+  "coverImage": {
+    "src": "/cms/uploads/508104dad2f85165_Frame_5_fb449f019d.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

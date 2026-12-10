@@ -1,5 +1,13 @@
-import { pressChannelNameSchema } from '@repo/content/schemas'
-import type { CollectionConfig, Field, RelationshipField } from 'payload'
+import {
+  PRESS_POST_SLUG_PATTERN,
+  pressChannelNameSchema,
+} from '@repo/content/schemas'
+import type {
+  CollectionConfig,
+  Field,
+  RelationshipField,
+  TextFieldSingleValidation,
+} from 'payload'
 
 import {
   deletePressArticleAsPullRequest,
@@ -24,17 +32,27 @@ export const pressRow = (...fields: Field[]): Field => ({
   fields,
 })
 
-export const pressSlugField = (): Field => ({
+const slugValidator =
+  (legacyCase: boolean): TextFieldSingleValidation =>
+  (value, { data, operation, previousValue }) =>
+    value === null ||
+    value === undefined ||
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) ||
+    (legacyCase &&
+      typeof (data as { legacyId?: unknown }).legacyId === 'number' &&
+      PRESS_POST_SLUG_PATTERN.test(value) &&
+      (operation === 'create' || previousValue === value)) ||
+    'Use lowercase letters, numbers and single hyphens.'
+
+export const pressSlugField = ({
+  legacyCase = false,
+}: { legacyCase?: boolean } = {}): Field => ({
   name: 'slug',
   type: 'text',
   required: true,
   unique: true,
   index: true,
-  validate: (value: unknown) =>
-    value === null ||
-    value === undefined ||
-    (typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)) ||
-    'Use lowercase letters, numbers and single hyphens.',
+  validate: slugValidator(legacyCase),
   admin: {
     components: { Field: '@/components/admin/press-fields#PressSlug' },
   },
@@ -129,7 +147,7 @@ const postFields = (kind: 'article' | 'episode'): Field[] => [
     { name: 'title', type: 'text', required: true },
     { name: 'subtitle', type: 'text' }
   ),
-  pressRow(pressSlugField(), {
+  pressRow(pressSlugField({ legacyCase: true }), {
     name: 'publishedAt',
     label: 'Publish date',
     type: 'date',

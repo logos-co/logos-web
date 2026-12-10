@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 233,
+  "slug": "exploring-filehog-decentralised-personal-storage-with-codex",
+  "title": "Exploring FileHog: Decentralised Personal Storage with Codex",
+  "summary": "In a recent Learn-Up session, the Codex team explored the specification for FileHog, a straightforward tool designed to upload entire folders to the Codex decentralised storage network. ",
+  "publishedAt": "2025-06-20T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "codex"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/343ff31f155f5d15_codex_blog_190625_fdcc3b6f53.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

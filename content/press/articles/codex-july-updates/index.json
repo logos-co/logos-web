@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 229,
+  "slug": "codex-july-updates",
+  "title": "Codex July Updates",
+  "summary": "Welcome to the Codex newsletter. Our monthly update offers a regular look into the development of the decentralised durability engine and peer-to-peer storage protocol.",
+  "publishedAt": "2025-08-04T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "codex"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/252cf2a1e40cbe67_Codex_July_Monthly_header_b976708bd9.png",
+    "alt": "",
+    "width": 1081,
+    "height": 721
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

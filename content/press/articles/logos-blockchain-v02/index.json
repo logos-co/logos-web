@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 143,
+  "slug": "logos-blockchain-v02",
+  "title": "Logos Blockchain in Testnet v0.2: Privacy Reaches Consensus",
+  "subtitle": "Testnet v0.2 brings privacy to the consensus layer of the Logos blockchain.",
+  "summary": "<p>Testnet v0.2 pairs private leader election with anonymous block broadcast, and ships decentralised sequencing and bridging for Zones.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-07-22T00:00:00.000Z",
+  "authors": [
+    "dr-corey-petty"
+  ],
+  "tags": [
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Blend_Blockchain_v02_ef481e9e9c.png",
+    "alt": "",
+    "width": 1800,
+    "height": 945
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_logos_blockchain_v02_2796c72d06.jpg",
+    "alt": "og-logos-blockchain-v02.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 3,
+  "slug": "edward-snowden-censorship-resistance-cyber-states-privacy",
+  "title": "Edward Snowden: Censorship Resistance, Cyberstates, Privacy",
+  "summary": "<p>Edward Snowden is a former intelligence contractor and whistleblower, responsible for alerting the world to the existence of a pervasive, secret, illegal surveillance program conducted by the NSA against the American people.</p><p>Jarrad Hope is the co-founder of Logos, a grassroots movement building the technology and community that will launch corruption-resistant institutions.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2023-12-06T00:00:00.000Z",
+  "authors": [],
+  "tags": [
+    "crypto",
+    "privacy",
+    "nsa",
+    "surveillance"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Frame_156_18be481626.png",
+    "alt": "",
+    "width": 1138,
+    "height": 640
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": [],
+  "show": "logos-state",
+  "episodeNumber": 1,
+  "channels": [
+    {
+      "name": "Youtube",
+      "url": "https://youtu.be/Od-ixXNOTx4"
+    },
+    {
+      "name": "Google_Podcasts",
+      "url": "https://podcasts.google.com/?feed=aHR0cHM6Ly9mZWVkcy5zaW1wbGVjYXN0LmNvbS94Q1FyM3lrYw%3D%3D&episode=NGY4OGYwODEtZTBjMy00M2Y3LWFlYTUtMzU1ODE3Y2Y0YTQ5   "
+    },
+    {
+      "name": "Apple_Podcasts",
+      "url": "https://podcasts.apple.com/us/podcast/edward-snowden-censorship-resistance-cyber-states-privacy/id1000457699?i=1000637698479"
+    }
+  ],
+  "credits": "<p>Episode hosts - Jarrad Hope &amp; Al Ghaff</p><p>Produced by - Christian Noguera&nbsp;</p><p>And edited by - Christian Noguera</p><section class=\"footnotes-container\">&nbsp;</section>"
+}

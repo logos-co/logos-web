@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 214,
+  "slug": "2024-year-in-review",
+  "title": "2024 Year in Review",
+  "summary": "2024 has been an action-packed year of great progress for Nomos. Read on to find out how far we’ve come.",
+  "publishedAt": "2024-12-27T00:00:00.000Z",
+  "authors": [
+    "logos-team"
+  ],
+  "tags": [
+    "news",
+    "nomos"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/2e38a92ead13f453_nomos_blog_end_of_year_recap_1f8fb0af43.png",
+    "alt": "",
+    "width": 1200,
+    "height": 800
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

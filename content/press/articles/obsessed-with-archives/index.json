@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 32,
+  "slug": "obsessed-with-archives",
+  "title": "Obsessed with Archives",
+  "subtitle": "Why secure, immutable, decentralised archives are critical to good governance, and how blockchain technology enables them",
+  "summary": "<p>In the 17th century, the philosopher&nbsp;Gottfried Wilhelm Leibniz proposed an archive in which documents were ‘kept in such a way that they rest intact and unaltered for future information, and that in that occasion they can be used as certified proofs in justice’. The archival project was, in fact, an obsession of Leibniz’s, but why? What Leibniz saw was that the very nature of good governance cannot be separated from the keeping of archives in a secure and immutable fashion. What Leibniz could not see was that the archives should also be widely accessible, and that to achieve both these goals they must be decentralised. We revisit Leibniz’s ideas and reimagine them with the help of blockchain technology. This article is the first in a series of articles by Peter Ludlow and Jarrad Hope, taken from a forthcoming book by the two.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2024-04-08T00:00:00.000Z",
+  "authors": [
+    "peter-ludlow",
+    "jarrad-hope"
+  ],
+  "tags": [
+    "storage",
+    "blockchain-44",
+    "archive"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/LPE_Archives_05_Museum_a986dc54f2.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "logos-a-declaration-of-independence-in-cyberspace"
+    },
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    }
+  ],
+  "blocks": []
+}

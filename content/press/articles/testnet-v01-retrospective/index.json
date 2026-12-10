@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 139,
+  "slug": "testnet-v01-retrospective",
+  "title": "The Convergence Phase: A Testnet v0.1 Retrospective",
+  "subtitle": "Looking back at the first version of the unified Logos stack. ",
+  "summary": "<p><i>With Testnet v0.2 now live, we look back at the phase that brought the core Logos protocols together into the first version of the unified stack – what convergence set out to prove, how the network performed, and how its lessons shaped the upgrade.</i></p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-07-14T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/v0_1_1_recap_fba956c8a1.png",
+    "alt": "",
+    "width": 1800,
+    "height": 945
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_testnet_v01_retrospective_5f0ec434f6.jpg",
+    "alt": "og-testnet-v01-retrospective.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

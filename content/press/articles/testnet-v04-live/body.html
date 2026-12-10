@@ -1,0 +1,37 @@
+<p>Logos Testnet v0.4 was released on 30 November 2026. The main change in this release is a new programming model for the Logos Execution Zone (LEZ), which changes how programs are written and how they work with one another. Developers with existing LEZ programs will need to update them.</p>
+<p>In this article, we will outline what’s new in Logos Testnet v0.4, including the ability to run Bitcoin and Zcash nodes in Basecamp, and a new programming model for the Logos Execution Zone.</p>
+<p>Full release notes are available <a href="https://github.com/logos-co/roadmap/blob/v5/content/testnets/v04-release.md">here</a>.</p>
+<h2>A new programming model for the LEZ</h2>
+<p>The LEZ now uses a transactional actor model. Each program acts as an actor that holds its own state and interacts with other programs in two ways.</p>
+<p>First, programs compose atomically. When a transaction calls several programs in turn, the whole sequence either completes or has no effect, so an application built from several programs cannot be left half-updated if one step fails.</p>
+<p>Second, programs exchange messages asynchronously. A program can send a message to another program, which handles it in a later step instead of within the same call. This suits interactions that do not need an immediate answer, and it keeps one program's work from being held up by another's.</p>
+<p>Both forms of interaction work across public and private execution. A program whose state is visible on-chain can interact with a program that executes privately, with its execution proven using zero-knowledge proofs, under the same model. This lets developers build applications that combine public and private components without giving up atomicity where it matters.</p>
+<h2>What this means for developers</h2>
+<p>The transactional actor model is a breaking change. Programs written for Testnet v0.3 will need to be updated, and developers should review how their programs call one another and where they rely on interaction between programs. Updated documentation and examples are available in the&nbsp;<a href="https://docs.logos.co/lez">LEZ documentation</a>.</p>
+<p>When v0.3 introduced incremental state updates, we said that large breaking changes to the LEZ are better made while the ecosystem is still small. With the transactional actor model now in place, further breaking changes to the LEZ are only planned where security requires them, so programs written for v0.4 can be expected to carry forward.</p>
+<p>If you have been waiting for the LEZ to settle before building on it, this release is the point to start.</p>
+<h2>Atomic deposits from the base layer</h2>
+<p>Moving funds from Logos Blockchain into the LEZ previously meant waiting for the deposit to reach finality on the base layer before it could be used in the zone.&nbsp;</p>
+<p>Deposits are now atomic, so the transfer out of the base layer and the credit in the LEZ are processed together, and the finality wait has been removed.</p>
+<h2>Self-healing group chats</h2>
+<p>A decentralised group chat has no central server holding the definitive history of a conversation. Members who go offline can miss messages, and members whose views of the group diverge can end up in separate versions of the same chat, known as a group fork.</p>
+<p>Group chats in Logos Chat can now recover from both of these issues. Integration with Scalable Data Sync (SDS) lets members detect and retrieve messages they have missed, and integration with the Ordering Policy brings members back to a consistent view of the conversation after a fork.&nbsp;</p>
+<p>Progress has also been made on chat persistence. Chats also now persist across sessions, although work is still ongoing to achieve account persistence when a new session is started.</p>
+<h2>Bitcoin and Zcash in Basecamp</h2>
+<p>Running your own node is the most dependable way to use Bitcoin or Zcash without trusting a third party to report your balance, broadcast your transactions, and keep a record of the addresses you look up.</p>
+<p>Basecamp now includes a Bitcoin wallet and a Bitcoin node, and the modules that support them. It also includes a Zcash wallet and a Zcash node with its own supporting modules. Both run on your own machine, so your wallet can rely on a node you control instead of a remote server.</p>
+<p>Together with the Monero and Ethereum wallets added in v0.3, Basecamp now covers Bitcoin, Ethereum, Monero, and Zcash from a single application running locally. The signer for Ethereum and Bitcoin wallets has also been rebuilt, with a unified keystore and support for Keycard hardware wallets.</p>
+<h2>Other changes in this release</h2>
+<p>In the LEZ, private transactions now pay their fees within the proof itself, and wallets estimate fees by running a transaction as a dry run before it is submitted. The LEZ sequencer also now runs as a Logos Core module. On the base layer, consensus changes can now be introduced through hard forks at era boundaries.</p>
+<p>In the upcoming Basecamp release, apps will now run standalone, packages can be downloaded from either GitHub or Logos Storage, and package signatures are checked against keys you choose to trust. Basecamp also supports in-app updates, and UI backends now run as Core modules.</p>
+<p>The Messaging API has reached general availability, and the send call now returns the message hash and fails quickly when a rate limit is reached.</p>
+<p>A new service now allocates RLN memberships with pluggable authentication, and Mix and Delivery are packaged as a single module that can run as an entry, exit, or intermediate node. Mix also adds basic key rotation and cover traffic, and Service Discovery now runs as a Delivery plugin.</p>
+<p>In Logos Storage, downloads over Mix are faster, a new naming service maps stable identifiers to changing content IDs, and Service Discovery removes the need to configure Mix and DHT-proxy pools manually.</p>
+<p><a href="https://github.com/logos-co/roadmap/blob/v5/content/testnets/v04-release.md">Read the full Testnet v0.4 release notes</a>.</p>
+<h2>Getting started</h2>
+<p>Testnet v0.4 is available now. To run the stack and the new Bitcoin and Zcash wallets on your own machine, download and install Basecamp at&nbsp;<a href="http://logos.co/basecamp">logos.co/basecamp</a>.</p>
+<p>If you have built on the LEZ, see the LEZ documentation for guidance on updating your programs to the new model. If you are new to the LEZ, read more about the architecture of the Logos stack at&nbsp;<a href="http://docs.logos.co">docs.logos.co</a>.</p>
+<p>If you want to run a node and contribute capacity to the network, see the&nbsp;<a href="https://docs.logos.co/run-a-node">node operator guide</a>.</p>
+<p>Developers looking to build on the Logos stack should&nbsp;<a href="https://logos.co/rfp">check out the RFP programme</a>, which offers support to teams proposing and building defined use cases, as well as open&nbsp;<a href="https://logos.co/lambda-prize">ʎPrizes</a>, which reward developers for building solutions that will be adopted by the ecosystem.</p>
+<p>If you have questions, feedback, or ideas about what Logos is building,&nbsp;<a href="https://forum.logos.co/">join the conversation on the Logos forum</a>.</p>
+<section class="footnotes-container">&nbsp;</section>

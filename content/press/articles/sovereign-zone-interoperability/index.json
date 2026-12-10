@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 111,
+  "slug": "sovereign-zone-interoperability",
+  "title": "The Secret to Sovereign Zone Interoperability on Logos",
+  "subtitle": "How Mantle channels power secure bridging, atomic messaging, and cross-Zone coordination",
+  "summary": "<p>Discover how Mantle channels connect Sovereign Zones with atomic transfers and flexible messaging. See how Logos enables powerful cross-Zone apps and what Native Zones will unlock in the future.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-03-18T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "blockchain",
+    "tech",
+    "development"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_blockchain_image_featured_584aa98a96.png",
+    "alt": "",
+    "width": 543,
+    "height": 388
+  },
+  "featured": true,
+  "discourseTopicId": 1570,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "how-blockchain-transactions-leak-data"
+    },
+    {
+      "type": "article",
+      "slug": "why-proposer-anonymity"
+    },
+    {
+      "type": "article",
+      "slug": "logos-as-an-operating-system"
+    }
+  ],
+  "blocks": []
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 91,
+  "slug": "circles-lisbon-to-berlin",
+  "title": "Prototyping Parallel Institutions: Learnings for Logos Circles",
+  "subtitle": "Building a network of hyperlocal communities to revive civil society in the digital age",
+  "summary": "<p>Logos Circles are grassroots, values-driven communities building local trust and belonging. From Lisbon to Berlin and beyond, they prototype parallel institutions to revive cooperation and connection in the digital age. This article was coauthored by Sev Bonnet, a Logos community member and steward of the Berlin Circle, with input from Logos.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2025-10-09T00:00:00.000Z",
+  "authors": [
+    "bitzu",
+    "sev-bonnet"
+  ],
+  "tags": [
+    "logos",
+    "community-84",
+    "circles"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_circles_featured_berlin_lisbon_af45ea2eee.png",
+    "alt": "",
+    "width": 1081,
+    "height": 603
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "logos-circles-winnable-issues"
+    },
+    {
+      "type": "article",
+      "slug": "september-2025"
+    },
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    }
+  ],
+  "blocks": []
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 265,
+  "slug": "bloated-blockchains-a-trilemma-data-availability-and-the-codex-answer",
+  "title": "Bloated Blockchains: A Trilemma, Data Availability, and the Codex Answer",
+  "summary": "Have you ever swapped ETH for another token on Uniswap?",
+  "publishedAt": "2024-05-29T00:00:00.000Z",
+  "authors": [
+    "sterlin-lujan"
+  ],
+  "tags": [
+    "codex",
+    "data-availability",
+    "data-persistence",
+    "da-problem"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/636cb6060eb0afcb_Frame_3_da2ec74791.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 222,
+  "slug": "commitment-schemes-for-data-availability",
+  "title": "Commitment Schemes for Data Availability",
+  "summary": "Polynomial commitment schemes play a vital role in the DA process by allowing a prover to commit to a polynomial and later provide proofs that specific evaluations of that polynomial are correct.",
+  "publishedAt": "2024-10-21T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "nomosda",
+    "data-availability",
+    "nomos",
+    "polynomial-commitment-scheme",
+    "kzg"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/f05c9f0218e8df90_nomos_blog_header_october2024_2dcb938fde.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

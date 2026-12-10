@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 73,
+  "slug": "crisis-homogeneous-authoritative-systems-future-modern-tribes",
+  "title": "The Crisis of Homogeneous Authoritative Systems and the Future of Modern Tribes",
+  "summary": "<p>Pavol Lupták's 'The Crisis of Homogeneous Authoritative Systems and the Future of Modern Tribes' provides a sobering look at legacy systems and how we transition out of them into more freedom-oriented spaces and virtual communities. The pivotal idea is that we do not have to be stuck in systems that forcibly homogenise the population, potentially leading to more conflict and paralysing dependency.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2025-03-05T00:00:00.000Z",
+  "authors": [
+    "pavol-luptak"
+  ],
+  "tags": [
+    "governance",
+    "network-state",
+    "corruption",
+    "peer-to-peer"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/LPE_header_050325_8f3560579d.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "rewilding-the-community"
+    },
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    },
+    {
+      "type": "article",
+      "slug": "what-is-polycentric-law"
+    }
+  ],
+  "blocks": []
+}

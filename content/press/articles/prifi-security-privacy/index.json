@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 164,
+  "slug": "prifi-security-privacy",
+  "title": "PriFi: Security and Privacy Against Transactional Hazards",
+  "subtitle": "Exploring two complementary protections against opportunism inside transactions and predation from outside them",
+  "summary": "<p>Transactions face two distinct classes of hazards: opportunism from participants in the exchange and predation from those outside it. Protecting against each requires a different approach. Security constrains or deters actors positioned to exploit the transaction, while privacy denies outside observers the information needed to target it. PriFi combines both protections across the entire transaction lifecycle.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-10-21T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "prifi",
+    "privacy",
+    "logos"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/prifi_security_privacy_featured_13d78ccb73.png",
+    "alt": "",
+    "width": 1800,
+    "height": 945
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_prifi_security_privacy_c42df5bc48.jpg",
+    "alt": "og-prifi-security-privacy.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "motivational-imperative-commitment-prifi"
+    },
+    {
+      "type": "article",
+      "slug": "collective-action-snowball-liberland"
+    },
+    {
+      "type": "article",
+      "slug": "empowering"
+    }
+  ],
+  "blocks": []
+}

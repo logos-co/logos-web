@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 77,
+  "slug": "what-is-a-network-state",
+  "title": "What Is a Network State?",
+  "subtitle": "A new model for governance, enabling decentralised-yet-cooperative organisation for a post-nation-state world",
+  "summary": "<p>A network state is an online community that develops into a society with its own culture, economy, legal frameworks, and formal institutions. By organising these features atop a politically neutral technology stack, the network state can establish a degree of sovereignty against the prevailing nation-state system, enabling its citizens to administer their own affairs autonomously through voluntary consent-based governance protocols.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2025-05-27T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos",
+    "network-state",
+    "cyberstates",
+    "polycentric-law",
+    "learn"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Screenshot_2025_03_27_at_16_38_01_f652769976.png",
+    "alt": "",
+    "width": 1076,
+    "height": 510
+  },
+  "featured": true,
+  "discourseTopicId": 1336,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "rewilding-the-community"
+    },
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    },
+    {
+      "type": "article",
+      "slug": "obsessed-with-archives"
+    }
+  ],
+  "blocks": []
+}

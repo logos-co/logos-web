@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 90,
+  "slug": "september-2025",
+  "title": "State of the Logos Network: September 2025",
+  "subtitle": "Your roundup of recent developments from the Logos community and ecosystem",
+  "summary": "<p><i>\"Farewell to Westphalia\" released worldwide, build needed activist tools with Privacy in Practice, Circles expand into new territories, new js-waku release, and Nomos advances Cryptarchia.</i></p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2025-10-06T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos",
+    "messaging",
+    "blockchain",
+    "storage"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_state_of_network_featured_image_zine_6c3867e3d8.jpg",
+    "alt": "",
+    "width": 2088,
+    "height": 1325
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "august-2025"
+    },
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    },
+    {
+      "type": "article",
+      "slug": "logos-circles-winnable-issues"
+    }
+  ],
+  "blocks": []
+}

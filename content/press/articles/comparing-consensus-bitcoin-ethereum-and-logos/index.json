@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 190,
+  "slug": "comparing-consensus-bitcoin-ethereum-and-logos",
+  "title": "Comparing Consensus: Bitcoin, Ethereum, and Logos",
+  "summary": "How does Logos' Cryptarchia consensus compare to Bitcoin's Nakamoto consensus and Ethereum's Gasper?",
+  "publishedAt": "2025-12-01T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "consensus",
+    "cryptarchia"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/7cdad0bc8dc5a07f_Property_1_nomos_networkstates_2_min_dfa6cb7668.png",
+    "alt": "",
+    "width": 2159,
+    "height": 1073
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

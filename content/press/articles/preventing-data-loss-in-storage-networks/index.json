@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 272,
+  "slug": "preventing-data-loss-in-storage-networks",
+  "title": "Preventing Data Loss in Storage Networks",
+  "summary": "Using a mix of encoding and dispersal to guarantee data durability",
+  "publishedAt": "2022-10-11T00:00:00.000Z",
+  "authors": [
+    "leonardo-bautista-gomez"
+  ],
+  "tags": [],
+  "coverImage": {
+    "src": "/cms/uploads/6f2a3b5082e893dd_Frame_8_acaf64e315.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 92,
+  "slug": "fall-democracy",
+  "title": "The Fall of Democracy (and What Comes After)",
+  "subtitle": "Democracy isn’t dying; it’s already dead. Here’s what we must build in its place.",
+  "summary": "<p>This op-ed on the fall of democracy is part of a series of articles written by Logos community member JosiahWarren. The first, titled \"What Happened to the Spirit of Freedom?\" <i>&lt;a href=\"https://press.logos.co/article/spirit-of-freedom\" target=\"_blank\"&gt;is available here&lt;/a&gt;. </i>Logos Press Engine is actively looking for community submissions to support our mission to educate about the promise of blockchain-based governance. If you want to write for the LPE, visit the <i>&lt;a href=\"https://contribute.logos.co/en/\" target=\"_blank\"&gt;Logos Contribute portal and submit a proposal&lt;/a&gt;</i>.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2025-10-15T00:00:00.000Z",
+  "authors": [
+    "josiahwarren",
+    "community"
+  ],
+  "tags": [
+    "logos",
+    "community-84",
+    "philosophy"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_community_statute_headless1_9c2d301a29.png",
+    "alt": "",
+    "width": 1193,
+    "height": 790
+  },
+  "featured": true,
+  "discourseTopicId": 1442,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "spirit-of-freedom"
+    },
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    },
+    {
+      "type": "article",
+      "slug": "how-to-ethically-build-public-goods-infrastructure"
+    }
+  ],
+  "blocks": []
+}

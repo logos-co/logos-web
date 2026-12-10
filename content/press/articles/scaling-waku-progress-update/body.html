@@ -1,0 +1,132 @@
+<span id="scaling-waku-a-progress-update"></span>
+<p>A glance into how Waku has progressed its scaling capabilities throughout 2023</p>
+<p>As we move forward into the last months 2023, our primary goal has been to solidify the scalability of Waku protocols, focusing on Status Communities.</p>
+<p>We have <a href="https://github.com/waku-org/pm/issues/12">set and reached</a> our milestone of providing a Waku network that can scale to approximately 10K <em>active</em> users in Status Communities. While continuing to provide <a href="https://status.im">Status</a> the required network services to make such a community viable, we believe that the research, protocols, tools, and solutions we are working on will allow the overall Waku network to scale to over a million nodes.</p>
+<p>To meet Status&#x27;s timeline for the Communities feature, the Waku team made some tough decisions that required tradeoffs in terms of decentralization and other design goals. However, this approach has allowed us to demonstrate the core stability and scalability of Waku&#x27;s protocols, while continuously working towards long-term solutions that provide better anonymity, robustness, and decentralization features.</p>
+<p>This article will continue diving deeper into what we did and where you can learn more about these topics. If you&#x27;re already keen to get your hands dirty, we have recently published our upgraded <a href="https://docs.waku.org">Waku documentation</a>, allowing us to build faster, <a href="https://docs.waku.org/community/">together</a>.</p>
+<h2 id="overview">Overview</h2>
+<ul>
+<li>
+<p><a href="#laying-the-theoretical-groundwork"> <strong>Theoretical: Laying the groundwork</strong></a></p>
+<ul>
+<li>Theoretical Analysis of Scaling Gossipsub.</li>
+<li>Static Sharding</li>
+</ul>
+</li>
+<li>
+<p><a href="#bridging-theory-to-practice"><strong>Bridging theory to practice</strong></a></p>
+<ul>
+<li>Simulations</li>
+<li>Status Telemetry Analysis</li>
+</ul>
+</li>
+<li>
+<p><a href="#hands-on-achievements"><strong>Hands-on achievements</strong></a></p>
+<ul>
+<li>Status MVP Delivery (Scaled Waku Communities to 10k)</li>
+<li>Protocol Service Improvements
+<ul>
+<li>PostgreSQL transition</li>
+<li>Waku Peer Exchange</li>
+<li>Filter Protocol Redesign</li>
+</ul>
+</li>
+<li>Status DoS mitigation mechanism</li>
+<li>Building for builders
+<ul>
+<li>Waku Docs upgrade</li>
+<li>C API</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><a href="#contribute-to-the-decentralisation-of-communication"><strong>Contribute to the decentralisation of communication</strong></a></p>
+</li>
+</ul>
+<hr/>
+<h2 id="laying-the-theoretical-groundwork">Laying the theoretical groundwork</h2>
+<h3 id="theoretical-analysis-of-scaling-gossipsub">Theoretical Analysis of Scaling gossipsub</h3>
+<p>We started in Q1 by doing a <a href="https://hackmd.io/IYmyyUIdSEuRZ7WbYd6dng?view">theoretical analysis (mathematical modelling)</a> of GossipSub scaling under certain conditions.</p>
+<p>The numbers for our message rates and sizes chosen for the model come from the telemetric analysis of typical traffic on significantly sizable Discord servers and existing Status Communities. From this, we conclude that the Waku Relay network can scale to 10,000 nodes per shard.</p>
+<p>Suppose we further assume that each Status Community operates on a separate shard. In that case, each community can scale to 10,000 <em>active</em> relay-only users while bandwidth usage remains within a reasonable range for each user.</p>
+<p>Realistically most community nodes are not active simultaneously, so this approach could scale to ~100,000 nodes per community if roughly 1/10th of users are active at any time.</p>
+<h3 id="static-sharding">Static sharding</h3>
+<p>Based on the analyses above, we published <a href="https://rfc.vac.dev/spec/57/">an RFC</a>, bringing together an integrated strategy to scale Status Communities based on static sharding. This requires manually selecting and configuring static shard(s) per community, with no sharing of shards between communities. Static sharding provides a simple way to achieve scalability with reasonable Denial of Service (DoS) protection (more on that below) but also requires some trade-offs in decentralisation and anonymity. Therefore, our longer-term strategy is to provide a way to auto-scale the Waku network with &quot;autosharding&quot; - this allows multiple applications and communities to share the same set of shards without intervening manually in the underlying message routing strategies.</p>
+<p><a href="https://github.com/waku-org/research/issues/3">This Github issue</a> provides more information on our network strategy as we advance. In the near future you can expect an elaborated post on our strategy &amp; roadmap.</p>
+<hr/>
+<h2 id="bridging-theory-to-practice">Bridging theory to practice</h2>
+<hr/>
+<h3 id="simulations">Simulations</h3>
+<p>To test our theoretical conclusions, the Distributed Systems Testing (DST) team ran extensive simulations using a Waku simulation tool built on the Kurtosis framework, <a href="https://github.com/vacp2p/wakurtosis">Wakurtosis</a>.</p>
+<p>The DST team has recently published a <a href="https://docs.google.com/document/d/1U3bzlbk_Z3ZxN9tPAnORfYdPRWyskMuShXbdxCj4xOM/edit">summary report</a> detailing these conclusions about scalability, matching our theoretical expectations while showing that the nwaku client can deal with the resource overhead in a growing network.</p>
+<p>While achieving full-scale simulations of 10,000 nodes posed challenges, initial simulations of up to 1000 nodes aligned with our mathematical models. This gave us confidence in the viability of our approach.</p>
+<h3 id="status-telemetry-analysis">Status telemetry analysis</h3>
+<p>Having drawn theoretical conclusions under which a Waku Relay network would scale, we then experimented to verify our conclusions. Afterwards we performed a <a href="https://github.com/vacp2p/vac-book/blob/main/scratch/status-scaling/status-telemetry-analysis.md">telemetric analysis</a> of current Status Community traffic.</p>
+<p>This allowed us to discover potential bottlenecks when sending large messages over Waku, determine major bandwith usage, and propose strategies to help Status Communities reasonably use Waku without compromising its scalability.</p>
+<hr/>
+<h2 id="hands-on-achievements">Hands-on achievements</h2>
+<hr/>
+<h3 id="protocol-service-improvements">Protocol service improvements</h3>
+<p>To cater to the needs of a growing network of users on diverse platforms, the team improved (and in some cases wholly redesigned) our existing protocols based on the lessons we have learned from dogfooding the Waku network. Of these, the changes to the store and filter protocols were the most significant.</p>
+<h4 id="--postgresql-transition">- PostgreSQL transition</h4>
+<p>To be able to retrieve an increasing amount of large history queries &amp; messages from our store protocol, we have <a href="https://github.com/waku-org/pm/issues/4">transitioned</a> from a simple SQLite backend to a more robust PostgreSQL archive. This allows store nodes to serve multiple queries in parallel while improving message reliability through redundancy.</p>
+<h4 id="--filter-protocol-redesign">- Filter protocol redesign</h4>
+<p>The filter protocol allows resource-restricted devices to receive only a subset of messages routed in the network. We have redesigned <a href="https://rfc.vac.dev/spec/12/">the entire filter protocol</a> to be more robust and provide features requested by Waku-based applications, such as refreshing existing subscriptions.</p>
+<p>This new filter protocol version is currently being dogfooded within both mobile and desktop production environment, and the initial feedback is prominently positive.</p>
+<h4 id="--waku-peer-exchange">- <strong>Waku peer exchange</strong></h4>
+<p>We have designed and then created a discovery mechanism suitable for resource-restricted nodes called <a href="https://rfc.vac.dev/spec/34/">Waku peer exchange</a>. Work on all these protocols empowers nodes, including resource-restricted devices, to participate seamlessly, ensuring that the network remains accessible to all.</p>
+<h3 id="connectivity-discovering-and-managing-peers">Connectivity: discovering and managing peers</h3>
+<p>A Waku network can only function well if we make it efficient for nodes to connect and interact.</p>
+<p>During the first half of 2023, we spent significant effort improving how a node discovers peers and manages its connectivity to those peers. We have boosted a node&#x27;s ability to differentiate between &quot;good&quot; and &quot;bad&quot; connections, including integrating <a href="https://github.com/libp2p/specs/blob/master/pubsub/gossipsub/gossipsub-v1.1.md#peer-scoring">gossipsub peer scoring</a>.</p>
+<p>Thanks to the introduction of <a href="https://rfc.vac.dev/spec/57/#libp2p-rendezvous-and-circuit-relay">libp2p rendezvous discovery</a>, nodes behind restrictive NATs can now make themselves discoverable and connect to other nodes by coordinating a NAT hole punch via a <a href="https://rfc.vac.dev/spec/57/#libp2p-rendezvous-and-circuit-relay">circuit-relay connection</a>.</p>
+<p>We have also modified <a href="https://rfc.vac.dev/spec/51/#discovery">discovery</a> methods such as <a href="https://github.com/ethereum/devp2p/blob/master/discv5/discv5.md">discv5</a>, to consider static sharding when filtering discovered nodes.</p>
+<h3 id="dos-protection">DoS protection</h3>
+<p>One of the most important considerations of any Waku network deployment is protecting the network against spam and DOS attacks. While we are still working on productising a <a href="https://rfc.vac.dev/spec/17/">privacy-preserving spam protection mechanism based on rate-limiting nullifiers</a>, we focused in H1 on developing a simple DoS mitigation mechanism for Status Communities.</p>
+<p>This requires all messages belonging to a community to be signed with a key distributed to all community members. Since static sharding ensures messages are only routed within a community, each relayer in the Waku network can validate that each routed message truly originated from within the community and discard those that did not.</p>
+<h3 id="building-for-builders">Building for builders</h3>
+<h4 id="--docs">- Docs</h4>
+<p>We are continuing to make building on Waku more accessible than ever. We have redesigned and improved our <a href="https://docs.waku.org/">docs website</a>, making it easier for you to get acquainted with our work.</p>
+<h4 id="--c-api">- C API</h4>
+<p>The nwaku client has recently seen the introduction of <a href="https://github.com/waku-org/nwaku/tree/b9d5d28af5afcc2589357a132c9b5beb57202828/examples/cbindings">a C API</a> that can be seamlessly wrapped in multiple programming languages (see the <a href="https://github.com/waku-org/nwaku/tree/b9d5d28af5afcc2589357a132c9b5beb57202828/examples/python">Python wrapper</a> as an example), an efficient <a href="https://docs.waku.org/guides/nodes-and-sdks/">addition</a> to our existing languages and frameworks support. By simplifying the process of integrating nwaku as a service node into other applications, we are fostering an environment where more projects can actively build on Waku and contribute to the Waku network.</p>
+<h2 id="setting-the-stage-for-growth">Setting the stage for growth</h2>
+<p>This post provides a glimpse into the Waku Team&#x27;s progress in the first half of 2023.</p>
+<p>Our sights are currently set on taking what we have learned and building a <a href="https://github.com/waku-org/research/issues/1">viable public Waku Network</a> that can scale to even larger numbers while maintaining our core <a href="https://status.im/about/#our-principles">principles</a> of open-access, privacy-preservation, decentralisation, and transparency about trade-offs.</p>
+<p>Conquering those research &amp; development challenges will not only scale Waku, but will play a significant role in growing and scaling Status Communities. Where we now have made certain trade-offs, our end-goal and principles are aligned in our end-goals, you&#x27;ll soon read more about our goals and milestones in our upcoming Roadmap.</p>
+<p>As a team, we remain dedicated to this mandate while acknowledging the vast involvement of community members and collaborators who contribute to our journey.</p>
+<h2 id="contribute-to-the-decentralisation-of-communication"><strong>Contribute to the decentralisation of communication.</strong></h2>
+<p>Help us ensure that we are staying decentralised by <a href="https://docs.waku.org/guides/run-nwaku-node">running your own Waku Node!</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="media-detail-table"><table><thead><tr><th></th><th>Integrate Waku in your application</th></tr></thead><tbody><tr><td>nwaku</td><td><a href="https://github.com/waku-org/nwaku">https://github.com/waku-org/nwaku</a></td></tr><tr><td>Browser (JS/TS)</td><td><a href="https://github.com/waku-org/js-waku">https://github.com/waku-org/js-waku</a></td></tr><tr><td>Go</td><td><a href="https://github.com/waku-org/go-waku">https://github.com/waku-org/go-waku</a></td></tr><tr><td>Rust</td><td><a href="https://github.com/waku-org/waku-rust-bindings">https://github.com/waku-org/waku-rust-bindings</a></td></tr><tr><td>More…</td><td><a href="https://docs.waku.org/guides/nodes-and-sdks">https://docs.waku.org/guides/nodes-and-sdks</a></td></tr></tbody></table></div>
+<p>Soon we will also release our upcoming roadmap.</p>
+<p>Stay tuned, and follow our <a href="https://twitter.com/Waku_org">Twitter</a> to keep yourself updated on new launches. Say hello to us on <a href="https://discord.gg/GdJJh38sZR">Discord</a>, <a href="https://jobs.status.im/">join our team</a>, or crack some of our <a href="https://github.org/waku-org/bounties">bounties</a>  --- No need to remain shy!</p>
+<hr/>
+<p><em><code>Written by Mf &amp; Hanno 09/2023</code></em></p>

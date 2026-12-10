@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 100,
+  "slug": "cybernetics-to-blockchain-communities",
+  "title": "Story of the Network: From Cybernetics to Blockchain Communities",
+  "subtitle": "The tech enabling parallel societies had to be deliberately engineered with the goal of expanding human freedoms",
+  "summary": "<p>This article traces how cybernetics, post-industrial thought, and cypherpunk cryptography converged to make decentralised, parallel societies possible. It argues that blockchain communities now offer a viable alternative to failing nation-state governance.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-01-16T00:00:00.000Z",
+  "authors": [
+    "sterlin-lujan"
+  ],
+  "tags": [
+    "philosophy",
+    "logos",
+    "cypherpunk"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/cybernetics_logos_press_engine_6f289e99d3.jpg",
+    "alt": "",
+    "width": 2816,
+    "height": 1536
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    },
+    {
+      "type": "article",
+      "slug": "crisis-homogeneous-authoritative-systems-future-modern-tribes"
+    },
+    {
+      "type": "article",
+      "slug": "stepped-reckoner-to-smart-contracts"
+    }
+  ],
+  "blocks": []
+}

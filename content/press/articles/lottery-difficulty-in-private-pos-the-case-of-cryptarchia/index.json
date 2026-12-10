@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 196,
+  "slug": "lottery-difficulty-in-private-pos-the-case-of-cryptarchia",
+  "title": "Lottery Difficulty in Private PoS: The Case of Cryptarchia",
+  "summary": "Learn how Nomos adjusts the consensus lottery difficulty based on network activity.",
+  "publishedAt": "2025-09-08T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "consensus",
+    "cryptarchia"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/2f2ad742acff62a8_soundwaves_banner_fe3e4d581f.jpg",
+    "alt": "",
+    "width": 1021,
+    "height": 766
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

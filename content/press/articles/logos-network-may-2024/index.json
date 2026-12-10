@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 49,
+  "slug": "logos-network-may-2024",
+  "title": "State of the Logos Network: May 2024",
+  "subtitle": "Your roundup of recent developments from the Logos ecosystem",
+  "summary": "<p>Projects within the Logos technology stack are steadily progressing. Logos made onchain history by inscribing the largest Bitcoin block ever, the Waku team participated in a series of events in Europe, and Vitalik Buterin joined Hashing It Out to discuss data availability sampling. Dive into this month’s community update to learn more.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2024-06-04T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos",
+    "storage",
+    "messaging",
+    "blockchain"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Header1_2edf4920b5.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "logos-network-april-2024"
+    },
+    {
+      "type": "article",
+      "slug": "state-of-the-logos-network-october-2023"
+    }
+  ],
+  "blocks": []
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 99,
+  "slug": "bitcoin-governance-logos",
+  "title": "The Bitcoin of Governance: Logos and the End of Westphalia",
+  "subtitle": "Bitcoin fixes money; Logos rewires governance",
+  "summary": "<p>This Logos community submission focuses on Bitcoin’s reshaping of trust and how the Logos movement carries those ideas into governance and the digital commons.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-01-23T00:00:00.000Z",
+  "authors": [
+    "sev-bonnet",
+    "community"
+  ],
+  "tags": [
+    "community-84",
+    "learn",
+    "logos",
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_of_money_no_text_c9bd26a865.png",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    },
+    {
+      "type": "article",
+      "slug": "circles-lisbon-to-berlin"
+    },
+    {
+      "type": "article",
+      "slug": "realfi-hack"
+    }
+  ],
+  "blocks": []
+}

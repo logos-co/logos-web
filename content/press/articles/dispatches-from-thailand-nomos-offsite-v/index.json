@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 220,
+  "slug": "dispatches-from-thailand-nomos-offsite-v",
+  "title": "Dispatches from Thailand: Nomos Offsite V",
+  "summary": "On the week of November 3rd to 10th, the Nomos team gathered together in a picturesque villa on the outskirts of Bangkok, Thailand.",
+  "publishedAt": "2024-11-15T00:00:00.000Z",
+  "authors": [
+    "logos-team"
+  ],
+  "tags": [
+    "news",
+    "offsite"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/4373d0f97c7af583_Thai_Banner_fadd0b313b.png",
+    "alt": "",
+    "width": 1000,
+    "height": 563
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

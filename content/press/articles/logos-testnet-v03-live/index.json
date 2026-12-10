@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 158,
+  "slug": "logos-testnet-v03-live",
+  "title": "Logos Testnet v0.3 is Now Live",
+  "subtitle": "The latest version of the Logos testnet enhances the privacy preserving features of the stack.",
+  "summary": "<p>Testnet v0.3 introduces proof-of-work onboarding, decentralised sequencing for the LEZ, downloads over Mix, Logos SQL, and new Monero and Ethereum wallets in Basecamp.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-09-30T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Logos_Testnet_v03_Live_32cf6c139d.jpg",
+    "alt": "",
+    "width": 5600,
+    "height": 3733
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_logos_testnet_v03_live_2227ba6f5b.jpg",
+    "alt": "og-logos-testnet-v03-live.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

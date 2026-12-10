@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 238,
+  "slug": "codex-student-programme-become-a-builder-of-the-decentralised-future",
+  "title": "Codex Student Programme: Become a Builder of the Decentralised Future",
+  "summary": "Are you a student curious about decentralised technologies, peer-to-peer networks, or how storage protocols shape the foundation of the web3 stack?",
+  "publishedAt": "2025-05-27T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "codex"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/42804450e376218b_codex_blog_210525_495cb711dc.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

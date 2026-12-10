@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 199,
+  "slug": "nomos-monthly-june-july-2025",
+  "title": "Nomos Monthly June & July 2025",
+  "summary": "With many components now finalised and integrated, Nomos moves closer to production-readiness. ",
+  "publishedAt": "2025-08-11T00:00:00.000Z",
+  "authors": [
+    "logos-team"
+  ],
+  "tags": [
+    "news"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/e78b6ededad2231a_Property_1_nomos_gov1_1_4f6fe7887d.png",
+    "alt": "",
+    "width": 2000,
+    "height": 1272
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

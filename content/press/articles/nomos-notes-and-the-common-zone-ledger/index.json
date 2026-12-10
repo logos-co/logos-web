@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 206,
+  "slug": "nomos-notes-and-the-common-zone-ledger",
+  "title": "Nomos Notes and the Common Zone Ledger",
+  "summary": "Learn how Nomos implements notes, the partitioned zone ledger, and how this structure facilitates cross-zone transactions.",
+  "publishedAt": "2025-03-28T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "bedrock",
+    "notes",
+    "nullifiers"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/3549900bca1d44d3_nomos_blog_240325_2_3d978216b8.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

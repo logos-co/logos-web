@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 147,
+  "slug": "interzone-bridging-logos",
+  "title": "Interzone Bridging: Moving Value Between Zones on Logos",
+  "subtitle": "How Logos Zones move tokens and messages between each other without a trusted intermediary.",
+  "summary": "<p>Interzone bridging makes Logos Zones interoperable and links them to the shared, decentralised base layer.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-08-05T00:00:00.000Z",
+  "authors": [
+    "dr-corey-petty"
+  ],
+  "tags": [
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Interzone_Bridging_bc7455aa6f.png",
+    "alt": "",
+    "width": 1672,
+    "height": 941
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_interzone_bridging_logos_6c9a17d0b3.jpg",
+    "alt": "og-interzone-bridging-logos.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

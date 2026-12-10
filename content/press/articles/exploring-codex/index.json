@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 263,
+  "slug": "exploring-codex",
+  "title": "Exploring Codex: What Are The Use Cases For A P2P, Durable Data  Engine?",
+  "summary": "Storage is a core requirement of any application, whether web2 or web3. Current web3 storage projects have been in the space for a reasonable amount of time, but there have been data durability shortcomings. Codex is a web3 storage protocol designed to address the pressing need for durable, censorship-resistant data preservation. While the existing web3 storage projects have made significant inroads in decentralised storage, Codex sets itself apart with its prime focus on data durability and persistence. In this blog article, we will explore the unique features of Codex and delve into its potential use cases where a durable data engine can be implemented.",
+  "publishedAt": "2024-07-30T00:00:00.000Z",
+  "authors": [
+    "guru"
+  ],
+  "tags": [],
+  "coverImage": {
+    "src": "/cms/uploads/c1011a53e9f2607d_Banner_v3_1_948de827bf.png",
+    "alt": "",
+    "width": 1920,
+    "height": 1080,
+    "caption": "codex.storage"
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

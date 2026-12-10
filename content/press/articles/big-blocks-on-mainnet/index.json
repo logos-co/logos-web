@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 268,
+  "slug": "big-blocks-on-mainnet",
+  "title": "Big Block Diffusion and Organic Big Blocks on Ethereum",
+  "summary": "As mentioned in our previous post, Codex is working on research around data availability sampling (DAS) for Ethereum scaling. Part of this research is to develop a simulator that can give us some good estimates about how much time it takes to disseminate a huge block of 128 MB (including erasure-coded data) to the entire network. The simulator is already producing great results, but that will be a matter of a future post. In this article, we want to focus on two by-products of this research: the characterisation of big block diffusion latency on the existing Ethereum Mainnet and the existence of big organic blocks on Ethereum Mainnet and its implications.",
+  "publishedAt": "2023-09-27T00:00:00.000Z",
+  "authors": [
+    "leonardo-bautista-gomez",
+    "csaba-kiraly"
+  ],
+  "tags": [
+    "codex"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/2af136d2cdd03dea_Frame_4_58f5b2df0d.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

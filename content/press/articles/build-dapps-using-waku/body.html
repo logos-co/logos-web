@@ -1,0 +1,570 @@
+<p>Did you know that far beyond being a mere industry buzzword, decentralised communication represents a strategic response to the vulnerabilities inherent in centralised systems? It prioritises privacy, security, and censorship resistance, making it an indispensable component in web developers&#x27; toolkits.</p>
+<p>Traditional centralised communication systems have long struggled with censorship, single points of failure, and privacy concerns. With the rise of Web 3 and blockchain technology, decentralised communication solutions like Waku are emerging as a promising alternative. Waku offers a peer-to-peer messaging system that is resilient to censorship, scalable, and secure, making it an ideal choice for dApp developers looking to build next-generation applications.</p>
+<p>This article will guide you on how to build a decentralised application (dApp) using Waku, an uncompromising decentralised communication protocol, and Vue.js, a popular JavaScript framework for building user interfaces. Before diving into the hands-on development aspects of this article, it is recommended that you have a basic understanding of Vue.js, familiarity with Tailwind CSS for UI styling, and a grasp of web3.js for seamless wallet integration.</p>
+<p>If these technologies are new to you, no problem – this guide is meticulously created for all levels of expertise, providing step-by-step guidance at every level.</p>
+<h2 id="understanding-waku"><strong>Understanding Waku</strong></h2>
+<p>Waku is a collection of decentralised peer-to-peer messaging protocols that enable secure and censorship-resistant communication over a decentralised network. Its features include end-to-end encryption, persistent/ephemeral messaging, and efficient peer discovery, providing a foundation for secure and reliable communication.</p>
+<p>Waku operates within a peer-to-peer topology, creating a decentralised network that thwarts censorship and provides surveillance resistance. Its design supports scalability, with the ability to accommodate millions of users. It is designed to be the successor of Whisper, the messaging layer of the Ethereum blockchain peer-to-peer protocol suite, and outperforms it in scalability and resource efficiency.</p>
+<p>Waku&#x27;s architecture is underpinned by three distinct network interaction domains: gossip, discovery, and request/response. Although Waku is a cohesive whole in terms of capabilities, it encompasses three primary clients designed for different environments and several SDKs, including Rust, React Native, Kotlin, and Swift.</p>
+<ol>
+<li>nwaku: The reference implementation in Nim.</li>
+<li>go-waku: Tailored for native integration with Golang applications.</li>
+<li>js-waku: A JavaScript implementation optimized for browser environments.</li>
+</ol>
+<p>Waku consists of multiple protocols, each serving a specific function within the network. They include, but are not limited to:</p>
+<ul>
+<li>Waku Relay: The backbone of the Waku network, employing a pub/sub approach to peer-to-peer messaging. Emphasizes privacy, censorship resistance, and security, extending the libp2p GossipSub protocol.</li>
+<li>Waku Filter: A lightweight version of the relay protocol designed for resource-restricted devices. Allows light nodes to receive specific messages of interest from full nodes.</li>
+<li>Waku Store: Facilitates message retrieval for devices unable to participate in the Waku Relay network while offline.</li>
+<li>Waku Light Push: A request/response protocol enabling nodes with short connection windows or limited bandwidth to publish messages to the Waku network.</li>
+</ul>
+<p><img src="/cms/uploads/waku_12c67d2953c0_waku_relay_shards_0760cd77ec.png" alt="alt_text"/></p>
+<p>Understanding Waku&#x27;s architecture and protocols lays the groundwork for proceeding into practical implementations.</p>
+<h2 id="use-cases-of-waku"><strong>Use cases of Waku</strong></h2>
+<p>Waku&#x27;s versatile architecture and capabilities find relevance in a myriad of real-world scenarios where secure and decentralised communication is paramount. Whether it&#x27;s facilitating private conversations between users, enabling data exchange between devices, or supporting communication among nodes within a network, Waku emerges as a robust solution.</p>
+<h4 id="privacy-focused-communication"><strong>Privacy-focused communication</strong></h4>
+<p>Waku&#x27;s emphasis on privacy makes it an ideal choice for scenarios where safeguarding user information is of utmost importance. In applications dealing with sensitive data or confidential conversations, Waku&#x27;s end-to-end encryption and decentralised architecture provide a secure environment, mitigating the risks associated with centralised communication platforms.</p>
+<h4 id="censorship-resistant-messaging"><strong>Censorship-resistant messaging</strong></h4>
+<p>Waku offers a beacon of hope for unrestricted communication in regions where internet censorship is prevalent. Its peer-to-peer topology prevents centralised authorities from controlling or monitoring messaging traffic, ensuring that users can communicate freely without fear of censorship. This makes Waku particularly valuable in promoting freedom of expression and supporting open communication channels.</p>
+<h4 id="use-in-dapps-for-decentralised-communication"><strong>Use in dApps for decentralised communication</strong></h4>
+<p>Decentralised applications (DApps) form a burgeoning ecosystem where Waku can play a pivotal role. Waku&#x27;s integration into dApps enhances communication functionalities, enabling real-time interactions among users while maintaining the decentralised ethos. This proves particularly valuable in scenarios such as collaborative platforms, social networks, or any application where user engagement and communication are central components.</p>
+<p>By exploring the features and capabilities of Waku, it becomes evident that Waku&#x27;s applicability extends beyond theoretical advantages, finding practical application in diverse areas.</p>
+<h2 id="building-a-dapp-with-waku-and-vuejs"><strong>Building a dApp with Waku and Vue.js</strong></h2>
+<p>Polling systems often face challenges related to centralisation, privacy concerns, and susceptibility to manipulation. By integrating Waku and Vue.js, we can tackle these challenges, creating a decentralised voting poll application that leverages the power of peer-to-peer communication.</p>
+<p>Here is the entire source code of my voting poll app on GitHub: <a href="https://github.com/wolz-CODElife/waku-vue-poll.git">https://github.com/wolz-CODElife/waku-vue-poll.git</a> and the <a href="https://waku-vue-poll.vercel.app/">live application</a> is hosted on Vercel.</p>
+<p><img src="/cms/uploads/waku_d72135b218ee_image_1_604a7e0ed6.png" alt="alt_text"/></p>
+<p><img src="/cms/uploads/waku_f7128aca2136_image_2_f356261429.png" alt="alt_text"/></p>
+<p><img src="/cms/uploads/waku_91496132a813_image_3_abb6d82132.png" alt="alt_text"/></p>
+<h3 id="dev-tools-i-used"><strong>Dev tools I used?</strong></h3>
+<ul>
+<li>Vite: To bootstrap the Vue3 application with the Tailwind template.</li>
+<li>Vue 3: To build the user interface.</li>
+<li>TypeScript: For type safety and potential for catching errors during compiling.</li>
+<li>Tailwind CSS: For styling the user interface.</li>
+<li>Web3.js: For implementing wallet connect.</li>
+<li>Node Polyfill Webpack Plugin: For providing polyfills necessary for emitting Web3.js events in the browser. Since Vue3 uses webpack v5, where polyfill Node core modules were removed.</li>
+<li>Crypto Hash: For hashing user address, where wallet is not available.</li>
+<li>Protobufjs: For serializing message data sent through Waku.</li>
+<li><code>@waku/sdk</code>: For accessing Waku node methods in JavaScript.</li>
+</ul>
+<h3 id="setting-up-the-development-environment"><strong>Setting up the development environment</strong></h3>
+<p>To set up your development environment, ensure you have Node v18+ then open a new terminal in your working directory and run the following command:</p>
+<pre><code>npm create vite@latest
+</code></pre>
+<p>Which will begin a dialogue in the terminal, you can choose options that work for you, or use the same options as I used:</p>
+<pre><code>Need to install the following packages:
+  create-vite@5.1.0
+Ok to proceed? (y) y
+✔ Project name: … waku-poll-app
+✔ Select a framework: › Vue
+✔ Select a variant: › TypeScript
+</code></pre>
+<p>This should create a new Vue application in your working directory, navigate to the app, install the default dependencies and start the app using the following command:</p>
+<pre><code>cd waku-poll-app
+npm install
+npm run dev
+</code></pre>
+<p>Next, we want to create a file structure that allows us to componentize the various parts of the app. Your <code>src</code> path should have a file structure like this:</p>
+<p><img src="/cms/uploads/waku_3f32d222b3fe_image_4_cfa2cdfcf4.png" alt="alt_text"/></p>
+<p>As we proceed we will update files with the necessary code, as for <code>assets/3dpoll.jpg</code> feel free to replace it with any image you see fit for your landing page.</p>
+<h3 id="setting-up-tailwind-in-vuejs"><strong>Setting up Tailwind in Vue.js</strong></h3>
+<p>To build our UI, we need to first install and configure Tailwind CSS in Vue 3. You can follow the official guide on <a href="https://v2.tailwindcss.com/docs/guides/vue-3-vite#setting-up-tailwind-css">Setting up Tailwind CSS</a>.</p>
+<h3 id="configuring-routes"><strong>Configuring routes</strong></h3>
+<p>To create multiple pages/routes in the app, we have to install Vue Router by running the following command in the terminal:</p>
+<pre><code>npm install --save vue-router@next 
+# Install the latest version
+</code></pre>
+<p>In this app, we just need two routes: “Home” and “Polls” which we have inside the <code>src/views</code> folder. These routes will contain the Layout of each page, and then we can define the routes in the <code>src/router/index.ts</code> file by using the following code:</p>
+<pre><code>import { createRouter, createWebHistory, RouteRecordRaw } from &#x27;vue-router&#x27;
+import Home from &#x27;@/views/Home.vue&#x27;
+
+const routes: Array&lt;RouteRecordRaw&gt; = [
+  {
+    path: &#x27;/&#x27;,
+    name: &#x27;Home&#x27;,
+    component: Home,
+  },
+  {
+    path: &#x27;/polls&#x27;,
+    name: &#x27;Polls&#x27;,
+
+    component: () =&gt; import(&#x27;../views/Polls.vue&#x27;),
+  }
+]
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes,
+})
+
+export default router
+</code></pre>
+<p>In the code snippet above, a Vue.js router configuration is defined. We import the necessary functions and types from &#x27;vue-router&#x27; and the Home component from <code>@/views/Home.vue</code>.</p>
+<p>The routes array contains route definitions for the Home and Polls components. The router is created using createRouter and createWebHistory functions, and the routes we defined earlier.</p>
+<p>The <code>component: () =&gt; import(&#x27;../views/Polls.vue&#x27;)</code> is used to dynamically import the &#x27;Polls.vue&#x27; component. This is a feature provided by Vue.js to asynchronously load the component when it&#x27;s needed, which can help improve initial page load performance by splitting the code into smaller chunks.</p>
+<p>Finally, the router is exported so we can access it in “main.ts”.</p>
+<p>Next, we register <code>router</code> to the Vue app by including it in the “main.ts” file like this:</p>
+<pre><code>// main.ts or main.js
+import { createApp } from &#x27;vue&#x27;;
+import App from &#x27;./App.vue&#x27;;
+import &#x27;./css/index.css&#x27;
+
+import router from &#x27;./router&#x27;
+
+createApp(App).use(router).mount(&#x27;#app&#x27;)
+</code></pre>
+<p>Next, we will create a Layout for our application with the following inside “App.vue”:</p>
+<pre><code>&lt;script lang=&quot;ts&quot;&gt;
+&lt;/script&gt;
+
+
+&lt;template&gt;
+  &lt;div class=&quot;flex flex-col h-screen justify-between&quot;&gt;
+    &lt;router-view class=&quot;container max-w-8xl mx-auto mb-auto px-4&quot; /&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;style&gt;
+#app {
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #2c3e50;
+}
+&lt;/style&gt;
+</code></pre>
+<p>In the code above, we use <code>router-view</code> to dynamically load the components of the current route into the DOM.</p>
+<h3 id="installing-waku-and-its-dependencies"><strong>Installing Waku and its dependencies</strong></h3>
+<p>To get started with Waku in our Vue 3 application, we need to install <code>@waku/sdk</code> which is a TypeScript implementation of the Waku protocol designed for web browser environments.</p>
+<p>To install <code>@waku.sdk</code> run the following command in the terminal:</p>
+<pre><code>npm install @waku/sdk
+</code></pre>
+<p>It is also recommended to create a message structure for your app, typically Waku developers use <a href="https://protobuf.dev/">Protocol Buffers</a> for consistency, interoperability, compatibility and payload size. To install <code>protobufjs</code>, run the following command in the terminal:</p>
+<pre><code>npm install protobufjs
+</code></pre>
+<h3 id="implementing-waku-logic"><strong>Implementing Waku logic</strong></h3>
+<p>The application runs on two fundamental logic, which are the wallet connect and Waku communication integrations. We will create two composables “waku.ts” and “client.ts” inside <code>src/composables</code>.</p>
+<p>“waku.ts” contains all the methods our Vue app needs to interact with the Waku protocol and transmit messages(polls) across users on the app. Inside this file, you should have the following code:</p>
+<pre><code>import { ref } from &#x27;vue&#x27;;
+import protobuf, { Message } from &#x27;protobufjs&#x27;;
+import {
+    createLightNode,
+    waitForRemotePeer,
+    createDecoder,
+    createEncoder,
+    Protocols,
+    IFilterSubscription,
+} from &#x27;@waku/sdk&#x27;;
+
+interface PollOption {
+    value: string;
+    votes: number;
+}
+
+interface PollMessage {
+    question: string;
+    options: { [key: string]: PollOption };
+}
+
+interface Poll {
+    msgid: string;
+    timestamp: string;
+    sender: string;
+    message: PollMessage;
+    // other properties...
+}
+
+
+export const status = ref&lt;string&gt;(&#x27;connecting...&#x27;);
+export const sender = ref(localStorage.getItem(&#x27;senderWalletAddress&#x27;) ?? &#x27;&#x27;);
+export const polls = ref&lt;Poll[]&gt;(JSON.parse(localStorage.getItem(&#x27;polls&#x27;) ?? &#x27;[]&#x27;));
+
+
+export const wakuNode = await createLightNode({
+    defaultBootstrap: true,
+});
+
+export const waitForRemotePeers = async () =&gt; {
+    // Wait for a successful peer connection
+    await waitForRemotePeer(wakuNode, [
+        Protocols.LightPush,
+        Protocols.Filter,
+    ]);
+}
+
+// Choose a content topic
+export const contentTopic = &#x27;/waku-vue-poll/1/polls/proto&#x27;;
+
+// message encoder and decoder
+export const encoder = createEncoder({ contentTopic, ephemeral: true });
+export const decoder = createDecoder(contentTopic);
+
+// Message structure with Protobuf
+export const PollQuestionWakuMessage = new protobuf.Type(&#x27;PollQuestion&#x27;)
+    .add(new protobuf.Field(&#x27;timestamp&#x27;, 1, &#x27;string&#x27;))
+    .add(new protobuf.Field(&#x27;msgid&#x27;, 2, &#x27;string&#x27;))
+    .add(new protobuf.Field(&#x27;sender&#x27;, 3, &#x27;string&#x27;))
+    .add(new protobuf.Field(&#x27;message&#x27;, 4, &#x27;string&#x27;));
+
+export const serializeMessage = (protoMessage: Message) =&gt; {
+    return PollQuestionWakuMessage.encode(protoMessage).finish()
+}
+
+export function useWaku() {
+
+    async function start() {
+        status.value = &#x27;connecting&#x27;        
+        try {
+            await wakuNode?.start().then(() =&gt; {
+                if (wakuNode.isStarted()) return waitForRemotePeers()
+            }).then(() =&gt; {
+                return wakuNode.connectionManager.getPeersByDiscovery()
+            }).then((data:any) =&gt; {
+                if (
+                    wakuNode.libp2p.getConnections().length ||
+                    data.CONNECTED.bootstrap.length ||
+                    data.CONNECTED[&#x27;peer-exchange&#x27;].length
+                ) {
+                    subscribe()
+                    status.value = &quot;connected&quot;
+                }
+            })
+        }
+        catch (error) {
+            console.error(&#x27;Error initializing Waku Light Node:&#x27;, error);
+            status.value = &#x27;not connected&#x27;;
+        }
+    }
+
+    async function stop() {
+        unsubscribe();
+        wakuNode.stop()
+        status.value = &#x27;not conencted&#x27;;
+    }
+    let subscription = {} as IFilterSubscription
+
+    async function subscribe() {
+        if (!wakuNode || status.value !== &#x27;connected&#x27;) await start();
+        try {
+          subscription = await wakuNode?.filter?.createSubscription();
+          await subscription.subscribe([decoder], (wakuMessage) =&gt; {
+            const messageObj = PollQuestionWakuMessage.decode(wakuMessage.payload).toJSON();
+            const result: Poll = {
+                timestamp: messageObj.timestamp,
+                msgid: messageObj.msgid,
+                sender: messageObj.sender,
+                message: JSON.parse(messageObj.message ?? &#x27;{}&#x27;)
+            };
+            handleSubscriptionResult(result);
+          });
+        } catch (error) {
+          console.error(&#x27;Error subscribing to Content Topic:&#x27;, error);
+        }
+      }
+
+      function handleSubscriptionResult(result:Poll) {
+        const msgid = result.msgid;
+        const existingPollIndex = polls.value.findIndex(poll =&gt; poll.msgid === msgid);
+
+        if (existingPollIndex !== -1) {
+          // Update the existing poll
+          polls.value.splice(existingPollIndex, 1, result);
+        } else {
+          // Add the new poll to the array
+          polls.value.unshift(result);
+        }
+
+        if (polls.value.length &gt; 0) {
+            localStorage.setItem(&#x27;polls&#x27;, JSON.stringify(polls.value));
+        }
+      }
+
+    async function unsubscribe() {
+        subscription.unsubscribe([contentTopic])
+    }
+
+    async function publish(sender: string, message: string, timestamp: string = new Date().toUTCString(), msgid: string = Date.now() + Math.floor(Math.random() * 90000).toString()) {    
+        if (!wakuNode || status.value !== &#x27;connected&#x27;) await start()
+
+        try {
+            const protoData = PollQuestionWakuMessage.create({
+                timestamp: timestamp,
+                msgid: msgid,
+                sender: sender,
+                message: message
+            })
+
+            return wakuNode.lightPush.send(encoder, { payload: serializeMessage(protoData) })
+        }
+        catch (error) {
+            console.error(&#x27;Error publishing to Content Topic:&#x27;, error);
+        }
+    }
+
+    return {
+        wakuNode,
+        status,
+        sender,
+        polls,
+        start,
+        stop,
+        subscribe,
+        unsubscribe,
+        publish,
+    };
+}
+</code></pre>
+<p>The above code enables interaction with the Waku network, enabling the creation and participation in polls within a Vue application.</p>
+<p>Firstly, we import necessary functions and define data structure using TypeScript interfaces to set a standard for PollOption, PollMessage and Poll. These structures represent the questions and options available in a poll and the overall structure of a poll, respectively.</p>
+<p>Reactive variables (status, sender, and polls) are defined to keep track of the connection status, the sender&#x27;s information, and the list of polls. These variables will be necessary for updating the Vue application in response to changes in the Waku network.</p>
+<p><em>Notice that we didn’t make WakuNode or any variable interacting with the Waku network directly reactive. As this will trigger <a href="https://github.com/waku-org/js-waku/issues/1746">issue #1746</a> due to Waku nodes being too complex for Vue mechanisms to handle, so we have to keep the WakuNode instance outside Vue’s reactive scope.</em></p>
+<p><em>BTW, this took me almost 3 months to figure out 😭</em></p>
+<p>The WakuNode connection is established using the createLightNode function, optimizing resource usage by creating a Waku light node. This node connects to the Waku network and waits for peers to join using the <a href="https://rfc.vac.dev/spec/19/">LightPush</a> and <a href="https://rfc.vac.dev/spec/12/">Filter</a> Protocols. We defined a specific <a href="https://docs.waku.org/learn/concepts/content-topics">Content Topic</a> for this app to categorize messages and should have this format, <code>/{application-name}/{version}/{content-topic-name}/{encoding}</code>, make sure to replace <code>WAKU_CONTENT_TOPIC</code> with your actual Content Topic. and Protobuf is utilized for encoding and decoding messages efficiently to suit the <code>PollQuestionWakuMessage</code> message structure.</p>
+<p>After connecting to the Waku network, interaction follows. We created a function called useWaku() that encapsulates and returns all the variables and methods needed to interact with Waku across the entire application.</p>
+<p>First, we have the <code>start()</code> function that initiates the WakuNode connection, waits for peers to connect and subscribes to the chosen content topic, before updating the user’s status to <code>status.value = &quot;connected&quot;</code>.</p>
+<p>Next, we have <code>stop()</code> function that unsubscribes from the Content Topic and stops the WakuNode, before updating the user’s status to <code>status.value = &#x27;not conencted&#x27;</code>.</p>
+<p>Next, we have the <code>subscribe()</code> function that creates a subscription to the Content Topic using the Waku Filter, receives incoming poll messages, decodes them and updates the polls list. The handleSubscriptionResult function decodes incoming poll messages, checks for duplicates, and updates the list of polls accordingly.</p>
+<p>Next, we have the <code>unsubscribe()</code> function that disconnects the app from the Content Topic.</p>
+<p>Finally, the <code>publish()</code> function accepts the necessary parameters to create a new poll message and send the encoded poll message to the Waku network using the LightPush protocol.</p>
+<h3 id="implement-wallet-connect-logic"><strong>Implement Wallet Connect logic</strong></h3>
+<p>The <code>sender</code> variable in the “waku.ts” composable stores the wallet address of the connected wallet. For us to implement wallet connect, we need to first install “Web3.js” by running the following command in the terminal:</p>
+<pre><code>npm install web3
+</code></pre>
+<p>Since Vue 3 uses webpack v5, we need to install Node Polyfill Webpack Plugin to provide the polyfills necessary for emitting Web3.js events in the browser. Run the following command in the terminal to install the Node Polyfill Webpack Plugin:</p>
+<pre><code>npm i node-polyfill-webpack-plugin
+</code></pre>
+<p>Then include it in the “vite.config.ts” so that your “vite.config.ts” looks like this:</p>
+<pre><code>import { defineConfig } from &#x27;vite&#x27;;
+import vue from &#x27;@vitejs/plugin-vue&#x27;;
+import path from &#x27;path&#x27;;
+
+// https://vitejs.dev/config/
+export default defineConfig({
+  plugins: [vue()],
+  resolve: {
+    alias: {
+      &#x27;@/&#x27;: `${path.resolve(__dirname, &#x27;src&#x27;)}/`,
+    },
+  },
+  optimizeDeps: {
+    include: [&#x27;node-polyfill-webpack-plugin&#x27;],
+  },
+  esbuild: {
+    supported: {
+      &#x27;top-level-await&#x27;: true
+    }
+  }
+});
+</code></pre>
+<p>You will notice we are also supporting <code>top-level-await</code>, this is because we are instantiating WakuNode at a top-level and the Vite build doesn’t support this.</p>
+<p>Inside the “client.ts” we will have the following code:</p>
+<pre><code>import Web3 from &#x27;web3&#x27;;
+import { useWaku } from &#x27;./waku&#x27;;
+import { sha256 } from &#x27;crypto-hash&#x27;;
+
+declare global {
+    interface Window {
+        ethereum: any;
+        web3: any
+    }
+}
+
+const waku = useWaku()
+export const generateUniqueID = () =&gt; {
+    const userAgentHash = sha256(navigator.userAgent + Math.floor(Math.random() * 90000));
+  return userAgentHash;
+};
+
+// Validate Ethereum Address
+export const validateEthereumAddress = (address:any) =&gt; {
+    return /^(0x)?[0-9a-fA-F]{40}$/.test(address);
+}
+
+export function useWalletConnect() {
+    // Improved connectWallet Function
+    async function connectWallet() {
+        if (window.ethereum) {
+            try {
+                const accounts = await window.ethereum.request({ method: &#x27;eth_requestAccounts&#x27; });
+                window.web3 = new Web3(window.ethereum);
+
+                if (accounts.length &gt; 0 &amp;&amp; validateEthereumAddress(accounts[0])) {
+                    const walletAddress = accounts[0];
+                    waku.sender.value = walletAddress;
+                    localStorage.setItem(&#x27;senderWalletAddress&#x27;, walletAddress);
+                } else {
+                    console.error(&#x27;Invalid Ethereum address detected. Generating fallback ID.&#x27;);
+                    generateUniqueID().then((hashID) =&gt; {
+                        const newHash = &#x27;abcdef012345&#x27;[Math.floor(Math.random() * 12)] + &quot;x&quot; + hashID.slice(-20);
+                        waku.sender.value = newHash;
+                        localStorage.setItem(&#x27;senderWalletAddress&#x27;, newHash);
+                    });
+                }
+
+                await waku.start();
+            } catch (error) {
+                console.error(&#x27;Error connecting wallet:&#x27;, error);
+            }
+        } else {
+            console.log(&#x27;No Ethereum wallet detected.&#x27;);
+        }
+    }
+
+
+    async function disconnectWallet() {
+        localStorage.removeItem(&#x27;senderWalletAddress&#x27;);
+        localStorage.removeItem(&#x27;polls&#x27;);
+        // stop waku&#x27;s light node
+        await waku.wakuNode.stop();
+        waku.stop()
+        waku.sender.value = &quot;&quot;
+        waku.status.value = &quot;connecting...&quot;
+        waku.polls.value = []
+    }
+    async function signMessage(msgid: string, stringifiedMessage:string) {
+        const messageToSign = `Message ID: ${msgid}, Content: ${stringifiedMessage}`;
+        let signature;
+        try {
+            signature = await window.ethereum.request({
+                method: &#x27;personal_sign&#x27;,
+                params: [messageToSign, waku.sender.value],
+            });
+            return signature
+        } catch (signError) {
+            console.error(&#x27;Error signing the message:&#x27;, signError);
+            return;
+        }
+    }
+
+    return {
+        connectWallet,
+        disconnectWallet,
+        signMessage
+    };
+}
+</code></pre>
+<p>The above code enables users to connect their crypto wallet to the app as a means of identification. In this scenario, we used the wallet address as the sender of the poll.</p>
+<p>However, some users may not have wallets and we don’t want to limit the application to only users that have crypto wallets. To tackle this, we created the <code>generateUniqueID()</code> function to form a random hash from the <code>navigator.userAgent</code> address of the user’s browser. Then we store the sender’s address in localStorage as “&#x27;senderWalletAddress&#x27;”.</p>
+<p>We also created a <code>disconnectWallet()</code> function to remove the wallet address from localStorage and stop the WakuNode running.</p>
+<p>To claim ownership of the polls, users have to sign each poll message using their wallet, for this the <code>signMessage</code> function is executed.</p>
+<p>The <code>useWalletConnect</code> composable encapsulates and returns the <code>connectWallet</code>, <code>disconnectWallet</code> and <code>signMessage</code> functions so that they are accessible across the application.</p>
+<h3 id="building-the-ui-components"><strong>Building the UI components</strong></h3>
+<p>Now that we have our logic, we can build the UI to utilize the data and methods in our composables.</p>
+<p>We have 3 major components in this app, the <code>NavBar</code>, <code>Home</code> and <code>Polls</code>. Feel free to create your user interface or use mine:</p>
+<ul>
+<li><a href="https://github.com/wolz-CODElife/waku-vue-poll/blob/master/src/components/NavBar.vue">NavBar</a>: <code>src/components/NavBar.vue</code></li>
+<li><a href="https://github.com/wolz-CODElife/waku-vue-poll/blob/master/src/views/Home.vue">Home</a>: <code>src/views/Home.vue</code></li>
+<li><a href="https://github.com/wolz-CODElife/waku-vue-poll/blob/master/src/views/Polls.vue">Polls</a>: <code>src/views/.vue</code></li>
+</ul>
+<h3 id="creating-polls"><strong>Creating polls</strong></h3>
+<p>If you go through my NavBar component code, you will find that we have a <code>ref</code> called poll:</p>
+<pre><code>const poll = ref&lt;Poll&gt;({
+  question: &quot;&quot;,
+  options: {
+    a: { value: &quot;&quot;, votes: 0},
+    b: { value: &quot;&quot;, votes: 0},
+    c: { value: &quot;&quot;, votes: 0},
+    d: { value: &quot;&quot;, votes: 0},
+    e: { value: &quot;&quot;, votes: 0}
+  }
+})
+</code></pre>
+<p>This <code>ref</code> is updated by the modal form, and on submit, we trigger the <code>sendMessage</code> function:</p>
+<pre><code>const sendMessage = () =&gt; {
+  const stringifiedMessage = JSON.stringify(poll.value)
+  const msgid = Date.now() + Math.floor(Math.random() * 90000).toString();
+  const timestamp = new Date().toUTCString()
+
+  // sign message
+  signMessage(msgid, stringifiedMessage).then((signature) =&gt; {
+    // send a message
+    waku.publish(signature, stringifiedMessage, timestamp, msgid)
+
+    // reset question state
+    poll.value = {
+      question: &quot;&quot;,
+      options: {
+        a: { value: &quot;&quot;, votes: 0},
+        b: { value: &quot;&quot;, votes: 0},
+        c: { value: &quot;&quot;, votes: 0},
+        d: { value: &quot;&quot;, votes: 0},
+        e: { value: &quot;&quot;, votes: 0}
+      }
+    }
+    }
+    onToggle()
+    // redirect user to where the new poll is populated
+    if (router.currentRoute.value.path !== &quot;/polls&quot;) {
+      router.push(&quot;/polls&quot;)
+    }
+  }).catch((error) =&gt; {
+    console.error(&quot;Error sending message&quot;, error);
+  })
+}
+</code></pre>
+<p>In the above code, we stringify the poll data which includes the question, and options so that we can publish the poll as a message to Waku. Then we create a <code>msgid</code> and <code>timestamp</code> for the message, before using the user&#x27;s wallet to sign the message. Once the message is signed, we call the <code>waku.publish(waku.sender.value, stringifiedMessage)</code> function to register the update for other users subscribing to the Content Topic.</p>
+<h3 id="real-time-voting-and-result-polling"><strong>Real-time voting and result polling</strong></h3>
+<p>In the “Poll.vue” component, we have a <code>handleVote()</code> function:</p>
+<pre><code>const handleVote = async (msgid: string, selectedOption: string | number) =&gt; {
+  loading.value = true
+  try {
+    // Find the selected poll in the polls array
+    let selectedPollIndex = waku.polls.value.findIndex((poll) =&gt; poll.msgid === msgid);
+
+    if (selectedPollIndex !== -1) {
+      // Update the vote count before publishing
+      waku.polls.value[selectedPollIndex].message.options[selectedOption].votes += 1;
+
+      // Create a reactive copy to trigger reactivity
+      const reactiveCopy = reactive({ ...waku.polls.value[selectedPollIndex] });
+
+      // Publish the updated poll
+
+      const stringifiedMessage = JSON.stringify(reactiveCopy.message);
+
+      await waku.publish(reactiveCopy.sender , stringifiedMessage, reactiveCopy.timestamp, msgid);
+
+      // Store the msgid in local storage
+      votedPolls.value.push(msgid);
+      localStorage.setItem(&#x27;votedPolls&#x27;, JSON.stringify(votedPolls.value));
+    }
+    loading.value = false
+  } catch (error) {
+    console.error(&#x27;Error in handleVote:&#x27;, error);
+  }
+};
+</code></pre>
+<p>This function is triggered when the radio input of any option is clicked. This function collected the <code>msgid</code> and the <code>selectedOption</code> as parameters. Then call the <code>subscribe()</code> function to fetch the latest version of the polls, before updating the vote counts of an option in the poll that has the <code>msgid</code>.</p>
+<p>We created a reactive copy of the poll so that the vote count update will be reflected even if the state changes. Then we publish the reactive copy, which will send the updated poll results to all the users that are subscribed to the Content Topic of this app.</p>
+<p>To track the polls a user has voted for, we store a “votePolls” array in the localStorage.</p>
+<p>Feel free to play around with the functionality and optimize the performance to meet your application requirements.</p>
+<h2 id="summary-of-the-article"><strong>Summary of the article</strong></h2>
+<p>In this comprehensive guide, we embarked on a journey to integrate Waku, a decentralised communication protocol, into a Vue.js application, creating a real-time voting poll dApp. Let&#x27;s recap the key takeaways from the guide:</p>
+<ul>
+<li>Understanding Waku
+<ul>
+<li>Explored Waku as a family of protocols facilitating private, censorship-resistant communications over a decentralised network.</li>
+<li>Examined Waku&#x27;s features, architecture, and its focus on privacy, decentralisation, and adaptability to various platforms.</li>
+<li>Discussed the different components of Waku, such as Waku Relay, Waku Filter, Waku Store, and Waku Light Push.</li>
+</ul>
+</li>
+<li>Use Cases of Waku
+<ul>
+<li>Discussed real-world scenarios where Waku proves invaluable, emphasizing its role in privacy-focused communication, censorship-resistant messaging, and decentralised communication within dApps.</li>
+</ul>
+</li>
+<li>Building a dApp with Waku and Vue.js
+<ul>
+<li>Set up a Vue.js application using Vite and Tailwind CSS.</li>
+<li>Established a connection to the Waku network, implemented wallet authentication using Web3.js, and integrated the <code>@waku/sdk</code> for decentralised communication.</li>
+<li>Demonstrated the step-by-step process of building a real-time voting poll, connecting to the Waku network.</li>
+</ul>
+</li>
+</ul>
+<p>As you conclude this guide, consider taking the following actions to further explore and experiment with Waku:</p>
+<ol>
+<li><strong>Waku Documentation</strong>: Visit the <a href="https://docs.waku.org/">Waku documentation</a> to delve deeper into the functionalities, protocols, and use cases of Waku.</li>
+<li><strong>Experiment with Additional Functionalities</strong>: Extend the capabilities of your dApp by experimenting with additional functionalities provided by Waku. Explore features like ephemeral messaging, decentralised storage, and more to enhance your DApps.</li>
+<li><strong>Join the Waku Community</strong>: Engage with the <a href="https://waku.org/community/">Waku community</a> on forums, social media, or developer channels. Connect with like-minded developers, share your experiences, and stay updated on the latest developments within the Waku ecosystem.</li>
+<li><strong>Contribute to Waku</strong>: Consider <a href="https://waku.org/about/team">contributing</a> to the Waku project on platforms like GitHub. Whether it&#x27;s reporting issues, submitting pull requests, or suggesting improvements, your contributions can play a vital role in the growth of this decentralised communication protocol.</li>
+</ol>

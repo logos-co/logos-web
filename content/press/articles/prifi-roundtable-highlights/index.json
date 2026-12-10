@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 275,
+  "slug": "prifi-roundtable-highlights",
+  "title": "Highlights: PriFi Roundtable cohosted with the Tor Project",
+  "subtitle": "Key experts at the frontier of privacy-preserving infrastructure explore what makes infrastructure resilient against capture.",
+  "summary": "<p>Privacy infrastructure lasts only as long as the people, designs, and commitments behind it hold under pressure.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-12-02T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "logos",
+    "prifi"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Pri_Fi_Roundtable_banner_80c77b8a6e.jpg",
+    "alt": "",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

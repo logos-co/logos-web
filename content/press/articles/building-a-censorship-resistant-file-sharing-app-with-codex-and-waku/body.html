@@ -1,0 +1,404 @@
+<p>In this article, I’ll be helping you deep dive into two complementary technologies within the Logos technology stack by building a simple censorship-resistant and peer-to-peer file-sharing application that leverages <a href="https://codex.storage/"><u>Codex</u></a> and <a href="https://waku.org/"><u>Waku</u></a>. </p>
+<p>Before we proceed, please be aware that this file-sharing application is not designed for production-level usage but as a proof-of-concept to understand the purpose of these technologies with the simplest possible level of implementation that is beginner-friendly.</p>
+<h2 id="what-is-codex">What is Codex?</h2>
+<p>Codex is a Distributed Storage Network (DSN) powered by a Decentralised Durability Engine (DDE) which serves as the storage component of the Logos technology stack. Codex is content-addressed - meaning that each and every file in the Codex distributed storage network is addressed by a unique identifier called CID. </p>
+<p>While it may be argued that there are existing alternatives in the web3 space that already solve this problem, Codex has a novel approach to fill the various gaps in the existing solutions in terms of data durability without compromising on decentralisation or performance.</p>
+<h2 id="what-is-waku">What is Waku?</h2>
+<p>Waku is a family of robust, censorship-resistant communication protocols that can help you build serverless, peer-to-peer communication in your applications. But don’t be fooled by the word ‘communications’ - Waku is not just a chat protocol. </p>
+<p>The peer-to-peer Waku network can cater to various use cases that require the transfer of metadata between users, machines, or even AI!</p>
+<h2 id="how-can-decentralised-storage-complement-privacy-preserving-communications">How can decentralised storage complement privacy-preserving communications?</h2>
+<p>As I mentioned earlier, Waku can be seen as the transport layer for metadata in a decentralised application, and hence, sending big chunks of data is not ideal for Waku. This is exactly where Codex can complement Waku, as it allows users to send much bigger chunks of data (not just megabytes but potentially even petabytes!).</p>
+<p>For example, let us assume Bob wants to send a 1GB file to Alice. Bob can store the file on Codex to generate a CID and share it with Alice, allowing them to download it on their machine. But now, imagine that Bob wants to share multiple other files with Alice - this makes the process of manually sharing the CIDs cumbersome. In this case, Waku can be used to automatically share the CIDs of the files that are being uploaded by Bob with Alice while ensuring their communication remains decentralised and censorship-resistant.</p>
+<p>In this article, I will demonstrate the above case by building a simple file-sharing application that uses Codex and Waku.</p>
+<h2 id="building-on-evolving-protocols-under-active-development">Building on evolving protocols under active development</h2>
+<p>While Waku is already being used in production by some amazing projects in the web3 space, such as <a href="https://www.railgun.org/"><u>RAILGUN</u></a>, <a href="https://thegraph.com/"><u>The Graph</u></a>, and <a href="http://portrait.so/"><u>Portrait.so</u></a>, it is still rapidly evolving as a service network, with new functionality being added and features such as end-to-end reliability and DoS protection regularly being improved. </p>
+<p>Hence, frequent upgrades to the public service network could affect your application’s reliability if it relies on infrastructure operated by Waku under active development. However, you can always reach out to the Waku team on <a href="https://discord.waku.org/"><u>Discord</u></a>, where Waku core contributors will be able to provide you with the best advice on how to proceed with your Waku integration to ensure the best possible reliability.</p>
+<p>Similarly, Codex as a distributed storage network is also under active development, and the team is currently focusing on improving the Altruistic mode experience on the Codex testnet. Features such as the storage marketplace support are still in alpha, and interested developers may need advice from the Codex team before they can use it in production.</p>
+<p>However, there is no better time to get started with Waku and Codex, as they are solving some important decentralisation challenges that the Web3 space has been unable to solve with blockchains since its inception. </p>
+<p>Now is the time to be an early contributor and build something cool and inspirational!</p>
+<h2 id="setting-up-the-development-environment">Setting up the development environment</h2>
+<h3 id="for-codex"><strong>For Codex</strong></h3>
+<p>Now, let us go ahead and get started by running a Codex node locally. This should be simple and straightforward thanks to the <a href="https://docs.codex.storage/codex/installer-disclaimer"><u>Codex CLI Installer</u></a>, which helps you spin up a Codex node by using a single command `npx codexstorage`. You can find step-by-step instructions on running a Codex node in the <a href="https://docs.codex.storage/codex/installer-disclaimer"><u>Codex documentation</u></a> or in the <strong><em>#step-1</em></strong> channel in <a href="https://discord.com/invite/codex-storage"><u>Codex Discord</u></a>. </p>
+<p>Now that this is done, we can interact with our Codex node using the <a href="https://api.codex.storage/"><u>Codex API</u></a> or the <a href="https://github.com/codex-storage/codex-js"><u>codex-js </u></a>SDK. In this particular tutorial, we will be using the Codex API directly.</p>
+<h3 id="for-waku"><strong>For Waku</strong></h3>
+<p>You don’t need to run a local node for Waku, as the<a href="https://github.com/waku-org/js-waku"><u> js-waku </u></a>SDK helps you run a light client within your browser environment. However, for resource-rich environments like servers, you can also consider using the full node implementation of Waku called <a href="https://github.com/waku-org/nwaku-compose"><u>nwaku</u></a>. We will be using js-waku for this tutorial.</p>
+<h2 id="building-the-application">Building the application</h2>
+<p>I’ll be calling my file-sharing application built with NextJS ‘<a href="https://share.hackyguru.com/"><u>CypherShare</u></a>’. To help you understand the code better, I have created two files in the `/hooks` folder of the codebase:</p>
+<ul><li><a href="https://github.com/hackyguru/cyphershare/blob/master/hooks/useCodex.ts"><u>useCodex.tsx</u></a> - has all the core Codex functionalities, which include the requests made to Codex REST API used to interact with your local Codex node.</li><li><a href="https://github.com/hackyguru/cyphershare/blob/master/hooks/useWaku.ts"><u>useWaku.tsx</u></a> - has all the light client implementations of Waku where we use the Light Push protocol for publishing data to a content topic and Filter/Store protocols for subscribing data from a content topic.</li></ul>
+<h3 id="how-does-it-work">How does it work?</h3>
+<p>Bob, Alice and other users who wish to participate in file sharing can join a particular room using a Room ID. Each room is a content topic - a way in which data is filtered and navigated in the Waku network. When multiple users are in the same room (and therefore subscribed to the same content topic), they can leverage the following Waku protocols to establish communication:</p>
+<ul><li><strong>Light Push protocol</strong> for publishing data into the topic</li><li><strong>Filter protocol</strong> for subscribing to incoming data into the content topic. </li><li>You can alternatively use <strong>Store protocol</strong> instead of Filter protocol if you wish to have temporary persistence for your messages (imagine this as a temporary cache, ephemeral compared with the durable storage offered by Codex).</li></ul>
+<p>Let us take this step by step by analysing the important code snippets in the <a href="https://github.com/hackyguru/cyphershare/blob/master/hooks/useCodex.ts"><u>useCodex.tsx</u></a> and <a href="https://github.com/hackyguru/cyphershare/blob/master/hooks/useWaku.ts"><u>useWaku.tsx</u></a> files. We begin with file uploads and downloads using Codex:</p>
+<h3 id="using-codex-api-for-uploading-a-file-and-fetching-the-cid">Using Codex API for uploading a file and fetching the CID</h3>
+<!--kg-card-begin: html-->
+<pre style="white-space: pre-wrap;"><code>// From CodexClient in useCodex.ts
+public async uploadFile(
+  file: File,
+  onProgress?: (progress: number) => void
+): Promise&#x3C;UploadFileResponse> {
+  try {
+    const url = `${this.baseUrl}/v1/data`;
+    
+    return new Promise((resolve) => {
+      const xhr = new XMLHttpRequest();
+      
+      // Set up progress tracking
+      if (onProgress) {
+        xhr.upload.addEventListener('progress', (event) => {
+          if (event.lengthComputable) {
+            const percentComplete = Math.round((event.loaded / event.total) * 100);
+            onProgress(percentComplete);
+          }
+        });
+      }
+      
+      xhr.open('POST', url, true);
+      xhr.setRequestHeader('Content-Type', file.type);
+      xhr.setRequestHeader('Content-Disposition', `attachment; filename="${file.name}"`);
+      
+      xhr.onload = function() {
+        if (xhr.status >= 200 &#x26;&#x26; xhr.status &#x3C; 300) {
+          try {
+            const response = JSON.parse(xhr.responseText);
+            // Extract the CID from the response
+            const cid = typeof response === 'object' ? 
+              (response.id || response.cid || 
+              (response.data &#x26;&#x26; (response.data.id || response.data.cid))) : 
+              response;
+            
+            resolve({ 
+              success: true, 
+              id: cid
+            });
+          } catch {
+            // If response is not JSON but status is success
+            const rawText = xhr.responseText.trim();
+            resolve({ 
+              success: true, 
+              id: rawText // Use the raw text as the ID
+            });
+          }
+        } else {
+          let errorMessage = 'Upload failed';
+          resolve({ success: false, error: errorMessage });
+        }
+      };
+
+      xhr.onerror = function() {
+        resolve({ success: false, error: 'Network error occurred during upload' });
+      };
+
+      xhr.send(file);
+    });
+  } catch (error) {
+    return this.handleNetworkError(error, 'Error uploading file:');
+  }
+}
+</code></pre>
+<!--kg-card-end: html-->
+<h3 id="using-codex-api-for-downloading-a-file-using-cid">Using Codex API for downloading a file using CID</h3>
+<!--kg-card-begin: html-->
+<pre style="white-space: pre-wrap;"><code>// From CodexClient in useCodex.ts
+public async downloadFile(
+  fileId: string,
+  onProgress?: (progress: number) => void
+): Promise&#x3C;DownloadFileResponse> {
+  try {
+    // First check if the node is active
+    if (!await this.isNodeActive()) {
+      return {
+        success: false,
+        error: 'Codex node is not active. Please check your connection.'
+      };
+    }
+    
+    // Step 1: Get the file metadata
+    const metadataUrl = `${this.baseUrl}/v1/data/${fileId}/network`;
+    
+    // Make metadata request
+    const metadataResponse = await fetch(metadataUrl, {
+      method: 'POST',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+      }
+    });
+
+    if (!metadataResponse.ok) {
+      return {
+        success: false,
+        error: `Failed to fetch metadata: ${metadataResponse.status} ${metadataResponse.statusText}`
+      };
+    }
+
+    const metadata = await metadataResponse.json();
+    const { manifest } = metadata;
+    const { filename, mimetype } = manifest;
+    
+    // Step 2: Download the file content
+    const downloadUrl = `${this.baseUrl}/v1/data/${fileId}/network/stream`;
+    
+    // Use XMLHttpRequest for progress tracking
+    return new Promise((resolve) => {
+      const xhr = new XMLHttpRequest();
+      
+      // Set up progress tracking
+      if (onProgress) {
+        xhr.addEventListener('progress', (event) => {
+          if (event.lengthComputable) {
+            const percentComplete = Math.round((event.loaded / event.total) * 100);
+            onProgress(percentComplete);
+          }
+        });
+      }
+      
+      xhr.open('GET', downloadUrl, true);
+      xhr.responseType = 'blob';
+      
+      xhr.onload = function() {
+        if (xhr.status >= 200 &#x26;&#x26; xhr.status &#x3C; 300) {
+          resolve({
+            success: true,
+            blob: xhr.response,
+            filename,
+            mimetype
+          });
+        } else {
+          let errorMessage = 'Download failed';
+          resolve({
+            success: false,
+            error: errorMessage
+          });
+        }
+      };
+      
+      xhr.onerror = function() {
+        resolve({
+          success: false,
+          error: 'Network error occurred during download'
+        });
+      };
+      
+      xhr.send();
+    });
+  } catch (error) {
+    return this.handleNetworkError(error, 'Error downloading file:');
+  }
+}
+</code></pre>
+<!--kg-card-end: html-->
+<p>Now, it’s time to get the Waku component working. Here are some important code snippets for the step-by-step implementation of the Waku part of the app:</p>
+<h2 id="waku-setup-and-initialisation-with-content-topics-encoders-and-decoders">Waku setup and initialisation with content topics, encoders, and decoders</h2>
+<p>Content topics should follow the naming format suggested in the <a href="https://docs.waku.org/learn/concepts/content-topics"><u>Waku documentation</u></a>. In the below code snippet, we set up a dynamic content topic based on the Room ID entered by the user. Then, we proceed with initialising the light node using the `createLightNode()` function and the `defaultBootstrap` node, which uses the bootstrap fleet to facilitate building and testing purposes.</p>
+<p>Finally, we initialise encoders and decoders using the content topics. In the `createEncoder()` function, you can set `ephemeral: true` if you wish the data to be ephemeral. The <a href="https://docs.waku.org/guides/js-waku/"><u>js-waku documentation</u></a> can help you understand the above-mentioned process in more general terms.</p>
+<!--kg-card-begin: html-->
+<pre style="white-space: pre-wrap;"><code>// Initialize Waku node 
+const initWaku = useCallback(async () => {
+  if (wakuNodeType !== 'light') {
+    // Only initialize for light node type
+    return;
+  }
+
+  try {
+    setIsConnecting(true);
+    setError(null);
+
+    // Create a new content topic with the current room ID
+    const newContentTopic = `${BASE_CONTENT_TOPIC}room-${roomId}/proto`;
+    setContentTopic(newContentTopic);
+
+    // Create a light node with explicit protocols
+    const lightNode = await createLightNode({
+      numPeersToUse: 3, // Increase number of peers for better connectivity
+      defaultBootstrap: true,
+      networkConfig: {
+        contentTopics: [newContentTopic],
+      },
+    });
+
+    // Start the node
+    await lightNode.start();
+
+    // Wait for peer connections with timeout
+    try {
+      const timeout = 15000;
+      await Promise.race([
+        lightNode.waitForPeers([Protocols.LightPush, Protocols.Filter]),
+        new Promise((_, reject) => 
+          setTimeout(() => reject(new Error('Peer connection timeout')), timeout)
+        )
+      ]);
+    } catch (peerError) {
+      console.warn('Peer connection issue:', peerError);
+      // Continue anyway, as we might connect to peers later
+    }
+
+    // Create encoder and decoder
+    const newEncoder = createEncoder({
+      contentTopic: newContentTopic,
+      ephemeral: true,
+    });
+
+    const newDecoder = createDecoder(newContentTopic);
+
+    setNode(lightNode);
+    setEncoder(newEncoder);
+    setDecoder(newDecoder);
+    setIsConnected(true);
+    setIsConnecting(false);
+
+    // Subscribe to messages
+    await subscribeToMessages(lightNode, newDecoder, newContentTopic);
+  } catch (err) {
+    console.error('Error initializing Waku:', err);
+    setError(err instanceof Error ? err.message : 'Unknown error initializing Waku');
+    setIsConnecting(false);
+    setIsConnected(false);
+  }
+}, [roomId, wakuNodeUrl, wakuNodeType, isConnecting, isConnected]);
+</code></pre>
+<!--kg-card-end: html-->
+<h3 id="defining-the-message-structure-using-protobuf">Defining the message structure using Protobuf</h3>
+<!--kg-card-begin: html-->
+<pre style="white-space: pre-wrap;"><code>// Define the FileMessage structure using Protobuf
+const FileMessage = new protobuf.Type("FileMessage")
+  .add(new protobuf.Field("timestamp", 1, "uint64"))
+  .add(new protobuf.Field("sender", 2, "string"))
+  .add(new protobuf.Field("fileName", 3, "string"))
+  .add(new protobuf.Field("fileSize", 4, "float"))
+  .add(new protobuf.Field("fileType", 5, "string"))
+  .add(new protobuf.Field("fileId", 6, "string")); // CID of the file
+
+// Correct content topic format following Waku protocol specification
+// Format: /{application-name}/{version}/{content-topic-name}/{encoding}
+const BASE_CONTENT_TOPIC = "/fileshare/1/";
+</code></pre>
+<!--kg-card-end: html-->
+<h3 id="subscribing-to-a-content-topic-to-retrieve-messages">Subscribing to a content topic to retrieve messages</h3>
+<!--kg-card-begin: html-->
+<pre style="white-space: pre-wrap;"><code>// Subscribe to messages
+const subscribeToMessages = async (lightNode: LightNode, messageDecoder: any, topic: string) => {
+  try {
+    console.log('Setting up message subscription for topic:', topic);
+    
+    // Create a simple callback that logs and forwards messages
+    const messageHandler = (wakuMessage: DecodedMessage) => {
+      if (!wakuMessage.payload) {
+        console.log('Received empty message payload');
+        return;
+      }
+      
+      try {
+        // Decode the message using protobuf
+        const decodedMessage = FileMessage.decode(wakuMessage.payload) as unknown as WakuFileMessage;
+        
+        console.log('Successfully decoded message:', {
+          fileName: decodedMessage.fileName,
+          sender: decodedMessage.sender,
+          fileId: decodedMessage.fileId,
+          timestamp: new Date(decodedMessage.timestamp).toISOString()
+        });
+        
+        // Call the callback if provided
+        if (onFileReceived) {
+          onFileReceived(decodedMessage);
+        }
+      } catch (decodeError) {
+        console.error('Failed to decode message:', decodeError);
+      }
+    };
+    
+    // Try to use direct filter subscription (newer SDK versions)
+    try {
+      await lightNode.filter.subscribe(messageDecoder, messageHandler);
+      return;
+    } catch (error1) {
+      console.warn('Direct filter subscription failed:', error1);
+    }
+    
+    // Fallback to other subscription methods if needed
+    // ...
+  } catch (err) {
+    console.error('❌ Error in message subscription process:', err);
+    setError('Failed to subscribe to messages: ' + (err instanceof Error ? err.message : String(err)));
+  }
+};
+</code></pre>
+<!--kg-card-end: html-->
+<h3 id="publishing-messages-to-a-content-topic">Publishing messages to a content topic</h3>
+<!--kg-card-begin: html-->
+<pre style="white-space: pre-wrap;"><code>// Send a file message
+const sendFileMessage = useCallback(async (fileData: {
+  fileName: string;
+  fileSize: number;
+  fileType: string;
+  fileId: string;
+}) => {
+  if (!node || !encoder || !isConnected) {
+    console.error('Cannot send message: Waku node is not connected');
+    setError('Waku node is not connected');
+    return false;
+  }
+
+  try {
+    // Generate a unique sender ID if not already available
+    const getTabSpecificSenderId = () => {
+      // Create a unique ID for this tab instance
+      const tabId = sessionStorage.getItem('wakuTabId') || `tab-${Math.random().toString(36).substring(2, 10)}`;
+      if (!sessionStorage.getItem('wakuTabId')) {
+        sessionStorage.setItem('wakuTabId', tabId);
+      }
+      
+      // Get or create the user ID from localStorage
+      const userId = localStorage.getItem('wakuUserId') || `user-${Math.random().toString(36).substring(2, 10)}`;
+      if (!localStorage.getItem('wakuUserId')) {
+        localStorage.setItem('wakuUserId', userId);
+      }
+      
+      // Combine them for a tab-specific sender ID
+      return `${userId}-${tabId}`;
+    };
+    
+    const senderId = getTabSpecificSenderId();
+    
+    // Store the current sender ID in sessionStorage for this tab only
+    sessionStorage.setItem('wakuSenderId', senderId);
+    
+    // Create a new message object
+    const protoMessage = FileMessage.create({
+      timestamp: Date.now(),
+      sender: senderId, // Use the unique sender ID
+      fileName: fileData.fileName,
+      fileSize: fileData.fileSize,
+      fileType: fileData.fileType,
+      fileId: fileData.fileId,
+    });
+
+    // Serialize the message using Protobuf
+    const serializedMessage = FileMessage.encode(protoMessage).finish();
+    
+    // Send the message using Light Push
+    const result = await node.lightPush.send(encoder, {
+      payload: serializedMessage,
+    });
+    
+    return true;
+  } catch (err) {
+    console.error('❌ Error sending file message:', err);
+    setError(err instanceof Error ? err.message : 'Unknown error sending file message');
+    return false;
+  }
+}, [node, encoder, isConnected, contentTopic, peerCount]);
+</code></pre>
+<!--kg-card-end: html-->
+<p>With all the above core features implemented, the decentralised and censorship-resistant file-sharing application should now be ready to use! For a deeper understanding of the code snippets, I highly recommend checking out the individual documentation of <a href="https://docs.waku.org/"><u>Waku</u></a> and <a href="https://docs.codex.storage/"><u>Codex</u></a>, as they describe a more general approach to implementation.</p>
+<p>The final interface of my CypherShare file-sharing application looks like this:</p>
+<figure class="kg-card kg-image-card"><img src="/cms/uploads/8c7b3fcabe8e1467_Cypher_Share_Screenshot_95dd86c7de.png" class="kg-image" alt="" loading="lazy" width="1999" height="1516"></figure>
+<p>The codebase is available in this <a href="https://github.com/hackyguru/cyphershare"><u>GitHub repository</u></a>, and a live version of the application is hosted <a href="https://share.hackyguru.com/"><u>here</u></a>. Again, please be mindful that the hosted application uses the bootstrap network along with your local Codex client.</p>
+<h2 id="final-words">Final words</h2>
+<p>Web3 is not all about blockchains—complementary technologies like Waku and Codex are essential to building applications across numerous use cases where decentralisation and censorship resistance are paramount. </p>
+<p>The codebase for this project is open source. Feel free to contribute by improving it or adding additional features by integrating your favourite web3 projects.</p>
+<p>Here are some ideas that are on top of my mind:</p>
+<ul><li><strong>Encrypted private file sharing</strong>: to align more with cypherpunk values, try integrating <a href="https://taco.build/"><u>TACo</u></a>, <a href="https://www.litprotocol.com/"><u>Lit protocol</u></a> or something similar that can aid private file sharing. Waku and Codex are by transparent and open networks by default, and therefore access control needs to be implemented separately.</li><li><strong>Try marketplace support for Codex</strong>: while the Codex marketplace is still in alpha, you can try looking at the docs and codebase to work on a marketplace integration for the file-sharing app that will make the files persistent even when your Altruistic mode node is unavailable to serve them.</li><li><strong>Find a use case for L2 blockchains</strong>: there are various ways an L2 blockchain can be integrated with this type of application. Get creative and try something fun!</li></ul>
+<p>I hope this article helped to improve your understanding of Distributed Storage Networks (DSNs) and decentralised communications. IFT contributors will be happy to answer any questions you may have, so please do not hesitate to reach out with feedback or queries!</p>
+<p><em>Author: </em><a href="https://x.com/hackyguru" rel="noreferrer"><em>@hackyguru</em></a></p>

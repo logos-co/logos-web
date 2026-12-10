@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 153,
+  "slug": "developer-update-aug-2026",
+  "title": "Logos Dev Update: August 2026",
+  "subtitle": "Your monthly update on the development of the Logos technology stack.",
+  "summary": "<p>August saw improvements to the integrability and privacy-preserving foundations of the Logos stack.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-09-13T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Logos_dev_update_Aug_f316cc4897.jpg",
+    "alt": "",
+    "width": 1585,
+    "height": 832
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_developer_update_aug_2026_d3e4358782.jpg",
+    "alt": "og-developer-update-aug-2026.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

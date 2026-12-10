@@ -1,0 +1,70 @@
+<p>Logos provides monthly updates on the state of the technology stack and the development of its various modules.</p>
+<p>These updates cover all elements of the unified stack, including Storage, Messaging, and Blockchain, as well as related efforts such as Logos Core and AnonComms.</p>
+<p>The aim is to give developers a clear snapshot of what has been built over the past month, the current state of key projects, and highlight new initiatives they can get involved in.</p>
+<p>For developer-focused highlights on X, please follow&nbsp;<a href="https://x.com/Logos_devs">Logos Tech</a>. For broader updates on the Logos movement as a whole, stay tuned to the main&nbsp;<a href="https://x.com/Logos_network">Logos</a> account.&nbsp;</p>
+<p>Below is the Logos Developer Update for March 2026.</p>
+<h2>Logos Testnet v0.1 Launched</h2>
+<p>The biggest highlight from March was the launch of Logos Testnet v0.1, marking the first time the full Logos stack has been brought together into a unified, modular system.&nbsp;</p>
+<p>Testnet v0.1 is an early release aimed at testing its underlying infrastructure, allowing the core layers — including the Logos Core runtime, networking, and modular services such as blockchain, messaging, and storage — to operate together in a live environment. The testnet provides an early yet functional foundation for testing end-to-end behaviour, validating protocol integration, and exposing APIs under real network conditions.</p>
+<p>Developers can now begin actively engaging with the stack through the newly introduced&nbsp;<a href="https://build.logos.co/">Builder Hub</a>. Via this portal, developers can also contribute via RFPs or idea submissions.</p>
+<p>Users can also download&nbsp;<a href="https://github.com/logos-co/logos-basecamp/releases">Logos Basecamp</a> to run a node and interact with modules, or to experiment with sample applications such as Atomic Swaps and Multisig.&nbsp;</p>
+<p>The aim at this stage is to encourage hands-on exploration, surface integration issues, and gather feedback that will inform subsequent testnet iterations, as the system progresses towards improved usability and eventual mainnet readiness.</p>
+<h2>Logos Privacy Builders Bootcamp</h2>
+<p>March saw Logos partner with Encode Club to announce the Privacy Builders Bootcamp.</p>
+<p>A four-week programme for developers who want to build tools that are private by default and designed for real-world use, the bootcamp will begin on 13 April and will equip developers to create:</p>
+<p>• private messaging systems that don’t expose users by design</p>
+<p>• peer-to-peer applications that operate without central control</p>
+<p>• real tools on a modular, privacy-first stack built for resilience</p>
+<p>Participants will have direct support from the Logos team throughout, offering an important first step for those who want to build something new that works for everyone.</p>
+<p><a href="https://www.encodeclub.com/programmes/logos-privacy-builders-bootcamp">Apply now for the Logos Privacy Builders Bootcamp</a>.</p>
+<h2>𝜆Prize Programme</h2>
+<p>To encourage developers to get started building on Logos, we have launched the 𝜆Prize initiative, which offers competitive prizes for building applications and tools on top of the Logos stack.</p>
+<p>Open challenges range from a censorship-resistant whistleblower app to the development of an anonymous forum with threshold moderation and membership revocation.</p>
+<p>Prizes currently range from $400 to $1,200, with the amount for each determined by the scope of the work required.</p>
+<p><a href="https://build.logos.co/prize">Browse all the prizes on the Logos Builder Hub</a>.</p>
+<h2>Logos technology stack updates</h2>
+<h3>Logos Core</h3>
+<p>During March, work on Logos Core focused on strengthening the platform’s foundations while improving reliability across the stack.&nbsp;</p>
+<p>Significant progress was made on architectural refactoring, particularly the abstraction of connection and transport layers and the clearer separation of Qt remote and local implementations. This has been carried through both the core libraries and SDKs, alongside ongoing efforts to simplify dependencies.&nbsp;</p>
+<p>A dedicated Nix layer was introduced, which has helped untangle previously cyclical dependencies, making the system easier to reason about and build. Workspace tooling has also been expanded with better multi-repo support, dependency diagnostics, caching, and improved CI behaviour, all of which contribute to a more stable and scalable development environment.</p>
+<p>Steady progress is being made on packaging, testing, and application-level polish. End-to-end and async test coverage has increased significantly, supported by new test modules and CI integration. Packaging workflows were refined with better handling of portable versus development variants, improved bundle generation (including macOS), and more robust module and plugin management.&nbsp;</p>
+<h3>Storage</h3>
+<p>Work on Logos Storage in March focused on bringing core integration and protocol improvements close to completion while also laying important groundwork for privacy features. Integration with Status reached what is effectively its final stage, with the main pull requests consolidated and rebased.&nbsp;</p>
+<p>The team also improved build separation, lifecycle management, and test stability, helping to streamline development and integration. On the block exchange protocol, manifest fetching was decoupled, support was added for multiple downloads per CID, and work started on manifest versioning to support the future evolution of the protocol.</p>
+<p>A new testnet file-sharing client was released, introducing fixes and interface improvements, and the team began exploring end-to-end testing approaches, including a prototype JavaScript-based test harness.&nbsp;</p>
+<p>Collaboration with the AnonComms team led to initial designs for anonymous file download and publishing via the mix protocol, alongside ongoing work on RLN and related security components.&nbsp;</p>
+<p>Integration with Logos Core continued with added support for instance IDs, expanded testing, and UI refinements, contributing to a more stable and flexible foundation for future development.</p>
+<h3>Messaging</h3>
+<p>Logos Messaging focused on iterating Logos Chat and laying the groundwork for broader integration. A Rust client for Logos Chat was implemented, and the embedded legacy Waku module was replaced with the Delivery module for message transport.</p>
+<p>Initial versions of the Health API and debug API were completed, alongside enhancements to configuration and security, particularly around node management. A hotfix release (v0.37.2) was shipped and deployed, while preparation for the next release (v0.38.0) continued, including updates to bindings and interoperability tests.&nbsp;</p>
+<p>The team also resolved significant technical issues last month and introduced new features such as the ListConversations API, improved chat history handling, and the first Chat SDK Developer Preview.&nbsp;</p>
+<p>Documentation and developer experience also improved, with API docs, readme updates, and initial code examples underway. Exploratory work began on group conversations, MLS integration, and longer-term architecture, including proposals for project restructuring and state persistence.</p>
+<h3>Blockchain</h3>
+<p>In March, the Logos Blockchain team made steady progress on developing core components beyond the launch of testnet v0.1.</p>
+<p>The team formalised adversarial models for data availability, including recoverability thresholds and failure probabilities, and validated these against simulations. Total stake inference was improved through integrating a mathematically derived model for honest slot utilisation, which provides a more rigorous basis for analysing network behaviour. Ongoing development on Cryptarchia saw bootstrapping and synchronisation protocols being refined, as well as ongoing specification work and fast bootstrapping proposals.</p>
+<p>The Blend Protocol received several reliability upgrades, making it better able to handle duplicate messages and improving both session stability and peer management. The testing&nbsp; framework was expanded and refactored into a reusable library, supported by stress testing and profiling work to identify bottlenecks such as memory growth issues.</p>
+<p>The team also optimised the sequencer and indexer for the Logos Execution Zone (LEZ) architecture and enabled state caching for greater efficiency. Early work has begun on delivering a distributed sequencer and the tokenomics implementation.</p>
+<h3>AnonComms</h3>
+<p>March saw the AnonComms team focus on advancing core protocols. The biggest highlight was the release of Zerokit v2.0.0, which introduced support for burning multiple message IDs within a single RLN proof alongside optimised proof generation. This builds on earlier work to implement multi-burn RLN functionality and associated slashing mechanisms, bringing the feature close to full integration.</p>
+<p>When it comes to the network and discovery infrastructure, the team has implemented a capability discovery module and protocol, which it is integrating and testing internally within Logos Delivery.</p>
+<p>Work on the libp2p mixnet, group messaging, and de-MLS is ongoing and evolving. AnonComms has also begun work on oracle systems, RLN membership allocation services, and service incentivisation.</p>
+<h3>Research and DST</h3>
+<p>Over the past month, the DST team focused on strengthening core systems, advancing key research streams, and improving operational visibility. Notable progress was made in DHT observability and diagnostics, delivering deeper insight into Kademlia DHT behaviour, expanding blockchain devnet tooling, and carrying out detailed memory analysis.&nbsp;</p>
+<p>This was supported by the rollout of new monitoring dashboards and health tooling, helping to improve reliability and performance across distributed environments. A security audit of the Logos Execution Zone (LEZ) was also initiated.</p>
+<p>Tokenomics work saw the digital twin reimplementation completed alongside a dedicated dashboard. The first version of the LEZ fee-market model was defined, and work continued on the stablecoin RFP and other token-related activity.</p>
+<p>Additionally, new AMM research was published, and the exact-output swap implementation was finalised. The team also launched a dedicated repository for programs essential to the Logos Execution Zone.</p>
+<h3>Documentation</h3>
+<p>With the rollout of Logos Testnet v0.1, much of the documentation around the Logos stack has been updated to onboard developers to this early initial version of the network.</p>
+<p>Documentation that provides an overview of the Logos stack and explains the various avenues for developers and users to get involved can be found on&nbsp;<a href="https://github.com/logos-co/logos-docs">GitHub</a>. This documentation is under development and evolving, so expect further updates in the future.</p>
+<p>For those looking to run a node on the Logos Blockchain,&nbsp;<a href="https://github.com/logos-co/logos-docs/blob/main/docs/blockchain/quickstart-guide-for-the-logos-blockchain-node.md">read our node quickstart guide</a> to get started and&nbsp;<a href="https://discord.com/channels/973324189794697286/1468535289604735038">join the testnet channel on the Logos Discord</a> to provide feedback or seek assistance if you run into any issues.</p>
+<p><a href="https://github.com/logos-co/logos-basecamp/">Download Logos Basecamp</a> to get started with the Logos stack and explore the user-facing UI and module management system.</p>
+<h2>Logos Broadcast Network and Circles</h2>
+<p>Throughout March, Logos contributors continued to host online and IRL Circles around the world, creating digital and physical space to solve real-world problems with privacy-preserving technology.</p>
+<p>The Logos Broadcast Network continued to deliver regular programming, from Dev Club sessions and weekly technical updates to&nbsp;<a href="https://x.com/Logos_devs/status/2022296830592045400">regular office hours</a> every Friday at 14:00. Join these office hours to learn more about building on the Logos stack or to get help for specific issues and problems.</p>
+<p>Full schedules and participation details are available at&nbsp;<a href="http://press.logos.co/calendar">press.logos.co/calendar</a> and&nbsp;<a href="http://logos.co/circles">logos.co/circles</a>.</p>
+<p>Logos will be hosting builder-focused events at ETHCluj. ETHPrague, and Berlin Blockchain Week. Logos’s&nbsp;<a href="https://x.com/i/status/2040043386934354033">Martin Strobl will be speaking at ETHPrague</a>, and both&nbsp;<a href="https://x.com/ETHCluj/status/2038896582339227758">Václav Pavlín</a> and&nbsp;<a href="https://x.com/ethcluj/status/2025849665896267982?s=46&amp;t=vcGHAZUPi-i-knD59ruXmA">Roxana Nasoi will be speaking at ETHCluj</a>.</p>
+<p>In April, Logos will also&nbsp;<a href="https://luma.com/vm9r79gz">partner with ETHLDN to host a combined meetup</a> introducing the Logos stack to Ethereum developers and community members.</p>
+<p>For a full list of upcoming Logos events, check out the event page on&nbsp;<a href="https://luma.com/logosevents">Luma</a>.</p>
+<p>&nbsp;</p>
+<p><i>To get the latest developer updates from the Logos stack, follow&nbsp;</i><a href="https://x.com/Logos_devs"><i>Logos Tech</i></a><i> on X. Stay tuned to the main&nbsp;</i><a href="https://x.com/Logos_network"><i>Logos</i></a><i> account for news on the wider global movement.</i></p>
+<section class="footnotes-container">&nbsp;</section>

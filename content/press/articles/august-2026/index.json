@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 152,
+  "slug": "august-2026",
+  "title": "State of the Logos Network: August 2026",
+  "subtitle": "Your roundup of recent developments from the Logos social movement and tech stack",
+  "summary": "<p>Museum of Civil Liberties opens, raising chat control awareness, Ann Brody shares insights with Parallel Dispatch, Logos Basecamp app exposes privacy leaks, returning to Zanzibar, and new Logos Broadcast Network programming goes live. We recap August’s Logos movement updates.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-09-03T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "movement",
+    "circles",
+    "activism"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/August_logos_movement_update_539d71a47a.jpg",
+    "alt": "",
+    "width": 1800,
+    "height": 945
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "parallel-education-delhi"
+    },
+    {
+      "type": "article",
+      "slug": "circles-liberland-cleanup"
+    },
+    {
+      "type": "article",
+      "slug": "basecamp-v02"
+    }
+  ],
+  "blocks": []
+}

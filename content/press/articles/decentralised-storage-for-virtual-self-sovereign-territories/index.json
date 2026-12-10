@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 266,
+  "slug": "decentralised-storage-for-virtual-self-sovereign-territories",
+  "title": "Decentralised Storage for Virtual Self-Sovereign Territories",
+  "summary": "Codex is building durable, censorship-resistant storage to achieve greater decentralisation and internet neutrality. Codex is also building decentralised storage to encourage the development of virtual self-sovereign territories. Without decentralised storage, the internet remains more vulnerable to hacks, outages, censorship, and attacks. Virtual territories would also be challenging to deploy in this environment.",
+  "publishedAt": "2024-02-05T00:00:00.000Z",
+  "authors": [
+    "sterlin-lujan"
+  ],
+  "tags": [
+    "codex",
+    "network-states",
+    "virtual-territory",
+    "data",
+    "data-censorship",
+    "data-sovereignty",
+    "data-colonialism"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/587d4776d2cd400a_Frame_1_64e8253e57.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1291
+  },
+  "ogImage": {
+    "src": "/cms/uploads/3669505e645fffe1_Codex_blog_image_ready_2_22ba6614b9.png",
+    "alt": "",
+    "width": 768,
+    "height": 512
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}
