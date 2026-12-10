@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { LogosMark, LogosWordmark } from '@acid-info/logos-ui'
 import type { GatewayCopySection } from '@repo/content/schemas'
 
-import { Copy, FigureAsset, imagePath } from './shared'
+import { Copy, imagePath } from './shared'
 
 export function Cover({ copy }: { copy: GatewayCopySection['cover'] }) {
   return (
@@ -18,15 +18,13 @@ export function Cover({ copy }: { copy: GatewayCopySection['cover'] }) {
           <LogosWordmark />
         </span>
         <span aria-hidden="true">×</span>
-        <span className="gateway-project-lockup">
-          <FigureAsset
-            desktop="gateway-mark"
-            mobile="gateway-mark-mobile"
-            width={26}
-            height={28}
-          />
-          {copy.project}
-        </span>
+        <Image
+          className="gateway-project-lockup"
+          src={`${imagePath}/gateway-logo-white.png`}
+          alt={copy.project}
+          width={2172}
+          height={724}
+        />
       </div>
       <div className="gateway-cover-photo">
         <Image

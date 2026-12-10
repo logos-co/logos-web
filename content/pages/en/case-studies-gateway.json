@@ -34,9 +34,9 @@
           "mobileLines": "Atomic swaps is a non-\ncustodial swap application\nbetween the Logos Execution\nZone and Bitcoin, Zcash,\nand Monero, built by Gateway\nunder RFP-003."
         },
         "body": {
-          "desktop": "Two people trade native coins directly. Each locks their side on its own chain, and either both are paid or both are refunded. There are no wrapped tokens, no bridge contracts, and no custodian holding the coins in between.",
-          "desktopLines": "Two people trade native coins directly. Each locks their side on\nits own chain, and either both are paid or both are refunded.\nThere are no wrapped tokens, no bridge contracts, and no\ncustodian holding the coins in between.",
-          "mobileLines": "Two people trade native coins directly. Each\nlocks their side on its own chain, and either\nboth are paid or both are refunded. There are\nno wrapped tokens, no bridge contracts, and\nno custodian holding the coins in between."
+          "desktop": "Two people trade native coins directly. Each locks their side on its own chain, and if the swap completes, both are paid; if it stalls, timed refund paths open. There are no wrapped tokens, no bridge contracts, and no custodian holding the coins in between.",
+          "desktopLines": "Two people trade native coins directly. Each locks their side on its own\nchain, and if the swap completes, both are paid; if it stalls, timed refund\npaths open. There are no wrapped tokens, no bridge contracts, and no\ncustodian holding the coins in between.",
+          "mobileLines": "Two people trade native coins directly. Each locks\ntheir side on its own chain, and if the swap completes,\nboth are paid; if it stalls, timed refund paths open.\nThere are no wrapped tokens, no bridge contracts,\nand no custodian holding the coins in between."
         },
         "rfpLabel": "Read RFP-003",
         "repositoryLabel": "View the repository",
@@ -48,9 +48,9 @@
               "mobile": "2 of 3"
             },
             "body": {
-              "desktop": "swap pairs built and accepted: Bitcoin and Zcash. Monero is in development.",
-              "desktopLines": "swap pairs built and accepted: Bitcoin\nand Zcash. Monero is in development.",
-              "mobileLines": "swap pairs built and accepted: Bitcoin and\nZcash. Monero is in development."
+              "desktop": "swap pairs built and accepted: Bitcoin and Zcash. Monero is submitted and in review.",
+              "desktopLines": "swap pairs built and accepted: Bitcoin\nand Zcash. Monero is submitted and in\nreview.",
+              "mobileLines": "swap pairs built and accepted: Bitcoin and\nZcash. Monero is submitted and in review."
             }
           },
           {
@@ -64,19 +64,19 @@
           {
             "label": "64",
             "body": {
-              "desktop": "bytes in the witness of a completed swap’s Bitcoin claim. One signature, like an ordinary Taproot payment.",
-              "mobile": "bytes in the witness of a completed swap’s Bitcoin claim. One signature, like an ordinary Taproot payment.",
-              "desktopLines": "bytes in the witness of a completed\nswap’s Bitcoin claim. One signature, like\nan ordinary Taproot payment.",
-              "mobileLines": "bytes in the witness of a completed swap’s\nBitcoin claim. One signature, like an\nordinary Taproot payment."
+              "desktop": "bytes in the signature of a completed swap’s Bitcoin claim. One signature, like an ordinary Taproot payment.",
+              "mobile": "bytes in the signature of a completed swap’s Bitcoin claim. One signature, like an ordinary Taproot payment.",
+              "desktopLines": "bytes in the signature of a completed\nswap’s Bitcoin claim. One signature, like\nan ordinary Taproot payment.",
+              "mobileLines": "bytes in the signature of a completed\nswap’s Bitcoin claim. One signature, like an\nordinary Taproot payment."
             }
           },
           {
             "label": "106",
             "body": {
-              "desktop": "end‑to‑end tests on local chains, covering completions, refunds, restarts, and tampering.",
-              "mobile": "end-to-end tests on local chains, covering completions, refunds, restarts, and tampering.",
-              "desktopLines": "end‑to‑end tests on local chains,\ncovering completions, refunds, restarts,\nand tampering.",
-              "mobileLines": "end-to-end tests on local chains, covering\ncompletions, refunds, restarts,\nand tampering."
+              "desktop": "end‑to‑end tests on local chains in v0.3.6, covering completions, refunds, restarts, and tampering.",
+              "mobile": "end-to-end tests on local chains in v0.3.6, covering completions, refunds, restarts, and tampering.",
+              "desktopLines": "end‑to‑end tests on local chains in\nv0.3.6, covering completions, refunds,\nrestarts, and tampering.",
+              "mobileLines": "end-to-end tests on local chains in v0.3.6,\ncovering completions, refunds, restarts,\nand tampering."
             }
           }
         ]
@@ -93,10 +93,10 @@
           {
             "title": "Maker app",
             "body": {
-              "desktop": "For market makers. Set pairs and prices and publish offers. A headless daemon then locks, claims, and refunds without a person at the keyboard.",
-              "mobile": "For market makers. Set pairs and prices and publish offers. A headless daemon then locks, claims, and refunds without a person at the keyboard.",
-              "desktopLines": "For market makers. Set pairs and prices and publish offers.\nA headless daemon then locks, claims, and refunds without\na person at the keyboard.",
-              "mobileLines": "For market makers. Set pairs and prices and\npublish offers. A headless daemon then\nlocks, claims, and refunds without a person\nat the keyboard."
+              "desktop": "For market makers. Set pairs and prices and publish offers. The Maker’s node then locks, claims, and refunds without a person at the keyboard.",
+              "mobile": "For market makers. Set pairs and prices and publish offers. The Maker's node then locks, claims, and refunds without a person at the keyboard.",
+              "desktopLines": "For market makers. Set pairs and prices and publish offers. The\nMaker’s node then locks, claims, and refunds without a person\nat the keyboard.",
+              "mobileLines": "For market makers. Set pairs and prices and\npublish offers. The Maker's node then locks,\nclaims, and refunds without a person at\nthe keyboard."
             }
           },
           {
@@ -119,7 +119,11 @@
         ],
         "funding": {
           "title": "Funded milestone\nby milestone",
-          "body": "Gateway fulfils an XL request for the Logos RFP programme. Logos funds each milestone as the work is delivered, and each milestone’s solutions are accepted in public."
+          "body": {
+            "desktop": "Gateway is delivering an XL request for the Logos RFP programme. Logos funds each milestone as the work is delivered, and each milestone's solutions are accepted in public.",
+            "desktopLines": "Gateway is delivering an XL request for the Logos RFP\nprogramme. Logos funds each milestone as the work is\ndelivered, and each milestone's solutions are accepted in public.",
+            "mobileLines": "Gateway is delivering an XL request for the\nLogos RFP programme. Logos funds each\nmilestone as the work is delivered, and each\nmilestone's solutions are accepted in public."
+          }
         },
         "milestones": [
           {
@@ -128,7 +132,7 @@
               "desktop": "Protocol design and threat model",
               "mobile": "Protocol design and threat model"
             },
-            "status": "[Confirm status]"
+            "status": "Accepted, Sep 2026"
           },
           {
             "number": "M2",
@@ -149,7 +153,7 @@
           {
             "number": "M4",
             "title": "Monero leg",
-            "status": "In development"
+            "status": "Submitted, in review"
           },
           {
             "number": "M5",
@@ -183,10 +187,10 @@
       "swap": {
         "title": "Two lockboxes,\none secret",
         "body": {
-          "desktop": "A swap in six steps. Each side locks its coins on its own chain, and one secret, revealed by the first claim, unlocks the other side. If nobody claims in time, both sides are refunded.",
-          "mobile": "A swap in six steps. Each side locks its coins on its own chain, and one secret, revealed by the first claim, unlocks the other side. If nobody claims in time, both sides are refunded.",
-          "desktopLines": "A swap in six steps. Each side locks its coins on its own chain,\nand one secret, revealed by the first claim, unlocks the other\nside. If nobody claims in time, both sides are refunded.",
-          "mobileLines": "A swap in six steps. Each side locks its coins\non its own chain, and one secret, revealed by\nthe first claim, unlocks the other side. If\nnobody claims in time, both sides\nare refunded."
+          "desktop": "A Bitcoin-to-LEZ swap in six steps. Each side locks its coins on its own chain, and one secret, revealed by the first claim, unlocks the other side. If nobody claims in time, each side can refund the coins it locked.",
+          "mobile": "A Bitcoin-to-LEZ swap in six steps. Each side locks its coins on its own chain, and one secret, revealed by the first claim, unlocks the other side. If nobody claims in time, each side can refund the coins it locked.",
+          "desktopLines": "A Bitcoin-to-LEZ swap in six steps. Each side locks its coins on its own\nchain, and one secret, revealed by the first claim, unlocks the other\nside. If nobody claims in time, each side can refund the coins it locked.",
+          "mobileLines": "A Bitcoin-to-LEZ swap in six steps. Each side\nlocks its coins on its own chain, and one\nsecret, revealed by the first claim, unlocks\nthe other side. If nobody claims in time, each\nside can refund the coins it locked."
         },
         "steps": [
           "Agree",
@@ -214,9 +218,9 @@
           },
           "message": "Offer, terms and signing rounds",
           "transport": {
-            "desktop": "Planned: over Logos Delivery and Logos Chat",
-            "mobile": "Planned: over Logos Delivery\nand Logos Chat",
-            "mobileLines": "PLANNED: OVER LOGOS DELIVERY\nAND LOGOS CHAT"
+            "desktop": "Optional: over Logos Delivery and Logos Chat",
+            "mobile": "Optional: over Logos Delivery\nand Logos Chat",
+            "mobileLines": "OPTIONAL: OVER LOGOS DELIVERY\nAND LOGOS CHAT"
           }
         },
         "diagram": {
@@ -303,9 +307,9 @@
           "mobile": "How Gateway built\nLogos into its stack"
         },
         "body": {
-          "desktop": "Taker and Maker each run their own node, with their own keys and their own chain access. Logos carries the offers and the terms between them. After the first lock, each node finishes the swap from what it reads on the chains.",
-          "desktopLines": "Taker and Maker each run their own node, with their own keys\nand their own chain access. Logos carries the offers and the\nterms between them. After the first lock, each node finishes the\nswap from what it reads on the chains.",
-          "mobileLines": "Taker and Maker each run their own node,\nwith their own keys and their own chain\naccess. Logos carries the offers and the\nterms between them. After the first lock,\neach node finishes the swap from what it\nreads on the chains."
+          "desktop": "Taker and Maker each run their own node, with their own keys and their own chain access. Logos can carry the offers and the terms between them. After the first lock, each node finishes the swap from what it reads on the chains.",
+          "desktopLines": "Taker and Maker each run their own node, with their own keys\nand their own chain access. Logos can carry the offers and the\nterms between them. After the first lock, each node finishes the\nswap from what it reads on the chains.",
+          "mobileLines": "Taker and Maker each run their own node,\nwith their own keys and their own chain\naccess. Logos can carry the offers and the\nterms between them. After the first lock,\neach node finishes the swap from what it\nreads on the chains."
         },
         "nodes": [
           {
@@ -321,7 +325,7 @@
           },
           {
             "title": "Logos",
-            "badge": "Planned transport",
+            "badge": "Optional transport",
             "items": [
               "Logos Delivery, for offers",
               "Logos Chat, for terms and signing",
@@ -416,7 +420,7 @@
                   "mobile": "The Maker publishes a signed offer.",
                   "desktopLines": "The Maker publishes\na signed offer."
                 },
-                "badge": "Planned: Logos Delivery"
+                "badge": "Optional: Logos Delivery"
               },
               {
                 "number": "02",
@@ -425,22 +429,22 @@
                   "desktopLines": "The Taker sends its public keys and\nT, and keeps t.",
                   "mobileLines": "The Taker sends its public keys and T, and\nkeeps t."
                 },
-                "badge": "Planned: Logos Chat"
+                "badge": "Optional: Logos Chat"
               },
               {
                 "number": "03",
                 "body": "Both sides sign the terms.",
-                "badge": "Planned: Logos Chat"
+                "badge": "Optional: Logos Chat"
               },
               {
                 "number": "04",
                 "body": {
-                  "desktop": "Three signing rounds give two pre‑signatures, each one short by t.",
-                  "mobile": "Three signing rounds give two pre-signatures, each one short by t.",
-                  "desktopLines": "Three signing rounds give two\npre‑signatures, each one short by t.",
-                  "mobileLines": "Three signing rounds give two pre-\nsignatures, each one short by t."
+                  "desktop": "In the Bitcoin swap, three signing rounds give two pre‑signatures, each one short by t.",
+                  "mobile": "In the Bitcoin swap, three signing rounds give two pre-signatures, each one short by t.",
+                  "desktopLines": "In the Bitcoin swap, three signing\nrounds give two pre‑signatures,\neach one short by t.",
+                  "mobileLines": "In the Bitcoin swap, three signing rounds\ngive two pre-signatures, each one short by t."
                 },
-                "badge": "Planned: Logos Chat"
+                "badge": "Optional: Logos Chat"
               }
             ]
           },
@@ -474,7 +478,7 @@
           },
           {
             "title": "Reveal and claim",
-            "body": "From chain state only.",
+            "body": "From chain data and saved swap details.",
             "steps": [
               {
                 "number": "07",
@@ -529,8 +533,10 @@
           "mobile": "Five ways to move\nvalue across chains"
         },
         "body": {
-          "desktop": "Most cross‑chain value moves through someone who holds the coins in between. Gateway brings non‑custodial swaps over peer‑to‑peer infrastructure.",
-          "mobile": "Most cross-chain value moves through someone who holds the coins in between. Gateway brings non-custodial swaps over peer-to-peer infrastructure."
+          "desktop": "Most cross‑chain value moves through someone who holds the coins in between. Gateway is bringing non-custodial swaps over peer-to-peer infrastructure.",
+          "mobile": "Most cross-chain value moves through someone who holds the coins in between. Gateway is bringing non-custodial swaps over peer-to-peer infrastructure.",
+          "desktopLines": "Most cross‑chain value moves through someone who holds the\ncoins in between. Gateway is bringing non-custodial swaps over\npeer-to-peer infrastructure.",
+          "mobileLines": "Most cross-chain value moves through\nsomeone who holds the coins in between.\nGateway is bringing non-custodial swaps\nover peer-to-peer infrastructure."
         },
         "labels": [
           {
@@ -604,7 +610,7 @@
           },
           {
             "title": "Atomic swaps today",
-            "examples": "eigenwallet, Boltz",
+            "examples": "eigenwallet, BasicSwap",
             "values": [
               "Nobody",
               "Native coins",
@@ -631,9 +637,9 @@
                 "mobileLines": "Native BTC and ZEC, against LEZ"
               },
               {
-                "desktop": "Logos Delivery and Logos Chat, planned",
-                "desktopLines": "Logos Delivery and\nLogos Chat, planned",
-                "mobileLines": "Logos Delivery and Logos\nChat, planned"
+                "desktop": "Logos Delivery and Logos Chat, optional",
+                "desktopLines": "Logos Delivery and\nLogos Chat, optional",
+                "mobileLines": "Logos Delivery and Logos\nChat, optional"
               },
               {
                 "desktop": "Not yet measured. No liquidity yet",
@@ -669,7 +675,7 @@
         ],
         "cards": [
           {
-            "badge": "Planned, milestone M5",
+            "badge": "Optional",
             "title": {
               "desktop": "Logos Delivery and Logos Chat",
               "mobileLines": "Logos Delivery and\nLogos Chat"
@@ -691,11 +697,7 @@
           {
             "badge": "Built in",
             "title": "Timelocks",
-            "body": {
-              "desktop": "No claim by the deadline, and each side takes its own coins back.",
-              "desktopLines": "No claim by the deadline, and each side takes\nits own coins back.",
-              "mobileLines": "No claim by the deadline, and each side\ntakes its own coins back."
-            }
+            "body": "No claim by the deadline, and timed refund paths open."
           }
         ],
         "cta": "Read the PriFi thesis"
@@ -712,9 +714,9 @@
           {
             "title": "Install Basecamp",
             "body": {
-              "desktop": "Run the Logos stack on your own machine and try the apps built on it.",
-              "desktopLines": "Run the Logos stack on your own machine and try the apps built\non it.",
-              "mobileLines": "Run the Logos stack on your own machine\nand try the apps built on it."
+              "desktop": "Run the Logos stack on your own machine and try the apps built on it. Gateway's swap apps run on an earlier Basecamp for now.",
+              "desktopLines": "Run the Logos stack on your own machine and try the apps built\non it. Gateway's swap apps run on an earlier Basecamp for now.",
+              "mobileLines": "Run the Logos stack on your own machine\nand try the apps built on it. Gateway's swap\napps run on an earlier Basecamp for now."
             },
             "labels": ["Install Basecamp"]
           },

@@ -9,7 +9,7 @@ const destinations = [
   [],
   [ROUTES.rfps],
   [EXTERNAL_URLS.docs, ROUTES.rfps, ROUTES.lambdaPrize],
-  [EXTERNAL_URLS.gatewayAtomicSwapsRepository],
+  [EXTERNAL_URLS.gatewayAtomicSwapsGuide],
 ]
 
 export function Build({ copy }: { copy: GatewayCopySection['build'] }) {

@@ -525,6 +525,10 @@
     align-items: stretch;
   }
 
+  .gateway-swap .gateway-section-heading > p {
+    max-inline-size: 583px;
+  }
+
   .gateway-swap-diagram {
     min-height: 560px;
     padding: 42px clamp(16px, 2vw, 30px) 32px;

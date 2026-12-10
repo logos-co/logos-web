@@ -8,4 +8,6 @@ The page uses the [shared site shell](../components/site-shell.tsx) for navigati
 
 The intro uses the Maker Desk screenshot (`maker-desk.png`), capped at the 1440px desktop design width, as the Basecamp demo visual. The page and shared footer use the Gateway palette.
 
+The cover uses the white Gateway lockup supplied in the [Gateway brand assets](https://drive.google.com/drive/folders/1sLOacDJNhf2UjRHvxTq-gzALad5QX4RH). The Try atomic swaps card opens the v0.4.1 README at the [local setup guide](https://github.com/gateway-fm/lez-atomic-swaps/blob/v0.4.1/README.md#run-the-product-locally).
+
 The route is marked `noindex` and stays out of the [sitemap](../app/sitemap.ts) during review.

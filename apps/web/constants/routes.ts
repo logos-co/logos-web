@@ -156,6 +156,8 @@ export const EXTERNAL_URLS = {
   scaffold: 'https://github.com/logos-co/scaffold',
   gatewayAtomicSwapsRepository:
     'https://github.com/gateway-fm/lez-atomic-swaps',
+  gatewayAtomicSwapsGuide:
+    'https://github.com/gateway-fm/lez-atomic-swaps/blob/v0.4.1/README.md#run-the-product-locally',
   atomicSwaps: 'https://github.com/logos-co/eth-lez-atomic-swaps',
   multisig: 'https://github.com/logos-co/lez-multisig',
   workshopsPlaylist:
