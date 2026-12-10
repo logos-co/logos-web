@@ -12,6 +12,19 @@ describe('prepareCmsLinks', () => {
     )
   })
 
+  test('opens an uploaded document in a new tab', () => {
+    expect(
+      prepareCmsLinks(
+        '<a href="/cms/uploads/report.pdf">Report</a>',
+        TEST_ROUTES
+      )
+    ).toBe(
+      '<a target="_blank" rel="noopener noreferrer" href="/cms/uploads/report.pdf">Report</a>'
+    )
+    const page = '<a href="/media/articles">Articles</a>'
+    expect(prepareCmsLinks(page, TEST_ROUTES)).toBe(page)
+  })
+
   test('keeps footnote and heading links in the page', () => {
     const html =
       '<a class="footnote" href="#fnt-12"><sup>[12]</sup></a><a href=\'#intro\'>Intro</a>'
