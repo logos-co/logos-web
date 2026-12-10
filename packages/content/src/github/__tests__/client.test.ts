@@ -248,4 +248,38 @@ describe('createScopedAppAuth', () => {
     assert.equal(requests, 0)
     assert.equal(logged.length, 1)
   })
+
+  it('rethrows a 422 that is not about permissions unchanged', async () => {
+    const missing = Object.assign(
+      new Error('There is at least one repository that does not exist.'),
+      { status: 422 }
+    )
+    const refusing = (async () => {
+      throw missing
+    }) as unknown as AppAuthInterface
+    const octokit = new Octokit({
+      authStrategy: createScopedAppAuth,
+      auth: {
+        appId: '12345',
+        privateKey:
+          '-----BEGIN RSA PRIVATE KEY-----\nabc\n-----END RSA PRIVATE KEY-----',
+        installationId: 67890,
+        repositoryNames: ['logos-web'],
+        permissions: { ...CMS_ACTIONS_PERMISSIONS },
+        createAuth: () => refusing,
+      },
+      request: {
+        fetch: async () => new Response('{}', { status: 200 }),
+      },
+    })
+    await assert.rejects(
+      () =>
+        octokit.actions.listWorkflowRuns({
+          owner: 'logos-co',
+          repo: 'logos-web',
+          workflow_id: 'site-publish.yml',
+        }),
+      (error: unknown) => error === missing
+    )
+  })
 })

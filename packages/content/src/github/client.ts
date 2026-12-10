@@ -137,7 +137,12 @@ export const createScopedAppAuth = (
       repositoryNames,
       permissions,
     }).catch((error: unknown) => {
-      if (getErrorStatus(error) !== 422) throw error
+      if (
+        getErrorStatus(error) !== 422 ||
+        !(error instanceof Error) ||
+        !/permissions requested are not granted/i.test(error.message)
+      )
+        throw error
       const refused = new GithubAppPermissionError(permissions, error)
       console.error(`[github-app] ${refused.message}`)
       throw refused
