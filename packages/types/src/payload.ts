@@ -82,6 +82,11 @@ export interface Config {
     'circle-events': CircleEvent;
     'circle-initiatives': CircleInitiative;
     'circle-resources': CircleResource;
+    'press-articles': PressArticle;
+    'press-episodes': PressEpisode;
+    'press-shows': PressShow;
+    'press-authors': PressAuthor;
+    'press-tags': PressTag;
     'content-change-requests': ContentChangeRequest;
     'site-publish-reservations': SitePublishReservation;
     'resource-renames': ResourceRename;
@@ -89,7 +94,11 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    'press-shows': {
+      episodes: 'press-episodes';
+    };
+  };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -106,6 +115,11 @@ export interface Config {
     'circle-events': CircleEventsSelect<false> | CircleEventsSelect<true>;
     'circle-initiatives': CircleInitiativesSelect<false> | CircleInitiativesSelect<true>;
     'circle-resources': CircleResourcesSelect<false> | CircleResourcesSelect<true>;
+    'press-articles': PressArticlesSelect<false> | PressArticlesSelect<true>;
+    'press-episodes': PressEpisodesSelect<false> | PressEpisodesSelect<true>;
+    'press-shows': PressShowsSelect<false> | PressShowsSelect<true>;
+    'press-authors': PressAuthorsSelect<false> | PressAuthorsSelect<true>;
+    'press-tags': PressTagsSelect<false> | PressTagsSelect<true>;
     'content-change-requests': ContentChangeRequestsSelect<false> | ContentChangeRequestsSelect<true>;
     'site-publish-reservations': SitePublishReservationsSelect<false> | SitePublishReservationsSelect<true>;
     'resource-renames': ResourceRenamesSelect<false> | ResourceRenamesSelect<true>;
@@ -617,6 +631,381 @@ export interface CircleResource {
   createdAt: string;
 }
 /**
+ * Saving keeps a draft. Publishing opens a PR that writes content/press/articles/<slug>/.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-articles".
+ */
+export interface PressArticle {
+  id: number;
+  title: string;
+  subtitle?: string | null;
+  slug: string;
+  publishedAt: string;
+  featured?: boolean | null;
+  coverImage?: (number | null) | Media;
+  /**
+   * Leave empty to use the alt text of the media item.
+   */
+  coverImageAlt?: string | null;
+  coverImageCaption?: string | null;
+  coverImageDecorative?: boolean | null;
+  summary?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  authors?: (number | PressAuthor)[] | null;
+  tags?: (number | PressTag)[] | null;
+  relatedPosts?:
+    | (
+        | {
+            relationTo: 'press-articles';
+            value: number | PressArticle;
+          }
+        | {
+            relationTo: 'press-episodes';
+            value: number | PressEpisode;
+          }
+      )[]
+    | null;
+  discourseTopicId?: number | null;
+  ogImage?: (number | null) | Media;
+  /**
+   * Leave empty to use the alt text of the media item.
+   */
+  ogImageAlt?: string | null;
+  ogImageCaption?: string | null;
+  ogImageDecorative?: boolean | null;
+  /**
+   * Rendered after the body. Interactive embeds hold a full HTML document.
+   */
+  blocks?:
+    | (
+        | {
+            body?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            language?: string | null;
+            code: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'codeBlock';
+          }
+        | {
+            title?: string | null;
+            fullHtml?: string | null;
+            html?: string | null;
+            css?: string | null;
+            js?: string | null;
+            height?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'interactiveEmbed';
+          }
+      )[]
+    | null;
+  /**
+   * Kept so RSS readers do not see imported posts as new.
+   */
+  legacyId?: number | null;
+  pressHtmlSources?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Saving opens a PR that updates content/press/authors/en.json.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-authors".
+ */
+export interface PressAuthor {
+  id: number;
+  name: string;
+  slug: string;
+  avatar?: (number | null) | Media;
+  /**
+   * Leave empty to use the alt text of the media item.
+   */
+  avatarAlt?: string | null;
+  avatarCaption?: string | null;
+  avatarDecorative?: boolean | null;
+  /**
+   * Kept so RSS readers do not see imported posts as new.
+   */
+  legacyId?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Saving opens a PR that updates content/press/tags/en.json.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-tags".
+ */
+export interface PressTag {
+  id: number;
+  name: string;
+  slug: string;
+  /**
+   * Kept so RSS readers do not see imported posts as new.
+   */
+  legacyId?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Saving keeps a draft. Publishing opens a PR that writes content/press/podcasts/<show>/<slug>/.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-episodes".
+ */
+export interface PressEpisode {
+  id: number;
+  title: string;
+  subtitle?: string | null;
+  slug: string;
+  publishedAt: string;
+  show: number | PressShow;
+  episodeNumber?: number | null;
+  featured?: boolean | null;
+  coverImage?: (number | null) | Media;
+  /**
+   * Leave empty to use the alt text of the media item.
+   */
+  coverImageAlt?: string | null;
+  coverImageCaption?: string | null;
+  coverImageDecorative?: boolean | null;
+  summary?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  credits?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  transcript?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  authors?: (number | PressAuthor)[] | null;
+  tags?: (number | PressTag)[] | null;
+  channels?:
+    | {
+        name: 'Spotify' | 'Youtube' | 'Simplecast' | 'Google_Podcasts' | 'Apple_Podcasts';
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  relatedPosts?:
+    | (
+        | {
+            relationTo: 'press-articles';
+            value: number | PressArticle;
+          }
+        | {
+            relationTo: 'press-episodes';
+            value: number | PressEpisode;
+          }
+      )[]
+    | null;
+  discourseTopicId?: number | null;
+  ogImage?: (number | null) | Media;
+  /**
+   * Leave empty to use the alt text of the media item.
+   */
+  ogImageAlt?: string | null;
+  ogImageCaption?: string | null;
+  ogImageDecorative?: boolean | null;
+  /**
+   * Rendered after the body. Interactive embeds hold a full HTML document.
+   */
+  blocks?:
+    | (
+        | {
+            body?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            language?: string | null;
+            code: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'codeBlock';
+          }
+        | {
+            title?: string | null;
+            fullHtml?: string | null;
+            html?: string | null;
+            css?: string | null;
+            js?: string | null;
+            height?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'interactiveEmbed';
+          }
+      )[]
+    | null;
+  /**
+   * Kept so RSS readers do not see imported posts as new.
+   */
+  legacyId?: number | null;
+  pressHtmlSources?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Publishing writes content/press/shows/<slug>.json. Renaming a show moves its episodes.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-shows".
+ */
+export interface PressShow {
+  id: number;
+  title: string;
+  slug: string;
+  logo?: (number | null) | Media;
+  /**
+   * Leave empty to use the alt text of the media item.
+   */
+  logoAlt?: string | null;
+  logoCaption?: string | null;
+  logoDecorative?: boolean | null;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  hosts?: (number | PressAuthor)[] | null;
+  episodes?: {
+    docs?: (number | PressEpisode)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  /**
+   * Kept so RSS readers do not see imported posts as new.
+   */
+  legacyId?: number | null;
+  pressHtmlSources?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * Mirror of in-flight content PRs. Rows are created by the CMS workflow service and are read-only here.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1024,6 +1413,185 @@ export interface CircleResourcesSelect<T extends boolean = true> {
   description?: T;
   ctaLabel?: T;
   href?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-articles_select".
+ */
+export interface PressArticlesSelect<T extends boolean = true> {
+  title?: T;
+  subtitle?: T;
+  slug?: T;
+  publishedAt?: T;
+  featured?: T;
+  coverImage?: T;
+  coverImageAlt?: T;
+  coverImageCaption?: T;
+  coverImageDecorative?: T;
+  summary?: T;
+  body?: T;
+  authors?: T;
+  tags?: T;
+  relatedPosts?: T;
+  discourseTopicId?: T;
+  ogImage?: T;
+  ogImageAlt?: T;
+  ogImageCaption?: T;
+  ogImageDecorative?: T;
+  blocks?:
+    | T
+    | {
+        richText?:
+          | T
+          | {
+              body?: T;
+              id?: T;
+              blockName?: T;
+            };
+        codeBlock?:
+          | T
+          | {
+              language?: T;
+              code?: T;
+              id?: T;
+              blockName?: T;
+            };
+        interactiveEmbed?:
+          | T
+          | {
+              title?: T;
+              fullHtml?: T;
+              html?: T;
+              css?: T;
+              js?: T;
+              height?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  legacyId?: T;
+  pressHtmlSources?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-episodes_select".
+ */
+export interface PressEpisodesSelect<T extends boolean = true> {
+  title?: T;
+  subtitle?: T;
+  slug?: T;
+  publishedAt?: T;
+  show?: T;
+  episodeNumber?: T;
+  featured?: T;
+  coverImage?: T;
+  coverImageAlt?: T;
+  coverImageCaption?: T;
+  coverImageDecorative?: T;
+  summary?: T;
+  body?: T;
+  credits?: T;
+  transcript?: T;
+  authors?: T;
+  tags?: T;
+  channels?:
+    | T
+    | {
+        name?: T;
+        url?: T;
+        id?: T;
+      };
+  relatedPosts?: T;
+  discourseTopicId?: T;
+  ogImage?: T;
+  ogImageAlt?: T;
+  ogImageCaption?: T;
+  ogImageDecorative?: T;
+  blocks?:
+    | T
+    | {
+        richText?:
+          | T
+          | {
+              body?: T;
+              id?: T;
+              blockName?: T;
+            };
+        codeBlock?:
+          | T
+          | {
+              language?: T;
+              code?: T;
+              id?: T;
+              blockName?: T;
+            };
+        interactiveEmbed?:
+          | T
+          | {
+              title?: T;
+              fullHtml?: T;
+              html?: T;
+              css?: T;
+              js?: T;
+              height?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  legacyId?: T;
+  pressHtmlSources?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-shows_select".
+ */
+export interface PressShowsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  logo?: T;
+  logoAlt?: T;
+  logoCaption?: T;
+  logoDecorative?: T;
+  description?: T;
+  hosts?: T;
+  episodes?: T;
+  legacyId?: T;
+  pressHtmlSources?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-authors_select".
+ */
+export interface PressAuthorsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  avatar?: T;
+  avatarAlt?: T;
+  avatarCaption?: T;
+  avatarDecorative?: T;
+  legacyId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "press-tags_select".
+ */
+export interface PressTagsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  legacyId?: T;
   updatedAt?: T;
   createdAt?: T;
 }

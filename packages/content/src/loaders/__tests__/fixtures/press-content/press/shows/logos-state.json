@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 1,
+  "slug": "logos-state",
+  "title": "Logos Podcast",
+  "description": "<p>An interview show about building sovereign communities.</p>",
+  "logo": {
+    "src": "/cms/uploads/logos-podcast.png",
+    "alt": "Logos Podcast",
+    "width": 1400,
+    "height": 1400
+  },
+  "hosts": ["jarrad-hope"]
+}

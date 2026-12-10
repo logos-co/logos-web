@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "items": [
+    { "slug": "privacy", "name": "Privacy", "legacyId": 12 },
+    { "slug": "logos-stack", "name": "Logos_stack", "legacyId": 88 }
+  ]
+}

@@ -123,6 +123,18 @@ describe('CMS merge boundary', () => {
     assert.deepEqual(writes, [])
   })
 
+  it('merges press HTML bodies beside their index', async () => {
+    const writes = mockGithub({
+      files: [
+        { filename: 'content/press/articles/a/index.json' },
+        { filename: 'content/press/articles/a/body.html' },
+        { filename: 'content/press/podcasts/s/e/transcript.html' },
+      ],
+    })
+    assert.equal((await mergePullRequestToBase(input)).merged, true)
+    assert.deepEqual(writes, ['ready', 'merge'])
+  })
+
   it('allows removing a legacy SVG', async () => {
     const writes = mockGithub({
       files: [
@@ -164,6 +176,17 @@ describe('CMS merge boundary', () => {
     },
     executableUpload: {
       files: [{ filename: 'apps/web/public/cms/uploads/page.html' }],
+    },
+    htmlOutsidePress: {
+      files: [{ filename: 'content/pages/en/home.html' }],
+    },
+    renamedIntoPress: {
+      files: [
+        {
+          filename: 'content/press/articles/a/body.html',
+          previous_filename: 'apps/web/app/page.html',
+        },
+      ],
     },
     symlink: { mode: '120000' },
   })) {

@@ -8,6 +8,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 const DEFAULT_PUBLIC_ROOT = path.resolve(dirname, '../../../../web/public')
 const MAX_UPLOAD_BYTES = 2 * 1024 * 1024
 const CMS_UPLOAD_PREFIX = '/cms/uploads/'
+const HTML_UPLOAD_REFERENCE = /\s(?:src|href)="(\/cms\/uploads\/[^"]+)"/g
 
 const isWriteChange = (
   change: FileChange
@@ -17,6 +18,8 @@ const isWriteChange = (
 const collectStrings = (value: unknown, out: Set<string>): void => {
   if (typeof value === 'string') {
     if (value.startsWith(CMS_UPLOAD_PREFIX)) out.add(value)
+    for (const match of value.matchAll(HTML_UPLOAD_REFERENCE))
+      out.add(match[1]!)
     return
   }
 
@@ -36,6 +39,12 @@ export const getReferencedUploadPaths = (
   const paths = new Set<string>()
   for (const change of changes) {
     if (!isWriteChange(change) || typeof change.content !== 'string') continue
+
+    if (change.path.endsWith('.html')) {
+      for (const match of change.content.matchAll(HTML_UPLOAD_REFERENCE))
+        paths.add(match[1]!)
+      continue
+    }
 
     try {
       collectStrings(JSON.parse(change.content), paths)

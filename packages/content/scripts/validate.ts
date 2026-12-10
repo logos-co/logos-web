@@ -37,6 +37,7 @@ import {
 } from '../src/schemas/custom-sections'
 import { customSectionSchema } from '../src/schemas/pages'
 import { getPageCopy, parseCustomSectionPayload } from '../src/loaders/pages'
+import { getPressLibrary } from '../src/loaders/press'
 import {
   getFooter,
   getNavigationContent,
@@ -671,7 +672,10 @@ const main = async (): Promise<void> => {
     )
   }
   // Locale-agnostic checks (registry behaviour, schema-only).
-  checks.push(...buildCustomSectionChecks())
+  checks.push(...buildCustomSectionChecks(), {
+    name: 'press → every file parses and every reference resolves',
+    run: getPressLibrary,
+  })
 
   let failed = 0
   for (const check of checks) {

@@ -21,6 +21,12 @@ import {
 import { Ideas } from './src/collections/Ideas'
 import { Media } from './src/collections/Media'
 import { Pages } from './src/collections/Pages'
+import { PressArticles, PressEpisodes } from './src/collections/PressPosts'
+import {
+  PressAuthors,
+  PressShows,
+  PressTags,
+} from './src/collections/PressRelations'
 import { Rfps } from './src/collections/Rfps'
 import {
   SiteFooterContent,
@@ -148,6 +154,11 @@ const collections = [
   CircleEvents,
   CircleInitiatives,
   CircleResources,
+  PressArticles,
+  PressEpisodes,
+  PressShows,
+  PressAuthors,
+  PressTags,
   ContentChangeRequests,
   SitePublishReservations,
   ResourceRenames,

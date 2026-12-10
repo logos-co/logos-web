@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 186,
+  "slug": "private-by-default",
+  "title": "Private by default",
+  "subtitle": "Why privacy is a public good",
+  "summary": "<p>Privacy is a precondition for a free society.</p>",
+  "publishedAt": "2026-10-02T00:00:00.000Z",
+  "authors": ["logos", "jarrad-hope"],
+  "tags": ["privacy"],
+  "coverImage": {
+    "src": "/cms/uploads/private-by-default.jpg",
+    "alt": "A locked door",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "discourseTopicId": 4321,
+  "relatedPosts": [
+    { "type": "episode", "show": "logos-state", "slug": "sovereign-cities" }
+  ]
+}

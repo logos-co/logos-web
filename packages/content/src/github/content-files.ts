@@ -20,14 +20,22 @@ async function getFile(path: string, ref: string) {
   }
 }
 
+export async function readContentText(
+  path: string,
+  ref: string
+): Promise<string | null> {
+  const file = await getFile(path, ref)
+  if (!file) return null
+  if (file.encoding !== 'base64') throw new Error(`Cannot read ${path}`)
+  return Buffer.from(file.content, 'base64').toString('utf8')
+}
+
 export async function readContentJson(
   path: string,
   ref: string
 ): Promise<unknown> {
-  const file = await getFile(path, ref)
-  if (!file) return null
-  if (file.encoding !== 'base64') throw new Error(`Cannot read JSON at ${path}`)
-  return JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'))
+  const text = await readContentText(path, ref)
+  return text === null ? null : JSON.parse(text)
 }
 
 export async function getFileBlobShas(paths: readonly string[], ref: string) {
@@ -49,4 +57,23 @@ export async function getFileBlobShas(paths: readonly string[], ref: string) {
     blobs.set(entry.path, entry.sha)
   }
   return blobs
+}
+
+export async function listContentFiles(prefix: string, ref: string) {
+  const { owner, repo } = getGithubConfig()
+  const { data } = await getOctokit().git.getTree({
+    owner,
+    repo,
+    tree_sha: ref,
+    recursive: '1',
+  })
+  if (data.truncated) throw new Error('Cannot list files from a partial tree')
+  const files = new Map<string, string>()
+  for (const entry of data.tree) {
+    if (!entry.path?.startsWith(prefix) || entry.type !== 'blob') continue
+    if (entry.mode !== '100644' || !entry.sha)
+      throw new Error(`The CMS can only move regular files: ${entry.path}`)
+    files.set(entry.path, entry.sha)
+  }
+  return files
 }

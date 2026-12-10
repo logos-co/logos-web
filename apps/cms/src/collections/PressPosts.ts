@@ -1,0 +1,326 @@
+import { pressChannelNameSchema } from '@repo/content/schemas'
+import type { CollectionConfig, Field, RelationshipField } from 'payload'
+
+import {
+  deletePressArticleAsPullRequest,
+  deletePressEpisodeAsPullRequest,
+  savePressArticleAsPullRequest,
+  savePressEpisodeAsPullRequest,
+  type PressArticleDocLike,
+  type PressEpisodeDocLike,
+} from '@/services/content-workflow'
+
+import {
+  createChangePullRequestHook,
+  createDeletePullRequestHook,
+} from './content-pr-hooks'
+import { writingField } from './press-editor'
+import { PRESS_HTML_SOURCES_FIELD, pruneEditedHtmlSources } from './press-hooks'
+import { authenticatedCollectionAccess } from './shared-fields'
+
+export const pressRow = (...fields: Field[]): Field => ({
+  type: 'row',
+  admin: { className: 'press-form-row' },
+  fields,
+})
+
+export const pressSlugField = (): Field => ({
+  name: 'slug',
+  type: 'text',
+  required: true,
+  unique: true,
+  index: true,
+  validate: (value: unknown) =>
+    value === null ||
+    value === undefined ||
+    (typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)) ||
+    'Use lowercase letters, numbers and single hyphens.',
+  admin: {
+    components: { Field: '@/components/admin/press-fields#PressSlug' },
+  },
+})
+
+export const pressLegacyIdField = (): Field => ({
+  name: 'legacyId',
+  label: 'Strapi ID',
+  type: 'number',
+  admin: {
+    position: 'sidebar',
+    readOnly: true,
+    description: 'Kept so RSS readers do not see imported posts as new.',
+  },
+})
+
+export const pressHtmlSourcesField = (): Field => ({
+  name: PRESS_HTML_SOURCES_FIELD,
+  type: 'json',
+  admin: { hidden: true },
+})
+
+export const pressImageField = (name: string, label: string): Field[] => [
+  {
+    name,
+    label,
+    type: 'upload',
+    relationTo: 'media',
+    filterOptions: { mimeType: { like: 'image/' } },
+    admin: { className: 'press-cover' },
+  },
+  pressRow(
+    {
+      name: `${name}Alt`,
+      label: `${label} alt text`,
+      type: 'text',
+      admin: {
+        description: 'Leave empty to use the alt text of the media item.',
+      },
+    },
+    { name: `${name}Caption`, label: `${label} caption`, type: 'text' }
+  ),
+  {
+    name: `${name}Decorative`,
+    label: `${label} is decorative (empty alt text)`,
+    type: 'checkbox',
+    defaultValue: false,
+  },
+]
+
+export const pressRelations = (
+  name: 'authors' | 'tags' | 'hosts' | 'relatedPosts',
+  title: string,
+  relationTo: RelationshipField['relationTo']
+): Field =>
+  ({
+    name,
+    type: 'relationship',
+    relationTo,
+    hasMany: true,
+    admin: {
+      isSortable: true,
+      placeholder: 'Add relation',
+      className: 'press-relations',
+      components: {
+        Label: {
+          path: '@/components/admin/press-fields#RelationLabel',
+          clientProps: { title },
+        },
+      },
+    },
+  }) as Field
+
+export const pressAdminComponents = {
+  beforeList: [
+    '@/components/admin/production-sync-panel.tsx#ProductionSyncPanel',
+    '@/components/admin/recent-pr-banner.tsx#RecentCollectionPrBanner',
+  ],
+  edit: {
+    beforeDocumentControls: [
+      '@/components/admin/recent-pr-banner.tsx#RecentDocumentPrBanner',
+    ],
+    PublishButton: {
+      path: '@/components/admin/content-pr-save-button.tsx#ContentPrSaveButton',
+      clientProps: { publish: true },
+    },
+  },
+}
+
+const postFields = (kind: 'article' | 'episode'): Field[] => [
+  pressRow(
+    { name: 'title', type: 'text', required: true },
+    { name: 'subtitle', type: 'text' }
+  ),
+  pressRow(pressSlugField(), {
+    name: 'publishedAt',
+    label: 'Publish date',
+    type: 'date',
+    required: true,
+    admin: {
+      date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' },
+    },
+  }),
+  ...(kind === 'episode'
+    ? [
+        pressRow(
+          {
+            name: 'show',
+            label: 'Podcast show',
+            type: 'relationship',
+            relationTo: 'press-shows',
+            required: true,
+            admin: { placeholder: 'Add relation' },
+          },
+          {
+            name: 'episodeNumber',
+            label: 'Episode number',
+            type: 'number',
+            min: 0,
+            admin: { step: 1 },
+          }
+        ),
+      ]
+    : []),
+  {
+    name: 'featured',
+    type: 'checkbox',
+    defaultValue: false,
+    admin: {
+      components: {
+        Field: '@/components/admin/press-fields#FeaturedSwitch',
+      },
+    },
+  },
+  ...pressImageField('coverImage', 'Cover image'),
+  writingField('summary'),
+  writingField('body'),
+  ...(kind === 'episode'
+    ? [writingField('credits'), writingField('transcript')]
+    : []),
+  pressRow(
+    pressRelations('authors', 'Authors', 'press-authors'),
+    pressRelations('tags', 'Tags', 'press-tags')
+  ),
+  ...(kind === 'episode'
+    ? [
+        {
+          name: 'channels',
+          label: 'Listening links',
+          type: 'array',
+          labels: { singular: 'Channel', plural: 'Channels' },
+          admin: { className: 'press-channels' },
+          fields: [
+            pressRow(
+              {
+                name: 'name',
+                label: 'Channel',
+                type: 'select',
+                required: true,
+                options: pressChannelNameSchema.options.map((value) => ({
+                  label: value.replace('_', ' '),
+                  value,
+                })),
+              },
+              {
+                name: 'url',
+                label: 'Link',
+                type: 'text',
+                required: true,
+                validate: (value: unknown) =>
+                  (typeof value === 'string' && value.startsWith('https://')) ||
+                  'Links start with https://',
+              }
+            ),
+          ],
+        } satisfies Field,
+      ]
+    : []),
+  pressRelations('relatedPosts', 'Related posts', [
+    'press-articles',
+    'press-episodes',
+  ]),
+  {
+    name: 'discourseTopicId',
+    label: 'Discourse topic ID',
+    type: 'number',
+    admin: { step: 1 },
+  },
+  ...pressImageField('ogImage', 'Social image'),
+  {
+    name: 'blocks',
+    label: 'Embedded blocks',
+    type: 'blocks',
+    admin: {
+      initCollapsed: true,
+      description:
+        'Rendered after the body. Interactive embeds hold a full HTML document.',
+    },
+    blocks: [
+      {
+        slug: 'richText',
+        labels: { singular: 'HTML', plural: 'HTML' },
+        fields: [{ name: 'body', type: 'code', admin: { language: 'html' } }],
+      },
+      {
+        slug: 'codeBlock',
+        fields: [
+          { name: 'language', type: 'text' },
+          { name: 'code', type: 'code', required: true },
+        ],
+      },
+      {
+        slug: 'interactiveEmbed',
+        fields: [
+          { name: 'title', type: 'text' },
+          { name: 'fullHtml', type: 'code', admin: { language: 'html' } },
+          { name: 'html', type: 'code', admin: { language: 'html' } },
+          { name: 'css', type: 'code', admin: { language: 'css' } },
+          { name: 'js', type: 'code', admin: { language: 'javascript' } },
+          { name: 'height', type: 'number', min: 1 },
+        ],
+      },
+    ],
+  },
+  pressLegacyIdField(),
+  pressHtmlSourcesField(),
+]
+
+export const PressArticles: CollectionConfig = {
+  slug: 'press-articles',
+  labels: { singular: 'Article', plural: 'Articles' },
+  admin: {
+    group: 'Press',
+    useAsTitle: 'title',
+    defaultColumns: ['title', 'slug', 'publishedAt', '_status', 'updatedAt'],
+    description:
+      'Saving keeps a draft. Publishing opens a PR that writes content/press/articles/<slug>/.',
+    components: pressAdminComponents,
+  },
+  access: authenticatedCollectionAccess,
+  versions: { drafts: true },
+  hooks: {
+    beforeChange: [pruneEditedHtmlSources],
+    afterChange: [
+      createChangePullRequestHook<PressArticleDocLike>({
+        save: savePressArticleAsPullRequest,
+      }),
+    ],
+    beforeDelete: [
+      createDeletePullRequestHook<PressArticleDocLike>({
+        collection: 'press-articles',
+        save: deletePressArticleAsPullRequest,
+      }),
+    ],
+  },
+  fields: postFields('article'),
+  timestamps: true,
+}
+
+export const PressEpisodes: CollectionConfig = {
+  slug: 'press-episodes',
+  labels: { singular: 'Episode', plural: 'Episodes' },
+  admin: {
+    group: 'Press',
+    useAsTitle: 'title',
+    defaultColumns: ['title', 'show', 'episodeNumber', '_status', 'updatedAt'],
+    description:
+      'Saving keeps a draft. Publishing opens a PR that writes content/press/podcasts/<show>/<slug>/.',
+    components: pressAdminComponents,
+  },
+  access: authenticatedCollectionAccess,
+  versions: { drafts: true },
+  hooks: {
+    beforeChange: [pruneEditedHtmlSources],
+    afterChange: [
+      createChangePullRequestHook<PressEpisodeDocLike>({
+        save: savePressEpisodeAsPullRequest,
+      }),
+    ],
+    beforeDelete: [
+      createDeletePullRequestHook<PressEpisodeDocLike>({
+        collection: 'press-episodes',
+        save: deletePressEpisodeAsPullRequest,
+      }),
+    ],
+  },
+  fields: postFields('episode'),
+  timestamps: true,
+}
