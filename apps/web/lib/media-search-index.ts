@@ -1,11 +1,10 @@
-import { isPressPreviewArticle } from '@/lib/press-preview'
 import { ROUTES } from '@/constants/routes'
 import {
-  isPublishedPost,
   stripBlogHtml,
   type BlogArticleDetail,
   type BlogPodcastDetail,
-} from '@/lib/blog-content'
+} from '@repo/media/content'
+import { isPublishedPost } from '@/lib/blog-content'
 import { optimizeMediaImage, type MediaImageManifest } from '@/lib/media-images'
 import type { MediaSearchDocument } from '@/lib/media-search'
 
@@ -84,6 +83,6 @@ export function buildMediaSearchDocuments(
   basePath = ''
 ): MediaSearchDocument[] {
   return posts
-    .filter((post) => isPublishedPost(post) || isPressPreviewArticle(post))
+    .filter(isPublishedPost)
     .map((post) => toDocument(post, manifest, basePath))
 }

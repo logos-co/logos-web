@@ -4,7 +4,12 @@ import { describe, it } from 'node:test'
 import { createAppAuth } from '@octokit/auth-app'
 import { Octokit } from '@octokit/rest'
 
-import { CMS_INSTALLATION_PERMISSIONS, createScopedAppAuth } from '../client'
+import {
+  CMS_ACTIONS_PERMISSIONS,
+  CMS_INSTALLATION_PERMISSIONS,
+  createScopedAppAuth,
+  GithubAppPermissionError,
+} from '../client'
 
 type AppAuthInterface = ReturnType<typeof createAppAuth>
 
@@ -141,5 +146,140 @@ describe('createScopedAppAuth', () => {
 
     await octokit.pulls.list({ owner: 'logos-co', repo: 'logos-web' })
     assert.equal(attempts, 2)
+  })
+
+  it('keeps content tokens free of Actions and Actions tokens free of content', () => {
+    assert.deepEqual(CMS_INSTALLATION_PERMISSIONS, {
+      contents: 'write',
+      metadata: 'read',
+      pull_requests: 'write',
+    })
+    assert.deepEqual(CMS_ACTIONS_PERMISSIONS, {
+      actions: 'read',
+      metadata: 'read',
+    })
+  })
+
+  it('mints an Actions token with only the Actions permission', async () => {
+    const { authCalls, stub } = createStubAuth()
+    const octokit = new Octokit({
+      authStrategy: createScopedAppAuth,
+      auth: {
+        appId: '12345',
+        privateKey:
+          '-----BEGIN RSA PRIVATE KEY-----\nabc\n-----END RSA PRIVATE KEY-----',
+        installationId: 67890,
+        repositoryNames: ['logos-web'],
+        permissions: { ...CMS_ACTIONS_PERMISSIONS },
+        createAuth: () => stub,
+      },
+      request: {
+        fetch: async () =>
+          new Response(JSON.stringify({ workflow_runs: [] }), {
+            status: 200,
+            headers: { 'content-type': 'application/json' },
+          }),
+      },
+    })
+    await octokit.actions.listWorkflowRuns({
+      owner: 'logos-co',
+      repo: 'logos-web',
+      workflow_id: 'site-publish.yml',
+    })
+    assert.deepEqual(authCalls, [
+      {
+        type: 'installation',
+        installationId: 67890,
+        repositoryNames: ['logos-web'],
+        permissions: CMS_ACTIONS_PERMISSIONS,
+      },
+    ])
+  })
+
+  it('names the missing App permission when GitHub refuses to mint the token', async () => {
+    const refusing = (async () => {
+      throw Object.assign(
+        new Error(
+          'The permissions requested are not granted to this installation.'
+        ),
+        { status: 422 }
+      )
+    }) as unknown as AppAuthInterface
+    let requests = 0
+    const octokit = new Octokit({
+      authStrategy: createScopedAppAuth,
+      auth: {
+        appId: '12345',
+        privateKey:
+          '-----BEGIN RSA PRIVATE KEY-----\nabc\n-----END RSA PRIVATE KEY-----',
+        installationId: 67890,
+        repositoryNames: ['logos-web'],
+        permissions: { ...CMS_ACTIONS_PERMISSIONS },
+        createAuth: () => refusing,
+      },
+      request: {
+        fetch: async () => {
+          requests += 1
+          return new Response('{}', { status: 200 })
+        },
+      },
+    })
+    const logged: unknown[] = []
+    const original = console.error
+    console.error = (...args: unknown[]) => logged.push(args)
+    try {
+      await assert.rejects(
+        () =>
+          octokit.actions.listWorkflowRuns({
+            owner: 'logos-co',
+            repo: 'logos-web',
+            workflow_id: 'site-publish.yml',
+          }),
+        (error: Error) =>
+          error instanceof GithubAppPermissionError &&
+          error.message.startsWith(
+            'The CMS GitHub App installation does not grant "Actions: read".'
+          ) &&
+          !('status' in error)
+      )
+    } finally {
+      console.error = original
+    }
+    assert.equal(requests, 0)
+    assert.equal(logged.length, 1)
+  })
+
+  it('rethrows a 422 that is not about permissions unchanged', async () => {
+    const missing = Object.assign(
+      new Error('There is at least one repository that does not exist.'),
+      { status: 422 }
+    )
+    const refusing = (async () => {
+      throw missing
+    }) as unknown as AppAuthInterface
+    const octokit = new Octokit({
+      authStrategy: createScopedAppAuth,
+      auth: {
+        appId: '12345',
+        privateKey:
+          '-----BEGIN RSA PRIVATE KEY-----\nabc\n-----END RSA PRIVATE KEY-----',
+        installationId: 67890,
+        repositoryNames: ['logos-web'],
+        permissions: { ...CMS_ACTIONS_PERMISSIONS },
+        createAuth: () => refusing,
+      },
+      request: {
+        fetch: async () => new Response('{}', { status: 200 }),
+      },
+    })
+    await assert.rejects(
+      () =>
+        octokit.actions.listWorkflowRuns({
+          owner: 'logos-co',
+          repo: 'logos-web',
+          workflow_id: 'site-publish.yml',
+        }),
+      (error: unknown) => error === missing
+    )
   })
 })

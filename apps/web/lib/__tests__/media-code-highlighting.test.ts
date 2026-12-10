@@ -1,8 +1,12 @@
 import { rehype } from 'rehype'
 import { describe, expect, it } from 'vitest'
 
-import type { BlogArticleDetail } from '../blog-content'
-import { sanitiseMediaArticle } from '../media-html'
+import type { BlogArticleDetail } from '@repo/media/content'
+import { siteMediaHtmlSanitiser } from '../media-html'
+
+const { sanitiseMediaArticle } = siteMediaHtmlSanitiser([
+  'rln-v2-stateless-light-clients',
+])
 
 const parser = rehype().data('settings', { fragment: true })
 type HtmlNode = ReturnType<typeof parser.parse>['children'][number]

@@ -1,0 +1,17 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*",
+        "$TURBO_ROOT$/apps/web/app/fonts.ts",
+        "$TURBO_ROOT$/apps/web/app/google-fonts.ts",
+        "$TURBO_ROOT$/apps/web/app/google-fonts-fallback.css",
+        "$TURBO_ROOT$/apps/web/css/tailwind.css",
+        "$TURBO_ROOT$/apps/web/messages/en.json",
+        "$TURBO_ROOT$/apps/web/public/fonts/**"
+      ]
+    }
+  }
+}

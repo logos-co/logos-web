@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import type { BlogArticleDetail, BlogPodcastDetail } from '@/lib/blog-content'
+import type { BlogArticleDetail, BlogPodcastDetail } from '@repo/media/content'
 import type { MediaImageManifest } from '@/lib/media-images'
 import {
   MEDIA_SEARCH_BODY_LIMIT,
@@ -8,7 +8,7 @@ import {
   buildMediaSearchDocuments,
 } from '@/lib/media-search-index'
 
-const CMS = 'https://cms-press.logos.co/uploads'
+const CMS = '/cms/uploads'
 
 const manifest: MediaImageManifest = {
   [`${CMS}/cover.png`]: {

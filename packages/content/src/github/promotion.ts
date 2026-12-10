@@ -236,6 +236,7 @@ export interface SyncProductionDependencies {
 }
 
 export interface SyncProductionOptions {
+  expectedStagingSha?: string
   onFastForwardRefused?: (error: unknown) => void
 }
 
@@ -262,6 +263,20 @@ export const createSyncProductionBranchToStaging =
     })
     if (decision.kind !== 'fast-forward') {
       return { comparison, decision, links, updated: false }
+    }
+    if (
+      options.expectedStagingSha &&
+      decision.sha !== options.expectedStagingSha
+    ) {
+      return {
+        comparison,
+        decision: {
+          kind: 'blocked',
+          reason: `${stagingBranch} moved since it was checked. Try again.`,
+        },
+        links,
+        updated: false,
+      }
     }
 
     const releasePullRequest = await dependencies.findReleasePullRequest({

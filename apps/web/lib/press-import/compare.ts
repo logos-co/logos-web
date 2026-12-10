@@ -6,17 +6,23 @@ import type {
 import type { PressImage, PressPostRef } from '@repo/content/schemas'
 
 import {
-  normaliseArticleHtml,
+  normaliseMediaArticleHtml,
   normaliseSummaryHtml,
   stripBlogHtml,
   type BlogArticleDetail,
   type BlogImage,
   type BlogPodcastDetail,
   type BlogPostMeta,
-} from '../blog-content'
-import { sanitiseMediaArticle, sanitiseMediaPodcast } from '../media-html'
-import type { PressSnapshot } from '../press-snapshot'
+} from '@repo/media/content'
+import { siteMediaHtmlSanitiser } from '../media-html'
 import { blockBoundaryInsensitiveHtml } from './html-blocks'
+
+export interface PressSnapshot {
+  version: 1 | 2
+  generatedAt?: string
+  articles: BlogArticleDetail[]
+  podcasts: BlogPodcastDetail[]
+}
 
 export type UploadKey = (url: string) => string | undefined
 
@@ -107,6 +113,11 @@ export const compareWithSnapshot = (
   snapshot: PressSnapshot,
   key: UploadKey
 ): ComparisonReport => {
+  const { sanitiseMediaArticle, sanitiseMediaPodcast } = siteMediaHtmlSanitiser(
+    library.articles
+      .filter((article) => article.fromWakuBlog)
+      .map((article) => article.slug)
+  )
   const mismatches: Mismatch[] = []
   const check = (
     post: string,
@@ -162,7 +173,9 @@ export const compareWithSnapshot = (
     const file = articles.get(snap.slug)
     if (!file) continue
     compared++
-    const body = file.bodyHtml ? normaliseArticleHtml(file.bodyHtml) : undefined
+    const body = file.bodyHtml
+      ? normaliseMediaArticleHtml(file.bodyHtml)
+      : undefined
     const rendered = sanitiseMediaArticle({
       ...snap,
       ...filePostMeta(file, library),
@@ -195,7 +208,9 @@ export const compareWithSnapshot = (
     const file = episodes.get(`${snap.showSlug}/${snap.slug}`)
     if (!file) continue
     compared++
-    const body = file.bodyHtml ? normaliseArticleHtml(file.bodyHtml) : undefined
+    const body = file.bodyHtml
+      ? normaliseMediaArticleHtml(file.bodyHtml)
+      : undefined
     const show = library.shows.find((entry) => entry.slug === file.show)
     const rendered = sanitiseMediaPodcast({
       ...snap,
@@ -204,7 +219,7 @@ export const compareWithSnapshot = (
       bodyHtml: body?.html,
       footnotes: body?.footnotes ?? [],
       creditsHtml: file.credits
-        ? normaliseArticleHtml(file.credits).html
+        ? normaliseMediaArticleHtml(file.credits).html
         : undefined,
       blocks: file.blocks.length > 0 ? file.blocks : undefined,
       relatedEpisodes: [],
@@ -288,4 +303,69 @@ export const compareWithSnapshot = (
     ],
     mismatches,
   }
+}
+
+type ComparedImage = { url: string; width: number; height: number } | undefined
+
+const MONTHS =
+  /^(?:January|February|March|April|May|June|July|August|September|October|November|December)$/
+
+const words = (value: unknown): string[] =>
+  (JSON.stringify(value) ?? '').split(/([^A-Za-z]+)/)
+
+export const isMonthNameFix = (expected: unknown, actual: unknown): boolean => {
+  const before = words(expected)
+  const after = words(actual)
+  if (before.length !== after.length) return false
+  const changed = before.flatMap((word, index) =>
+    word === after[index] ? [] : [[word, after[index]!] as const]
+  )
+  return (
+    changed.length > 0 &&
+    changed.every(([from, to]) => MONTHS.test(from) && MONTHS.test(to))
+  )
+}
+
+export interface MismatchClassification {
+  explained: {
+    ogImageIsNotAnImageInStrapi: Mismatch[]
+    imageDimensionsMissingInStrapi: Mismatch[]
+    monthNameFixedInFiles: Mismatch[]
+  }
+  unexplained: Mismatch[]
+}
+
+export const classifyMismatches = (
+  mismatches: readonly Mismatch[],
+  notImages: ReadonlySet<string>
+): MismatchClassification => {
+  const explained: MismatchClassification['explained'] = {
+    ogImageIsNotAnImageInStrapi: [],
+    imageDimensionsMissingInStrapi: [],
+    monthNameFixedInFiles: [],
+  }
+  const unexplained: Mismatch[] = []
+  for (const mismatch of mismatches) {
+    const expected = mismatch.expected as ComparedImage
+    const actual = mismatch.actual as ComparedImage
+    if (
+      mismatch.field === 'ogImage' &&
+      actual === undefined &&
+      expected !== undefined &&
+      notImages.has(expected.url)
+    )
+      explained.ogImageIsNotAnImageInStrapi.push(mismatch)
+    else if (
+      ['coverImage', 'ogImage', 'showLogo'].includes(mismatch.field) &&
+      expected?.width === 0 &&
+      expected.height === 0 &&
+      JSON.stringify({ ...expected, width: 0, height: 0 }) ===
+        JSON.stringify({ ...actual, width: 0, height: 0 })
+    )
+      explained.imageDimensionsMissingInStrapi.push(mismatch)
+    else if (isMonthNameFix(mismatch.expected, mismatch.actual))
+      explained.monthNameFixedInFiles.push(mismatch)
+    else unexplained.push(mismatch)
+  }
+  return { explained, unexplained }
 }

@@ -1,16 +1,16 @@
-import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 
 import { isActiveLocale } from '@repo/content/locales'
+import { ArticleDetailPage, type ArticleDetailCopy } from '@repo/media'
 
 import { JsonLd } from '@/components/seo/json-ld'
 import { ROUTES } from '@/constants/routes'
 import { routing } from '@/i18n/routing'
 import {
   getBlogArticleDetail,
-  PressPostUnavailableError,
   getBlogArticleSlugs,
-  type BlogArticleDetail,
+  getBlogSocialImage,
+  isWakuBlogArticle,
 } from '@/lib/blog-content'
 import { withLocalMediaImages } from '@/lib/media-image-manifest'
 import { absoluteUrl, createDefaultMetadata } from '@/lib/metadata'
@@ -19,31 +19,10 @@ import {
   createBreadcrumbListJsonLd,
 } from '@/lib/structured-data'
 
-import { ArticleDetailPage } from './_sections/article-detail-page'
-import type { ArticleDetailCopy } from './_sections/types'
-
 export const dynamicParams = false
 
-/**
- * A post the CMS listed but that is unreadable during an outage, with
- * ALLOW_CONTENT_FETCH_FAILURE=1, renders the 404 page instead of stopping the
- * export. Every other failure still stops it.
- */
-async function loadArticle(slug: string) {
-  try {
-    return await getBlogArticleDetail(slug)
-  } catch (error) {
-    if (error instanceof PressPostUnavailableError) notFound()
-    throw error
-  }
-}
-
-function getSocialImage(article: BlogArticleDetail) {
-  const image = article.ogImage
-  return image && image.width > 0 && image.height > 0
-    ? image
-    : article.coverImage
-}
+const socialImage = (slug: string) =>
+  getBlogSocialImage({ type: 'article', slug })
 
 export async function generateStaticParams() {
   const slugs = await getBlogArticleSlugs()
@@ -65,14 +44,17 @@ export async function generateMetadata({
     throw new Error(`generateMetadata received non-active locale "${locale}"`)
   }
 
-  const article = await loadArticle(slug)
+  const [article, image] = await Promise.all([
+    getBlogArticleDetail(slug),
+    socialImage(slug),
+  ])
   return createDefaultMetadata({
     title: `${article.title} | Logos`,
     description: article.summary,
     locale,
     path: ROUTES.mediaArticle(article.slug),
     noindex: article.isDraft,
-    image: getSocialImage(article),
+    image,
     openGraphType: 'article',
     publishedTime: article.publishedAt,
     modifiedTime: article.modifiedAt,
@@ -90,12 +72,10 @@ export default async function ArticlePage({
     throw new Error(`ArticlePage received non-active locale "${locale}"`)
   }
 
-  // The slug came from generateStaticParams, so a failure here means the CMS
-  // is down or the content is malformed, and the export should stop rather
-  // than publish a 404 in place of a real page (loadArticle has the one outage
-  // exception).
-  const [article, t] = await Promise.all([
-    loadArticle(slug),
+  const [article, image, hideDuplicateHero, t] = await Promise.all([
+    getBlogArticleDetail(slug),
+    socialImage(slug),
+    isWakuBlogArticle(slug),
     getTranslations('mediaDetail'),
   ])
 
@@ -108,6 +88,19 @@ export default async function ArticlePage({
     fromSameAuthors: t('article.fromSameAuthors'),
     footnotes: t('article.footnotes'),
     minRead: t('article.minRead', { count: article.readingTime }),
+    interactiveContent: t('interactiveContent'),
+    discussion: {
+      comments: {
+        one: t.raw('article.comments.one') as string,
+        other: t.raw('article.comments.other') as string,
+      },
+      discussion: t('article.discussion'),
+      joinDiscussion: t('article.joinDiscussion'),
+      noDiscussion: t('article.noDiscussion'),
+      readFullArticle: t('article.readFullArticle'),
+      startDiscussion: t('article.startDiscussion'),
+      viewFullDiscussion: t('article.viewFullDiscussion'),
+    },
   }
   const articlePath = ROUTES.mediaArticle(article.slug)
   const canonicalUrl = absoluteUrl(articlePath, locale)
@@ -123,7 +116,7 @@ export default async function ArticlePage({
           path: articlePath,
           headline: article.title,
           description: article.summary,
-          image: getSocialImage(article)?.url,
+          image: image && absoluteUrl(image.url),
           datePublished: article.publishedAt,
           dateModified: article.modifiedAt,
           authors: article.authors.map((author) => author.name),
@@ -136,10 +129,12 @@ export default async function ArticlePage({
         )}
       />
       <ArticleDetailPage
-        article={withLocalMediaImages(article)}
+        article={article}
         breadcrumbs={parentCrumbs}
         copy={copy}
         canonicalUrl={canonicalUrl}
+        hideDuplicateHero={hideDuplicateHero}
+        resolveImages={withLocalMediaImages}
       />
     </>
   )

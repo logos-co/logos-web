@@ -21,6 +21,7 @@ import {
 import {
   createChangePullRequestHook,
   createDeletePullRequestHook,
+  createUnpublishPullRequestHooks,
 } from './content-pr-hooks'
 import { writingField } from './press-editor'
 import { PRESS_HTML_SOURCES_FIELD, pruneEditedHtmlSources } from './press-hooks'
@@ -75,14 +76,29 @@ export const pressHtmlSourcesField = (): Field => ({
   admin: { hidden: true },
 })
 
-export const pressImageField = (name: string, label: string): Field[] => [
+export const pressPublishField = (): Field => ({
+  name: 'sitePublish',
+  type: 'ui',
+  admin: {
+    position: 'sidebar',
+    components: {
+      Field: '@/components/admin/press-publish-panel.tsx#PressPublishPanel',
+    },
+  },
+})
+
+export const pressImageField = (
+  name: string,
+  label: string,
+  description?: string
+): Field[] => [
   {
     name,
     label,
     type: 'upload',
     relationTo: 'media',
     filterOptions: { mimeType: { like: 'image/' } },
-    admin: { className: 'press-cover' },
+    admin: { className: 'press-cover', ...(description && { description }) },
   },
   pressRow(
     {
@@ -142,7 +158,27 @@ export const pressAdminComponents = {
   },
 }
 
+const pressPreviewUrl =
+  (kind: 'article' | 'episode') =>
+  (doc: Record<string, unknown> | undefined, serverURL: string) =>
+    doc?.id === undefined || doc.id === null
+      ? null
+      : `${serverURL}/preview/${kind}/${String(doc.id)}`
+
+export const pressPreviewAdmin = (
+  kind: 'article' | 'episode'
+): Pick<NonNullable<CollectionConfig['admin']>, 'livePreview' | 'preview'> => {
+  const url = pressPreviewUrl(kind)
+  return {
+    livePreview: {
+      url: ({ data, req }) => url(data, req.payload.config.serverURL),
+    },
+    preview: (doc, { req }) => url(doc, req.payload.config.serverURL),
+  }
+}
+
 const postFields = (kind: 'article' | 'episode'): Field[] => [
+  pressPublishField(),
   pressRow(
     { name: 'title', type: 'text', required: true },
     { name: 'subtitle', type: 'text' }
@@ -187,6 +223,20 @@ const postFields = (kind: 'article' | 'episode'): Field[] => [
       },
     },
   },
+  ...(kind === 'article'
+    ? [
+        {
+          name: 'fromWakuBlog',
+          label: 'Migrated from blog.waku.org',
+          type: 'checkbox',
+          defaultValue: false,
+          admin: {
+            description:
+              'The body already starts with the cover and summary, so the page does not repeat them, and old blog.waku.org links to this post point here.',
+          },
+        } satisfies Field,
+      ]
+    : []),
   ...pressImageField('coverImage', 'Cover image'),
   writingField('summary'),
   writingField('body'),
@@ -241,7 +291,11 @@ const postFields = (kind: 'article' | 'episode'): Field[] => [
     type: 'number',
     admin: { step: 1 },
   },
-  ...pressImageField('ogImage', 'Social image'),
+  ...pressImageField(
+    'ogImage',
+    'Social image',
+    'Shown when the post is shared. Leave empty and the site build generates one from the title, authors, date and cover.'
+  ),
   {
     name: 'blocks',
     label: 'Embedded blocks',
@@ -281,6 +335,11 @@ const postFields = (kind: 'article' | 'episode'): Field[] => [
   pressHtmlSourcesField(),
 ]
 
+const unpublishArticle = createUnpublishPullRequestHooks<PressArticleDocLike>({
+  collection: 'press-articles',
+  save: deletePressArticleAsPullRequest,
+})
+
 export const PressArticles: CollectionConfig = {
   slug: 'press-articles',
   labels: { singular: 'Article', plural: 'Articles' },
@@ -291,15 +350,17 @@ export const PressArticles: CollectionConfig = {
     description:
       'Saving keeps a draft. Publishing opens a PR that writes content/press/articles/<slug>/.',
     components: pressAdminComponents,
+    ...pressPreviewAdmin('article'),
   },
   access: authenticatedCollectionAccess,
   versions: { drafts: true },
   hooks: {
-    beforeChange: [pruneEditedHtmlSources],
+    beforeChange: [pruneEditedHtmlSources, unpublishArticle.beforeChange],
     afterChange: [
       createChangePullRequestHook<PressArticleDocLike>({
         save: savePressArticleAsPullRequest,
       }),
+      unpublishArticle.afterChange,
     ],
     beforeDelete: [
       createDeletePullRequestHook<PressArticleDocLike>({
@@ -312,6 +373,11 @@ export const PressArticles: CollectionConfig = {
   timestamps: true,
 }
 
+const unpublishEpisode = createUnpublishPullRequestHooks<PressEpisodeDocLike>({
+  collection: 'press-episodes',
+  save: deletePressEpisodeAsPullRequest,
+})
+
 export const PressEpisodes: CollectionConfig = {
   slug: 'press-episodes',
   labels: { singular: 'Episode', plural: 'Episodes' },
@@ -322,15 +388,17 @@ export const PressEpisodes: CollectionConfig = {
     description:
       'Saving keeps a draft. Publishing opens a PR that writes content/press/podcasts/<show>/<slug>/.',
     components: pressAdminComponents,
+    ...pressPreviewAdmin('episode'),
   },
   access: authenticatedCollectionAccess,
   versions: { drafts: true },
   hooks: {
-    beforeChange: [pruneEditedHtmlSources],
+    beforeChange: [pruneEditedHtmlSources, unpublishEpisode.beforeChange],
     afterChange: [
       createChangePullRequestHook<PressEpisodeDocLike>({
         save: savePressEpisodeAsPullRequest,
       }),
+      unpublishEpisode.afterChange,
     ],
     beforeDelete: [
       createDeletePullRequestHook<PressEpisodeDocLike>({

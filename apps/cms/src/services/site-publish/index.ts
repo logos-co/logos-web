@@ -1,4 +1,5 @@
 import { getPayload } from 'payload'
+import { readCmsRuntimeEnv } from '@/config/env'
 import type { PublishEnvironment } from './environments'
 import { getGithubPublishClient } from './github'
 import { createLoadPublishStatus } from './load-publish-status'
@@ -8,7 +9,7 @@ import {
   withPublishReservation,
   type PublishReservations,
 } from './reservations'
-import { createTriggerPublish, PublishBlockedError } from './trigger-publish'
+import { createTriggerPublish } from './trigger-publish'
 
 export { isPublishEnvironment } from './environments'
 export { PublishBlockedError } from './trigger-publish'
@@ -28,27 +29,27 @@ const reservations: PublishReservations = {
   release: async (token) => (await getReservations()).release(token),
 }
 
-const loadInfraStatus = withPublishReservation(loadGithubStatus, reservations)
-const triggerInfraPublish = createTriggerPublish({
-  dispatch: (environment, previewBuild) =>
-    getGithubPublishClient().dispatch(environment, previewBuild),
-  loadStatus: loadGithubStatus,
-  reservations,
-})
-
-const triggerVercelPublish = async (environment: PublishEnvironment) => {
-  const { status } = await loadGithubStatus()
-  if (!status[environment].canPublish)
-    throw new PublishBlockedError(
-      status[environment].blockedReason ?? 'Publishing is unavailable.'
+const dispatch = async (
+  environment: PublishEnvironment,
+  previewBuild?: number
+): Promise<void> => {
+  if (readCmsRuntimeEnv().siteBuildDispatchStubbed) {
+    console.info(
+      `[site-publish] SITE_PUBLISH_DISPATCH_STUB is set: skipped the ${environment} build request`
     )
-  await getGithubPublishClient().dispatch(environment)
-  return { environment, label: status[environment].label }
+    return
+  }
+  await getGithubPublishClient().dispatch(environment, previewBuild)
 }
 
-export const loadPublishStatus =
-  SITE_PUBLISH_PROVIDER === 'vercel' ? loadGithubStatus : loadInfraStatus
-export const triggerPublish =
-  SITE_PUBLISH_PROVIDER === 'vercel'
-    ? triggerVercelPublish
-    : triggerInfraPublish
+export const loadPublishStatus = withPublishReservation(
+  loadGithubStatus,
+  reservations,
+  SITE_PUBLISH_PROVIDER
+)
+export const triggerPublish = createTriggerPublish({
+  dispatch,
+  loadStatus: loadGithubStatus,
+  provider: SITE_PUBLISH_PROVIDER,
+  reservations,
+})

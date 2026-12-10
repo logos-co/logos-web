@@ -16,6 +16,7 @@ import {
   createChangePullRequestHook,
   createDeletePullRequestHook,
   createResourceChangePullRequestHook,
+  createUnpublishPullRequestHooks,
   lockResourceBeforeChange,
   lockResourceBeforeDelete,
 } from './content-pr-hooks'
@@ -23,6 +24,7 @@ import { writingField } from './press-editor'
 import { pruneEditedHtmlSources } from './press-hooks'
 import {
   pressAdminComponents,
+  pressPublishField,
   pressHtmlSourcesField,
   pressImageField,
   pressLegacyIdField,
@@ -34,6 +36,11 @@ import {
   authenticatedCollectionAccess,
   recentPrAdminComponents,
 } from './shared-fields'
+
+const unpublishShow = createUnpublishPullRequestHooks<PressShowDocLike>({
+  collection: 'press-shows',
+  save: deletePressShowAsPullRequest,
+})
 
 export const PressShows: CollectionConfig = {
   slug: 'press-shows',
@@ -49,11 +56,12 @@ export const PressShows: CollectionConfig = {
   access: authenticatedCollectionAccess,
   versions: { drafts: true },
   hooks: {
-    beforeChange: [pruneEditedHtmlSources],
+    beforeChange: [pruneEditedHtmlSources, unpublishShow.beforeChange],
     afterChange: [
       createChangePullRequestHook<PressShowDocLike>({
         save: savePressShowAsPullRequest,
       }),
+      unpublishShow.afterChange,
     ],
     beforeDelete: [
       createDeletePullRequestHook<PressShowDocLike>({
@@ -63,6 +71,7 @@ export const PressShows: CollectionConfig = {
     ],
   },
   fields: [
+    pressPublishField(),
     pressRow({ name: 'title', type: 'text', required: true }, pressSlugField()),
     ...pressImageField('logo', 'Logo'),
     writingField('description'),

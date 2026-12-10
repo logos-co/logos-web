@@ -8,7 +8,7 @@ Start the site, then run the suite from the repo root. `LOGOS_WEB_URL` defaults 
 
 ```bash
 pnpm --filter e2e exec playwright install chromium firefox   # once
-pnpm turbo run build --filter=web --force && pnpm --filter web start
+pnpm turbo run build --filter=web && pnpm --filter web start
 pnpm test:e2e
 LOGOS_WEB_URL=https://dev.logos.co pnpm test:e2e
 ```

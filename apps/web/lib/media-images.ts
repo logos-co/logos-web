@@ -1,21 +1,20 @@
 import { rehype } from 'rehype'
 
 import {
-  CMS_PRESS_ORIGIN,
-  resolveAssetUrl,
+  MEDIA_BODY_IMAGE_SIZES,
   type BlogArticleDetail,
   type BlogContentBlock,
   type BlogDynamicBlock,
   type BlogImage,
   type BlogPodcastDetail,
-} from '@/lib/blog-content'
-import { MEDIA_BODY_IMAGE_SIZES } from '@/lib/media-image-sizes'
+} from '@repo/media/content'
+import { PRESS_UPLOAD_PREFIX } from '@repo/content/schemas'
 
 /**
- * The static export serves CMS images as uploaded, often 1-2 MB PNGs for a
- * 700px column. scripts/generate-media-assets.ts writes resized WebP copies
- * under public/media-images and a manifest keyed by the CMS URL; these
- * helpers point the media pages at those copies.
+ * Press uploads in public/cms/uploads are often 1-2 MB PNGs for a 700px
+ * column. scripts/generate-media-assets.ts writes resized WebP copies under
+ * public/media-images and a manifest keyed by the upload path; these helpers
+ * point the media pages at those copies.
  */
 
 export const MEDIA_IMAGE_DIR = 'media-images'
@@ -41,35 +40,10 @@ type MediaPost = BlogArticleDetail | BlogPodcastDetail
 type HtmlNode = ReturnType<typeof rehype.parse>['children'][number]
 type HtmlElement = Extract<HtmlNode, { type: 'element' }>
 
-const UPLOADS_PATH = '/uploads/'
 const imageHtml = rehype().data('settings', { fragment: true }).freeze()
-/** Hosts the legacy blog CMS has saved upload URLs under. */
-const LEGACY_CMS_HOSTS = [
-  new URL(CMS_PRESS_ORIGIN).host,
-  'lpe-cms-production.up.railway.app',
-]
 
-function isCmsHost(url: URL): boolean {
-  return LEGACY_CMS_HOSTS.includes(url.host) || url.hostname === 'localhost'
-}
-
-/**
- * Canonical CMS URL for an upload, or null for anything else. Editors'
- * bodies can carry relative paths or an old CMS host, so only the path after
- * the host identifies the file.
- */
-export function cmsUploadUrl(src: string): string | null {
-  if (src.startsWith(UPLOADS_PATH)) return resolveAssetUrl(src)
-
-  let url: URL
-  try {
-    url = new URL(src)
-  } catch {
-    return null
-  }
-  if (!url.pathname.startsWith(UPLOADS_PATH) || !isCmsHost(url)) return null
-
-  return resolveAssetUrl(url.pathname)
+export function pressUploadPath(src: string): string | null {
+  return src.startsWith(PRESS_UPLOAD_PREFIX) && !src.includes('..') ? src : null
 }
 
 const variantUrl = (variant: MediaImageVariant, basePath: string): string =>
@@ -84,7 +58,7 @@ function manifestEntry(
   src: string,
   manifest: MediaImageManifest
 ): MediaImageEntry | undefined {
-  const url = cmsUploadUrl(src)
+  const url = pressUploadPath(src)
   const entry = url ? manifest[url] : undefined
   return entry && entry.variants.length > 0 ? entry : undefined
 }
@@ -124,27 +98,23 @@ function rewriteImage(
   basePath: string
 ): HtmlElement {
   const { src } = image.properties
-  const cmsUrl = typeof src === 'string' ? cmsUploadUrl(src) : null
-  if (!cmsUrl) return image
+  const uploadPath = typeof src === 'string' ? pressUploadPath(src) : null
+  if (!uploadPath) return image
 
-  const entry = manifestEntry(cmsUrl, manifest)
-  if (!entry && cmsUrl === src) return image
+  const entry = manifestEntry(uploadPath, manifest)
+  if (!entry) return image
 
   return {
     ...image,
     properties: {
       ...image.properties,
-      ...(entry
-        ? {
-            src: variantUrl(entry.variants[0]!, basePath),
-            srcSet: variantSrcSet(entry, basePath),
-            sizes: MEDIA_BODY_IMAGE_SIZES,
-            width: entry.width,
-            height: entry.height,
-            loading: 'lazy',
-            decoding: 'async',
-          }
-        : { src: cmsUrl }),
+      src: variantUrl(entry.variants[0]!, basePath),
+      srcSet: variantSrcSet(entry, basePath),
+      sizes: MEDIA_BODY_IMAGE_SIZES,
+      width: entry.width,
+      height: entry.height,
+      loading: 'lazy',
+      decoding: 'async',
     },
   }
 }
@@ -200,7 +170,7 @@ export function collectMediaImageUrls(post: MediaPost): string[] {
     ...(post.blocks ?? []).flatMap(dynamicImageSources),
   ]
   const urls = sources.flatMap((src) => {
-    const url = cmsUploadUrl(src)
+    const url = pressUploadPath(src)
     return url ? [url] : []
   })
   return [...new Set(urls)]

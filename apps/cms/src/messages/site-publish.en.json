@@ -14,7 +14,6 @@
   "unavailable": "Publishing is unavailable.",
   "buildBusy": "A build is in progress.",
   "previewRequired": "Build staging first.",
-  "snapshotRequired": "Build a new staging preview.",
   "requestPending": "Build requested.",
   "productionDisabled": "Live publishing is disabled on this CMS instance.",
   "adminRequired": "Only administrators can publish live.",

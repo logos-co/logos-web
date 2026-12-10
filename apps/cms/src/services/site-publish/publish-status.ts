@@ -4,7 +4,6 @@ import { PUBLISH_ENVIRONMENTS, type PublishEnvironment } from './environments'
 export interface PublishRun {
   conclusion: string | null
   finishedAt: string | null
-  hasSnapshot: boolean
   id: number
   runUrl: string
   startedAt: string | null
@@ -17,7 +16,6 @@ export interface PublishEnvironmentStatus {
   blockedReasonKey?:
     | 'buildBusy'
     | 'previewRequired'
-    | 'snapshotRequired'
     | 'requestPending'
     | 'productionDisabled'
     | 'adminRequired'
@@ -41,8 +39,6 @@ export const buildPublishStatus = (
   )
   const dev = runs.dev[0]
   const needsPreview = provider === 'infra' && !dev?.succeeded
-  const needsSnapshot =
-    provider === 'infra' && dev?.succeeded && !dev.hasSnapshot
   const blocked = active
     ? 'A site build is queued or running. Wait for it to finish.'
     : undefined
@@ -50,9 +46,7 @@ export const buildPublishStatus = (
     blocked ??
     (needsPreview
       ? 'Build the staging preview successfully before publishing live.'
-      : needsSnapshot
-        ? 'Build a new staging preview to capture the article content.'
-        : undefined)
+      : undefined)
   const statusFor = (
     environment: PublishEnvironment,
     blockedReason?: string,
@@ -68,10 +62,7 @@ export const buildPublishStatus = (
         : PUBLISH_ENVIRONMENTS[environment]
     return {
       ...target,
-      ...(environment === 'production' &&
-      provider === 'infra' &&
-      dev?.succeeded &&
-      dev.hasSnapshot
+      ...(environment === 'production' && provider === 'infra' && dev?.succeeded
         ? { reviewedStagingBuild: dev.id }
         : {}),
       canPublish: !blockedReason,
@@ -88,13 +79,7 @@ export const buildPublishStatus = (
     production: statusFor(
       'production',
       productionBlocked,
-      blocked
-        ? 'buildBusy'
-        : needsPreview
-          ? 'previewRequired'
-          : needsSnapshot
-            ? 'snapshotRequired'
-            : undefined
+      blocked ? 'buildBusy' : needsPreview ? 'previewRequired' : undefined
     ),
   }
 }

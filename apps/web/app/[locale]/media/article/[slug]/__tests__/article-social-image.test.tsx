@@ -1,37 +1,37 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import {
-  CMS_PRESS_ORIGIN,
-  getBlogArticleDetail,
-  type BlogArticleDetail,
-} from '@/lib/blog-content'
+import type { BlogArticleDetail } from '@repo/media/content'
+import { getBlogArticleDetail, getBlogSocialImage } from '@/lib/blog-content'
 import { absoluteUrl } from '@/lib/metadata'
 
 import ArticlePage, { generateMetadata } from '../page'
 
 vi.mock('next-intl/server', () => ({
-  getTranslations: async () => (key: string) => key,
+  getTranslations: async () =>
+    Object.assign((key: string) => key, { raw: (key: string) => key }),
 }))
 vi.mock('@/lib/blog-content', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/blog-content')>()),
   getBlogArticleDetail: vi.fn(),
+  getBlogSocialImage: vi.fn(),
+  isWakuBlogArticle: async () => false,
 }))
 vi.mock('@/lib/media-image-manifest', () => ({
   withLocalMediaImages: (article: BlogArticleDetail) => article,
 }))
-vi.mock('../_sections/article-detail-page', () => ({
+vi.mock('@repo/media', () => ({
   ArticleDetailPage: () => null,
 }))
 
 const coverImage = {
-  url: `${CMS_PRESS_ORIGIN}/uploads/cover.jpg`,
+  url: '/cms/uploads/cover.jpg',
   width: 1774,
   height: 887,
   alt: '',
 }
 const ogImage = {
-  url: `${CMS_PRESS_ORIGIN}/uploads/og.jpg`,
+  url: '/press-og/articles/interview-0123456789abcdef.jpg',
   width: 1200,
   height: 630,
   alt: '',
@@ -75,42 +75,20 @@ async function expectSocialImage(url: string) {
 
 beforeEach(() => {
   vi.mocked(getBlogArticleDetail).mockResolvedValue(article)
+  vi.mocked(getBlogSocialImage).mockResolvedValue(ogImage)
 })
 
 describe('article social images', () => {
-  it('preserves a valid CMS OG image', async () => {
-    await expectSocialImage(ogImage.url)
+  it('uses the share image of the record', async () => {
+    await expectSocialImage(absoluteUrl(ogImage.url))
+    expect(getBlogSocialImage).toHaveBeenCalledWith({
+      type: 'article',
+      slug: 'interview',
+    })
   })
 
-  it.each([
-    { width: 0, height: 0 },
-    { width: 0, height: 630 },
-    { width: 1200, height: 0 },
-  ])(
-    'uses the cover when the OG dimensions are $width x $height',
-    async (dimensions) => {
-      vi.mocked(getBlogArticleDetail).mockResolvedValue({
-        ...article,
-        ogImage: { ...ogImage, ...dimensions },
-      })
-      await expectSocialImage(coverImage.url)
-    }
-  )
-
-  it('uses the cover when there is no OG image', async () => {
-    vi.mocked(getBlogArticleDetail).mockResolvedValue({
-      ...article,
-      ogImage: null,
-    })
-    await expectSocialImage(coverImage.url)
-  })
-
-  it('keeps the site image fallback when neither image is available', async () => {
-    vi.mocked(getBlogArticleDetail).mockResolvedValue({
-      ...article,
-      ogImage: null,
-      coverImage: null,
-    })
+  it('keeps the site image fallback when the record has no share image', async () => {
+    vi.mocked(getBlogSocialImage).mockResolvedValue(undefined)
     const metadata = await generateMetadata(pageProps())
     expect(metadata.openGraph).toMatchObject({
       images: [{ url: absoluteUrl('/og.jpeg') }],

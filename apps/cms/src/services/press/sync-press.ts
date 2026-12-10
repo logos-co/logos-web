@@ -316,7 +316,11 @@ export const syncPressContent = async (
         'press-articles',
         article.slug,
         article.slug,
-        { ...data, pressHtmlSources: sources },
+        {
+          ...data,
+          fromWakuBlog: article.fromWakuBlog ?? false,
+          pressHtmlSources: sources,
+        },
         true
       )
     )

@@ -24,6 +24,8 @@ import {
 
 import { getContentWorkflowCollection } from '@/services/content-workflow/collection-metadata'
 
+import { PRESS_PUBLISH_DONE_EVENT } from './press-publish-panel'
+
 const toastId = 'content-pr-save-in-progress'
 const savedToastId = 'content-pr-save-created'
 
@@ -388,6 +390,16 @@ export const ContentPrSaveButton = ({
   useEffect(() => {
     setStatusPanelDismissed(false)
   }, [collection, listingPage, slug])
+
+  useEffect(() => {
+    const refresh = () => {
+      setMergeResult(null)
+      void loadRecentPullRequest()
+      void loadSyncStatus()
+    }
+    window.addEventListener(PRESS_PUBLISH_DONE_EVENT, refresh)
+    return () => window.removeEventListener(PRESS_PUBLISH_DONE_EVENT, refresh)
+  }, [loadRecentPullRequest, loadSyncStatus])
 
   useHotkey(
     {

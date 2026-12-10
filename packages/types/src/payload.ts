@@ -643,6 +643,10 @@ export interface PressArticle {
   slug: string;
   publishedAt: string;
   featured?: boolean | null;
+  /**
+   * The body already starts with the cover and summary, so the page does not repeat them, and old blog.waku.org links to this post point here.
+   */
+  fromWakuBlog?: boolean | null;
   coverImage?: (number | null) | Media;
   /**
    * Leave empty to use the alt text of the media item.
@@ -695,6 +699,9 @@ export interface PressArticle {
       )[]
     | null;
   discourseTopicId?: number | null;
+  /**
+   * Shown when the post is shared. Leave empty and the site build generates one from the title, authors, date and cover.
+   */
   ogImage?: (number | null) | Media;
   /**
    * Leave empty to use the alt text of the media item.
@@ -895,6 +902,9 @@ export interface PressEpisode {
       )[]
     | null;
   discourseTopicId?: number | null;
+  /**
+   * Shown when the post is shared. Leave empty and the site build generates one from the title, authors, date and cover.
+   */
   ogImage?: (number | null) | Media;
   /**
    * Leave empty to use the alt text of the media item.
@@ -1061,6 +1071,7 @@ export interface SitePublishReservation {
   token: string;
   environment: string;
   baselineBuild: number;
+  expiresAt: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -1426,6 +1437,7 @@ export interface PressArticlesSelect<T extends boolean = true> {
   slug?: T;
   publishedAt?: T;
   featured?: T;
+  fromWakuBlog?: T;
   coverImage?: T;
   coverImageAlt?: T;
   coverImageCaption?: T;
@@ -1626,6 +1638,7 @@ export interface SitePublishReservationsSelect<T extends boolean = true> {
   token?: T;
   environment?: T;
   baselineBuild?: T;
+  expiresAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }

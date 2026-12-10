@@ -60,6 +60,18 @@ const visit = (directory) => {
   }
 }
 
+// The CMS press preview renders with the site's copy, CSS and fonts.
+if (app === 'apps/cms')
+  for (const path of [
+    'apps/web/app/fonts.ts',
+    'apps/web/app/google-fonts.ts',
+    'apps/web/app/google-fonts-fallback.css',
+    'apps/web/css',
+    'apps/web/messages/en.json',
+    'apps/web/public/fonts',
+  ])
+    watched.add(path)
+
 const previous = process.env.VERCEL_GIT_PREVIOUS_SHA
 
 const findBase = () => {
@@ -96,7 +108,9 @@ try {
         file &&
         !ignored.test(file) &&
         (rootFiles.includes(file) ||
-          [...watched].some((path) => file.startsWith(`${path}/`)))
+          [...watched].some(
+            (path) => file === path || file.startsWith(`${path}/`)
+          ))
     )
   if (relevant.length) {
     console.log(

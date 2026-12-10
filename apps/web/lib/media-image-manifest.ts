@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-import type { BlogArticleDetail, BlogPodcastDetail } from '@/lib/blog-content'
+import type { BlogArticleDetail, BlogPodcastDetail } from '@repo/media/content'
 import { env } from '@/lib/env'
 import {
   MEDIA_IMAGE_DIR,
@@ -22,7 +22,7 @@ export const MEDIA_IMAGE_OUTPUT_DIR = join(
 )
 /**
  * Vercel keeps node_modules between builds (not .next/cache on this
- * project's preset), so unchanged uploads are reused.
+ * project's preset), so unchanged uploads are not resized again.
  */
 export const MEDIA_IMAGE_CACHE_DIR = join(
   process.cwd(),
@@ -32,7 +32,7 @@ export const MEDIA_IMAGE_CACHE_DIR = join(
 )
 
 /**
- * A plain `next dev` has no manifest, so the pages keep the CMS images. A
+ * A plain `next dev` has no manifest, so the pages keep the original uploads. A
  * manifest that exists but does not parse is a broken build and must fail.
  */
 export function readMediaImageManifest(
