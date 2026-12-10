@@ -3,12 +3,12 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { rehype } from 'rehype'
 import { describe, expect, it } from 'vitest'
 
-import { MediaRichContent } from '@/app/[locale]/media/_components/media-rich-content'
+import { MediaRichContent } from '@repo/media'
 import type {
   BlogArticleDetail,
   BlogImage,
   BlogPodcastDetail,
-} from '@/lib/blog-content'
+} from '@repo/media/content'
 import { sanitiseMediaArticle, sanitiseMediaPodcast } from '@/lib/media-html'
 import {
   collectMediaImageUrls,
@@ -249,7 +249,10 @@ describe('withOptimizedMediaImages', () => {
         { blocks: optimized.blocks },
       ]) {
         const rendered = renderToStaticMarkup(
-          createElement(MediaRichContent, props)
+          createElement(MediaRichContent, {
+            ...props,
+            interactiveContentLabel: 'Interactive content',
+          })
         )
         const tree = htmlParser.parse(rendered)
         const images = []

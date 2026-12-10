@@ -1,15 +1,14 @@
 import { rehype } from 'rehype'
 
 import {
-  CMS_PRESS_ORIGIN,
-  resolveAssetUrl,
+  MEDIA_BODY_IMAGE_SIZES,
   type BlogArticleDetail,
   type BlogContentBlock,
   type BlogDynamicBlock,
   type BlogImage,
   type BlogPodcastDetail,
-} from '@/lib/blog-content'
-import { MEDIA_BODY_IMAGE_SIZES } from '@/lib/media-image-sizes'
+} from '@repo/media/content'
+import { CMS_PRESS_ORIGIN, resolveAssetUrl } from '@/lib/blog-content'
 
 /**
  * The static export serves CMS images as uploaded, often 1-2 MB PNGs for a
