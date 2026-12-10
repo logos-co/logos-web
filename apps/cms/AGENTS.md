@@ -32,7 +32,7 @@ After any collection or schema change, run `pnpm generate-types` from the root a
 - Reuse the PR helpers instead of writing a new PR flow: `save-as-pr.ts` plus the per-collection `save-*-as-pr.ts` savers.
 - Press articles, episodes and shows open a PR only on publish (`isPublishedContent`). Keep the `pressHtmlSources` round-trip guard in `src/services/press/` intact.
 - Press one-click publish and retraction (`src/services/press-publish/`) only chains the existing merge, sync-production and site-publish services; keep it that way.
-- The press preview pages in `src/app/(frontend)/preview/` render with `@repo/media`. Every page and server action there checks the session through `preview/session.ts`; keep it that way. Their Tailwind and font imports stay in that layout so nothing reaches the admin.
+- Press preview pages in `src/app/(frontend)/preview/` render with `@repo/media`; every page and server action checks the session through `preview/session.ts`. Keep their Tailwind and font imports in that layout so nothing reaches the admin.
 - When a collection edits `content/**`, keep the Payload collection, the `@repo/content` schema and loader, fixtures and generated types in sync. Follow `packages/content/AGENTS.md`.
 
 ## Caveats
