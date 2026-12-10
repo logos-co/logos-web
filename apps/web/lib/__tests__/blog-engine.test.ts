@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
-import type { BlogArticleDetail, BlogPodcastDetail } from '../blog-content'
+import type { BlogArticleDetail, BlogPodcastDetail } from '@repo/media/content'
 
 const { contentMock } = vi.hoisted(() => ({
   contentMock: {

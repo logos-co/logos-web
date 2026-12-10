@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 
 import { isActiveLocale } from '@repo/content/locales'
+import { PodcastDetailPage, type PodcastDetailCopy } from '@repo/media'
 
 import { JsonLd } from '@/components/seo/json-ld'
 import { ROUTES } from '@/constants/routes'
@@ -17,9 +18,6 @@ import {
   createBreadcrumbListJsonLd,
   createPodcastEpisodeJsonLd,
 } from '@/lib/structured-data'
-
-import { PodcastDetailPage } from './_sections/podcast-detail-page'
-import type { PodcastDetailCopy } from './_sections/types'
 
 export const dynamicParams = false
 
@@ -94,6 +92,7 @@ export default async function PodcastPage({
     close: t('podcast.close'),
     copied: t('podcast.copied'),
     credits: t('podcast.credits'),
+    interactiveContent: t('interactiveContent'),
     listen: t('podcast.listen'),
     minutes: t('podcast.minutes'),
     mute: t('podcast.mute'),
@@ -140,7 +139,8 @@ export default async function PodcastPage({
         breadcrumbs={parentCrumbs}
         canonicalUrl={canonicalUrl}
         copy={copy}
-        podcast={withLocalMediaImages(podcast)}
+        podcast={podcast}
+        resolveImages={withLocalMediaImages}
       />
     </>
   )

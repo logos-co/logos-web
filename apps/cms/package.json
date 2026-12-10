@@ -22,26 +22,32 @@
   "dependencies": {
     "@next/env": "16.4.6",
     "@payloadcms/db-postgres": "3.90.2",
+    "@payloadcms/live-preview-react": "3.90.2",
     "@payloadcms/next": "3.90.2",
     "@payloadcms/richtext-lexical": "3.90.2",
     "@payloadcms/ui": "3.90.2",
     "@repo/content": "workspace:*",
+    "@repo/media": "workspace:*",
     "graphql": "^16.13.2",
+    "katex": "^0.19.1",
     "mrmime": "2.0.1",
     "next": "16.4.6",
     "parse5": "8.1.1",
     "payload": "3.90.2",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "tailwindcss": "^4.2.2"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.2",
     "@types/node": "^24.12.4",
     "@types/pg": "8.20.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "19.2.3",
     "eslint": "^10.2.1",
     "pg": "8.20.0",
+    "postcss": "^8.5.10",
     "tsx": "^4.20.0",
     "typescript": "^6.0.3"
   }

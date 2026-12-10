@@ -124,6 +124,25 @@ export const pressAdminComponents = {
   },
 }
 
+const pressPreviewUrl =
+  (kind: 'article' | 'episode') =>
+  (doc: Record<string, unknown> | undefined, serverURL: string) =>
+    doc?.id === undefined || doc.id === null
+      ? null
+      : `${serverURL}/preview/${kind}/${String(doc.id)}`
+
+export const pressPreviewAdmin = (
+  kind: 'article' | 'episode'
+): Pick<NonNullable<CollectionConfig['admin']>, 'livePreview' | 'preview'> => {
+  const url = pressPreviewUrl(kind)
+  return {
+    livePreview: {
+      url: ({ data, req }) => url(data, req.payload.config.serverURL),
+    },
+    preview: (doc, { req }) => url(doc, req.payload.config.serverURL),
+  }
+}
+
 const postFields = (kind: 'article' | 'episode'): Field[] => [
   pressRow(
     { name: 'title', type: 'text', required: true },
@@ -273,6 +292,7 @@ export const PressArticles: CollectionConfig = {
     description:
       'Saving keeps a draft. Publishing opens a PR that writes content/press/articles/<slug>/.',
     components: pressAdminComponents,
+    ...pressPreviewAdmin('article'),
   },
   access: authenticatedCollectionAccess,
   versions: { drafts: true },
@@ -304,6 +324,7 @@ export const PressEpisodes: CollectionConfig = {
     description:
       'Saving keeps a draft. Publishing opens a PR that writes content/press/podcasts/<show>/<slug>/.',
     components: pressAdminComponents,
+    ...pressPreviewAdmin('episode'),
   },
   access: authenticatedCollectionAccess,
   versions: { drafts: true },
