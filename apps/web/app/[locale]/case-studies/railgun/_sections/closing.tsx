@@ -1,6 +1,7 @@
 import { createCopyRenderer } from './copy-text'
 import { ButtonArrowIcon } from '@acid-info/logos-ui'
 import { ROUTES } from '@/constants/routes'
+import { Link } from '@/i18n/navigation'
 import type { RailgunCopySection } from '@repo/content/schemas'
 
 export function Closing({ copy }: { copy: RailgunCopySection['closing'] }) {
@@ -34,13 +35,7 @@ export function Closing({ copy }: { copy: RailgunCopySection['closing'] }) {
             </span>
           </a>
         </div>
-        <button
-          className="next cursor-pointer"
-          id="nextlink"
-          type="button"
-          aria-controls="nextpage"
-          aria-haspopup="dialog"
-        >
+        <Link className="next cursor-pointer" href={ROUTES.gateway}>
           <span>{copy.nextCaseStudy}</span>
           <span className="to">
             <span className="name">{copy.gatewayFm}</span>
@@ -48,7 +43,7 @@ export function Closing({ copy }: { copy: RailgunCopySection['closing'] }) {
               <ButtonArrowIcon className={'railgun-arrow'} />
             </span>
           </span>
-        </button>
+        </Link>
       </section>
     </>
   )
