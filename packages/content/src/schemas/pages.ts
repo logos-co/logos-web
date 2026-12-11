@@ -47,6 +47,7 @@ export type { RfpProgrammeCopySection } from './pages/rfp-programme'
 import { lambdaPrizeCopySectionSchema } from './pages/lambda-prize'
 export { lambdaPrizeCopySectionSchema } from './pages/lambda-prize'
 export type { LambdaPrizeCopySection } from './pages/lambda-prize'
+import { gatewayCopySectionSchema } from './pages/gateway'
 import { musterCopySectionSchema } from './pages/muster'
 import { fieldStationCaseStudyCopySectionSchema } from './pages/field-station-case-study'
 export type { FieldStationCaseStudyCopySection } from './pages/field-station-case-study'
@@ -94,6 +95,7 @@ export type {
   ResearchCopySection,
   RoadmapCopySection,
 } from './pages/page-copy-sections'
+export type { GatewayCopySection, GatewayText } from './pages/gateway'
 export type { MusterCopySection } from './pages/muster'
 export type { PrifiCopySection } from './pages/prifi'
 export type { BasecampRenewalSection } from './pages/basecamp-renewal'
@@ -487,6 +489,7 @@ export const pageSectionSchema = z.discriminatedUnion('componentType', [
   mediaCalendarCopySectionSchema,
   mediaCopySectionSchema,
   podcastCopySectionSchema,
+  gatewayCopySectionSchema,
   musterCopySectionSchema,
   fieldStationCaseStudyCopySectionSchema,
   prifiCopySectionSchema,

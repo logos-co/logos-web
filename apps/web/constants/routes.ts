@@ -34,6 +34,7 @@ export const ROUTES = {
   storage: '/technology-stack/storage',
 
   // Case studies
+  gateway: '/case-studies/gateway',
   muster: '/case-studies/muster',
   fieldStationCaseStudy: '/case-studies/field-station',
 
@@ -42,6 +43,7 @@ export const ROUTES = {
   buildersHub: '/builders-hub',
   ideas: '/builders-hub/ideas',
   rfps: '/rfp',
+  atomicSwapsRfp: '/rfp/atomic-swaps',
   lambdaPrize: '/lambda-prize',
   developerProgrammes: '/developer-programmes',
 
@@ -151,6 +153,10 @@ export const EXTERNAL_URLS = {
     'https://docs.logos.co/basecamp/install-logos-basecamp#apps-available-on-windows',
   communityIdeas: 'https://github.com/logos-co/ideas',
   scaffold: 'https://github.com/logos-co/scaffold',
+  gatewayAtomicSwapsRepository:
+    'https://github.com/gateway-fm/lez-atomic-swaps',
+  gatewayAtomicSwapsGuide:
+    'https://github.com/gateway-fm/lez-atomic-swaps/blob/v0.4.1/README.md#run-the-product-locally',
   atomicSwaps: 'https://github.com/logos-co/eth-lez-atomic-swaps',
   multisig: 'https://github.com/logos-co/lez-multisig',
   workshopsPlaylist:

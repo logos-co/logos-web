@@ -1,0 +1,781 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "route": "/case-studies/gateway",
+  "title": "Gateway",
+  "description": "Gateway is building atomic swaps to trade native coins without a bridge.",
+  "seo": {
+    "metaTitle": "Gateway / Logos | Case Study",
+    "metaDescription": "Gateway is building atomic swaps to trade native coins without a bridge.",
+    "ogImage": {
+      "src": "/images/gateway/og-image.jpg",
+      "alt": "Two satellite dishes on misty cliffs beside the title 'How Gateway is building atomic swaps between LEZ, Bitcoin, Zcash, and Monero'",
+      "width": 1200,
+      "height": 630
+    }
+  },
+  "sections": [
+    {
+      "componentType": "gatewayCopy",
+      "key": "gateway.copy",
+      "cover": {
+        "project": "Gateway",
+        "title": {
+          "desktop": "Gateway is building atomic swaps to trade native coins without a bridge.",
+          "desktopLines": "Gateway is building atomic\nswaps to trade native coins\nwithout a bridge.",
+          "mobileLines": "Gateway is building\natomic swaps to\ntrade native coins\nwithout\na bridge."
+        },
+        "note": {
+          "desktop": "Atomic swaps is in development under RFP-003. Swaps have run on local and test networks only, and the code has not yet had a third‑party security review.",
+          "desktopLines": "Atomic swaps is in development under RFP-003.\nSwaps have run on local and test networks only,\nand the code has not yet had a third‑party\nsecurity review.",
+          "mobileLines": "Atomic swaps is in development under RFP-003.\nSwaps have run on local and test networks only,\nand the code has not yet had a third‑party\nsecurity review."
+        }
+      },
+      "intro": {
+        "title": {
+          "desktop": "Atomic swaps is a non‑custodial swap application between the Logos Execution Zone and Bitcoin, Zcash, and Monero, built by Gateway under RFP-003.",
+          "mobile": "Atomic swaps is a non-custodial swap application between the Logos Execution Zone and Bitcoin, Zcash, and Monero, built by Gateway under RFP-003.",
+          "desktopLines": "Atomic swaps is a non‑custodial swap\napplication between the Logos Execution\nZone and Bitcoin, Zcash, and Monero, built by\nGateway under RFP-003.",
+          "mobileLines": "Atomic swaps is a non-\ncustodial swap application\nbetween the Logos Execution\nZone and Bitcoin, Zcash,\nand Monero, built by Gateway\nunder RFP-003."
+        },
+        "body": {
+          "desktop": "Two people trade native coins directly. Each locks their side on its own chain, and if the swap completes, both are paid; if it stalls, timed refund paths open. There are no wrapped tokens, no bridge contracts, and no custodian holding the coins in between.",
+          "desktopLines": "Two people trade native coins directly. Each locks their side on its own\nchain, and if the swap completes, both are paid; if it stalls, timed refund\npaths open. There are no wrapped tokens, no bridge contracts, and no\ncustodian holding the coins in between.",
+          "mobileLines": "Two people trade native coins directly. Each locks\ntheir side on its own chain, and if the swap completes,\nboth are paid; if it stalls, timed refund paths open.\nThere are no wrapped tokens, no bridge contracts,\nand no custodian holding the coins in between."
+        },
+        "rfpLabel": "Read RFP-003",
+        "repositoryLabel": "View the repository",
+        "recording": "Gateway's Maker Desk in Basecamp, showing an offer to swap 1,000 LEZ for 0.01 BTC.",
+        "stats": [
+          {
+            "label": {
+              "desktop": "2 of 3",
+              "mobile": "2 of 3"
+            },
+            "body": {
+              "desktop": "swap pairs built and accepted: Bitcoin and Zcash. Monero is submitted and in review.",
+              "desktopLines": "swap pairs built and accepted: Bitcoin\nand Zcash. Monero is submitted and in\nreview.",
+              "mobileLines": "swap pairs built and accepted: Bitcoin and\nZcash. Monero is submitted and in review."
+            }
+          },
+          {
+            "label": "0",
+            "body": {
+              "desktop": "wrapped tokens or bridge contracts. Native BTC and ZEC trade directly for LEZ.",
+              "desktopLines": "wrapped tokens or bridge contracts.\nNative BTC and ZEC trade directly\nfor LEZ.",
+              "mobileLines": "wrapped tokens or bridge contracts. Native\nBTC and ZEC trade directly for LEZ."
+            }
+          },
+          {
+            "label": "64",
+            "body": {
+              "desktop": "bytes in the signature of a completed swap’s Bitcoin claim. One signature, like an ordinary Taproot payment.",
+              "mobile": "bytes in the signature of a completed swap’s Bitcoin claim. One signature, like an ordinary Taproot payment.",
+              "desktopLines": "bytes in the signature of a completed\nswap’s Bitcoin claim. One signature, like\nan ordinary Taproot payment.",
+              "mobileLines": "bytes in the signature of a completed\nswap’s Bitcoin claim. One signature, like an\nordinary Taproot payment."
+            }
+          },
+          {
+            "label": "106",
+            "body": {
+              "desktop": "end‑to‑end tests on local chains in v0.3.6, covering completions, refunds, restarts, and tampering.",
+              "mobile": "end-to-end tests on local chains in v0.3.6, covering completions, refunds, restarts, and tampering.",
+              "desktopLines": "end‑to‑end tests on local chains in\nv0.3.6, covering completions, refunds,\nrestarts, and tampering.",
+              "mobileLines": "end-to-end tests on local chains in v0.3.6,\ncovering completions, refunds, restarts,\nand tampering."
+            }
+          }
+        ]
+      },
+      "apps": {
+        "title": "Two apps and an SDK",
+        "body": {
+          "desktop": "Atomic swaps runs as two mini‑apps inside Logos Basecamp. An SDK lets developers build their own market‑making apps on the same swap engine.",
+          "mobile": "Atomic swaps runs as two mini-apps inside Logos Basecamp. An SDK lets developers build their own market-making apps on the same swap engine.",
+          "desktopLines": "Atomic swaps runs as two mini‑apps inside Logos Basecamp.\nAn SDK lets developers build their own market‑making apps on\nthe same swap engine.",
+          "mobileLines": "Atomic swaps runs as two mini-apps inside\nLogos Basecamp. An SDK lets developers\nbuild their own market-making apps on the\nsame swap engine."
+        },
+        "cards": [
+          {
+            "title": "Maker app",
+            "body": {
+              "desktop": "For market makers. Set pairs and prices and publish offers. The Maker’s node then locks, claims, and refunds without a person at the keyboard.",
+              "mobile": "For market makers. Set pairs and prices and publish offers. The Maker's node then locks, claims, and refunds without a person at the keyboard.",
+              "desktopLines": "For market makers. Set pairs and prices and publish offers. The\nMaker’s node then locks, claims, and refunds without a person\nat the keyboard.",
+              "mobileLines": "For market makers. Set pairs and prices and\npublish offers. The Maker's node then locks,\nclaims, and refunds without a person at\nthe keyboard."
+            }
+          },
+          {
+            "title": "Taker app",
+            "body": {
+              "desktop": "For anyone taking an offer. Browse offers, then lock, claim, or refund from inside Basecamp.",
+              "desktopLines": "For anyone taking an offer. Browse offers, then lock, claim, or\nrefund from inside Basecamp.",
+              "mobileLines": "For anyone taking an offer. Browse offers,\nthen lock, claim, or refund from\ninside Basecamp."
+            }
+          },
+          {
+            "title": "Swap SDK",
+            "body": {
+              "desktop": "For developers building market‑making apps. The swap node checks every step against its own chain nodes, keeps state on disk, and resumes after a restart.",
+              "mobile": "For developers building market-making apps. The swap node checks every step against its own chain nodes, keeps state on disk, and resumes after a restart.",
+              "desktopLines": "For developers building market‑making apps. The swap node\nchecks every step against its own chain nodes, keeps state on\ndisk, and resumes after a restart.",
+              "mobileLines": "For developers building market-making\napps. The swap node checks every step\nagainst its own chain nodes, keeps state on\ndisk, and resumes after a restart."
+            }
+          }
+        ],
+        "funding": {
+          "title": "Funded milestone\nby milestone",
+          "body": {
+            "desktop": "Gateway is delivering an XL request for the Logos RFP programme. Logos funds each milestone as the work is delivered, and each milestone's solutions are accepted in public.",
+            "desktopLines": "Gateway is delivering an XL request for the Logos RFP\nprogramme. Logos funds each milestone as the work is\ndelivered, and each milestone's solutions are accepted in public.",
+            "mobileLines": "Gateway is delivering an XL request for the\nLogos RFP programme. Logos funds each\nmilestone as the work is delivered, and each\nmilestone's solutions are accepted in public."
+          }
+        },
+        "milestones": [
+          {
+            "number": "M1",
+            "title": {
+              "desktop": "Protocol design and threat model",
+              "mobile": "Protocol design and threat model"
+            },
+            "status": "Accepted, Sep 2026"
+          },
+          {
+            "number": "M2",
+            "title": "Zcash leg",
+            "status": {
+              "desktop": "Accepted, Nov 2026",
+              "mobile": "Accepted, Nov 2026"
+            }
+          },
+          {
+            "number": "M3",
+            "title": "Bitcoin leg",
+            "status": {
+              "desktop": "Accepted, Oct 2026",
+              "mobile": "Accepted, Oct 2026"
+            }
+          },
+          {
+            "number": "M4",
+            "title": "Monero leg",
+            "status": "Submitted, in review"
+          },
+          {
+            "number": "M5",
+            "title": {
+              "desktop": "Maker daemon and command-line tools",
+              "mobile": "Maker daemon and command-line tools"
+            },
+            "status": {
+              "desktop": "Not yet accepted",
+              "mobile": "Not yet accepted"
+            }
+          },
+          {
+            "number": "M6",
+            "title": {
+              "desktop": "Maker and Taker Basecamp mini-apps",
+              "mobile": "Maker and Taker Basecamp mini-apps"
+            },
+            "status": {
+              "desktop": "Not yet accepted",
+              "mobile": "Not yet accepted"
+            }
+          },
+          {
+            "number": "M7",
+            "title": "Security assessment",
+            "status": "To come"
+          }
+        ]
+      },
+      "swap": {
+        "title": "Two lockboxes,\none secret",
+        "body": {
+          "desktop": "A Bitcoin-to-LEZ swap in six steps. Each side locks its coins on its own chain, and one secret, revealed by the first claim, unlocks the other side. If nobody claims in time, each side can refund the coins it locked.",
+          "mobile": "A Bitcoin-to-LEZ swap in six steps. Each side locks its coins on its own chain, and one secret, revealed by the first claim, unlocks the other side. If nobody claims in time, each side can refund the coins it locked.",
+          "desktopLines": "A Bitcoin-to-LEZ swap in six steps. Each side locks its coins on its own\nchain, and one secret, revealed by the first claim, unlocks the other\nside. If nobody claims in time, each side can refund the coins it locked.",
+          "mobileLines": "A Bitcoin-to-LEZ swap in six steps. Each side\nlocks its coins on its own chain, and one\nsecret, revealed by the first claim, unlocks\nthe other side. If nobody claims in time, each\nside can refund the coins it locked."
+        },
+        "steps": [
+          "Agree",
+          "Lock",
+          "Lock back",
+          "Claim",
+          "Claim back",
+          "Or refund"
+        ],
+        "first": {
+          "title": "Agree",
+          "body": {
+            "desktop": "The Taker picks a Maker’s offer and both sign the terms. Together they prepare two signatures, one for each chain, each one secret short of valid. Only the Taker holds that secret.",
+            "mobile": "The Taker picks a Maker’s offer and both sign the terms. Together they prepare two signatures, one for each chain, each one secret short of valid. Only the Taker holds that secret.",
+            "desktopLines": "The Taker picks a Maker’s offer and both sign the terms.\nTogether they prepare two signatures, one for each chain, each\none secret short of valid. Only the Taker holds that secret.",
+            "mobileLines": "The Taker picks a Maker’s offer and both sign\nthe terms. Together they prepare two\nsignatures, one for each chain, each one\nsecret short of valid. Only the Taker holds\nthat secret."
+          },
+          "outcome": {
+            "desktop": "No coins have moved. Either side can still walk away.",
+            "mobileLines": "No coins have moved. Either side can still\nwalk away."
+          },
+          "caption": {
+            "desktop": "They agree terms. Nothing is locked yet.",
+            "mobileLines": "They agree terms. Nothing is\nlocked yet."
+          },
+          "message": "Offer, terms and signing rounds",
+          "transport": {
+            "desktop": "Optional: over Logos Delivery and Logos Chat",
+            "mobile": "Optional: over Logos Delivery\nand Logos Chat",
+            "mobileLines": "OPTIONAL: OVER LOGOS DELIVERY\nAND LOGOS CHAT"
+          }
+        },
+        "diagram": {
+          "bitcoin": "Bitcoin",
+          "empty": "Empty",
+          "executionZone": "Logos Execution Zone",
+          "taker": "Taker",
+          "btc": "BTC",
+          "maker": "Maker",
+          "lez": "LEZ"
+        },
+        "firstNext": "Next: Lock",
+        "next": "Next: {step}",
+        "restart": "Back to start"
+      },
+      "witness": {
+        "title": {
+          "desktop": "What appears on Bitcoin",
+          "mobile": "What appears\non Bitcoin"
+        },
+        "body": {
+          "desktop": "A classic hash‑lock swap publishes a script and a hash that also appears on the other chain. This swap’s cooperative claim leaves a single signature.",
+          "mobile": "A classic hash-lock swap publishes a script and a hash that also appears on the other chain. This swap’s cooperative claim leaves a single signature.",
+          "desktopLines": "A classic hash‑lock swap publishes a script and a hash that also\nappears on the other chain. This swap’s cooperative claim\nleaves a single signature.",
+          "mobileLines": "A classic hash-lock swap publishes a script\nand a hash that also appears on the other\nchain. This swap’s cooperative claim leaves a\nsingle signature."
+        },
+        "cards": [
+          {
+            "title": {
+              "desktop": "Classic hash‑lock swap",
+              "mobile": "Classic hash-lock swap"
+            },
+            "body": {
+              "desktop": "The script and the hash mark the spend as a swap, and the same hash appears on the other chain.",
+              "mobile": "The script and the hash mark the spend as a swap, and the same hash appears on the other chain.",
+              "desktopLines": "The script and the hash mark the spend as a swap, and the same hash appears\non the other chain.",
+              "mobileLines": "The script and the hash mark the spend as a\nswap, and the same hash appears on the\nother chain."
+            },
+            "witness": {
+              "desktop": "witness:\n  <signature>\n  <public key>\n  <secret, 32 bytes>\n  <script: IF SHA256 <hash> … ELSE <timeout> CLTV …>",
+              "mobile": "witness:\n  <signature>\n  <public key>\n  <secret, 32 bytes>\n  <script: IF SHA256 <hash> …\n    ELSE <timeout> CLTV …>"
+            }
+          },
+          {
+            "title": {
+              "desktop": "This swap, cooperative claim",
+              "mobileLines": "This swap,\ncooperative claim"
+            },
+            "body": {
+              "desktop": "One signature, the same shape as an ordinary Taproot payment. No hash, script, or secret reaches Bitcoin.",
+              "desktopLines": "One signature, the same shape as an ordinary Taproot payment. No hash, script,\nor secret reaches Bitcoin.",
+              "mobileLines": "One signature, the same shape as an\nordinary Taproot payment. No hash, script,\nor secret reaches Bitcoin."
+            },
+            "witness": {
+              "desktop": "witness:\n  <signature, 64 bytes>",
+              "mobile": "witness:\n  <signature, 64 bytes>"
+            }
+          }
+        ],
+        "bars": [
+          {
+            "label": "Cooperative claim",
+            "size": "111 vB, measured",
+            "value": 111
+          },
+          {
+            "label": "Refund",
+            "size": "130 vB, measured",
+            "value": 130
+          },
+          {
+            "label": {
+              "desktop": "Classic hash-lock claim",
+              "mobile": "Classic hash-lock claim"
+            },
+            "size": "About 154 vB, calculated",
+            "value": 154
+          }
+        ]
+      },
+      "stack": {
+        "title": {
+          "desktop": "How Gateway built Logos\ninto its stack",
+          "mobile": "How Gateway built\nLogos into its stack"
+        },
+        "body": {
+          "desktop": "Taker and Maker each run their own node, with their own keys and their own chain access. Logos can carry the offers and the terms between them. After the first lock, each node finishes the swap from what it reads on the chains.",
+          "desktopLines": "Taker and Maker each run their own node, with their own keys\nand their own chain access. Logos can carry the offers and the\nterms between them. After the first lock, each node finishes the\nswap from what it reads on the chains.",
+          "mobileLines": "Taker and Maker each run their own node,\nwith their own keys and their own chain\naccess. Logos can carry the offers and the\nterms between them. After the first lock,\neach node finishes the swap from what it\nreads on the chains."
+        },
+        "nodes": [
+          {
+            "title": "Taker’s machine",
+            "items": [
+              {
+                "desktop": "Taker mini‑app in Basecamp",
+                "mobile": "Taker mini-app in Basecamp"
+              },
+              "Swap node and SDK",
+              "Own keys and chain access"
+            ]
+          },
+          {
+            "title": "Logos",
+            "badge": "Optional transport",
+            "items": [
+              "Logos Delivery, for offers",
+              "Logos Chat, for terms and signing",
+              "Logos Basecamp, to install both apps"
+            ]
+          },
+          {
+            "title": "Maker’s machine",
+            "items": [
+              {
+                "desktop": "Maker mini‑app or command line",
+                "mobile": "Maker mini-app or command line"
+              },
+              "Maker daemon",
+              "Price source"
+            ]
+          }
+        ],
+        "settles": "Settles on-chain",
+        "chains": [
+          "Bitcoin",
+          {
+            "desktop": "Logos Execution Zone",
+            "mobile": "Logos Execution Zone"
+          },
+          {
+            "desktop": "Zcash, then Monero",
+            "mobile": "Zcash, then Monero"
+          }
+        ]
+      },
+      "cryptography": {
+        "title": {
+          "desktop": "The cryptography\nbeneath the swap",
+          "mobile": "The cryptography\nbeneath the swap"
+        },
+        "body": {
+          "desktop": "Where the secret is created, when it is revealed, and what each side can do alone if the other disappears.",
+          "desktopLines": "Where the secret is created, when it is revealed, and what each\nside can do alone if the other disappears.",
+          "mobileLines": "Where the secret is created, when it is\nrevealed, and what each side can do alone if\nthe other disappears."
+        },
+        "secret": {
+          "desktop": "One secret, t",
+          "mobile": "One secret, t"
+        },
+        "formulas": [
+          {
+            "label": "T = t·G",
+            "body": {
+              "desktop": "The Taker creates t and shares only",
+              "mobile": "The Taker creates t and shares only T",
+              "mobileLines": "The Taker creates t and\nshares only T"
+            }
+          },
+          {
+            "label": "s′",
+            "body": {
+              "desktop": "Each signature is prepared one secret short",
+              "mobile": "Each signature is prepared one secret short",
+              "desktopLines": "Each signature is prepared\none secret short",
+              "mobileLines": "Each signature is\nprepared one\nsecret short"
+            }
+          },
+          {
+            "label": "s = s′ + εt",
+            "body": {
+              "desktop": "Claiming completes it, and publishes it",
+              "mobile": "Claiming completes it, and publishes t",
+              "mobileLines": "Claiming completes it,\nand publishes t"
+            }
+          },
+          {
+            "label": "t·G = T",
+            "body": {
+              "desktop": "The Maker extracts t and checks",
+              "mobileLines": "The Maker extracts t\nand checks"
+            }
+          }
+        ],
+        "phases": [
+          {
+            "title": "Set-up",
+            "body": {
+              "desktop": "Off‑chain. No funds at risk.",
+              "mobile": "Off-chain. No funds at risk."
+            },
+            "steps": [
+              {
+                "number": "01",
+                "body": {
+                  "desktop": "The Maker publishes a signed offer.",
+                  "mobile": "The Maker publishes a signed offer.",
+                  "desktopLines": "The Maker publishes\na signed offer."
+                },
+                "badge": "Optional: Logos Delivery"
+              },
+              {
+                "number": "02",
+                "body": {
+                  "desktop": "The Taker sends its public keys and T, and keeps t.",
+                  "desktopLines": "The Taker sends its public keys and\nT, and keeps t.",
+                  "mobileLines": "The Taker sends its public keys and T, and\nkeeps t."
+                },
+                "badge": "Optional: Logos Chat"
+              },
+              {
+                "number": "03",
+                "body": "Both sides sign the terms.",
+                "badge": "Optional: Logos Chat"
+              },
+              {
+                "number": "04",
+                "body": {
+                  "desktop": "In the Bitcoin swap, three signing rounds give two pre‑signatures, each one short by t.",
+                  "mobile": "In the Bitcoin swap, three signing rounds give two pre-signatures, each one short by t.",
+                  "desktopLines": "In the Bitcoin swap, three signing\nrounds give two pre‑signatures,\neach one short by t.",
+                  "mobileLines": "In the Bitcoin swap, three signing rounds\ngive two pre-signatures, each one short by t."
+                },
+                "badge": "Optional: Logos Chat"
+              }
+            ]
+          },
+          {
+            "title": "Lock",
+            "body": {
+              "desktop": "On‑chain. The Taker goes first.",
+              "mobile": "On-chain. The Taker goes first."
+            },
+            "steps": [
+              {
+                "number": "05",
+                "body": {
+                  "desktop": "The Taker funds a Taproot output with a CSV refund leaf.",
+                  "mobile": "The Taker funds a Taproot output with a CSV refund leaf.",
+                  "desktopLines": "The Taker funds a Taproot output\nwith a CSV refund leaf.",
+                  "mobileLines": "The Taker funds a Taproot output with a\nCSV refund leaf."
+                },
+                "badge": "Bitcoin"
+              },
+              {
+                "number": "06",
+                "body": {
+                  "desktop": "The Maker checks that output, then funds the escrow.",
+                  "desktopLines": "The Maker checks that output,\nthen funds the escrow.",
+                  "mobileLines": "The Maker checks that output, then funds\nthe escrow."
+                },
+                "badge": "LEZ"
+              }
+            ]
+          },
+          {
+            "title": "Reveal and claim",
+            "body": "From chain data and saved swap details.",
+            "steps": [
+              {
+                "number": "07",
+                "body": {
+                  "desktop": "The Taker claims the LEZ with s = s′ + εt. This is the reveal.",
+                  "mobile": "The Taker claims the LEZ with s = s′ + εt. This is the reveal.",
+                  "desktopLines": "The Taker claims the LEZ with\ns = s′ + εt. This is the reveal.",
+                  "mobileLines": "The Taker claims the LEZ with s = s′ + εt.\nThis is the reveal."
+                },
+                "badge": "LEZ"
+              },
+              {
+                "number": "08",
+                "body": {
+                  "desktop": "The Maker extracts t and spends the Bitcoin output with one 64‑byte signature.",
+                  "desktopLines": "The Maker extracts t and spends\nthe Bitcoin output with one\n64‑byte signature.",
+                  "mobileLines": "The Maker extracts t and spends the Bitcoin\noutput with one 64‑byte signature."
+                },
+                "badge": "Bitcoin"
+              }
+            ]
+          },
+          {
+            "title": "If t never appears",
+            "body": "Whoever locked first recovers last.",
+            "steps": [
+              {
+                "number": "R1",
+                "body": {
+                  "desktop": "The Maker’s LEZ escrow refunds first, at refund_at.",
+                  "desktopLines": "The Maker’s LEZ escrow refunds\nfirst, at refund_at.",
+                  "mobileLines": "The Maker’s LEZ escrow refunds first,\nat refund_at."
+                },
+                "badge": "LEZ"
+              },
+              {
+                "number": "R2",
+                "body": {
+                  "desktop": "The Taker’s Bitcoin refunds later, after the CSV delay.",
+                  "desktopLines": "The Taker’s Bitcoin refunds later,\nafter the CSV delay.",
+                  "mobileLines": "The Taker’s Bitcoin refunds later, after the\nCSV delay."
+                },
+                "badge": "Bitcoin"
+              }
+            ]
+          }
+        ]
+      },
+      "comparison": {
+        "title": {
+          "desktop": "Five ways to move value\nacross chains",
+          "mobile": "Five ways to move\nvalue across chains"
+        },
+        "body": {
+          "desktop": "Most cross‑chain value moves through someone who holds the coins in between. Gateway is bringing non-custodial swaps over peer-to-peer infrastructure.",
+          "mobile": "Most cross-chain value moves through someone who holds the coins in between. Gateway is bringing non-custodial swaps over peer-to-peer infrastructure.",
+          "desktopLines": "Most cross‑chain value moves through someone who holds the\ncoins in between. Gateway is bringing non-custodial swaps over\npeer-to-peer infrastructure.",
+          "mobileLines": "Most cross-chain value moves through\nsomeone who holds the coins in between.\nGateway is bringing non-custodial swaps\nover peer-to-peer infrastructure."
+        },
+        "labels": [
+          {
+            "desktop": "Who holds your coins",
+            "mobile": "Who holds your coins"
+          },
+          {
+            "desktop": "What you receive",
+            "mobile": "What you receive"
+          },
+          {
+            "desktop": "Who runs the marketplace",
+            "mobile": "Who runs the marketplace",
+            "desktopLines": "Who runs\nthe marketplace"
+          },
+          {
+            "desktop": "Speed and liquidity",
+            "mobile": "Speed and liquidity"
+          }
+        ],
+        "approaches": [
+          {
+            "title": "Company custodian",
+            "examples": "Exchanges, WBTC",
+            "values": [
+              "A company",
+              {
+                "desktop": "An IOU or a wrapped token",
+                "mobile": "An IOU or a wrapped token",
+                "desktopLines": "An IOU or\na wrapped token"
+              },
+              "The company",
+              "Seconds. Deepest"
+            ]
+          },
+          {
+            "title": "Operator network",
+            "examples": "THORChain, tBTC",
+            "values": [
+              {
+                "desktop": "Validators sharing one key",
+                "desktopLines": "Validators sharing\none key"
+              },
+              {
+                "desktop": "Native or wrapped coins",
+                "desktopLines": "Native or\nwrapped coins"
+              },
+              {
+                "desktop": "The protocol’s own chain",
+                "desktopLines": "The protocol’s\nown chain"
+              },
+              "Minutes. Deep pools"
+            ]
+          },
+          {
+            "title": "Bonded solver",
+            "examples": "NEAR Intents, Garden",
+            "values": [
+              {
+                "desktop": "A solver, backed by a bond",
+                "mobile": "A solver, backed by a bond",
+                "desktopLines": "A solver, backed\nby a bond"
+              },
+              "Native coins",
+              {
+                "desktop": "A company API",
+                "mobile": "A company API"
+              },
+              "Seconds to minutes"
+            ]
+          },
+          {
+            "title": "Atomic swaps today",
+            "examples": "eigenwallet, BasicSwap",
+            "values": [
+              "Nobody",
+              "Native coins",
+              {
+                "desktop": "Volunteer servers or peer networks",
+                "desktopLines": "Volunteer servers or\npeer networks"
+              },
+              "Tens of minutes. Thin"
+            ]
+          },
+          {
+            "title": "This design",
+            "examples": "Gateway on Logos",
+            "values": [
+              {
+                "desktop": "Nobody. A two‑party lock on each chain",
+                "mobile": "Nobody. A two-party lock on each chain",
+                "desktopLines": "Nobody. A two‑party\nlock on each chain",
+                "mobileLines": "Nobody. A two-party lock on\neach chain"
+              },
+              {
+                "desktop": "Native BTC and ZEC, against LEZ",
+                "desktopLines": "Native BTC and ZEC,\nagainst LEZ",
+                "mobileLines": "Native BTC and ZEC, against LEZ"
+              },
+              {
+                "desktop": "Logos Delivery and Logos Chat, optional",
+                "desktopLines": "Logos Delivery and\nLogos Chat, optional",
+                "mobileLines": "Logos Delivery and Logos\nChat, optional"
+              },
+              {
+                "desktop": "Not yet measured. No liquidity yet",
+                "desktopLines": "Not yet measured. No\nliquidity yet",
+                "mobileLines": "Not yet measured. No liquidity yet"
+              }
+            ]
+          }
+        ]
+      },
+      "prifi": {
+        "title": {
+          "desktop": "Securing the\ntransaction lifecycle",
+          "mobile": "Securing the\ntransaction lifecycle"
+        },
+        "body": {
+          "desktop": "A swap touches every stage of the transaction supply chain. The last stage, recourse, is built into the lock itself.",
+          "mobile": "A swap touches every stage of the transaction supply chain. The last stage, recourse, is built into the lock itself.",
+          "desktopLines": "A swap touches every stage of the transaction supply chain.\nThe last stage, recourse, is built into the lock itself.",
+          "mobileLines": "A swap touches every stage of the\ntransaction supply chain. The last stage,\nrecourse, is built into the lock itself."
+        },
+        "stages": [
+          "Discovery",
+          "Diligence",
+          "Negotiation",
+          "Contracting",
+          "Ordering",
+          "Settlement",
+          {
+            "desktop": "Enforcement and recourse",
+            "desktopLines": "Enforcement\nand recourse"
+          }
+        ],
+        "cards": [
+          {
+            "badge": "Optional",
+            "title": {
+              "desktop": "Logos Delivery and Logos Chat",
+              "mobileLines": "Logos Delivery and\nLogos Chat"
+            },
+            "body": {
+              "desktop": "Makers publish signed offers. A Taker checks one, then both countersign terms and pre‑sign.",
+              "mobile": "Makers publish signed offers. A Taker checks one, then both countersign terms and pre-sign."
+            }
+          },
+          {
+            "badge": "Accepted on local networks",
+            "title": "LEZ escrow",
+            "body": {
+              "desktop": "The Taker locks first. Native coins settle against LEZ with no bridge.",
+              "desktopLines": "The Taker locks first. Native coins settle\nagainst LEZ with no bridge.",
+              "mobileLines": "The Taker locks first. Native coins settle\nagainst LEZ with no bridge."
+            }
+          },
+          {
+            "badge": "Built in",
+            "title": "Timelocks",
+            "body": "No claim by the deadline, and timed refund paths open."
+          }
+        ],
+        "cta": "Read the PriFi thesis"
+      },
+      "build": {
+        "title": "Open to all builders",
+        "body": {
+          "desktop": "Logos is open to every type of builder and activist, whether you want to create a private peer‑to‑peer application or organise your peers to create a parallel society.",
+          "mobile": "Logos is open to every type of builder and activist, whether you want to create a private peer-to-peer application or organise your peers to create a parallel society.",
+          "desktopLines": "Logos is open to every type of builder and activist, whether you\nwant to create a private peer‑to‑peer application or organise\nyour peers to create a parallel society.",
+          "mobileLines": "Logos is open to every type of builder and\nactivist, whether you want to create a private\npeer-to-peer application or organise your\npeers to create a parallel society."
+        },
+        "cards": [
+          {
+            "title": "Install Basecamp",
+            "body": {
+              "desktop": "Run the Logos stack on your own machine and try the apps built on it. Gateway's swap apps run on an earlier Basecamp for now.",
+              "desktopLines": "Run the Logos stack on your own machine and try the apps built\non it. Gateway's swap apps run on an earlier Basecamp for now.",
+              "mobileLines": "Run the Logos stack on your own machine\nand try the apps built on it. Gateway's swap\napps run on an earlier Basecamp for now."
+            },
+            "labels": ["Install Basecamp"]
+          },
+          {
+            "title": "Answer an RFP",
+            "body": {
+              "desktop": "Logos funds teams to build what the stack needs, paid milestone by milestone, as with RFP-003.",
+              "desktopLines": "Logos funds teams to build what the stack needs, paid milestone\nby milestone, as with RFP-003.",
+              "mobileLines": "Logos funds teams to build what the stack\nneeds, paid milestone by milestone, as\nwith RFP-003."
+            },
+            "labels": ["See open RFPs"]
+          },
+          {
+            "title": "Build on Logos",
+            "body": {
+              "desktop": "Read the docs, or find funding through RFPs and the λ Prize.",
+              "mobileLines": "Read the docs, or find funding through\nRFPs and the λ Prize."
+            },
+            "labels": ["Read the docs", "RFPs", "λ Prize"]
+          },
+          {
+            "title": "Try atomic swaps",
+            "body": {
+              "desktop": "Run a swap between Bitcoin and LEZ on local chains with Gateway’s set‑up guide.",
+              "mobile": "Run a swap between Bitcoin and LEZ on local chains with Gateway’s set-up guide.",
+              "desktopLines": "Run a swap between Bitcoin and LEZ on local chains with\nGateway’s set‑up guide.",
+              "mobileLines": "Run a swap between Bitcoin and LEZ on\nlocal chains with Gateway’s set-up guide."
+            },
+            "labels": ["View the repository"]
+          }
+        ]
+      },
+      "closing": {
+        "left": "Native coins\nswap",
+        "right": "without\na bridge.",
+        "body": {
+          "desktop": "Atomic swaps shows what a trade looks like when neither side hands its coins to a custodian, a bridge, or an operator in between.",
+          "mobile": "Atomic swaps shows what a trade looks like when neither side hands its coins to a custodian, a bridge, or an operator in between.",
+          "desktopLines": "Atomic swaps shows what a trade looks like when neither side\nhands its coins to a custodian, a bridge, or an operator\nin between.",
+          "mobileLines": "Atomic swaps shows what a trade looks like\nwhen neither side hands its coins to a\ncustodian, a bridge, or an operator\nin between."
+        },
+        "cta": "Read RFP-003",
+        "note": {
+          "desktop": "Atomic swaps is in development under RFP-003. Swaps have run on local and test networks only, and the code has not yet had a third‑party security review.",
+          "mobile": "Atomic swaps is in development under RFP-003. Swaps have run on local and test networks only, and the code has not yet had a third‑party security review.",
+          "desktopLines": "Atomic swaps is in development under RFP-003. Swaps have run on local and\ntest networks only, and the code has not yet had a third‑party security review.",
+          "mobileLines": "Atomic swaps is in development under RFP-003. Swaps\nhave run on local and test networks only, and the code\nhas not yet had a third‑party security review."
+        },
+        "next": {
+          "desktop": "Next case study",
+          "mobile": "Next case study"
+        },
+        "nextProject": "RAILGUN"
+      }
+    }
+  ]
+}
