@@ -1,0 +1,71 @@
+{
+  "lez_wallet_ui": [
+    "macos",
+    "linux"
+  ],
+  "lez_explorer_ui": [
+    "macos",
+    "linux"
+  ],
+  "blockchain_ui": [
+    "macos",
+    "linux"
+  ],
+  "monerod_ui": [
+    "macos",
+    "linux",
+    "windows"
+  ],
+  "monero_wallet_ui": [
+    "macos",
+    "linux",
+    "windows"
+  ],
+  "storage_ui": [
+    "macos",
+    "linux",
+    "windows"
+  ],
+  "delivery_demo": [
+    "macos",
+    "linux"
+  ],
+  "verified_proxy_ui": [
+    "macos",
+    "linux",
+    "windows"
+  ],
+  "chat_ui": [
+    "macos",
+    "linux"
+  ],
+  "token_list_ui": [
+    "macos",
+    "linux",
+    "windows"
+  ],
+  "evm_signer_ui": [
+    "macos",
+    "linux",
+    "windows"
+  ],
+  "evm_keystore_ui": [
+    "macos",
+    "linux",
+    "windows"
+  ],
+  "eth_wallet_ui": [
+    "macos",
+    "linux",
+    "windows"
+  ],
+  "eth_rpc_ui": [
+    "macos",
+    "linux",
+    "windows"
+  ],
+  "accounts_ui": [
+    "macos",
+    "linux"
+  ]
+}

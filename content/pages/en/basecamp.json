@@ -553,6 +553,7 @@
             "title": "LEZ Wallet",
             "description": "Hold and send LEZ tokens from a wallet that lives on your machine.",
             "categories": ["blockchain", "lez"],
+            "platforms": ["macos", "linux"],
             "action": {
               "label": "Load app →",
               "href": "basecamp://app/lez_wallet_ui"
@@ -568,6 +569,7 @@
             "title": "LEZ Explorer",
             "description": "Browse blocks and transactions on the Logos Execution Zone.",
             "categories": ["blockchain", "lez"],
+            "platforms": ["macos", "linux"],
             "action": {
               "label": "Load app →",
               "href": "basecamp://app/lez_explorer_ui"
@@ -583,6 +585,7 @@
             "title": "Blockchain",
             "description": "Run your node and track status, peers, rewards, and mining.",
             "categories": ["blockchain"],
+            "platforms": ["macos", "linux"],
             "action": {
               "label": "Load app →",
               "href": "basecamp://app/blockchain_ui"
@@ -598,6 +601,7 @@
             "title": "Monero Node",
             "description": "Run a local node for Monero, an external chain not on Logos.",
             "categories": ["other"],
+            "platforms": ["macos", "linux", "windows"],
             "action": {
               "label": "Load app →",
               "href": "basecamp://app/monerod_ui"
@@ -613,6 +617,7 @@
             "title": "Monero Wallet",
             "description": "Send and receive on Monero, an external chain not on Logos.",
             "categories": ["other"],
+            "platforms": ["macos", "linux", "windows"],
             "action": {
               "label": "Load app →",
               "href": "basecamp://app/monero_wallet_ui"
@@ -628,6 +633,7 @@
             "title": "Storage",
             "description": "Upload, fetch, and share files peer to peer from your own vault.",
             "categories": ["storage"],
+            "platforms": ["macos", "linux", "windows"],
             "action": {
               "label": "Load app →",
               "href": "basecamp://app/storage_ui"
@@ -644,6 +650,7 @@
             "title": "Delivery Demo",
             "description": "An educational demo of how Logos delivers messages.",
             "categories": ["messaging"],
+            "platforms": ["macos", "linux"],
             "action": {
               "label": "Load app →",
               "href": "basecamp://app/delivery_demo"
@@ -659,6 +666,7 @@
             "title": "Verified Proxy",
             "description": "Configure and operate light-client-verfied Ethereum Proxy",
             "categories": ["other"],
+            "platforms": ["macos", "linux", "windows"],
             "action": {
               "label": "Load app →",
               "href": "basecamp://app/verified_proxy_ui"
@@ -674,6 +682,7 @@
             "title": "Chat",
             "description": "Encrypted one-to-one chat. Peer to peer, with no server in the middle.",
             "categories": ["messaging"],
+            "platforms": ["macos", "linux"],
             "action": {
               "label": "Load app →",
               "href": "basecamp://app/chat_ui"
@@ -689,6 +698,7 @@
             "title": "Token Lists",
             "description": "Device-wide token catalogue and enabled set.",
             "categories": ["other"],
+            "platforms": ["macos", "linux", "windows"],
             "action": {
               "label": "Load app →",
               "href": "basecamp://app/token_list_ui"
@@ -704,6 +714,7 @@
             "title": "Signer",
             "description": "The signing approval surface.",
             "categories": ["other"],
+            "platforms": ["macos", "linux", "windows"],
             "action": {
               "label": "Load app →",
               "href": "basecamp://app/evm_signer_ui"
@@ -719,6 +730,7 @@
             "title": "Keystore",
             "description": "The one place accounts are created, imported, exported and deleted.",
             "categories": ["other"],
+            "platforms": ["macos", "linux", "windows"],
             "action": {
               "label": "Load app →",
               "href": "basecamp://app/evm_keystore_ui"
@@ -734,6 +746,7 @@
             "title": "Ethereum Wallet",
             "description": "View EVM assets and activity across enabled networks on external chains.",
             "categories": ["other"],
+            "platforms": ["macos", "linux", "windows"],
             "action": {
               "label": "Load app →",
               "href": "basecamp://app/eth_wallet_ui"
@@ -749,6 +762,7 @@
             "title": "Ethereum RPC",
             "description": "Device-wide JSON-RPC endpoints and light client verified routing.",
             "categories": ["other"],
+            "platforms": ["macos", "linux", "windows"],
             "action": {
               "label": "Load app →",
               "href": "basecamp://app/eth_rpc_ui"
@@ -764,6 +778,7 @@
             "title": "Accounts",
             "description": "Create and manage Logos accounts.",
             "categories": ["other"],
+            "platforms": ["macos", "linux"],
             "action": {
               "label": "Load app →",
               "href": "basecamp://app/accounts_ui"
@@ -775,6 +790,25 @@
             }
           }
         ],
+        "launchDialog": {
+          "title": "Open {app} in Basecamp",
+          "openAction": "Open {app} in Basecamp →",
+          "platformsSummary": "Runs on {platforms}.",
+          "platformNames": {
+            "macos": "macOS",
+            "linux": "Linux",
+            "windows": "Windows"
+          },
+          "windowsUnavailableNote": "{app} isn't on Windows yet. It runs on {platforms}.",
+          "mobileNote": "Basecamp is available on desktop. Copy this link and open it on {platforms}.",
+          "copyLink": "Copy link",
+          "copied": "Copied!",
+          "copyError": "Couldn't copy the link. Please copy it from your browser's address bar.",
+          "linuxNote": "On Linux, open the AppImage once first to register basecamp:// links.",
+          "installPrompt": "Don't have Basecamp?",
+          "installLink": "Get Basecamp",
+          "closeLabel": "Close"
+        },
         "installCard": {
           "eyebrow": "Get started",
           "title": ["Install", "Basecamp."],
