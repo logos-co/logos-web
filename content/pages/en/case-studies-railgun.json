@@ -417,14 +417,6 @@
             "aParallelSocietyNeeds": "A parallel society needs an\neconomy."
           }
         }
-      },
-      "gateway": {
-        "nextCaseStudyGateway": "Next case study: Gateway.fm",
-        "gateway": "Gateway.fm",
-        "backToRailgun": "Back to RAILGUN",
-        "nextCaseStudy": "Next case study",
-        "gatewayFm": "Gateway.fm",
-        "howGatewayFmRuns": "How Gateway.fm runs rollup infrastructure on Logos. Case study in production."
       }
     }
   ]

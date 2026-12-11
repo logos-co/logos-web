@@ -264,14 +264,6 @@ export const railgunCopySectionSchema = z.object({
     allCaseStudies: text,
     gatewayFm: text,
   }),
-  gateway: z.object({
-    nextCaseStudyGateway: text,
-    gateway: text,
-    backToRailgun: text,
-    nextCaseStudy: text,
-    gatewayFm: text,
-    howGatewayFmRuns: text,
-  }),
 })
 
 export type RailgunCopySection = z.infer<typeof railgunCopySectionSchema>

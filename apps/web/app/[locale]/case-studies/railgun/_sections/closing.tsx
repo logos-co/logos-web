@@ -39,20 +39,14 @@ export function Closing({ copy }: { copy: RailgunCopySection['closing'] }) {
           <Link href={ROUTES.caseStudies} className="cursor-pointer">
             {copy.allCaseStudies}
           </Link>
-          <button
-            className="next-link cursor-pointer"
-            id="nextlink"
-            type="button"
-            aria-controls="nextpage"
-            aria-haspopup="dialog"
-          >
+          <Link className="next-link cursor-pointer" href={ROUTES.gateway}>
             <span className="to">
               <span className="name">{copy.gatewayFm}</span>
               <span className="arr">
                 <ButtonArrowIcon className={'railgun-arrow'} />
               </span>
             </span>
-          </button>
+          </Link>
         </nav>
       </section>
     </>
