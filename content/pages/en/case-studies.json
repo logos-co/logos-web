@@ -4,5 +4,198 @@
   "route": "/case-studies",
   "title": "Case Studies | Logos",
   "description": "Real-world applications of the Logos stack.",
-  "sections": []
+  "sections": [
+    {
+      "componentType": "caseStudiesIndexCopy",
+      "key": "caseStudies.index",
+      "hero": {
+        "title": "Private settlement was not enough.",
+        "body": "RAILGUN uses Logos to enable private DeFi on Ethereum. In production since 2023 on Ethereum, Arbitrum, Polygon and BNB Chain.",
+        "cta": {
+          "label": "Read the RAILGUN case study",
+          "href": "/case-studies/railgun"
+        },
+        "image": {
+          "src": "/images/case-studies/index-hero.webp",
+          "alt": ""
+        }
+      },
+      "intro": {
+        "titleMuted": "The people PriFi protects,",
+        "title": "and what they build on Logos.",
+        "lead": "Apps in production and builds in progress on Logos. Each one secures a different link of the transaction chain."
+      },
+      "cases": [
+        {
+          "title": "The protocol Status needed didn’t exist. So it built one.",
+          "body": "Status scales its private messenger on Waku, the messaging layer of the Logos stack.",
+          "stat": "~10,000×",
+          "caption": "less bandwidth per user at 1M users, modelled",
+          "action": {
+            "label": "Read the case",
+            "href": "https://status.app"
+          },
+          "image": {
+            "src": "/images/storage/press-2.webp",
+            "alt": ""
+          }
+        },
+        {
+          "title": "Private settlement was not enough.",
+          "body": "RAILGUN uses Logos to enable private DeFi on Ethereum.",
+          "stat": "4",
+          "caption": "chains in production since 2023: Ethereum, Arbitrum, Polygon and BNB Chain",
+          "action": {
+            "label": "Read the case",
+            "href": "/case-studies/railgun"
+          },
+          "image": {
+            "src": "/images/railgun/glacier.jpg",
+            "alt": ""
+          }
+        },
+        {
+          "title": "Indexers coordinate off chain, without a central broker.",
+          "body": "The Graph’s indexers share data over Graphcast, built on Waku.",
+          "stat": "[N]",
+          "statPending": true,
+          "caption": "indexers on Graphcast",
+          "action": {
+            "label": "Read the case",
+            "href": "https://thegraph.com/docs/en/indexing/tooling/graphcast/"
+          },
+          "imagePending": "Still to supply"
+        },
+        {
+          "title": "Neither side can take the coins and run.",
+          "body": "Gateway.fm is building atomic swaps, funded through the Logos RFP Programme.",
+          "stat": "3",
+          "caption": "chains: Bitcoin, Monero and Zcash",
+          "action": {
+            "label": "Follow the build",
+            "href": "https://github.com/logos-co/eth-lez-atomic-swaps"
+          },
+          "image": {
+            "src": "/images/case-studies/index-gateway.webp",
+            "alt": ""
+          }
+        }
+      ],
+      "next": {
+        "title": "Be the next case study.",
+        "panels": [
+          {
+            "title": "Join the movement",
+            "body": "Connect with people building parallel societies where you live. Join a Circle, or start your own.",
+            "cta": {
+              "label": "Join the movement",
+              "href": "/movement"
+            },
+            "image": {
+              "src": "/images/home/figma-refresh/parallel-1.webp",
+              "alt": ""
+            }
+          },
+          {
+            "title": "RFP Programme",
+            "body": "Send a proposal. Get paid to learn the Logos stack.",
+            "cta": {
+              "label": "See open RFPs",
+              "href": "/rfp"
+            },
+            "image": {
+              "src": "/images/developer-programmes/rfp-1280.webp",
+              "alt": ""
+            }
+          },
+          {
+            "title": "Prize",
+            "logosMark": true,
+            "body": "Launch something people use. Get rewarded.",
+            "cta": {
+              "label": "See open prizes",
+              "href": "/lambda-prize"
+            },
+            "image": {
+              "src": "/images/developer-programmes/prize-1280.webp",
+              "alt": ""
+            }
+          }
+        ]
+      },
+      "paths": [
+        {
+          "title": "Build the parallel.",
+          "body": "Tell us what you built, which links it secures and who it protects. Strong builds become case studies, published with your team.",
+          "cta": {
+            "label": "Explore developer programmes",
+            "href": "/developer-programmes"
+          }
+        },
+        {
+          "title": "Enter the parallel.",
+          "body": "Basecamp is a local-first launcher for peer-to-peer apps built on Logos. No cloud. No accounts. Private by default.",
+          "cta": {
+            "label": "Install Basecamp",
+            "href": "https://github.com/logos-co/logos-basecamp/releases/latest"
+          }
+        }
+      ],
+      "closing": {
+        "title": "A parallel society needs an economy. PriFi protects its participants.",
+        "cta": {
+          "label": "Read the PriFi thesis",
+          "href": "/prifi"
+        },
+        "secondaryCta": {
+          "label": "Join the movement",
+          "href": "/movement"
+        }
+      },
+      "lineBreaks": {
+        "desktop": {
+          "hero.title": "Private settlement\nwas not enough.",
+          "hero.body": "RAILGUN uses Logos to enable private DeFi on\nEthereum. In production since 2023 on Ethereum,\nArbitrum, Polygon and BNB Chain.",
+          "intro.lead": "Apps in production and builds in progress on Logos.\nEach one secures a different link of the transaction\nchain.",
+          "cases.0.title": "The protocol Status needed\ndidn’t exist. So it built one.",
+          "cases.0.body": "Status scales its private messenger on\nWaku, the messaging layer of the Logos\nstack.",
+          "cases.1.title": "Private settlement was not\nenough.",
+          "cases.1.body": "RAILGUN uses Logos to enable private DeFi\non Ethereum.",
+          "cases.1.caption": "chains in production since 2023: Ethereum,\nArbitrum, Polygon and BNB Chain",
+          "cases.2.title": "Indexers coordinate off\nchain, without a central\nbroker.",
+          "cases.2.body": "The Graph’s indexers share data over\nGraphcast, built on Waku.",
+          "cases.3.title": "Neither side can take the\ncoins and run.",
+          "cases.3.body": "Gateway.fm is building atomic swaps,\nfunded through the Logos RFP Programme.",
+          "next.panels.0.title": "Join the\nmovement",
+          "next.panels.0.body": "Connect with people building parallel societies\nwhere you live. Join a Circle, or start your own.",
+          "next.panels.1.body": "Send a proposal. Get paid to learn the Logos\nstack.",
+          "paths.0.body": "Tell us what you built, which links it secures and\nwho it protects. Strong builds become case\nstudies, published with your team.",
+          "paths.1.body": "Basecamp is a local-first launcher for peer-to-\npeer apps built on Logos. No cloud. No accounts.\nPrivate by default.",
+          "closing.title": "A parallel society\nneeds an economy.\nPriFi protects its participants."
+        },
+        "mobile": {
+          "hero.title": "Private settlement\nwas not enough.",
+          "hero.body": "RAILGUN uses Logos to enable private DeFi on\nEthereum. In production since 2023 on\nEthereum, Arbitrum, Polygon and BNB Chain.",
+          "intro.titleMuted": "The people PriFi\nprotects,",
+          "intro.title": "and what they\nbuild on Logos.",
+          "intro.lead": "Apps in production and builds in progress\non Logos. Each one secures a different link\nof the transaction chain.",
+          "cases.0.title": "The protocol Status needed\ndidn’t exist. So it built one.",
+          "cases.0.body": "Status scales its private messenger on Waku,\nthe messaging layer of the Logos stack.",
+          "cases.1.title": "Private settlement was not\nenough.",
+          "cases.1.body": "RAILGUN uses Logos to enable private DeFi on\nEthereum.",
+          "cases.1.caption": "chains in production since 2023: Ethereum, Arbitrum,\nPolygon and BNB Chain",
+          "cases.2.title": "Indexers coordinate off chain,\nwithout a central broker.",
+          "cases.2.body": "The Graph’s indexers share data over\nGraphcast, built on Waku.",
+          "cases.3.title": "Neither side can take the coins\nand run.",
+          "cases.3.body": "Gateway.fm is building atomic swaps, funded\nthrough the Logos RFP Programme.",
+          "next.panels.0.body": "Connect with people building parallel\nsocieties where you live. Join a Circle, or\nstart your own.",
+          "next.panels.1.body": "Send a proposal. Get paid to learn the\nLogos stack.",
+          "next.panels.2.body": "Launch something people use. Get\nrewarded.",
+          "paths.0.body": "Tell us what you built, which links it secures and\nwho it protects. Strong builds become case\nstudies, published with your team.",
+          "paths.1.body": "Basecamp is a local-first launcher for peer-to-\npeer apps built on Logos. No cloud. No accounts.\nPrivate by default.",
+          "closing.title": "A parallel society needs\nan economy. PriFi\nprotects its\nparticipants."
+        }
+      }
+    }
+  ]
 }

@@ -54,6 +54,9 @@ export type { FieldStationCaseStudyCopySection } from './pages/field-station-cas
 import { prifiCopySectionSchema } from './pages/prifi'
 import { railgunCopySectionSchema } from './pages/railgun'
 export type { RailgunCopySection } from './pages/railgun'
+import { caseStudiesIndexCopySectionSchema } from './pages/case-studies-index'
+export { caseStudiesIndexCopySectionSchema } from './pages/case-studies-index'
+export type { CaseStudiesIndexCopySection } from './pages/case-studies-index'
 import { basecampRenewalSectionSchema } from './pages/basecamp-renewal'
 import { developerProgrammesCopySectionSchema } from './pages/developer-programmes'
 import { sectionKeySchema } from './pages/shared'
@@ -494,6 +497,7 @@ export const pageSectionSchema = z.discriminatedUnion('componentType', [
   fieldStationCaseStudyCopySectionSchema,
   prifiCopySectionSchema,
   railgunCopySectionSchema,
+  caseStudiesIndexCopySectionSchema,
   broadcastCopySectionSchema,
   activistBuilderCopySectionSchema,
   activistLeaderStewardCopySectionSchema,

@@ -1,0 +1,847 @@
+/* Case studies index. Sizes come from the Figma frames (393 mobile, 1440
+   desktop) as multiples of --k, so each layout scales with its frame:
+   mobile from 360px to 471px, desktop from 1440px up. Inside those ranges the
+   authored Figma line breaks hold; elsewhere copy wraps naturally. Line
+   heights use the whole-pixel values Figma renders (e.g. 28px × 1.05 → 29px). */
+.csi {
+  --dg: var(--color-brand-dark-green);
+  --ow: var(--color-brand-off-white);
+  --serif: var(--next-font-display), Georgia, serif;
+  --sans: var(--next-font-sans), system-ui, sans-serif;
+  --mono: var(--next-font-mono), ui-monospace, monospace;
+  --mono-body: var(--next-font-mono-body), ui-monospace, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  container: csi / inline-size;
+  background: var(--ow);
+  color: var(--dg);
+  font-family: var(--sans);
+  /* Browsers drop ligatures once letter-spacing is set; Figma keeps them (Rhymes "Th"). */
+  font-feature-settings: 'liga' 1;
+}
+
+.csi-section {
+  --k: clamp(calc(360px / 393), calc(100cqw / 393), 1.2px);
+  --g: calc(16 * var(--k));
+  position: relative;
+}
+
+/* Authored line breaks */
+.csi-copy-desktop,
+.csi-copy-mobile {
+  display: none;
+  white-space: pre;
+}
+
+@container csi (min-width: 360px) and (max-width: 471.6px) {
+  .csi-copy[data-mobile] {
+    display: none;
+  }
+
+  .csi-copy-mobile {
+    display: inline;
+  }
+}
+
+@container csi (min-width: 1440px) {
+  .csi-copy[data-desktop] {
+    display: none;
+  }
+
+  .csi-copy-desktop {
+    display: inline;
+  }
+}
+
+/* Shared pieces */
+.csi-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.csi-media img {
+  object-fit: cover;
+}
+
+.csi-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(21 37 33 / 0) var(--scrim-from),
+    rgb(21 37 33 / var(--scrim-to)) 100%
+  );
+}
+
+.csi-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  padding: calc(13 * var(--k)) calc(14 * var(--k));
+  border-radius: calc(12 * var(--k));
+  background: var(--ow);
+  color: var(--dg);
+  font-family: var(--mono);
+  font-size: calc(10 * var(--k));
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.csi-cta-dark {
+  background: var(--dg);
+  color: var(--ow);
+}
+
+.csi-cta-outline {
+  border: 1px solid rgb(245 245 239 / 0.4);
+  border-radius: calc(4 * var(--k));
+  background: transparent;
+  color: var(--ow);
+}
+
+/* Sits in the 0.6em Fira Code cell after a 0.6em space, as the Figma glyph does. */
+.csi-arrow {
+  flex: none;
+  width: 0.586em;
+  height: 0.65em;
+  margin: 0 0.0355em 0 0.5785em;
+  transition: transform 200ms ease-out;
+}
+
+.csi a:hover .csi-arrow {
+  transform: translateX(0.4em);
+}
+
+.csi a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* 00 Hero */
+.csi-hero {
+  --scrim-from: 30%;
+  --scrim-to: 0.88;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: calc(720 * var(--k));
+  overflow: hidden;
+  padding: 0 var(--g) calc(40 * var(--k));
+  background: var(--dg);
+  color: var(--ow);
+}
+
+.csi-hero-media img {
+  object-position: 72% 50%;
+}
+
+.csi-hero-title {
+  font-family: var(--serif);
+  font-size: calc(44 * var(--k));
+  font-weight: 400;
+  line-height: calc(43 * var(--k));
+  letter-spacing: -0.03em;
+}
+
+.csi-hero-body {
+  margin-top: calc(20 * var(--k));
+  color: rgb(245 245 239 / 0.85);
+  font-size: calc(16 * var(--k));
+  line-height: calc(22 * var(--k));
+}
+
+.csi-hero .csi-cta {
+  margin-top: calc(20 * var(--k));
+}
+
+/* 01 Intro + case boxes */
+.csi-intro {
+  padding: calc(56 * var(--k)) var(--g) calc(72 * var(--k));
+}
+
+.csi-intro-title {
+  font-family: var(--serif);
+  font-size: calc(48 * var(--k));
+  font-weight: 400;
+  line-height: calc(47 * var(--k));
+  letter-spacing: -0.03em;
+}
+
+.csi-intro-title > span {
+  display: block;
+}
+
+.csi-intro-muted {
+  color: rgb(21 37 33 / 0.48);
+}
+
+.csi-intro-lead {
+  margin-top: calc(20 * var(--k));
+  font-size: calc(18 * var(--k));
+  line-height: calc(23 * var(--k));
+}
+
+.csi-cases {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: calc(40 * var(--k));
+}
+
+.csi-case {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--ow);
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.csi-case + .csi-case {
+  margin-top: calc(12 * var(--k));
+}
+
+.csi-case::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(21 37 33 / 0.16);
+  pointer-events: none;
+}
+
+.csi-case-media {
+  position: relative;
+  aspect-ratio: 361 / 200;
+  overflow: hidden;
+}
+
+.csi-case-media img {
+  object-fit: cover;
+  transition: transform 200ms ease-out;
+}
+
+.csi-case:hover .csi-case-media img {
+  transform: scale(1.02);
+}
+
+.csi-case-pending {
+  display: grid;
+  place-items: center;
+  background: rgb(21 37 33 / 0.08);
+  color: rgb(21 37 33 / 0.5);
+  font-family: var(--mono-body);
+  font-size: calc(10 * var(--k));
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.csi-case-head {
+  padding: calc(20 * var(--k)) var(--case-x, calc(16 * var(--k))) 0;
+}
+
+.csi-case-title {
+  font-family: var(--serif);
+  font-size: calc(26 * var(--k));
+  font-weight: 400;
+  line-height: calc(27 * var(--k));
+  letter-spacing: -0.02em;
+}
+
+.csi-case-body {
+  margin-top: calc(10 * var(--k));
+  color: rgb(21 37 33 / 0.75);
+  font-size: calc(15 * var(--k));
+  line-height: 1.4;
+}
+
+.csi-case-stat {
+  margin: calc(20 * var(--k)) var(--case-x, calc(16 * var(--k))) 0;
+  padding-top: calc(15 * var(--k));
+  border-top: 1px solid rgb(21 37 33 / 0.16);
+  font-family: var(--serif);
+  font-size: calc(32 * var(--k));
+  line-height: calc(34 * var(--k));
+  letter-spacing: -0.02em;
+}
+
+.csi-case-stat[data-pending] {
+  color: rgb(21 37 33 / 0.35);
+}
+
+.csi-case-caption {
+  margin: calc(6 * var(--k)) var(--case-x, calc(16 * var(--k))) 0;
+  color: rgb(21 37 33 / 0.7);
+  font-size: calc(13 * var(--k));
+  line-height: calc(18 * var(--k));
+}
+
+.csi-case-action {
+  display: flex;
+  align-items: center;
+  padding: calc(20 * var(--k)) var(--case-x, calc(16 * var(--k)));
+  font-family: var(--mono);
+  font-size: calc(10 * var(--k));
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* 02 Be the next case study */
+.csi-next {
+  padding: 0 var(--g) calc(72 * var(--k));
+}
+
+.csi-next-title {
+  padding-top: calc(56 * var(--k) - 1px);
+  border-top: 1px solid rgb(21 37 33 / 0.16);
+  font-family: var(--serif);
+  font-size: calc(40 * var(--k));
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.csi-panels {
+  display: grid;
+  gap: calc(12 * var(--k));
+  margin-top: calc(32 * var(--k));
+}
+
+.csi-panel {
+  --scrim-from: 20%;
+  --scrim-to: 0.9;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: calc(420 * var(--k));
+  overflow: hidden;
+  padding: 0 calc(20 * var(--k)) calc(24 * var(--k));
+  background: var(--dg);
+  color: var(--ow);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.csi-panel-media img {
+  transition: transform 200ms ease-out;
+}
+
+.csi-panel:hover .csi-panel-media img {
+  transform: scale(1.02);
+}
+
+.csi-panel-title {
+  /* LogosMark is a touch wider than the Figma λ: the gap keeps "Prize" on its Figma x. */
+  --mark-h: calc(32.08 * var(--k));
+  --mark-w: calc(var(--mark-h) * 20 / 26);
+  --mark-top: calc(2.92 * var(--k));
+  --mark-gap: calc(27.33 * var(--k) - var(--mark-w));
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mark-gap);
+  font-family: var(--serif);
+  font-size: calc(40 * var(--k));
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.csi-panel-mark {
+  flex: none;
+  margin-top: var(--mark-top);
+}
+
+.csi-panel-body {
+  margin-top: calc(16 * var(--k));
+  color: rgb(245 245 239 / 0.9);
+  font-size: calc(16 * var(--k));
+  line-height: calc(22 * var(--k));
+}
+
+.csi-panel .csi-cta {
+  margin-top: calc(20 * var(--k));
+}
+
+/* 05 Two paths */
+.csi-paths {
+  padding: calc(72 * var(--k)) var(--g) calc(16 * var(--k));
+}
+
+.csi-path {
+  padding-top: calc(18 * var(--k));
+  border-top: 2px solid var(--dg);
+}
+
+.csi-path + .csi-path {
+  margin-top: calc(56 * var(--k));
+}
+
+.csi-path-title {
+  font-family: var(--serif);
+  font-size: calc(40 * var(--k));
+  font-weight: 400;
+  line-height: calc(39 * var(--k));
+  letter-spacing: -0.03em;
+}
+
+.csi-path-body {
+  margin-top: calc(16 * var(--k));
+  color: rgb(21 37 33 / 0.8);
+  font-size: calc(16 * var(--k));
+  line-height: calc(22 * var(--k));
+}
+
+.csi-path .csi-cta {
+  margin-top: calc(24 * var(--k));
+}
+
+/* 06 Closing */
+.csi-closing {
+  padding: calc(96 * var(--k)) var(--g);
+  background: var(--dg);
+  color: var(--ow);
+}
+
+.csi-closing-title {
+  font-family: var(--serif);
+  font-size: calc(40 * var(--k));
+  font-weight: 400;
+  line-height: calc(39 * var(--k));
+  letter-spacing: -0.03em;
+}
+
+.csi-closing-ctas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(8 * var(--k));
+  margin-top: calc(32 * var(--k));
+}
+
+/* Tablet and up: case boxes sit side by side, rows aligned across boxes */
+@container csi (min-width: 768px) {
+  .csi-section {
+    --k: 1px;
+    --g: 24px;
+  }
+
+  /* The desktop frame sets these a step stronger than the mobile frame. */
+  .csi-hero-body {
+    color: rgb(245 245 239 / 0.9);
+  }
+
+  .csi-case-body {
+    color: rgb(21 37 33 / 0.8);
+  }
+
+  .csi-case-stat[data-pending] {
+    color: rgb(21 37 33 / 0.3);
+  }
+
+  .csi-cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: calc(12 * var(--k));
+  }
+
+  .csi-case {
+    --case-x: calc(20 * var(--k));
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .csi-case + .csi-case {
+    margin-top: 0;
+  }
+
+  .csi-case:nth-child(n + 3) {
+    margin-top: calc(12 * var(--k));
+  }
+
+  .csi-case-media {
+    aspect-ratio: 3 / 2;
+  }
+
+  .csi-case-head {
+    padding-top: calc(24 * var(--k));
+  }
+
+  .csi-case-title {
+    font-size: calc(28 * var(--k));
+    line-height: calc(29 * var(--k));
+    letter-spacing: -0.03em;
+  }
+
+  .csi-case-body {
+    margin-top: calc(12 * var(--k));
+  }
+
+  .csi-case-stat {
+    margin-top: calc(28 * var(--k));
+    padding-top: calc(17 * var(--k));
+    font-size: calc(40 * var(--k));
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .csi-case-action {
+    align-self: start;
+    padding-top: calc(28 * var(--k));
+    padding-bottom: calc(24 * var(--k));
+  }
+}
+
+/* Tablet only */
+@container csi (min-width: 768px) and (max-width: 1023.98px) {
+  .csi-hero {
+    height: 840px;
+    padding-bottom: 48px;
+  }
+
+  .csi-hero-title {
+    font-size: 64px;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+  }
+
+  .csi-hero-body,
+  .csi-path-body {
+    max-width: 560px;
+    font-size: 18px;
+    line-height: 1.35;
+  }
+
+  .csi-hero .csi-cta {
+    margin-top: 24px;
+    padding-block: 9px;
+  }
+
+  .csi-intro {
+    padding-block: 96px;
+  }
+
+  .csi-intro-title {
+    font-size: 72px;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+
+  .csi-intro-lead {
+    max-width: 600px;
+    margin-top: 32px;
+    font-size: 20px;
+    line-height: 1.3;
+  }
+
+  .csi-cases {
+    margin-top: 56px;
+  }
+
+  .csi-next {
+    padding-bottom: 96px;
+  }
+
+  .csi-next-title {
+    padding-top: 72px;
+    font-size: 56px;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+  }
+
+  .csi-panels {
+    margin-top: 40px;
+  }
+
+  .csi-panel {
+    height: 480px;
+    padding: 0 24px 28px;
+  }
+
+  .csi-panel-title {
+    --mark-h: 38.74px;
+    --mark-top: 3.1px;
+    --mark-gap: 4.3px;
+    font-size: 48px;
+  }
+
+  .csi-panel-body {
+    margin-top: 20px;
+    font-size: 18px;
+    line-height: 1.35;
+  }
+
+  .csi-panel .csi-cta {
+    margin-top: 24px;
+    padding-block: 9px;
+  }
+
+  .csi-closing-title {
+    font-size: 64px;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+  }
+
+  .csi-paths {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    padding-block: 96px;
+  }
+
+  .csi-path + .csi-path {
+    margin-top: 0;
+  }
+
+  .csi-path-title {
+    font-size: 48px;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+  }
+
+  .csi-path .csi-cta {
+    margin-top: 28px;
+    padding-block: 9px;
+  }
+
+  .csi-closing {
+    padding-block: 120px;
+  }
+
+  .csi-closing-ctas {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 40px;
+  }
+
+  .csi-closing .csi-cta {
+    padding-block: 9px;
+  }
+}
+
+/* Laptop and desktop: the 1440 frame, scaled to the container. Minimums only
+   bite below 1440, where copy wraps naturally. */
+@container csi (min-width: 1024px) {
+  .csi-section {
+    --k: calc(100cqw / 1440);
+    --g: max(12px, calc(12 * var(--k)));
+  }
+
+  .csi-cta {
+    padding-block: calc(9 * var(--k));
+    font-size: max(10px, calc(10 * var(--k)));
+  }
+
+  .csi-hero {
+    --scrim-from: 35%;
+    --scrim-to: 0.85;
+    display: grid;
+    grid-template-columns: calc(702 * var(--k)) calc(464 * var(--k));
+    column-gap: var(--g);
+    justify-content: start;
+    align-content: end;
+    align-items: end;
+    height: max(640px, calc(900 * var(--k)));
+    padding-bottom: calc(54 * var(--k));
+  }
+
+  .csi-hero-media img {
+    object-position: 50% 50%;
+  }
+
+  .csi-hero-title {
+    font-size: max(60px, calc(88 * var(--k)));
+    line-height: max(calc(60px * 84 / 88), calc(84 * var(--k)));
+    letter-spacing: -0.04em;
+  }
+
+  .csi-hero-side {
+    margin-bottom: calc(10 * var(--k));
+  }
+
+  .csi-hero-body {
+    margin-top: 0;
+    font-size: max(16px, calc(20 * var(--k)));
+    line-height: 1.35;
+  }
+
+  .csi-hero .csi-cta {
+    margin-top: calc(24 * var(--k));
+  }
+
+  .csi-intro {
+    padding-block: calc(120 * var(--k)) calc(140 * var(--k));
+  }
+
+  .csi-intro-title {
+    font-size: max(72px, calc(112 * var(--k)));
+    line-height: max(calc(72px * 110 / 112), calc(110 * var(--k)));
+    letter-spacing: -0.04em;
+  }
+
+  .csi-intro-lead {
+    width: calc(583 * var(--k));
+    margin: calc(48 * var(--k)) 0 0 calc(714 * var(--k));
+    font-size: max(18px, calc(24 * var(--k)));
+    line-height: max(calc(18px * 28 / 24), calc(28 * var(--k)));
+    letter-spacing: -0.01em;
+  }
+
+  .csi-cases {
+    column-gap: var(--g);
+    margin-top: calc(96 * var(--k));
+  }
+
+  .csi-case:nth-child(n + 3) {
+    margin-top: var(--g);
+  }
+
+  .csi-case-head {
+    padding-top: calc(24 * var(--k));
+  }
+
+  .csi-case-title {
+    font-size: max(22px, calc(28 * var(--k)));
+    line-height: max(calc(22px * 29 / 28), calc(29 * var(--k)));
+  }
+
+  .csi-case-body {
+    font-size: max(14px, calc(15 * var(--k)));
+  }
+
+  .csi-case-stat {
+    font-size: max(32px, calc(40 * var(--k)));
+  }
+
+  .csi-case-caption {
+    font-size: max(12px, calc(13 * var(--k)));
+    line-height: max(calc(12px * 18 / 13), calc(18 * var(--k)));
+  }
+
+  .csi-case-action {
+    font-size: max(10px, calc(10 * var(--k)));
+  }
+
+  .csi-next {
+    padding-bottom: calc(140 * var(--k));
+  }
+
+  .csi-next-title {
+    padding-top: calc(96 * var(--k) - 1px);
+    font-size: max(48px, calc(64 * var(--k)));
+    line-height: max(calc(48px * 61 / 64), calc(61 * var(--k)));
+    letter-spacing: -0.04em;
+  }
+
+  .csi-panels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--g);
+    margin-top: calc(56 * var(--k));
+  }
+
+  .csi-panel {
+    --scrim-from: 25%;
+    --scrim-to: 0.88;
+    height: max(480px, calc(600 * var(--k)));
+    padding: 0 calc(24 * var(--k)) calc(28 * var(--k));
+  }
+
+  .csi-panel-title {
+    --mark-h: calc(45.2 * var(--k));
+    --mark-top: calc(3.6 * var(--k));
+    --mark-gap: calc(37.87 * var(--k) - var(--mark-w));
+    font-size: max(40px, calc(56 * var(--k)));
+  }
+
+  .csi-panel-body {
+    margin-top: calc(20 * var(--k));
+    font-size: max(16px, calc(18 * var(--k)));
+    line-height: max(calc(16px * 24 / 18), calc(24 * var(--k)));
+  }
+
+  .csi-panel .csi-cta {
+    margin-top: calc(24 * var(--k));
+  }
+
+  .csi-closing-title {
+    font-size: max(64px, calc(96 * var(--k)));
+    line-height: max(calc(64px * 92 / 96), calc(92 * var(--k)));
+    letter-spacing: -0.04em;
+  }
+
+  .csi-paths {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--g);
+    padding-block: calc(120 * var(--k)) calc(140 * var(--k));
+  }
+
+  .csi-path {
+    padding-top: calc(26 * var(--k));
+  }
+
+  .csi-path + .csi-path {
+    margin-top: 0;
+  }
+
+  .csi-path-title {
+    font-size: max(48px, calc(64 * var(--k)));
+    line-height: max(calc(48px * 61 / 64), calc(61 * var(--k)));
+    letter-spacing: -0.04em;
+  }
+
+  .csi-path-body {
+    width: calc(464 * var(--k));
+    margin-top: calc(24 * var(--k));
+    font-size: max(16px, calc(20 * var(--k)));
+    line-height: 1.35;
+  }
+
+  .csi-path .csi-cta {
+    margin-top: calc(32 * var(--k));
+  }
+
+  /* The outline CTA is 2px taller and centred on the filled one, as in Figma. */
+  .csi-closing {
+    padding-block: calc(160 * var(--k)) calc(160 * var(--k) - 1px);
+  }
+
+  .csi-closing-ctas {
+    flex-direction: row;
+    align-items: center;
+    margin-top: calc(48 * var(--k) - 1px);
+  }
+}
+
+@container csi (min-width: 1280px) {
+  .csi-cases {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .csi-case:nth-child(n + 3) {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .csi-arrow,
+  .csi-case-media img,
+  .csi-panel-media img {
+    transition: none;
+  }
+
+  .csi a:hover .csi-arrow,
+  .csi-case:hover .csi-case-media img,
+  .csi-panel:hover .csi-panel-media img {
+    transform: none;
+  }
+}
