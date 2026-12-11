@@ -22,9 +22,8 @@
         "project": "Gateway",
         "title": {
           "desktop": "Gateway is building atomic swaps to trade native coins without a bridge.",
-          "mobile": "Gateway built atomic swaps to trade native coins without \na bridge.",
           "desktopLines": "Gateway is building atomic\nswaps to trade native coins\nwithout a bridge.",
-          "mobileLines": "Gateway built\natomic swaps to\ntrade native\ncoins without\na bridge."
+          "mobileLines": "Gateway is building\natomic swaps to\ntrade native coins\nwithout\na bridge."
         },
         "note": {
           "desktop": "Atomic swaps is in development under RFP-003. Swaps have run on local and test networks only, and the code has not yet had a third‑party security review.",
