@@ -1,10 +1,17 @@
 import { createCopyRenderer } from './copy-text'
 import Image from 'next/image'
 import { railgunImage } from '../assets'
+import { AllCaseStudiesLink } from '../../_shared/all-case-studies-link'
 import { BrandLockup } from './shared'
 import type { RailgunCopySection } from '@repo/content/schemas'
 
-export function Hero({ copy }: { copy: RailgunCopySection['hero'] }) {
+export function Hero({
+  copy,
+  allCaseStudies,
+}: {
+  copy: RailgunCopySection['hero']
+  allCaseStudies: string
+}) {
   const text = createCopyRenderer(copy)
   return (
     <>
@@ -29,6 +36,7 @@ export function Hero({ copy }: { copy: RailgunCopySection['hero'] }) {
                 alt="RAILGUN"
               />
             </span>
+            <AllCaseStudiesLink label={allCaseStudies} />
           </div>
           <div className="ph">
             <Image

@@ -1,0 +1,59 @@
+/* Gateway desktop frame: Fira Code Medium 13, the arrow 8px after the label
+   and 22px in from the frame edge (the cover rows are padded 12px). */
+.case-study-index-link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  margin-right: 10px;
+  color: #fff;
+  font-family: var(--next-font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 15px;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.case-study-index-link svg {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  color: var(--color-brand-off-white);
+  transition: transform 200ms ease-out;
+}
+
+/* Mobile frames have no slot for it: it sits at the row's end, or wraps under
+   the logos when the row runs out of room. */
+@media (width < 768px) {
+  :has(> .case-study-index-link) {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+
+  .case-study-index-link {
+    margin-right: 0;
+    font-size: 12px;
+    line-height: 14px;
+  }
+}
+
+.case-study-index-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .case-study-index-link:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-study-index-link svg {
+    transition: none;
+  }
+}

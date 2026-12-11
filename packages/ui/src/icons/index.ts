@@ -1,6 +1,7 @@
 export { CircleArrowIcon } from './circle-arrow-icon'
 export { LogosMark } from './logos-mark'
 export { LogosWordmark } from './logos-wordmark'
+export { MonoArrowIcon } from './mono-arrow-icon'
 export { PointerIcon } from './pointer-icon'
 export { MediaShareIcon } from './media-icons'
 export { SearchIcon } from './search-icon'

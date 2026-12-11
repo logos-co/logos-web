@@ -45,7 +45,7 @@ export default async function RailgunPage({
 
   return (
     <RailgunMotion className={newsreader.variable}>
-      <Hero copy={copy.hero} />
+      <Hero copy={copy.hero} allCaseStudies={copy.closing.allCaseStudies} />
       <div className="sheet">
         <Intro copy={copy.intro} />
         <Basics copy={copy.basics} />

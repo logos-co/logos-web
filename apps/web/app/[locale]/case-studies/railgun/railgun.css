@@ -293,6 +293,8 @@
   flex-direction: column;
 }
 :where(.railgun) .hero .lockrow {
+  display: flex;
+  align-items: center;
   padding-top: 24px;
   padding-bottom: 28px;
   flex: none;
@@ -1394,7 +1396,7 @@
   transform: scaleX(0);
   transition: transform var(--t-space) var(--e-sweep);
 }
-:where(.railgun) .next:hover::before {
+:where(.railgun) .next:has(.next-link:hover)::before {
   transform: scaleX(1);
 }
 :where(.railgun) .next .to {
@@ -1413,7 +1415,7 @@
   line-height: 1;
   transition: transform var(--t-ui) var(--e-out);
 }
-:where(.railgun) .next:hover .to .arr {
+:where(.railgun) .next-link:hover .to .arr {
   transform: translateX(10px);
 }
 /* ================= RESPONSIVE ================= */
@@ -1781,9 +1783,9 @@
   height: 10px;
 }
 
-:where(.railgun) .next {
-  width: 100%;
-  text-align: left;
+:where(.railgun) .next a {
+  color: inherit;
+  text-decoration: none;
 }
 
 :where(.railgun) .next .railgun-arrow {

@@ -384,7 +384,7 @@
           "label": "Get Basecamp",
           "href": "/basecamp"
         },
-        "nextLabel": "Next case study",
+        "allCaseStudies": "All case studies",
         "next": {
           "label": "RAILGUN",
           "href": "/case-studies/railgun"

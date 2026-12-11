@@ -143,7 +143,8 @@ export default function SiteHeaderClient({
     normalizedPathname.endsWith(ROUTES.prifi) ||
     normalizedPathname === ROUTES.fieldStationCaseStudy ||
     normalizedPathname === ROUTES.muster ||
-    normalizedPathname === ROUTES.gateway
+    normalizedPathname === ROUTES.gateway ||
+    normalizedPathname === ROUTES.caseStudies
   const usesTransparentHeader = normalizedPathname.endsWith(ROUTES.media)
   const usesOverlayHeader = usesHeroHeaderTone || usesTransparentHeader
   const usesAccentTanHeaderTone =
