@@ -20,7 +20,7 @@ const lineBreaks = z
 
 const caseBox = z.object({
   name: text,
-  /** Two-line label beside the name; keeps its authored line break. */
+  /** Follows the name in the card heading: `Name: tagline`. */
   tagline: text,
   body: text,
   stat: text,

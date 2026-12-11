@@ -45,15 +45,13 @@ export function Cases({ intro, cases, t }: CasesProps) {
             className="csi-case"
           >
             <CaseMedia item={item} />
-            <div className="csi-case-head">
-              <div className="csi-case-heading">
-                <h3 className="csi-case-name">{item.name}</h3>
-                <p className="csi-case-tagline">{item.tagline}</p>
-              </div>
-              <p className="csi-case-body">
-                {t(`cases.${index}.body`, item.body)}
-              </p>
-            </div>
+            <h3 className="csi-case-heading">
+              <span className="csi-case-name">{item.name}:</span>{' '}
+              {t(`cases.${index}.tagline`, item.tagline)}
+            </h3>
+            <p className="csi-case-body">
+              {t(`cases.${index}.body`, item.body)}
+            </p>
             <p className="csi-case-stat">{item.stat}</p>
             <p className="csi-case-caption">
               {t(`cases.${index}.caption`, item.caption)}
