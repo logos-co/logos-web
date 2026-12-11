@@ -48,13 +48,18 @@ export function Closing({ copy }: { copy: GatewayCopySection['closing'] }) {
           <Copy value={copy.note} />
         </p>
       </div>
-      <Link href={ROUTES.railgun} className="gateway-next-case cursor-pointer">
-        <span>
-          <Copy value={copy.next} />
-        </span>
-        <strong>{copy.nextProject}</strong>
-        <ButtonArrowIcon />
-      </Link>
+      <nav className="gateway-next-case">
+        <Link href={ROUTES.caseStudies} className="cursor-pointer">
+          {copy.allCaseStudies}
+        </Link>
+        <Link
+          href={ROUTES.railgun}
+          className="gateway-next-link cursor-pointer"
+        >
+          <strong>{copy.nextProject}</strong>
+          <ButtonArrowIcon />
+        </Link>
+      </nav>
     </section>
   )
 }

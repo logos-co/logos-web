@@ -23,7 +23,8 @@ export function mountGateway(scope: MotionScope) {
     phase = 'opening'
     const name = select('#nextlink .name')
     const origin = name.getBoundingClientRect()
-    const top = Math.round(next.getBoundingClientRect().top)
+    const row = next.parentElement ?? next
+    const top = Math.round(row.getBoundingClientRect().top)
     nextPage.style.setProperty('--y', `${top}px`)
     if (reduced) {
       phase = 'next'

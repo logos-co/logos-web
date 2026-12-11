@@ -2,9 +2,16 @@ import Image from 'next/image'
 import { LogosMark, LogosWordmark } from '@acid-info/logos-ui'
 import type { GatewayCopySection } from '@repo/content/schemas'
 
+import { AllCaseStudiesLink } from '../../_shared/all-case-studies-link'
 import { Copy, imagePath } from './shared'
 
-export function Cover({ copy }: { copy: GatewayCopySection['cover'] }) {
+export function Cover({
+  copy,
+  allCaseStudies,
+}: {
+  copy: GatewayCopySection['cover']
+  allCaseStudies: string
+}) {
   return (
     <header
       className="gateway-cover gateway-dark"
@@ -25,6 +32,7 @@ export function Cover({ copy }: { copy: GatewayCopySection['cover'] }) {
           width={2172}
           height={724}
         />
+        <AllCaseStudiesLink label={allCaseStudies} />
       </div>
       <div className="gateway-cover-photo">
         <Image

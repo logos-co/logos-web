@@ -73,7 +73,7 @@ export const musterCopySectionSchema = z.object({
     left: z.tuple([text, text]),
     right: z.tuple([text, text]),
     cta: ctaSchema,
-    nextLabel: text,
+    allCaseStudies: text,
     next: ctaSchema,
   }),
 })

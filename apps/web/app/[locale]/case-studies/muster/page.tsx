@@ -43,7 +43,11 @@ export default async function MusterPage({
 
   return (
     <CaseStudyMotion className="muster">
-      <Cover hero={copy.hero} intro={copy.intro} />
+      <Cover
+        hero={copy.hero}
+        intro={copy.intro}
+        allCaseStudies={copy.closing.allCaseStudies}
+      />
       <Basics
         copy={copy.basics}
         brand={copy.hero.brand}

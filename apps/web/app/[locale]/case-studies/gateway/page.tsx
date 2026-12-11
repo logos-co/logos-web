@@ -51,7 +51,7 @@ export default async function GatewayCaseStudyPage({
   return (
     <CaseStudyMotion className={`gateway ${rhymesText.variable}`} revealContent>
       <div className="gateway-opening">
-        <Cover copy={copy.cover} />
+        <Cover copy={copy.cover} allCaseStudies={copy.closing.allCaseStudies} />
         <Intro copy={copy.intro} />
       </div>
       <Apps copy={copy.apps} />

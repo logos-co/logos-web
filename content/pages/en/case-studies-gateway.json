@@ -770,10 +770,7 @@
           "desktopLines": "Atomic swaps is in development under RFP-003. Swaps have run on local and\ntest networks only, and the code has not yet had a third‑party security review.",
           "mobileLines": "Atomic swaps is in development under RFP-003. Swaps\nhave run on local and test networks only, and the code\nhas not yet had a third‑party security review."
         },
-        "next": {
-          "desktop": "Next case study",
-          "mobile": "Next case study"
-        },
+        "allCaseStudies": "All case studies",
         "nextProject": "RAILGUN"
       }
     }

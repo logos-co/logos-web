@@ -85,7 +85,7 @@ export const fieldStationCaseStudyCopySectionSchema = z.object({
     right: z.tuple([text, text]),
     body: text,
     disclaimer: text,
-    nextLabel: text,
+    allCaseStudies: text,
     next: ctaSchema,
   }),
 })

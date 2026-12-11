@@ -192,7 +192,7 @@
   white-space: normal;
 }
 
-.gateway :is(.gateway-button, .gateway-next-case) svg {
+.gateway :is(.gateway-button, .gateway-next-link) svg {
   flex-shrink: 0;
   transition: transform 200ms var(--gateway-sweep);
 }
@@ -234,7 +234,7 @@
     color: var(--gateway-ink);
   }
 
-  .gateway :is(.gateway-button, .gateway-next-case):hover svg {
+  .gateway :is(.gateway-button, .gateway-next-link):hover svg {
     transform: translateX(3px);
   }
 }
@@ -522,17 +522,22 @@
 
 .gateway-next-case {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   align-items: center;
   gap: 12px;
   margin-top: 80px;
   font-size: 18px;
+}
+
+.gateway-next-case a {
   text-decoration: none;
 }
 
-.gateway-next-case > :first-child {
-  grid-column: 1 / -1;
+.gateway-next-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .gateway-next-case strong {
@@ -717,11 +722,8 @@
     margin-top: 33px;
   }
   .gateway-next-case {
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: 1fr auto;
     margin-top: 116px;
-  }
-  .gateway-next-case > :first-child {
-    grid-column: auto;
   }
   .gateway-next-case strong {
     font-size: 56px;
@@ -789,7 +791,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gateway :is(.gateway-button, .gateway-next-case) svg,
+  .gateway :is(.gateway-button, .gateway-next-link) svg,
   .gateway .gateway-button {
     transition: none;
     transform: none;

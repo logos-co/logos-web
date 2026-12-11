@@ -135,7 +135,7 @@ export const gatewayCopySectionSchema = z.object({
     body: responsiveText,
     cta: text,
     note: responsiveText,
-    next: responsiveText,
+    allCaseStudies: text,
     nextProject: text,
   }),
 })

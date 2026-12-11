@@ -548,17 +548,23 @@
 .field-case-closing-body .field-case-disclaimer {
   margin-top: 0;
 }
-.field-case-next-link {
+.field-case-next-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
   margin-top: 120px;
   border-top: 1px solid #f5f5ef80;
   padding-top: 24px;
+}
+.field-case-next-row a {
+  text-decoration: none;
   cursor: pointer;
 }
-.field-case-next-link span {
-  margin-right: auto;
+.field-case-next-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
 }
 .field-case-next-link strong {
   font-size: 56px;
@@ -730,11 +736,11 @@
   .field-case-closing-body {
     margin-top: 48px;
   }
-  .field-case-next-link {
+  .field-case-next-row {
     margin-top: 60px;
     flex-wrap: wrap;
   }
-  .field-case-next-link span {
+  .field-case-next-row > a {
     flex-basis: 100%;
   }
   .field-case-next-link strong {
