@@ -10,7 +10,7 @@
       "key": "caseStudies.index",
       "hero": {
         "title": "Private settlement was not enough.",
-        "body": "RAILGUN uses Logos to enable private DeFi on Ethereum. In production since 2023 on Ethereum, Arbitrum, Polygon and BNB Chain.",
+        "body": "RAILGUN uses Logos to enable private DeFi on Ethereum. In production since 2023 on Ethereum, Arbitrum, Polygon, Base, and BNB Chain.",
         "cta": {
           "label": "Read the RAILGUN case study",
           "href": "/case-studies/railgun"
@@ -114,7 +114,7 @@
               "href": "/movement"
             },
             "image": {
-              "src": "/images/home/figma-refresh/parallel-1.webp",
+              "src": "/images/case-studies/index-panel-movement.webp",
               "alt": ""
             }
           },
@@ -126,7 +126,7 @@
               "href": "/rfp"
             },
             "image": {
-              "src": "/images/developer-programmes/rfp-1280.webp",
+              "src": "/images/case-studies/index-panel-rfp.webp",
               "alt": ""
             }
           },
@@ -177,7 +177,7 @@
       "lineBreaks": {
         "desktop": {
           "hero.title": "Private settlement\nwas not enough.",
-          "hero.body": "RAILGUN uses Logos to enable private DeFi on\nEthereum. In production since 2023 on Ethereum,\nArbitrum, Polygon and BNB Chain.",
+          "hero.body": "RAILGUN uses Logos to enable private DeFi on\nEthereum. In production since 2023 on Ethereum,\nArbitrum, Polygon, Base, and BNB Chain.",
           "intro.lead": "Apps in production and builds in progress on Logos.\nEach one secures a different link of the transaction\nchain.",
           "cases.0.tagline": "A room in Logos\nBasecamp for private coordination",
           "cases.0.caption": "stages of a transaction analysed for\nprivacy risks",
@@ -196,7 +196,6 @@
         },
         "mobile": {
           "hero.title": "Private settlement\nwas not enough.",
-          "hero.body": "RAILGUN uses Logos to enable private DeFi on\nEthereum. In production since 2023 on\nEthereum, Arbitrum, Polygon and BNB Chain.",
           "intro.titleMuted": "The people PriFi\nprotects,",
           "intro.title": "and what they\nbuild on Logos.",
           "intro.lead": "Apps in production and builds in progress\non Logos. Each one secures a different link\nof the transaction chain.",

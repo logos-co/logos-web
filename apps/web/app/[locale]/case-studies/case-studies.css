@@ -487,9 +487,15 @@
 
 /* Tablet only */
 @container csi (min-width: 768px) and (max-width: 1023.98px) {
+  /* Tablet and desktop heroes are 20% shorter than the Figma frames, cropped
+     from the sky, so the top of the next section shows on load. */
   .csi-hero {
-    height: 840px;
+    height: 672px;
     padding-bottom: 48px;
+  }
+
+  .csi-hero-media img {
+    object-position: 50% 100%;
   }
 
   .csi-hero-title {
@@ -634,12 +640,12 @@
     justify-content: start;
     align-content: end;
     align-items: end;
-    height: max(640px, calc(900 * var(--k)));
+    height: max(512px, calc(720 * var(--k)));
     padding-bottom: calc(54 * var(--k));
   }
 
   .csi-hero-media img {
-    object-position: 50% 50%;
+    object-position: 50% 100%;
   }
 
   .csi-hero-title {
