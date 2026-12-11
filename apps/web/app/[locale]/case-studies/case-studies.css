@@ -6,7 +6,7 @@
 .csi {
   --dg: var(--color-brand-dark-green);
   --ow: var(--color-brand-off-white);
-  --serif: var(--next-font-display), Georgia, serif;
+  --serif: var(--csi-rhymes-text), Georgia, serif;
   --sans: var(--next-font-sans), system-ui, sans-serif;
   --mono: var(--next-font-mono), ui-monospace, monospace;
   --mono-body: var(--next-font-mono-body), ui-monospace, monospace;
@@ -163,7 +163,7 @@
 
 /* 01 Intro + case boxes */
 .csi-intro {
-  padding: calc(56 * var(--k)) var(--g) calc(72 * var(--k));
+  padding: calc(56 * var(--k)) var(--g) calc(31 * var(--k));
 }
 
 .csi-intro-title {
@@ -183,7 +183,7 @@
 }
 
 .csi-intro-lead {
-  margin-top: calc(20 * var(--k));
+  margin-top: calc(24 * var(--k));
   font-size: calc(18 * var(--k));
   line-height: calc(23 * var(--k));
 }
@@ -191,13 +191,15 @@
 .csi-cases {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  margin-top: calc(40 * var(--k));
+  margin-top: calc(36 * var(--k));
 }
 
+/* Like the Figma text boxes, authored lines may run into the box padding. */
 .csi-case {
   position: relative;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   background: var(--ow);
   color: inherit;
   text-decoration: none;
@@ -218,6 +220,7 @@
 
 .csi-case-media {
   position: relative;
+  display: block;
   aspect-ratio: 361 / 200;
   overflow: hidden;
 }
@@ -231,34 +234,40 @@
   transform: scale(1.02);
 }
 
-.csi-case-pending {
-  display: grid;
-  place-items: center;
-  background: rgb(21 37 33 / 0.08);
-  color: rgb(21 37 33 / 0.5);
-  font-family: var(--mono-body);
-  font-size: calc(10 * var(--k));
-  line-height: 1.3;
-  text-transform: uppercase;
-}
-
 .csi-case-head {
-  padding: calc(20 * var(--k)) var(--case-x, calc(16 * var(--k))) 0;
+  padding: calc(14 * var(--k)) var(--case-x, calc(16 * var(--k))) 0;
 }
 
-.csi-case-title {
+.csi-case-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(12 * var(--k));
   font-family: var(--serif);
-  font-size: calc(26 * var(--k));
+}
+
+.csi-case-name {
+  flex: none;
+  font-size: calc(28 * var(--k));
   font-weight: 400;
-  line-height: calc(27 * var(--k));
-  letter-spacing: -0.02em;
+  line-height: calc(29 * var(--k));
+  letter-spacing: -0.06em;
+}
+
+.csi-case-tagline {
+  margin-top: calc(5 * var(--k));
+  font-size: calc(13 * var(--k));
+  line-height: calc(12 * var(--k));
+  letter-spacing: -0.06em;
+  text-align: right;
+  white-space: pre-line;
 }
 
 .csi-case-body {
-  margin-top: calc(10 * var(--k));
+  margin-top: calc(29 * var(--k));
   color: rgb(21 37 33 / 0.75);
-  font-size: calc(15 * var(--k));
-  line-height: 1.4;
+  font-size: calc(14 * var(--k));
+  line-height: calc(18 * var(--k));
 }
 
 .csi-case-stat {
@@ -271,21 +280,18 @@
   letter-spacing: -0.02em;
 }
 
-.csi-case-stat[data-pending] {
-  color: rgb(21 37 33 / 0.35);
-}
-
 .csi-case-caption {
   margin: calc(6 * var(--k)) var(--case-x, calc(16 * var(--k))) 0;
   color: rgb(21 37 33 / 0.7);
   font-size: calc(13 * var(--k));
-  line-height: calc(18 * var(--k));
+  line-height: calc(17 * var(--k));
 }
 
 .csi-case-action {
   display: flex;
   align-items: center;
-  padding: calc(20 * var(--k)) var(--case-x, calc(16 * var(--k)));
+  padding: calc(18 * var(--k)) var(--case-x, calc(16 * var(--k)))
+    calc(16 * var(--k));
   font-family: var(--mono);
   font-size: calc(10 * var(--k));
   font-weight: 600;
@@ -295,11 +301,11 @@
 
 /* 02 Be the next case study */
 .csi-next {
-  padding: 0 var(--g) calc(72 * var(--k));
+  padding: 0 var(--g) calc(19 * var(--k));
 }
 
 .csi-next-title {
-  padding-top: calc(56 * var(--k) - 1px);
+  padding-top: calc(30 * var(--k) - 1px);
   border-top: 1px solid rgb(21 37 33 / 0.16);
   font-family: var(--serif);
   font-size: calc(40 * var(--k));
@@ -311,7 +317,7 @@
 .csi-panels {
   display: grid;
   gap: calc(12 * var(--k));
-  margin-top: calc(32 * var(--k));
+  margin-top: calc(18 * var(--k));
 }
 
 .csi-panel {
@@ -373,7 +379,7 @@
 
 /* 05 Two paths */
 .csi-paths {
-  padding: calc(72 * var(--k)) var(--g) calc(16 * var(--k));
+  padding: calc(72 * var(--k)) var(--g) calc(51 * var(--k));
 }
 
 .csi-path {
@@ -439,14 +445,6 @@
     color: rgb(245 245 239 / 0.9);
   }
 
-  .csi-case-body {
-    color: rgb(21 37 33 / 0.8);
-  }
-
-  .csi-case-stat[data-pending] {
-    color: rgb(21 37 33 / 0.3);
-  }
-
   .csi-cases {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: calc(12 * var(--k));
@@ -456,6 +454,7 @@
     --case-x: calc(20 * var(--k));
     display: grid;
     grid-row: span 5;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: subgrid;
     row-gap: 0;
   }
@@ -473,25 +472,35 @@
   }
 
   .csi-case-head {
-    padding-top: calc(24 * var(--k));
+    padding-top: calc(12 * var(--k));
   }
 
-  .csi-case-title {
-    font-size: calc(28 * var(--k));
-    line-height: calc(29 * var(--k));
-    letter-spacing: -0.03em;
+  .csi-case-heading {
+    justify-content: flex-start;
+    gap: calc(19 * var(--k));
+  }
+
+  .csi-case-tagline {
+    margin-top: calc(4 * var(--k));
+    text-align: left;
+    white-space: pre;
   }
 
   .csi-case-body {
-    margin-top: calc(12 * var(--k));
+    margin-top: calc(26 * var(--k));
+    line-height: calc(20 * var(--k));
   }
 
   .csi-case-stat {
-    margin-top: calc(28 * var(--k));
+    margin-top: calc(46 * var(--k));
     padding-top: calc(17 * var(--k));
     font-size: calc(40 * var(--k));
     line-height: 1;
     letter-spacing: -0.03em;
+  }
+
+  .csi-case-caption {
+    line-height: calc(18 * var(--k));
   }
 
   .csi-case-action {
@@ -705,17 +714,19 @@
     margin-top: var(--g);
   }
 
-  .csi-case-head {
-    padding-top: calc(24 * var(--k));
-  }
-
-  .csi-case-title {
+  .csi-case-name {
     font-size: max(22px, calc(28 * var(--k)));
     line-height: max(calc(22px * 29 / 28), calc(29 * var(--k)));
   }
 
+  .csi-case-tagline {
+    font-size: max(11px, calc(13 * var(--k)));
+    line-height: max(calc(11px * 12 / 13), calc(12 * var(--k)));
+  }
+
   .csi-case-body {
-    font-size: max(14px, calc(15 * var(--k)));
+    font-size: max(13px, calc(14 * var(--k)));
+    line-height: max(calc(13px * 20 / 14), calc(20 * var(--k)));
   }
 
   .csi-case-stat {
@@ -732,7 +743,7 @@
   }
 
   .csi-next {
-    padding-bottom: calc(140 * var(--k));
+    padding-bottom: calc(43 * var(--k));
   }
 
   .csi-next-title {
@@ -762,10 +773,13 @@
     font-size: max(40px, calc(56 * var(--k)));
   }
 
+  /* Bodies keep two lines of room so titles and bodies line up across panels. */
   .csi-panel-body {
+    --line: max(calc(16px * 24 / 18), calc(24 * var(--k)));
+    min-height: calc(2 * var(--line));
     margin-top: calc(20 * var(--k));
     font-size: max(16px, calc(18 * var(--k)));
-    line-height: max(calc(16px * 24 / 18), calc(24 * var(--k)));
+    line-height: var(--line);
   }
 
   .csi-panel .csi-cta {

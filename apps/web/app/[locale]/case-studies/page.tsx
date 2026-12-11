@@ -7,6 +7,7 @@ import { createPageMetadata } from '@/lib/page-metadata'
 import { Cases } from './_sections/cases'
 import { Closing } from './_sections/closing'
 import { createCopy } from './_sections/copy'
+import { rhymesText } from './_sections/fonts'
 import { Hero } from './_sections/hero'
 import { NextCase } from './_sections/next-case'
 import { Paths } from './_sections/paths'
@@ -38,7 +39,7 @@ export default async function CaseStudiesPage({
   const t = createCopy(copy.lineBreaks)
 
   return (
-    <div className="csi">
+    <div className={`csi ${rhymesText.variable}`}>
       <Hero copy={copy.hero} t={t} />
       <Cases intro={copy.intro} cases={copy.cases} t={t} />
       <NextCase copy={copy.next} t={t} />

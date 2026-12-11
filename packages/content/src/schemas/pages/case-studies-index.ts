@@ -7,7 +7,7 @@ const text = z.string().min(1)
 const link = z.object({ label: text, href: linkHrefSchema })
 
 /**
- * Figma line breaks, keyed by copy path (e.g. `cases.0.title`). Desktop breaks
+ * Figma line breaks, keyed by copy path (e.g. `cases.0.body`). Desktop breaks
  * apply from the 1440px reference width up, mobile breaks around the 393px
  * reference. Each entry must equal its copy once whitespace is ignored.
  */
@@ -19,16 +19,16 @@ const lineBreaks = z
   .optional()
 
 const caseBox = z.object({
-  title: text,
+  name: text,
+  /** Two-line label beside the name; keeps its authored line break. */
+  tagline: text,
   body: text,
   stat: text,
-  /** Dims the stat while the figure is still to be confirmed. */
-  statPending: z.boolean().optional(),
   caption: text,
   action: link,
-  /** Omitted while the still is outstanding; `imagePending` labels the slot. */
-  image: mediaRefSchema.optional(),
-  imagePending: text.optional(),
+  image: mediaRefSchema,
+  /** The mobile frame crops its own still. */
+  mobileImage: mediaRefSchema,
 })
 
 const ctaPanel = z.object({

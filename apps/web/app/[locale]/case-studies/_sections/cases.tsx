@@ -12,24 +12,18 @@ interface CasesProps {
   t: CopyRenderer
 }
 
+/** The mobile frame crops its own still, so the picture swaps at the tablet width. */
 function CaseMedia({ item }: { item: CaseBox }) {
-  if (!item.image) {
-    return (
-      <div className="csi-case-media csi-case-pending">
-        <span>{item.imagePending}</span>
-      </div>
-    )
-  }
-
   return (
-    <div className="csi-case-media">
+    <picture className="csi-case-media">
+      <source media="(width < 768px)" srcSet={item.mobileImage.src} />
       <Image
         src={item.image.src}
         alt={item.image.alt}
         fill
-        sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
+        sizes="(min-width: 1280px) 25vw, 50vw"
       />
-    </div>
+    </picture>
   )
 }
 
@@ -46,25 +40,21 @@ export function Cases({ intro, cases, t }: CasesProps) {
       <div className="csi-cases">
         {cases.map((item, index) => (
           <PageLink
-            key={item.title}
+            key={item.name}
             href={item.action.href}
             className="csi-case"
           >
             <CaseMedia item={item} />
             <div className="csi-case-head">
-              <h3 className="csi-case-title">
-                {t(`cases.${index}.title`, item.title)}
-              </h3>
+              <div className="csi-case-heading">
+                <h3 className="csi-case-name">{item.name}</h3>
+                <p className="csi-case-tagline">{item.tagline}</p>
+              </div>
               <p className="csi-case-body">
                 {t(`cases.${index}.body`, item.body)}
               </p>
             </div>
-            <p
-              className="csi-case-stat"
-              data-pending={item.statPending ? '' : undefined}
-            >
-              {item.stat}
-            </p>
+            <p className="csi-case-stat">{item.stat}</p>
             <p className="csi-case-caption">
               {t(`cases.${index}.caption`, item.caption)}
             </p>
