@@ -29,7 +29,7 @@
         {
           "name": "Muster",
           "tagline": "A room in Logos Basecamp for private coordination",
-          "body": "A local-first client where groups agree on and settle shared actions in encrypted, peer-to-peer rooms.",
+          "body": "Muster is a local-first client where groups agree on and settle shared actions in encrypted, peer-to-peer rooms.",
           "stat": "7",
           "caption": "stages of a transaction analysed for privacy risks",
           "action": {
@@ -48,7 +48,7 @@
         {
           "name": "RAILGUN",
           "tagline": "Private DeFi on Ethereum, coordinated over Logos Delivery",
-          "body": "RAILGUN uses Logos Delivery to carry wallet requests to its Broadcasters privately, without exposing user IPs.",
+          "body": "RAILGUN uses Logos Delivery to carry wallet requests privately, without exposing user IPs.",
           "stat": "~1.6M",
           "caption": "messages published every day by RAILGUN Broadcasters",
           "action": {
@@ -67,7 +67,7 @@
         {
           "name": "Field Station",
           "tagline": "Building for a village economy at Dhun",
-          "body": "Residents spent 8 days in Rajasthan building private prototypes on Logos Basecamp for the community around them.",
+          "body": "Residents spent 8 days in Rajasthan building private prototypes on Basecamp for the community around them.",
           "stat": "17",
           "caption": "projects built on Logos Basecamp, with 4 named winners",
           "action": {
@@ -86,7 +86,7 @@
         {
           "name": "Gateway",
           "tagline": "Trust-minimised swaps into the Logos Execution Zone",
-          "body": "Gateway is building the LEZ Atomic Swap Suite on Logos Basecamp, allowing native swaps between LEZ and Bitcoin or Zcash.",
+          "body": "Gateway is building the LEZ Atomic Swap Suite on Basecamp, allowing native swaps between LEZ and Bitcoin or Zcash.",
           "stat": "2",
           "caption": "swap pairs, BTC/LEZ and ZEC/LEZ, running as Logos modules in Basecamp on a devnet",
           "action": {
@@ -180,16 +180,12 @@
           "hero.body": "RAILGUN uses Logos to enable private DeFi on\nEthereum. In production since 2023 on Ethereum,\nArbitrum, Polygon and BNB Chain.",
           "intro.lead": "Apps in production and builds in progress on Logos.\nEach one secures a different link of the transaction\nchain.",
           "cases.0.tagline": "A room in Logos\nBasecamp for private coordination",
-          "cases.0.body": "A local-first client where groups agree on and\nsettle shared actions in encrypted, peer-to-\npeer rooms.",
           "cases.0.caption": "stages of a transaction analysed for\nprivacy risks",
           "cases.1.tagline": "Private DeFi on\nEthereum, coordinated over Logos\nDelivery",
-          "cases.1.body": "RAILGUN uses Logos Delivery to carry wallet\nrequests to its Broadcasters privately, without\nexposing user IPs.",
           "cases.1.caption": "messages published every day by\nRAILGUN Broadcasters",
           "cases.2.tagline": "Building for a village\neconomy at Dhun",
-          "cases.2.body": "Residents spent 8 days in Rajasthan building\nprivate prototypes on Logos Basecamp for the\ncommunity around them.",
           "cases.2.caption": "projects built on Logos Basecamp, with\n4 named winners",
           "cases.3.tagline": "Trust-minimised swaps\ninto the Logos Execution Zone",
-          "cases.3.body": "Gateway is building the LEZ Atomic Swap Suite\non Logos Basecamp, allowing native swaps\nbetween LEZ and Bitcoin or Zcash.",
           "cases.3.caption": "swap pairs, BTC/LEZ and ZEC/LEZ, running as\nLogos modules in Basecamp on a devnet",
           "next.panels.0.title": "Join the\nmovement",
           "next.panels.0.body": "Connect with people building parallel societies\nwhere you live. Join a Circle, or start your own.",
@@ -205,9 +201,9 @@
           "intro.title": "and what they\nbuild on Logos.",
           "intro.lead": "Apps in production and builds in progress\non Logos. Each one secures a different link\nof the transaction chain.",
           "cases.0.tagline": "A room in Logos Basecamp\nfor private coordination",
-          "cases.0.body": "A local-first client where groups agree on and settle\nshared actions in encrypted, peer-to-peer rooms.",
           "cases.0.caption": "stages of a transaction analysed for\nprivacy risks",
           "cases.1.tagline": "Private DeFi on Ethereum,\ncoordinated over Logos Delivery",
+          "cases.1.body": "RAILGUN uses Logos Delivery to carry wallet requests\nprivately, without exposing user IPs.",
           "cases.1.caption": "messages published every day by RAILGUN\nBroadcasters",
           "cases.2.tagline": "Building for a village\neconomy at Dhun",
           "cases.2.caption": "projects built on Logos Basecamp, with 4 named\nwinners",
