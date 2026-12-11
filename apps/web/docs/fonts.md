@@ -8,7 +8,7 @@ Rhymes Display regular (`public/fonts/rhymes-display/rhymes-display-regular.woff
 
 [`app/fonts.ts`](../app/fonts.ts) loads it with `next/font/local` and exposes it as `var(--next-font-display)`. The typography utilities in [`packages/tokens/src/typography.css`](../../../packages/tokens/src/typography.css) (`text-hero`, `text-h1` and the rest) read `--font-display`, which resolves through `var(--next-font-display)`.
 
-The Field Station case study also reuses the Rhymes Text file already committed in [the museum app](../../past-present-future/static/fonts/rhymes-text.woff2), loaded through its [feature font module](../app/[locale]/case-studies/field-station/_sections/fonts.ts). No additional commercial font file is committed.
+The Field Station and Gateway case studies also reuse the Rhymes Text file already committed in [the museum app](../../past-present-future/static/fonts/rhymes-text.woff2). Each loads it with `next/font/local` through its own feature font module: [Field Station](../app/[locale]/case-studies/field-station/_sections/fonts.ts) and [Gateway](../app/[locale]/case-studies/gateway/_sections/fonts.ts). The Gateway module loads weight 400, normal style, exposes it as `--gateway-rhymes-text` and falls back to Times New Roman, Georgia and serif; the Gateway cover title uses it. No additional commercial font file is committed.
 
 ## Gitignore rules
 
