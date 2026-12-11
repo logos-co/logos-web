@@ -58,14 +58,15 @@ const staticIndexableRoutes = [
   ROUTES.technologyStack,
   ROUTES.roadmap,
   ROUTES.basecamp,
+  ROUTES.caseStudies,
   ROUTES.muster,
+  ROUTES.gateway,
   ROUTES.fieldStationCaseStudy,
   ROUTES.blockchain,
   ROUTES.messaging,
   ROUTES.networking,
   ROUTES.storage,
   ROUTES.terms,
-  // /case-studies is excluded until the empty index page has content.
   // /contact is excluded -- it redirects to the homepage and should not be indexed
   ROUTES.activistBuilder,
   ROUTES.activistLeaderSteward,

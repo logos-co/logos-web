@@ -13,12 +13,7 @@ import { NextCase } from './_sections/next-case'
 import { Paths } from './_sections/paths'
 import './case-studies.css'
 
-export async function generateMetadata(props: {
-  params: Promise<{ locale: string }>
-}) {
-  const metadata = await createPageMetadata(ROUTES.caseStudies)(props)
-  return { ...metadata, robots: { index: false, follow: true } }
-}
+export const generateMetadata = createPageMetadata(ROUTES.caseStudies)
 
 export default async function CaseStudiesPage({
   params,
