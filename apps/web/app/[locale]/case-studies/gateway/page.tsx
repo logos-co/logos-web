@@ -21,16 +21,7 @@ import '../muster/muster-motion.css'
 import './gateway.css'
 import './gateway-diagrams.css'
 
-const gatewayMetadata = createPageMetadata(ROUTES.gateway)
-
-export async function generateMetadata(
-  args: Parameters<typeof gatewayMetadata>[0]
-) {
-  return {
-    ...(await gatewayMetadata(args)),
-    robots: { index: false, follow: false },
-  }
-}
+export const generateMetadata = createPageMetadata(ROUTES.gateway)
 
 export default async function GatewayCaseStudyPage({
   params,
