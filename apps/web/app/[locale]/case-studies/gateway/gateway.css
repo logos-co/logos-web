@@ -413,7 +413,7 @@
 }
 
 .gateway-milestones li > :first-child,
-.gateway-milestones li:is(:nth-child(2), :nth-child(3)) > :last-child {
+.gateway-milestones li:nth-child(-n + 3) > :last-child {
   font-weight: 600;
 }
 
@@ -421,7 +421,7 @@
   grid-column: 2;
 }
 
-.gateway-milestones li:not(:nth-child(2), :nth-child(3)) > :last-child {
+.gateway-milestones li:nth-child(n + 4) > :last-child {
   color: color-mix(in srgb, var(--gateway-ink) 70%, transparent);
 }
 
