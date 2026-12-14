@@ -1,19 +1,22 @@
 'use client'
 
-import { useField, useFormFields } from '@payloadcms/ui'
+import { FieldError, useField, useFormFields } from '@payloadcms/ui'
 import type { CheckboxFieldClientProps, TextFieldClientProps } from 'payload'
 
-import { slugify } from 'payload/shared'
+import { slugifyPressTitle } from '@/services/press/slug'
 
 export function PressSlug({ path, readOnly }: TextFieldClientProps) {
-  const { value, setValue } = useField<string>({ path })
+  const { value, setValue, showError, errorMessage } = useField<string>({
+    path,
+  })
   const title = useFormFields(([fields]) => fields.title?.value)
   return (
-    <div className="field-type text">
+    <div className={`field-type text${showError ? ' error' : ''}`}>
       <label htmlFor={`field-${path}`} className="field-label">
         slug
       </label>
-      <div className="press-slug">
+      <div className="press-slug field-type__wrap">
+        <FieldError path={path} showError={showError} message={errorMessage} />
         <input
           id={`field-${path}`}
           type="text"
@@ -24,7 +27,7 @@ export function PressSlug({ path, readOnly }: TextFieldClientProps) {
         <button
           type="button"
           disabled={readOnly || typeof title !== 'string' || !title}
-          onClick={() => setValue(slugify(String(title)))}
+          onClick={() => setValue(slugifyPressTitle(String(title)))}
         >
           Regenerate
         </button>
