@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "route": "/public-stack-policy",
+  "title": "Public Stack Policy",
+  "description": "Privacy-preserving technology builds rights into infrastructure. We research it, explain it and make the case for it.",
+  "seo": {
+    "metaTitle": "Public Stack Policy / Logos",
+    "metaDescription": "Privacy-preserving technology builds rights into infrastructure. We research it, explain it and make the case for it."
+  },
+  "sections": [
+    {
+      "componentType": "publicStackPolicyCopy",
+      "key": "publicStackPolicy.copy",
+      "hero": {
+        "title": "Public Stack\nPolicy",
+        "intro": "Privacy-preserving technology builds rights into infrastructure.\nWe research it, explain it and make the case for it.",
+        "image": {
+          "src": "/images/public-stack-policy/hero.webp",
+          "alt": "A lattice tower above a sea of cloud with mountain peaks behind it"
+        }
+      },
+      "subnav": {
+        "label": "Public Stack Policy sections",
+        "items": [
+          { "id": "what-we-do", "label": "What we do" },
+          { "id": "what-we-look-at", "label": "what we look at" },
+          { "id": "latest-media", "label": "latest media" },
+          { "id": "library", "label": "library" }
+        ]
+      },
+      "whatWeDo": {
+        "heading": "What we do",
+        "cards": [
+          {
+            "title": "Research",
+            "body": "Analysis and evidence on\nhow privacy-preserving\ntechnology embeds rights\nand established legal\nprinciples.",
+            "image": {
+              "src": "/images/public-stack-policy/research.webp",
+              "alt": ""
+            },
+            "cta": { "label": "Learn more" }
+          },
+          {
+            "title": "Explain",
+            "body": "Plain-language notes,\nprimers and answers to\npolicy questions.",
+            "image": {
+              "src": "/images/public-stack-policy/explain.webp",
+              "alt": ""
+            },
+            "cta": { "label": "Learn more" }
+          },
+          {
+            "title": "Advocacy",
+            "body": "Contributions to\nconsultations and policy\ndiscussions.",
+            "image": {
+              "src": "/images/public-stack-policy/advocacy.webp",
+              "alt": ""
+            },
+            "cta": { "label": "Learn more" }
+          },
+          {
+            "title": "Participate",
+            "body": "Talks, panels, meetings\nwhere important issues are\ndiscussed.",
+            "image": {
+              "src": "/images/public-stack-policy/advocacy.webp",
+              "alt": ""
+            },
+            "cta": { "label": "Learn more" }
+          }
+        ]
+      },
+      "whatWeLookAt": {
+        "heading": "What we look at",
+        "cards": [
+          {
+            "title": "Privacy by design & by\ndefault and data\nminimization",
+            "body": "[one line description]"
+          },
+          {
+            "title": "Financial confidentiality",
+            "body": "[one line description]"
+          },
+          {
+            "title": "Open digital infrastructure",
+            "body": "[one line description]"
+          },
+          { "title": "Civic rights", "body": "[one line description]" }
+        ]
+      },
+      "latestMedia": {
+        "heading": "Latest Media",
+        "kind": "Article",
+        "featuredCtas": ["Read more", "Learn more"]
+      },
+      "library": {
+        "heading": "Library",
+        "rows": [
+          { "label": "How you start", "value": "Source" },
+          { "label": "Who gets selected", "value": "Q&A" },
+          { "label": "When you get Rewarded", "value": "Evidence log" },
+          {
+            "label": "What's judged",
+            "value": "Working code plus real adoption"
+          },
+          {
+            "label": "Typical work",
+            "value": "Applications, SDKs, running a node or protocol"
+          },
+          {
+            "label": "Best for",
+            "value": "Teams who know how to build products and grow the user base."
+          }
+        ]
+      }
+    }
+  ]
+}

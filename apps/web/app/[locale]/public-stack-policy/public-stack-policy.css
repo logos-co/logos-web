@@ -1,0 +1,464 @@
+/*
+ * Public Stack Policy, built from the 1440px Figma frame. Every desktop size
+ * is a multiple of --psp-u: 1px up to 1919px, then it grows with the
+ * viewport so 2560px and 3840px screens keep the 1920px proportions.
+ * responsive.css covers everything below 1440px.
+ */
+.psp {
+  --psp-u: 1px;
+  --psp-ink: #152521;
+  --psp-paper: #f5f5ef;
+  --psp-gutter: calc(12 * var(--psp-u));
+  /* The site header stays pinned above the page: 40px bar, 42px from md. */
+  --psp-header: 40px;
+  width: 100%;
+  background: var(--psp-paper);
+  color: var(--psp-ink);
+  font-family: var(--font-sans);
+}
+
+@media (width >= 768px) {
+  .psp {
+    --psp-header: 42px;
+  }
+}
+@media (width >= 1920px) {
+  .psp {
+    --psp-u: calc(100vw / 1920);
+  }
+}
+
+.psp :is(h1, h2, h3, p, ul, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+.psp :is(ul, ol) {
+  list-style: none;
+}
+.psp a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.psp section[id] {
+  scroll-margin-top: calc(var(--psp-header) + 44 * var(--psp-u));
+}
+.psp .psp-cover {
+  object-fit: cover;
+}
+
+/* Line breaks from Figma, kept from 1440px up. */
+.psp .psp-line {
+  white-space: nowrap;
+}
+
+/* Type */
+.psp .psp-heading {
+  font-size: calc(36 * var(--psp-u));
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+.psp .psp-display {
+  font-family: var(--font-display);
+  font-size: calc(56 * var(--psp-u));
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+.psp .psp-body-l {
+  font-size: calc(24 * var(--psp-u));
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+.psp .psp-eyebrow,
+.psp .psp-kind {
+  font-family: var(--font-mono);
+  font-size: calc(10 * var(--psp-u));
+  line-height: 1.3;
+  font-weight: 500;
+}
+.psp .psp-eyebrow {
+  text-transform: uppercase;
+  color: rgb(21 37 33 / 60%);
+}
+
+/* Tertiary CTA: Fira Code 10px, 15px arrow box, 4px gap */
+.psp .psp-cta {
+  gap: calc(4 * var(--psp-u));
+}
+.psp .psp-cta > span,
+.psp .psp-cta > span > span:first-child {
+  gap: calc(4 * var(--psp-u));
+  font-size: calc(10 * var(--psp-u));
+  line-height: 1.35;
+  padding-top: calc(1 * var(--psp-u));
+}
+.psp .psp-cta svg {
+  box-sizing: content-box;
+  width: calc(10 * var(--psp-u));
+  height: calc(10 * var(--psp-u));
+  padding: calc(2.5 * var(--psp-u));
+  flex-shrink: 0;
+  transition: transform 200ms ease;
+}
+@media (hover: hover) {
+  .psp a.psp-cta:hover svg,
+  .psp a.psp-media-card:hover .psp-cta svg {
+    transform: translateX(3px);
+  }
+}
+
+/* Hero */
+.psp-hero {
+  padding: var(--psp-gutter) var(--psp-gutter) calc(80 * var(--psp-u));
+}
+.psp-hero-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(12 * var(--psp-u));
+  height: calc(640 * var(--psp-u));
+  background: var(--psp-ink);
+}
+.psp-hero-image {
+  object-fit: cover;
+  object-position: center;
+}
+.psp-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(21 37 33 / 25%) 0%,
+    rgb(21 37 33 / 15%) 45%,
+    rgb(21 37 33 / 85%) 100%
+  );
+}
+.psp-hero-title {
+  position: absolute;
+  left: calc(24 * var(--psp-u));
+  top: calc(338 * var(--psp-u));
+  display: flex;
+  flex-direction: column;
+  color: var(--psp-paper);
+  font-family: var(--font-display);
+  font-size: calc(140 * var(--psp-u));
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  font-weight: 400;
+}
+.psp-hero-title-line {
+  white-space: nowrap;
+}
+.psp-hero-intro {
+  margin-top: calc(48 * var(--psp-u)) !important;
+  max-width: calc(715 * var(--psp-u));
+  font-size: calc(24 * var(--psp-u));
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* Sticky subnav */
+.psp-subnav {
+  position: sticky;
+  top: var(--psp-header);
+  z-index: 20;
+  background: var(--psp-paper);
+  border-bottom: 1px solid rgb(21 37 33 / 50%);
+}
+/* Paper behind the transparent site header once the subnav is pinned. */
+.psp-subnav::before {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: var(--psp-header);
+  background: var(--psp-paper);
+  content: '';
+}
+.psp-subnav-tabs {
+  display: flex;
+  gap: calc(32 * var(--psp-u));
+  padding: var(--psp-gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.psp-subnav-tabs::-webkit-scrollbar {
+  display: none;
+}
+.psp-subnav-tab {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--psp-u));
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: calc(10 * var(--psp-u));
+  line-height: 1.3;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--psp-ink);
+}
+.psp-subnav-tab::after {
+  content: '';
+  height: 2px;
+  background: transparent;
+  transition: background-color 200ms ease;
+}
+.psp-subnav-tab[aria-current]::after {
+  background: var(--psp-ink);
+}
+@media (hover: hover) {
+  .psp-subnav-tab:not([aria-current]):hover::after {
+    background: rgb(21 37 33 / 25%);
+  }
+}
+
+/* Shared section rhythm */
+.psp-section {
+  display: flex;
+  flex-direction: column;
+}
+
+/* What we do */
+.psp-what-we-do {
+  gap: calc(24 * var(--psp-u));
+  padding: calc(60 * var(--psp-u)) var(--psp-gutter) 0 calc(24 * var(--psp-u));
+}
+.psp-do-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(16 * var(--psp-u));
+}
+.psp-do-card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(24 * var(--psp-u));
+  height: 100%;
+  padding: calc(12 * var(--psp-u)) calc(12 * var(--psp-u))
+    calc(24 * var(--psp-u));
+  border-radius: calc(12 * var(--psp-u));
+  background: rgb(21 37 33 / 5%);
+}
+.psp-do-image {
+  position: relative;
+  aspect-ratio: 315 / 320;
+  overflow: hidden;
+  border-radius: calc(12 * var(--psp-u));
+}
+.psp-do-text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--psp-u));
+  flex: 1 0 auto;
+  height: calc(191 * var(--psp-u));
+  padding: 0 calc(12 * var(--psp-u));
+}
+.psp-card-link {
+  display: flex;
+  padding-left: calc(12 * var(--psp-u));
+}
+
+/* What we look at */
+.psp-what-we-look-at {
+  gap: calc(40 * var(--psp-u));
+  padding: calc(100 * var(--psp-u)) var(--psp-gutter) 0;
+}
+.psp-focus-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(12 * var(--psp-u));
+}
+.psp-focus-card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--psp-u));
+  min-height: calc(259 * var(--psp-u));
+  padding: calc(76 * var(--psp-u)) calc(24 * var(--psp-u))
+    calc(24 * var(--psp-u));
+  border-radius: calc(12 * var(--psp-u));
+  background: #eaebe5;
+}
+.psp-focus-body {
+  font-size: calc(14 * var(--psp-u));
+  line-height: 1.2;
+  color: rgb(21 37 33 / 85%);
+}
+
+/* Latest media */
+/* Figma ends the cards and rows 30px from the right edge. */
+.psp-latest-media {
+  padding: calc(100 * var(--psp-u)) calc(30 * var(--psp-u)) 0 var(--psp-gutter);
+}
+.psp-latest-media .psp-heading {
+  padding: 0 calc(12 * var(--psp-u));
+}
+.psp-media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(12 * var(--psp-u));
+  margin-top: calc(24 * var(--psp-u)) !important;
+  padding: 0 0 0 calc(12 * var(--psp-u)) !important;
+}
+.psp-media-card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(24 * var(--psp-u));
+  height: 100%;
+  min-height: calc(610 * var(--psp-u));
+  padding: calc(12 * var(--psp-u)) calc(12 * var(--psp-u))
+    calc(24 * var(--psp-u));
+  border-radius: calc(12 * var(--psp-u));
+  background: rgb(21 37 33 / 5%);
+  color: var(--psp-ink);
+}
+.psp-media-image {
+  position: relative;
+  aspect-ratio: 663 / 320;
+  overflow: hidden;
+  border-radius: calc(12 * var(--psp-u));
+  background: rgb(21 37 33 / 10%);
+}
+.psp-media-image .psp-cover {
+  transition: transform 300ms ease;
+}
+@media (hover: hover) {
+  .psp-media-card:hover .psp-cover {
+    transform: scale(1.01);
+  }
+}
+.psp-media-text {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: calc(12 * var(--psp-u));
+  max-width: calc(440 * var(--psp-u));
+  padding: 0 calc(12 * var(--psp-u));
+}
+.psp-media-text .psp-kind {
+  margin-bottom: 0;
+}
+.psp-media-short {
+  max-width: calc(416 * var(--psp-u));
+}
+.psp-media-long {
+  display: -webkit-box;
+  max-width: calc(380 * var(--psp-u));
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: calc(14 * var(--psp-u));
+  line-height: 1.2;
+  color: #475651;
+}
+
+.psp-article-rows {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--psp-u));
+  margin-top: calc(16 * var(--psp-u)) !important;
+}
+.psp-article-row {
+  display: grid;
+  grid-template-columns:
+    calc(107 * var(--psp-u)) calc(595 * var(--psp-u))
+    calc(357 * var(--psp-u)) auto;
+  column-gap: 0;
+  align-items: start;
+  min-height: calc(107 * var(--psp-u));
+  padding: 0 calc(12 * var(--psp-u));
+  color: var(--psp-ink);
+}
+.psp-article-thumb {
+  position: relative;
+  align-self: center;
+  width: calc(107 * var(--psp-u));
+  height: calc(77 * var(--psp-u));
+  overflow: hidden;
+  background: rgb(21 37 33 / 10%);
+}
+.psp-article-main {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--psp-u));
+  padding: calc(12 * var(--psp-u)) 0 calc(12 * var(--psp-u))
+    calc(12 * var(--psp-u));
+}
+.psp-article-meta {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--psp-u));
+  font-family: var(--font-mono-body);
+  font-size: calc(10 * var(--psp-u));
+  line-height: 1.3;
+}
+.psp-article-dot {
+  width: calc(3 * var(--psp-u));
+  height: calc(3 * var(--psp-u));
+  border-radius: 999px;
+  background: currentColor;
+}
+.psp-article-title {
+  display: flex;
+  flex-direction: column;
+  max-width: calc(333 * var(--psp-u));
+  font-size: calc(18 * var(--psp-u));
+  letter-spacing: -0.01em;
+}
+.psp-article-serif {
+  font-family: var(--psp-rhymes-text), var(--font-display);
+  line-height: 1.1;
+}
+.psp-article-sans {
+  line-height: 1.15;
+}
+.psp-article-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  padding: calc(12 * var(--psp-u)) 0 calc(12 * var(--psp-u))
+    calc(12 * var(--psp-u));
+  font-family: var(--font-mono-body);
+  font-size: calc(10 * var(--psp-u));
+  line-height: 1.3;
+}
+.psp-article-time {
+  justify-self: start;
+  margin: calc(12 * var(--psp-u)) 0 0 calc(132 * var(--psp-u));
+  padding-bottom: calc(2 * var(--psp-u));
+  border-bottom: 1px solid rgb(21 37 33 / 50%);
+  font-family: var(--font-mono);
+  font-size: calc(10 * var(--psp-u));
+  line-height: 1.35;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .psp-article-row:hover .psp-article-sans,
+  .psp-article-row:hover .psp-article-serif {
+    text-decoration: underline;
+    text-decoration-color: rgb(21 37 33 / 50%);
+    text-underline-offset: 3px;
+  }
+}
+
+/* Library: Figma places this block flush with the frame edge. */
+.psp-library {
+  padding: calc(100 * var(--psp-u)) 0 calc(56 * var(--psp-u));
+}
+.psp-library-row {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--psp-u));
+  min-height: calc(80 * var(--psp-u));
+  padding: calc(16 * var(--psp-u)) 0;
+  border-top: 1px solid rgb(21 37 33 / 12%);
+}
+.psp-library-row:last-child {
+  min-height: calc(106 * var(--psp-u));
+}
+.psp-library-row dd {
+  margin: 0;
+}

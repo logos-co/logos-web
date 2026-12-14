@@ -1,0 +1,204 @@
+/*
+ * Below the 1440px Figma frame. Laptops keep the desktop columns, tablets
+ * move to two columns and phones stack. Copy reflows instead of keeping the
+ * desktop line breaks, and every section uses the same 12px gutter.
+ */
+@media (width < 1440px) {
+  .psp .psp-break {
+    display: none;
+  }
+  .psp .psp-line {
+    white-space: normal;
+  }
+
+  .psp-hero-photo {
+    --psp-u: calc(100vw / 1440);
+  }
+  .psp-hero-intro {
+    max-width: 715px;
+  }
+
+  .psp-what-we-do {
+    padding: 60px 12px 0;
+  }
+  .psp-do-text {
+    height: auto;
+  }
+
+  .psp-latest-media {
+    padding: 100px 12px 0;
+  }
+  .psp-latest-media .psp-heading,
+  .psp-article-row {
+    padding: 0;
+  }
+  .psp-media-grid {
+    padding: 0 !important;
+  }
+  .psp-media-card {
+    min-height: 0;
+  }
+  .psp-article-row {
+    grid-template-columns: 107px minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  }
+  .psp-article-time {
+    margin-left: 32px;
+  }
+
+  .psp-library {
+    padding: 100px 12px 56px;
+  }
+}
+
+/* Large tablet and small laptop */
+@media (width < 1280px) {
+  .psp-do-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .psp-do-image {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Tablet */
+@media (width < 1024px) {
+  .psp-hero-photo {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+  }
+  .psp-hero-title {
+    top: auto;
+    left: 24px;
+    bottom: 24px;
+    font-size: min(120px, calc((100vw - 72px) / 4.8));
+  }
+  .psp-hero {
+    padding-bottom: 64px;
+  }
+  .psp-hero-intro {
+    margin-top: 40px !important;
+  }
+
+  .psp-focus-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .psp-focus-card {
+    min-height: 200px;
+  }
+
+  .psp .psp-media-card .psp-display {
+    font-size: 40px;
+  }
+  .psp-article-row {
+    grid-template-columns: 107px minmax(0, 1fr) auto;
+  }
+  .psp-article-summary {
+    display: none;
+  }
+}
+
+/* Large phone */
+@media (width < 768px) {
+  .psp-hero-photo {
+    aspect-ratio: 4 / 5;
+  }
+  .psp-hero-image {
+    object-position: 67% center;
+  }
+  .psp-hero-title {
+    left: 16px;
+    bottom: 16px;
+  }
+  .psp-hero {
+    padding-bottom: 48px;
+  }
+  .psp-hero-intro {
+    margin-top: 24px !important;
+    font-size: 20px;
+  }
+
+  .psp-what-we-do {
+    padding-top: 40px;
+  }
+  .psp-what-we-look-at,
+  .psp-latest-media {
+    padding-top: 64px;
+  }
+  .psp-what-we-look-at {
+    gap: 24px;
+  }
+  .psp-library {
+    padding: 64px 12px 40px;
+  }
+
+  .psp .psp-do-card .psp-display {
+    font-size: 40px;
+  }
+  .psp .psp-body-l {
+    font-size: 20px;
+  }
+
+  .psp-focus-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .psp-focus-card {
+    min-height: 0;
+    padding-top: 48px;
+  }
+
+  .psp-media-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .psp-media-image {
+    aspect-ratio: 16 / 9;
+  }
+  .psp .psp-media-card .psp-display {
+    font-size: 36px;
+  }
+  .psp-media-text,
+  .psp-media-short,
+  .psp-media-long {
+    max-width: none;
+  }
+
+  .psp-article-row {
+    grid-template-columns: 107px minmax(0, 1fr);
+    align-items: center;
+    min-height: 0;
+  }
+  .psp-article-time {
+    display: none;
+  }
+}
+
+/* Phone */
+@media (width < 480px) {
+  .psp .psp-heading {
+    font-size: 32px;
+  }
+  .psp-subnav-tabs {
+    gap: 24px;
+  }
+  .psp-do-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .psp .psp-do-card .psp-display {
+    font-size: 48px;
+  }
+  .psp-article-row {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+  .psp-article-thumb {
+    width: 88px;
+    height: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psp .psp-cta svg,
+  .psp-media-image .psp-cover,
+  .psp-subnav-tab::after {
+    transition: none;
+  }
+}
