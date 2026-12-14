@@ -30,7 +30,7 @@
         "label": "Current Status",
         "body": "Logos Messaging comprises two modules – Delivery and Chat – and has an active developer community with SDK implementations in several languages. It powers messaging in the Status application and is integrated into testnet.",
         "cta": {
-          "label": "Install testnet",
+          "label": "Install Basecamp",
           "href": "https://github.com/logos-co/logos-basecamp/releases/latest",
           "variant": "secondary",
           "iconOverride": "download"
@@ -153,7 +153,7 @@
           "description": "Download the local launcher for apps built on Logos",
           "cta": {
             "label": "Install",
-            "href": "https://github.com/logos-co/logos-basecamp"
+            "href": "https://github.com/logos-co/logos-basecamp/releases/latest"
           }
         }
       ]
