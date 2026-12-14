@@ -38,7 +38,7 @@ describe('node programme page', () => {
       'href="https://github.com/logos-co/logos-basecamp/releases"'
     )
     expect(html).toContain(
-      'href="https://docs.logos.co/blockchain/get-started/run-a-logos-blockchain-node-from-basecamp"'
+      'href="https://docs.logos.co/blockchain/get-started/run-blockchain-node-from-basecamp"'
     )
   })
 

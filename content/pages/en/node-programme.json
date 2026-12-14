@@ -43,12 +43,12 @@
           "href": "https://github.com/logos-co/logos-basecamp/releases"
         },
         "guideCta": {
-          "label": "Basecamp node guide (v0.3)",
-          "href": "https://docs.logos.co/blockchain/get-started/run-a-logos-blockchain-node-from-basecamp"
+          "label": "Basecamp node guide",
+          "href": "https://docs.logos.co/blockchain/get-started/run-blockchain-node-from-basecamp"
         },
         "platforms": "macOS (Apple silicon), Linux and Windows",
         "versionLabel": "Basecamp v{version}",
-        "testnetLabel": "Testnet v0.3",
+        "testnetLabel": "Testnet v0.4",
         "image": {
           "src": "/images/logos-node-referral-programme/basecamp.webp",
           "alt": "Logos Basecamp package manager showing blockchain, messaging and storage packages"
@@ -73,7 +73,7 @@
             "question": "Is the testnet incentivised?",
             "answer": [
               {
-                "text": "No. Testnet tokens have no value. Testnet v0.3 is about stress-testing the network and getting familiar with the stack before mainnet."
+                "text": "No. Testnet tokens have no value. Testnet v0.4 is about stress-testing the network and getting familiar with the stack before mainnet."
               }
             ]
           },
