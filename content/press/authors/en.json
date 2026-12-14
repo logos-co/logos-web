@@ -48,6 +48,10 @@
       "legacyId": 2
     },
     {
+      "slug": "e2e-plan-author",
+      "name": "E2E Plan Author"
+    },
+    {
       "slug": "franck",
       "name": "Franck",
       "legacyId": 25
