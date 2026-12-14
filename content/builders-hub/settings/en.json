@@ -83,7 +83,7 @@
         "ctas": [
           {
             "label": "Run a Node in less than 10 minutes Using CLI",
-            "href": "https://docs.logos.co/",
+            "href": "https://docs.logos.co/blockchain/get-started/run-blockchain-node-from-cli",
             "external": true
           }
         ]
@@ -119,11 +119,6 @@
         "title": "Sample Apps",
         "description": "Run real sample apps to learn from.",
         "ctas": [
-          {
-            "label": "Atomic swaps",
-            "href": "https://github.com/logos-co/eth-lez-atomic-swaps",
-            "external": true
-          },
           {
             "label": "Multisig",
             "href": "https://github.com/logos-co/lez-multisig",

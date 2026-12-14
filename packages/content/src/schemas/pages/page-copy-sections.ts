@@ -28,7 +28,6 @@ export const getStartedCopySectionSchema = z.object({
       items: z.record(gsItemSchema),
       viewDocsCta: z.string().min(1),
       learnMoreCta: z.string().min(1),
-      atomicSwapsCta: z.string().min(1),
       multisigCta: z.string().min(1),
     }),
     community: z.object({

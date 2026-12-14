@@ -575,7 +575,7 @@
               "href": "basecamp://app/lez_explorer_ui"
             },
             "guide": {
-              "label": "Guide",
+              "label": "Basecamp docs",
               "href": "https://docs.logos.co/basecamp",
               "external": true
             }
@@ -607,7 +607,7 @@
               "href": "basecamp://app/monerod_ui"
             },
             "guide": {
-              "label": "Guide",
+              "label": "Basecamp docs",
               "href": "https://docs.logos.co/basecamp",
               "external": true
             }
@@ -623,7 +623,7 @@
               "href": "basecamp://app/monero_wallet_ui"
             },
             "guide": {
-              "label": "Guide",
+              "label": "Basecamp docs",
               "href": "https://docs.logos.co/basecamp",
               "external": true
             }
@@ -656,7 +656,7 @@
               "href": "basecamp://app/delivery_demo"
             },
             "guide": {
-              "label": "Guide",
+              "label": "Basecamp docs",
               "href": "https://docs.logos.co/basecamp",
               "external": true
             }
@@ -672,7 +672,7 @@
               "href": "basecamp://app/verified_proxy_ui"
             },
             "guide": {
-              "label": "Guide",
+              "label": "Basecamp docs",
               "href": "https://docs.logos.co/basecamp",
               "external": true
             }
@@ -704,7 +704,7 @@
               "href": "basecamp://app/token_list_ui"
             },
             "guide": {
-              "label": "Guide",
+              "label": "Basecamp docs",
               "href": "https://docs.logos.co/basecamp",
               "external": true
             }
@@ -720,7 +720,7 @@
               "href": "basecamp://app/evm_signer_ui"
             },
             "guide": {
-              "label": "Guide",
+              "label": "Basecamp docs",
               "href": "https://docs.logos.co/basecamp",
               "external": true
             }
@@ -736,7 +736,7 @@
               "href": "basecamp://app/evm_keystore_ui"
             },
             "guide": {
-              "label": "Guide",
+              "label": "Basecamp docs",
               "href": "https://docs.logos.co/basecamp",
               "external": true
             }
@@ -752,7 +752,7 @@
               "href": "basecamp://app/eth_wallet_ui"
             },
             "guide": {
-              "label": "Guide",
+              "label": "Basecamp docs",
               "href": "https://docs.logos.co/basecamp",
               "external": true
             }
@@ -768,7 +768,7 @@
               "href": "basecamp://app/eth_rpc_ui"
             },
             "guide": {
-              "label": "Guide",
+              "label": "Basecamp docs",
               "href": "https://docs.logos.co/basecamp",
               "external": true
             }
@@ -784,7 +784,7 @@
               "href": "basecamp://app/accounts_ui"
             },
             "guide": {
-              "label": "Guide",
+              "label": "Basecamp docs",
               "href": "https://docs.logos.co/basecamp",
               "external": true
             }
@@ -826,7 +826,7 @@
           "disclaimer": "Built by the community and shared for informational purposes only. Not reviewed or endorsed by Logos. Check an app before you use it.",
           "action": {
             "label": "Make your own →",
-            "href": "https://docs.logos.co/basecamp",
+            "href": "https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold",
             "external": true
           },
           "cards": [
@@ -878,7 +878,7 @@
         "description": "Build private-by-default applications that run locally. Scaffold a module, inspect it, then install and call it from Basecamp.",
         "docs": {
           "label": "View the docs →",
-          "href": "https://docs.logos.co/basecamp",
+          "href": "https://docs.logos.co/build-an-app/scaffold/get-started/develop-a-logos-module-with-logos-scaffold",
           "external": true
         },
         "tutorials": {
