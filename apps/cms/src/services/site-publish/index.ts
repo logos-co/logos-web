@@ -1,5 +1,4 @@
 import { getPayload } from 'payload'
-import { readCmsRuntimeEnv } from '@/config/env'
 import type { PublishEnvironment } from './environments'
 import { getGithubPublishClient } from './github'
 import { createLoadPublishStatus } from './load-publish-status'
@@ -29,18 +28,8 @@ const reservations: PublishReservations = {
   release: async (token) => (await getReservations()).release(token),
 }
 
-const dispatch = async (
-  environment: PublishEnvironment,
-  previewBuild?: number
-): Promise<void> => {
-  if (readCmsRuntimeEnv().siteBuildDispatchStubbed) {
-    console.info(
-      `[site-publish] SITE_PUBLISH_DISPATCH_STUB is set: skipped the ${environment} build request`
-    )
-    return
-  }
-  await getGithubPublishClient().dispatch(environment, previewBuild)
-}
+const dispatch = (environment: PublishEnvironment, previewBuild?: number) =>
+  getGithubPublishClient().dispatch(environment, previewBuild)
 
 export const loadPublishStatus = withPublishReservation(
   loadGithubStatus,

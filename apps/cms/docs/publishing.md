@@ -121,9 +121,10 @@ A release PR stops the live publish with the same message as Sync production.
 Publishing live from a record is refused in infrastructure mode, which needs a reviewed staging
 build; use the dashboard there.
 
-For local runs, `SITE_PUBLISH_DISPATCH_STUB=true` turns the build request into a log line (see
-[environment.md](environment.md#press-publishing)). The reservation it takes is never confirmed,
-so the next request for that environment waits for the 10 minute expiry.
+For local runs, `SITE_PUBLISH_DISPATCH_STUB=true` simulates the build instead of requesting it (see
+[environment.md](environment.md#press-publishing)): the CMS records a finished, successful run in
+memory and reads build history from those runs instead of GitHub Actions, so reservations confirm
+at once and the dashboard cards show the simulated run. It needs no Actions permission.
 
 ## Promoting `develop` to `master`
 

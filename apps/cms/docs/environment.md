@@ -64,7 +64,7 @@ The Admin "Create PR" action needs these. It authenticates as a GitHub App insta
 | Variable                     | Default | Notes |
 | ---------------------------- | ------- | ----- |
 | `PRESS_DISCORD_WEBHOOK_URL`  | none    | Discord webhook that gets a message when a press record is published to or retracted from logos.co, see [press.md](press.md#publishing-from-the-record). Unset means no message. Treat it as a secret: the CMS never logs it. |
-| `SITE_PUBLISH_DISPATCH_STUB` | none    | Local runs only. `true` makes every staging and live build request a no-op that only logs a line, so you can try the publish buttons against sandbox branches without starting a deployment. Ignored when `NODE_ENV=production` or on Vercel. |
+| `SITE_PUBLISH_DISPATCH_STUB` | none    | Local runs only. `true` simulates every staging and live build: nothing is dispatched, the CMS logs a line and keeps a finished, successful run in memory, and build status reads those runs instead of GitHub Actions. Use it to try the publish buttons against sandbox branches without a deployment. The runs are lost when the dev server restarts. Ignored when `NODE_ENV=production` or on Vercel. |
 
 Both are read in [`src/config/env.ts`](../src/config/env.ts).
 
