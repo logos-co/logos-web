@@ -446,7 +446,7 @@
 
 /* Library: Figma places this block flush with the frame edge. */
 .psp-library {
-  padding: calc(100 * var(--psp-u)) 0 calc(56 * var(--psp-u));
+  padding: calc(100 * var(--psp-u)) var(--psp-gutter) calc(56 * var(--psp-u));
 }
 .psp-library-row {
   display: flex;
