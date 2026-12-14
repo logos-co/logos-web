@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "slug": "logos-dev-update-november-2026-2",
+  "title": "Logos Dev Update: November 2026 -2",
+  "subtitle": "Your monthly update hello world test",
+  "summary": "<p>November saw the launch of Testnet v0.4, which brought a new programming model for the LEZ, self-healing group chats, and support in Basecamp for Bitcoin and Zcash nodes!</p>",
+  "publishedAt": "2026-12-14T12:00:00.000Z",
+  "authors": [
+    "bathang"
+  ],
+  "tags": [
+    "network-states"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Logos - Secondary Logo – Black.png",
+    "alt": "this is cover image alt text",
+    "width": 2413,
+    "height": 895,
+    "caption": "This is the cover image caption"
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}
