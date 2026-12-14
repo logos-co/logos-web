@@ -30,6 +30,7 @@ export interface PressPublishStep {
 
 export interface PressPublishResult {
   ok: boolean
+  alreadyLive?: boolean
   steps: PressPublishStep[]
   error?: string
 }
@@ -80,6 +81,7 @@ export interface PressPublishDependencies {
   syncProductionToStaging: (options: {
     expectedStagingSha?: string
   }) => Promise<BranchSyncResult>
+  awaitingLiveBuild: (payload: Payload, targetPath: string) => Promise<boolean>
   recordPromotion: (input: {
     payload: Payload
     userId: number
@@ -251,6 +253,23 @@ export const createPressPublish =
         sync.links.productionBranchUrl
       )
       await checkFiles(record, branches.production, 'production')
+
+      if (
+        !sync.updated &&
+        !(await dependencies.awaitingLiveBuild(
+          input.payload,
+          record.targetPath
+        ))
+      ) {
+        step(
+          'live-build',
+          'skipped',
+          retract
+            ? `Already removed from live: ${branches.production} no longer has this record, so no build or Discord message is needed.`
+            : `Already live: ${branches.production} already has this version, so no build or Discord message is needed.`
+        )
+        return { ok: true, alreadyLive: true, steps }
+      }
 
       current = 'live-build'
       const build = await dependencies.triggerPublish('production')
