@@ -56,7 +56,7 @@ export interface PressPublishDependencies {
     collection: PressPublishCollection,
     id: string | number
   ) => Promise<PressPublishRecord>
-  unpublish: (input: PressPublishInput) => Promise<void>
+  unpublish: (input: PressPublishInput) => Promise<OpenChangeRequest | null>
   findOpenChangeRequest: (
     payload: Payload,
     targetPath: string
@@ -151,14 +151,17 @@ export const createPressPublish =
         input.collection,
         input.id
       )
+      let removal: OpenChangeRequest | null | undefined
       if (retract) {
         if (record.published) {
-          await dependencies.unpublish(input)
+          removal = await dependencies.unpublish(input)
           record = { ...record, published: false }
           step(
             'unpublish',
             'done',
-            'Moved the record back to draft and opened a PR that removes its files.'
+            removal
+              ? 'Moved the record back to draft and opened a PR that removes its files.'
+              : 'Moved the record back to draft. Its files were already gone.'
           )
         } else {
           step('unpublish', 'skipped', 'The record is already a draft.')
@@ -170,10 +173,13 @@ export const createPressPublish =
       }
 
       current = 'merge'
-      const open = await dependencies.findOpenChangeRequest(
-        input.payload,
-        record.targetPath
-      )
+      const open =
+        removal !== undefined
+          ? removal
+          : await dependencies.findOpenChangeRequest(
+              input.payload,
+              record.targetPath
+            )
       if (open) {
         const merged = await dependencies.mergeContentPullRequest({
           payload: input.payload,

@@ -27,7 +27,10 @@ import {
 } from '@repo/content/github'
 import type { Payload } from 'payload'
 
-import { createSaveAsPullRequest } from '../src/services/content-workflow/save-as-pr'
+import {
+  createSaveAsPullRequest,
+  type SavedPullRequestResult,
+} from '../src/services/content-workflow/save-as-pr'
 
 const saveAsPullRequest = createSaveAsPullRequest({
   recordContentChangeRequest: async () => 1,
@@ -79,10 +82,10 @@ const main = async (): Promise<void> => {
   }
   const updatedLocaleJson = JSON.stringify(updatedLocale, null, 2) + '\n'
 
-  let result: Awaited<ReturnType<typeof saveAsPullRequest>> | undefined
+  let result: SavedPullRequestResult | undefined
 
   try {
-    result = await saveAsPullRequest({
+    const saved = await saveAsPullRequest({
       contentType: 'rfp',
       changes: [
         { path: fixtureIndexPath, content: indexJson },
@@ -97,6 +100,8 @@ const main = async (): Promise<void> => {
       editor: { email: 'smoke@logos.co' },
       payload: stubPayload,
     })
+    if (saved.unchanged) throw new Error('the smoke save changed nothing')
+    result = saved
 
     console.log(`ok    saveAsPullRequest`)
     console.log(`      branch: ${result.branchName}`)

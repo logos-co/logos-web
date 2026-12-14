@@ -99,7 +99,13 @@ const statusColour: Record<Step['status'], string> = {
 }
 
 export const PressPublishPanel = () => {
-  const { collectionSlug, id, unpublishedVersionCount } = useDocumentInfo()
+  const {
+    collectionSlug,
+    id,
+    setHasPublishedDoc,
+    setUnpublishedVersionCount,
+    unpublishedVersionCount,
+  } = useDocumentInfo()
   const { submit } = useForm()
   const modified = useFormModified()
   const status = useFormFields(([fields]) => fields._status?.value)
@@ -154,6 +160,8 @@ export const PressPublishPanel = () => {
             'The record could not be published. Fix the errors on the form and try again.'
           )
         }
+        setUnpublishedVersionCount(0)
+        setHasPublishedDoc(true)
         planned[0] = {
           key: 'save',
           status: 'done',
