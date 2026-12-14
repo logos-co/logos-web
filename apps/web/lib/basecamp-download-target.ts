@@ -13,7 +13,7 @@ export interface BasecampClientPlatform {
   readonly purpose?: BasecampInstallationPurpose
 }
 
-function detectPlatform({
+export function detectBasecampPlatform({
   platform = '',
   userAgent = '',
 }: BasecampClientPlatform): BasecampPlatform {
@@ -64,7 +64,7 @@ function detectArchitecture({
 export function resolveBasecampDownloadTarget(
   client: BasecampClientPlatform
 ): string {
-  const detectedPlatform = detectPlatform(client)
+  const detectedPlatform = detectBasecampPlatform(client)
   const preferredPlatform =
     client.preferredPlatform === 'linux' ||
     client.preferredPlatform === 'macos' ||

@@ -3,6 +3,7 @@ import type { FieldStationCaseStudyCopySection } from '@repo/content/schemas'
 
 import { Button } from './button'
 
+import { AllCaseStudiesLink } from '../../_shared/all-case-studies-link'
 import { BrandLockup, Photo } from './shared'
 import { InstallButton } from './install-button'
 import { newsreader, rhymesText } from './fonts'
@@ -10,7 +11,10 @@ import { newsreader, rhymesText } from './fonts'
 export function Cover({
   hero,
   intro,
-}: Pick<FieldStationCaseStudyCopySection, 'hero' | 'intro'>) {
+  allCaseStudies,
+}: Pick<FieldStationCaseStudyCopySection, 'hero' | 'intro'> & {
+  allCaseStudies: string
+}) {
   return (
     <div
       className={`field-case-dark ${rhymesText.variable} ${newsreader.variable}`}
@@ -26,6 +30,7 @@ export function Cover({
             height={28}
             alt="Zu-Grama"
           />
+          <AllCaseStudiesLink label={allCaseStudies} />
         </div>
         <div className="muster-cover-visual field-case-cover-visual">
           <Photo
