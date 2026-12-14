@@ -66,6 +66,7 @@ const setup = (overrides: Partial<PressPublishDependencies> = {}) => {
     unpublish: async (input) => {
       calls.push(['unpublish', input.id])
       open = { pullRequestNumber: 13, commitSha: 'd'.repeat(40) }
+      return open
     },
     findOpenChangeRequest: async (_payload, path) => {
       calls.push(['find', path])
@@ -348,7 +349,7 @@ describe('press one-click publish', () => {
       ]
     )
     assert.deepEqual(calls[0], ['unpublish', 3])
-    assert.deepEqual(calls[2]?.slice(0, 2), ['merge', 13])
+    assert.deepEqual(calls[1]?.slice(0, 2), ['merge', 13])
     assert.deepEqual(calls.at(-1)?.slice(0, 2), ['notify', 'unpublished'])
   })
 
@@ -488,5 +489,42 @@ describe('press one-click publish', () => {
     })
     assert.equal(result.ok, true)
     assert.ok(calls.some((call) => call.length === 1 && call[0] === 'sync'))
+  })
+  it('merges the commit its own retraction produced, not a stale mirror', async () => {
+    let mirror: { pullRequestNumber: number; commitSha: string } | null = {
+      pullRequestNumber: 472,
+      commitSha: 'a'.repeat(40),
+    }
+    const merged: unknown[] = []
+    const { publish, files } = setup({
+      unpublish: async () => ({
+        pullRequestNumber: 472,
+        commitSha: 'b'.repeat(40),
+      }),
+      findOpenChangeRequest: async () => mirror,
+      mergeContentPullRequest: async (request) => {
+        merged.push([request.pullRequestNumber, request.headSha])
+        mirror = null
+        return {
+          contentChangeRequestId: 1,
+          merged: true,
+          message: 'merged',
+          pullRequestNumber: request.pullRequestNumber,
+          pullRequestUrl: 'https://github.com/o/r/pull/472',
+          sha: 'e'.repeat(40),
+        }
+      },
+    })
+    files.get('develop')!.clear()
+    const result = await publish(input('staging', 'retract'))
+    assert.equal(result.ok, true)
+    assert.deepEqual(merged, [[472, 'b'.repeat(40)]])
+  })
+
+  it('retracts a record whose files are already gone without opening a PR', async () => {
+    const { publish, calls } = setup({ unpublish: async () => null })
+    const result = await publish(input('staging', 'retract'))
+    assert.equal(result.ok, true)
+    assert.ok(!calls.some(([name]) => name === 'merge'))
   })
 })

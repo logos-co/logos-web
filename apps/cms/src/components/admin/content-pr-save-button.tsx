@@ -272,7 +272,8 @@ export const ContentPrSaveButton = ({
 }: {
   publish?: boolean
 }) => {
-  const { uploadStatus } = useDocumentInfo()
+  const { setHasPublishedDoc, setUnpublishedVersionCount, uploadStatus } =
+    useDocumentInfo()
   const { submit } = useForm()
   const { t } = useTranslation()
   const collection = useCollectionSlug()
@@ -425,9 +426,13 @@ export const ContentPrSaveButton = ({
     setRecentPrError(null)
     setMergeResult(null)
     startFeedback()
-    return void submit(
-      publish ? { overrides: { _status: 'published' } } : undefined
-    )
+    if (!publish) return void submit()
+    void submit({ overrides: { _status: 'published' } }).then((saved) => {
+      if (saved && saved.res.status < 400) {
+        setUnpublishedVersionCount(0)
+        setHasPublishedDoc(true)
+      }
+    })
   }
 
   const onMerge = async () => {

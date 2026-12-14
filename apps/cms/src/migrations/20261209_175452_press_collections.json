@@ -75,12 +75,8 @@
           "tableFrom": "users_sessions",
           "tableTo": "users",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["_parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -743,12 +739,8 @@
           "tableFrom": "_pages_v",
           "tableTo": "pages",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -1547,12 +1539,8 @@
           "tableFrom": "rfps_texts",
           "tableTo": "rfps",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1807,12 +1795,8 @@
           "tableFrom": "ideas_texts",
           "tableTo": "ideas",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -2013,12 +1997,8 @@
           "tableFrom": "circles_organizers",
           "tableTo": "circles",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["_parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -2297,12 +2277,8 @@
           "tableFrom": "circle_events_hosted_by",
           "tableTo": "circle_events",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["_parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -2904,12 +2880,8 @@
           "tableFrom": "press_articles_blocks_rich_text",
           "tableTo": "press_articles",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["_parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -3020,12 +2992,8 @@
           "tableFrom": "press_articles_blocks_code_block",
           "tableTo": "press_articles",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["_parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -3160,12 +3128,8 @@
           "tableFrom": "press_articles_blocks_interactive_embed",
           "tableTo": "press_articles",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["_parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -3380,12 +3344,8 @@
           "tableFrom": "press_articles",
           "tableTo": "media",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "cover_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["cover_image_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         },
@@ -3394,12 +3354,8 @@
           "tableFrom": "press_articles",
           "tableTo": "media",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "og_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["og_image_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -3576,12 +3532,8 @@
           "tableFrom": "press_articles_rels",
           "tableTo": "press_articles",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -3590,12 +3542,8 @@
           "tableFrom": "press_articles_rels",
           "tableTo": "press_authors",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "press_authors_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["press_authors_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -3604,12 +3552,8 @@
           "tableFrom": "press_articles_rels",
           "tableTo": "press_tags",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "press_tags_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["press_tags_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -3618,12 +3562,8 @@
           "tableFrom": "press_articles_rels",
           "tableTo": "press_articles",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "press_articles_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["press_articles_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -3632,12 +3572,8 @@
           "tableFrom": "press_articles_rels",
           "tableTo": "press_episodes",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "press_episodes_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["press_episodes_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -3748,12 +3684,8 @@
           "tableFrom": "_press_articles_v_blocks_rich_text",
           "tableTo": "_press_articles_v",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["_parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -3870,12 +3802,8 @@
           "tableFrom": "_press_articles_v_blocks_code_block",
           "tableTo": "_press_articles_v",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["_parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -4016,12 +3944,8 @@
           "tableFrom": "_press_articles_v_blocks_interactive_embed",
           "tableTo": "_press_articles_v",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["_parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -4320,12 +4244,8 @@
           "tableFrom": "_press_articles_v",
           "tableTo": "press_articles",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         },
@@ -4334,12 +4254,8 @@
           "tableFrom": "_press_articles_v",
           "tableTo": "media",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "version_cover_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["version_cover_image_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         },
@@ -4348,12 +4264,8 @@
           "tableFrom": "_press_articles_v",
           "tableTo": "media",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "version_og_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["version_og_image_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -4530,12 +4442,8 @@
           "tableFrom": "_press_articles_v_rels",
           "tableTo": "_press_articles_v",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -4544,12 +4452,8 @@
           "tableFrom": "_press_articles_v_rels",
           "tableTo": "press_authors",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "press_authors_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["press_authors_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -4558,12 +4462,8 @@
           "tableFrom": "_press_articles_v_rels",
           "tableTo": "press_tags",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "press_tags_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["press_tags_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -4572,12 +4472,8 @@
           "tableFrom": "_press_articles_v_rels",
           "tableTo": "press_articles",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "press_articles_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["press_articles_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -4586,12 +4482,8 @@
           "tableFrom": "_press_articles_v_rels",
           "tableTo": "press_episodes",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "press_episodes_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["press_episodes_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -4676,12 +4568,8 @@
           "tableFrom": "press_episodes_channels",
           "tableTo": "press_episodes",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["_parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -4786,12 +4674,8 @@
           "tableFrom": "press_episodes_blocks_rich_text",
           "tableTo": "press_episodes",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["_parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -4902,12 +4786,8 @@
           "tableFrom": "press_episodes_blocks_code_block",
           "tableTo": "press_episodes",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["_parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -5042,12 +4922,8 @@
           "tableFrom": "press_episodes_blocks_interactive_embed",
           "tableTo": "press_episodes",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["_parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -5301,12 +5177,8 @@
           "tableFrom": "press_episodes",
           "tableTo": "press_shows",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "show_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["show_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         },
@@ -5315,12 +5187,8 @@
           "tableFrom": "press_episodes",
           "tableTo": "media",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "cover_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["cover_image_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         },
@@ -5329,12 +5197,8 @@
           "tableFrom": "press_episodes",
           "tableTo": "media",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "og_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["og_image_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -5511,12 +5375,8 @@
           "tableFrom": "press_episodes_rels",
           "tableTo": "press_episodes",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -5525,12 +5385,8 @@
           "tableFrom": "press_episodes_rels",
           "tableTo": "press_authors",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "press_authors_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["press_authors_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -5539,12 +5395,8 @@
           "tableFrom": "press_episodes_rels",
           "tableTo": "press_tags",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "press_tags_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["press_tags_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -5553,12 +5405,8 @@
           "tableFrom": "press_episodes_rels",
           "tableTo": "press_articles",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "press_articles_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["press_articles_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -5567,12 +5415,8 @@
           "tableFrom": "press_episodes_rels",
           "tableTo": "press_episodes",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "press_episodes_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["press_episodes_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -5663,12 +5507,8 @@
           "tableFrom": "_press_episodes_v_version_channels",
           "tableTo": "_press_episodes_v",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["_parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -5779,12 +5619,8 @@
           "tableFrom": "_press_episodes_v_blocks_rich_text",
           "tableTo": "_press_episodes_v",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["_parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -5901,12 +5737,8 @@
           "tableFrom": "_press_episodes_v_blocks_code_block",
           "tableTo": "_press_episodes_v",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["_parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -6047,12 +5879,8 @@
           "tableFrom": "_press_episodes_v_blocks_interactive_embed",
           "tableTo": "_press_episodes_v",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["_parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -6390,12 +6218,8 @@
           "tableFrom": "_press_episodes_v",
           "tableTo": "press_episodes",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         },
@@ -6404,12 +6228,8 @@
           "tableFrom": "_press_episodes_v",
           "tableTo": "press_shows",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "version_show_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["version_show_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         },
@@ -6418,12 +6238,8 @@
           "tableFrom": "_press_episodes_v",
           "tableTo": "media",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "version_cover_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["version_cover_image_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         },
@@ -6432,12 +6248,8 @@
           "tableFrom": "_press_episodes_v",
           "tableTo": "media",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "version_og_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["version_og_image_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -6614,12 +6426,8 @@
           "tableFrom": "_press_episodes_v_rels",
           "tableTo": "_press_episodes_v",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -6628,12 +6436,8 @@
           "tableFrom": "_press_episodes_v_rels",
           "tableTo": "press_authors",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "press_authors_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["press_authors_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -6642,12 +6446,8 @@
           "tableFrom": "_press_episodes_v_rels",
           "tableTo": "press_tags",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "press_tags_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["press_tags_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -6656,12 +6456,8 @@
           "tableFrom": "_press_episodes_v_rels",
           "tableTo": "press_articles",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "press_articles_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["press_articles_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -6670,12 +6466,8 @@
           "tableFrom": "_press_episodes_v_rels",
           "tableTo": "press_episodes",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "press_episodes_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["press_episodes_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -6838,12 +6630,8 @@
           "tableFrom": "press_shows",
           "tableTo": "media",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "logo_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["logo_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -6957,12 +6745,8 @@
           "tableFrom": "press_shows_rels",
           "tableTo": "press_shows",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -6971,12 +6755,8 @@
           "tableFrom": "press_shows_rels",
           "tableTo": "press_authors",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "press_authors_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["press_authors_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -7223,12 +7003,8 @@
           "tableFrom": "_press_shows_v",
           "tableTo": "press_shows",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         },
@@ -7237,12 +7013,8 @@
           "tableFrom": "_press_shows_v",
           "tableTo": "media",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "version_logo_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["version_logo_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -7356,12 +7128,8 @@
           "tableFrom": "_press_shows_v_rels",
           "tableTo": "_press_shows_v",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -7370,12 +7138,8 @@
           "tableFrom": "_press_shows_v_rels",
           "tableTo": "press_authors",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "press_authors_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["press_authors_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -7503,12 +7267,8 @@
           "tableFrom": "press_authors",
           "tableTo": "media",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "avatar_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["avatar_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -7885,12 +7645,8 @@
           "tableFrom": "content_change_requests",
           "tableTo": "users",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "created_by_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["created_by_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         },
@@ -7899,12 +7655,8 @@
           "tableFrom": "content_change_requests",
           "tableTo": "users",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "merged_by_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["merged_by_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         },
@@ -7913,12 +7665,8 @@
           "tableFrom": "content_change_requests",
           "tableTo": "users",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "promoted_by_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["promoted_by_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         },
@@ -7927,12 +7675,8 @@
           "tableFrom": "content_change_requests",
           "tableTo": "users",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "published_by_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["published_by_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -8405,12 +8149,8 @@
           "tableFrom": "payload_preferences_rels",
           "tableTo": "payload_preferences",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -8419,12 +8159,8 @@
           "tableFrom": "payload_preferences_rels",
           "tableTo": "users",
           "schemaTo": "payload",
-          "columnsFrom": [
-            "users_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["users_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -8516,142 +8252,82 @@
     "payload.enum_users_role": {
       "name": "enum_users_role",
       "schema": "payload",
-      "values": [
-        "admin",
-        "editor"
-      ]
+      "values": ["admin", "editor"]
     },
     "payload.enum_pages_status": {
       "name": "enum_pages_status",
       "schema": "payload",
-      "values": [
-        "draft",
-        "published"
-      ]
+      "values": ["draft", "published"]
     },
     "payload.enum__pages_v_version_status": {
       "name": "enum__pages_v_version_status",
       "schema": "payload",
-      "values": [
-        "draft",
-        "published"
-      ]
+      "values": ["draft", "published"]
     },
     "payload.enum_builder_listing_settings_page": {
       "name": "enum_builder_listing_settings_page",
       "schema": "payload",
-      "values": [
-        "ideas",
-        "rfps"
-      ]
+      "values": ["ideas", "rfps"]
     },
     "payload.enum_builder_listing_settings_default_view": {
       "name": "enum_builder_listing_settings_default_view",
       "schema": "payload",
-      "values": [
-        "grid",
-        "list"
-      ]
+      "values": ["grid", "list"]
     },
     "payload.enum_rfps_status": {
       "name": "enum_rfps_status",
       "schema": "payload",
-      "values": [
-        "draft",
-        "review",
-        "published",
-        "archived"
-      ]
+      "values": ["draft", "review", "published", "archived"]
     },
     "payload.enum_rfps_reward_currency": {
       "name": "enum_rfps_reward_currency",
       "schema": "payload",
-      "values": [
-        "USDC"
-      ]
+      "values": ["USDC"]
     },
     "payload.enum_ideas_status": {
       "name": "enum_ideas_status",
       "schema": "payload",
-      "values": [
-        "draft",
-        "review",
-        "published",
-        "archived"
-      ]
+      "values": ["draft", "review", "published", "archived"]
     },
     "payload.enum_ideas_reward_currency": {
       "name": "enum_ideas_reward_currency",
       "schema": "payload",
-      "values": [
-        "USDC"
-      ]
+      "values": ["USDC"]
     },
     "payload.enum_builder_resources_status": {
       "name": "enum_builder_resources_status",
       "schema": "payload",
-      "values": [
-        "draft",
-        "review",
-        "published",
-        "archived"
-      ]
+      "values": ["draft", "review", "published", "archived"]
     },
     "payload.enum_circles_status": {
       "name": "enum_circles_status",
       "schema": "payload",
-      "values": [
-        "draft",
-        "review",
-        "published",
-        "archived"
-      ]
+      "values": ["draft", "review", "published", "archived"]
     },
     "payload.enum_circle_events_status": {
       "name": "enum_circle_events_status",
       "schema": "payload",
-      "values": [
-        "draft",
-        "review",
-        "published",
-        "archived"
-      ]
+      "values": ["draft", "review", "published", "archived"]
     },
     "payload.enum_circle_initiatives_status": {
       "name": "enum_circle_initiatives_status",
       "schema": "payload",
-      "values": [
-        "draft",
-        "review",
-        "published",
-        "archived"
-      ]
+      "values": ["draft", "review", "published", "archived"]
     },
     "payload.enum_circle_resources_status": {
       "name": "enum_circle_resources_status",
       "schema": "payload",
-      "values": [
-        "draft",
-        "review",
-        "published",
-        "archived"
-      ]
+      "values": ["draft", "review", "published", "archived"]
     },
     "payload.enum_press_articles_status": {
       "name": "enum_press_articles_status",
       "schema": "payload",
-      "values": [
-        "draft",
-        "published"
-      ]
+      "values": ["draft", "published"]
     },
     "payload.enum__press_articles_v_version_status": {
       "name": "enum__press_articles_v_version_status",
       "schema": "payload",
-      "values": [
-        "draft",
-        "published"
-      ]
+      "values": ["draft", "published"]
     },
     "payload.enum_press_episodes_channels_name": {
       "name": "enum_press_episodes_channels_name",
@@ -8667,10 +8343,7 @@
     "payload.enum_press_episodes_status": {
       "name": "enum_press_episodes_status",
       "schema": "payload",
-      "values": [
-        "draft",
-        "published"
-      ]
+      "values": ["draft", "published"]
     },
     "payload.enum__press_episodes_v_version_channels_name": {
       "name": "enum__press_episodes_v_version_channels_name",
@@ -8686,36 +8359,22 @@
     "payload.enum__press_episodes_v_version_status": {
       "name": "enum__press_episodes_v_version_status",
       "schema": "payload",
-      "values": [
-        "draft",
-        "published"
-      ]
+      "values": ["draft", "published"]
     },
     "payload.enum_press_shows_status": {
       "name": "enum_press_shows_status",
       "schema": "payload",
-      "values": [
-        "draft",
-        "published"
-      ]
+      "values": ["draft", "published"]
     },
     "payload.enum__press_shows_v_version_status": {
       "name": "enum__press_shows_v_version_status",
       "schema": "payload",
-      "values": [
-        "draft",
-        "published"
-      ]
+      "values": ["draft", "published"]
     },
     "payload.enum_content_change_requests_status": {
       "name": "enum_content_change_requests_status",
       "schema": "payload",
-      "values": [
-        "draft",
-        "open",
-        "merged",
-        "closed"
-      ]
+      "values": ["draft", "open", "merged", "closed"]
     }
   },
   "schemas": {

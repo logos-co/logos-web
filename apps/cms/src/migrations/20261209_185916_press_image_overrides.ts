@@ -37,7 +37,11 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   ALTER TABLE "payload"."press_authors" ADD COLUMN "avatar_decorative" boolean DEFAULT false;`)
 }
 
-export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
+export async function down({
+  db,
+  payload,
+  req,
+}: MigrateDownArgs): Promise<void> {
   await db.execute(sql`
    ALTER TABLE "payload"."press_articles" DROP COLUMN "cover_image_alt";
   ALTER TABLE "payload"."press_articles" DROP COLUMN "cover_image_caption";

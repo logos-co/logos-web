@@ -137,6 +137,15 @@ const hasStatus = (doc: unknown, status: 'draft' | 'published'): boolean =>
   '_status' in doc &&
   (doc as { _status: unknown })._status === status
 
+export const UNPUBLISH_RECEIPT_CONTEXT = 'unpublishReceipt'
+
+export interface UnpublishReceipt {
+  pullRequest?: { pullRequestNumber: number; commitSha: string } | null
+}
+
+const isUnpublishReceipt = (value: unknown): value is UnpublishReceipt =>
+  typeof value === 'object' && value !== null
+
 const publishedRowKey = (collection: string, id: unknown): string =>
   `publishedRow:${collection}:${String(id)}`
 
@@ -178,12 +187,20 @@ export const createUnpublishPullRequestHooks = <TDoc>({
     })
     if (!hasStatus(stored, 'draft')) return doc
 
-    await save({
+    const result = await save({
       doc: published as TDoc,
       payload: req.payload,
       req,
       editor: getEditor(req.user),
     })
+    const receipt = context[UNPUBLISH_RECEIPT_CONTEXT]
+    if (isUnpublishReceipt(receipt))
+      receipt.pullRequest = result.unchanged
+        ? null
+        : {
+            pullRequestNumber: result.pullRequestNumber,
+            commitSha: result.commitSha,
+          }
     return doc
   },
 })
