@@ -283,6 +283,10 @@
       "legacyId": 143
     },
     {
+      "slug": "e2e-plan-tag",
+      "name": "E2E Plan Tag"
+    },
+    {
       "slug": "encryption",
       "name": "encryption",
       "legacyId": 67
