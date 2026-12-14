@@ -1,7 +1,4 @@
-import {
-  PRESS_POST_SLUG_PATTERN,
-  pressChannelNameSchema,
-} from '@repo/content/schemas'
+import { pressChannelNameSchema } from '@repo/content/schemas'
 import type {
   CollectionConfig,
   Field,
@@ -35,18 +32,6 @@ export const pressRow = (...fields: Field[]): Field => ({
   fields,
 })
 
-const slugValidator =
-  (legacyCase: boolean): TextFieldSingleValidation =>
-  (value, { data, operation, previousValue }) =>
-    value === null ||
-    value === undefined ||
-    /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) ||
-    (legacyCase &&
-      typeof (data as { legacyId?: unknown }).legacyId === 'number' &&
-      PRESS_POST_SLUG_PATTERN.test(value) &&
-      (operation === 'create' || previousValue === value)) ||
-    'Use lowercase letters, numbers and single hyphens.'
-
 export const pressSlugField = ({
   legacyCase = false,
 }: { legacyCase?: boolean } = {}): Field => ({
@@ -55,8 +40,17 @@ export const pressSlugField = ({
   required: true,
   unique: true,
   index: true,
-  validate: (value: unknown, { data }: { data: Record<string, unknown> }) =>
-    pressSlugError(value, data._status) ?? true,
+  validate: ((value, { data, previousValue }) =>
+    pressSlugError(
+      value,
+      (data as { _status?: unknown })._status,
+      legacyCase
+        ? {
+            legacyId: (data as { legacyId?: unknown }).legacyId,
+            previousSlug: previousValue,
+          }
+        : {}
+    ) ?? true) satisfies TextFieldSingleValidation,
   admin: {
     components: { Field: '@/components/admin/press-fields#PressSlug' },
   },
