@@ -5,11 +5,15 @@ import type { CheckboxFieldClientProps, TextFieldClientProps } from 'payload'
 
 import { slugifyPressTitle } from '@/services/press/slug'
 
-export function PressSlug({ path, readOnly }: TextFieldClientProps) {
+export function PressSlug({
+  path,
+  readOnly,
+  sourceField = 'title',
+}: TextFieldClientProps & { sourceField?: string }) {
   const { value, setValue, showError, errorMessage } = useField<string>({
     path,
   })
-  const title = useFormFields(([fields]) => fields.title?.value)
+  const title = useFormFields(([fields]) => fields[sourceField]?.value)
   return (
     <div className={`field-type text${showError ? ' error' : ''}`}>
       <label htmlFor={`field-${path}`} className="field-label">

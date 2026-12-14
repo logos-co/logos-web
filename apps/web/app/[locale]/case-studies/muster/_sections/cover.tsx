@@ -3,13 +3,15 @@ import type { MusterCopySection } from '@repo/content/schemas'
 
 import { Button } from '@/components/ui'
 
+import { AllCaseStudiesLink } from '../../_shared/all-case-studies-link'
 import { LogosLockup, MusterLockup, Paragraphs } from './shared'
 import { DemoVideo } from './demo-video'
 
 export function Cover({
   hero,
   intro,
-}: Pick<MusterCopySection, 'hero' | 'intro'>) {
+  allCaseStudies,
+}: Pick<MusterCopySection, 'hero' | 'intro'> & { allCaseStudies: string }) {
   const [getBasecamp, build] = intro.ctas
 
   return (
@@ -19,6 +21,7 @@ export function Cover({
           <LogosLockup brand={hero.brand} size={18.8} />
           <span aria-hidden="true">×</span>
           <MusterLockup project={hero.project} light />
+          <AllCaseStudiesLink label={allCaseStudies} />
         </div>
         <div className="muster-cover-visual">
           <Image
