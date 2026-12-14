@@ -14,6 +14,8 @@ import {
   createChangePullRequestHook,
   createDeletePullRequestHook,
 } from './content-pr-hooks'
+import { pressSlugError } from '@/services/press/slug'
+
 import { writingField } from './press-editor'
 import { PRESS_HTML_SOURCES_FIELD, pruneEditedHtmlSources } from './press-hooks'
 import { authenticatedCollectionAccess } from './shared-fields'
@@ -30,11 +32,8 @@ export const pressSlugField = (): Field => ({
   required: true,
   unique: true,
   index: true,
-  validate: (value: unknown) =>
-    value === null ||
-    value === undefined ||
-    (typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)) ||
-    'Use lowercase letters, numbers and single hyphens.',
+  validate: (value: unknown, { data }: { data: Record<string, unknown> }) =>
+    pressSlugError(value, data._status) ?? true,
   admin: {
     components: { Field: '@/components/admin/press-fields#PressSlug' },
   },
