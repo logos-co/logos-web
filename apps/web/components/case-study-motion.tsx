@@ -15,7 +15,9 @@ export function CaseStudyMotion({
   const root = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    const poster = root.current?.querySelector<HTMLElement>('.muster-poster')
+    const poster = root.current?.querySelector<HTMLElement>(
+      '.muster-poster, [data-case-study-poster]'
+    )
     if (!poster) return
 
     function measure() {

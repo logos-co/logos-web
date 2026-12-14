@@ -107,6 +107,7 @@ const setup = (overrides: Partial<PressPublishDependencies> = {}) => {
       files.set('master', new Set(files.get('develop')))
       return synced()
     },
+    awaitingLiveBuild: async () => false,
     recordPromotion: async ({ userId }) => {
       calls.push(['promotedBy', userId])
     },
@@ -186,8 +187,57 @@ describe('press one-click publish', () => {
     ])
   })
 
-  it('skips the merge and promotion when they are already done', async () => {
-    const { publish, files, calls, setOpen } = setup({
+  for (const [awaiting, expected] of [
+    [
+      false,
+      [
+        ['merge', 'skipped'],
+        ['promote', 'skipped'],
+        ['live-build', 'skipped'],
+      ],
+    ],
+    [
+      true,
+      [
+        ['merge', 'skipped'],
+        ['promote', 'skipped'],
+        ['live-build', 'done'],
+        ['notify', 'done'],
+      ],
+    ],
+  ] as const) {
+    it(`handles a record already on production (awaiting a live build: ${awaiting})`, async () => {
+      const { publish, files, calls, setOpen } = setup({
+        awaitingLiveBuild: async () => awaiting,
+        syncProductionToStaging: async () =>
+          synced({
+            decision: { kind: 'already-synced', sha: 'b' },
+            promotion: undefined,
+            updated: false,
+          }),
+      })
+      setOpen(null)
+      const path = 'content/press/articles/private-by-default/index.json'
+      files.get('develop')!.add(path)
+      files.get('master')!.add(path)
+      const result = await publish(input('live'))
+      assert.equal(result.ok, true)
+      assert.equal(result.alreadyLive, awaiting ? undefined : true)
+      assert.deepEqual(
+        result.steps.map((step) => [step.key, step.status]),
+        expected
+      )
+      assert.equal(
+        calls.some(([name]) => name === 'notify' || name === 'build'),
+        awaiting
+      )
+      assert.ok(!calls.some(([name]) => name === 'promotedBy'))
+    })
+  }
+
+  it('reports a retraction already gone from live without a build or Discord', async () => {
+    const { publish, calls, setOpen } = setup({
+      loadRecord: async () => article(false),
       syncProductionToStaging: async () =>
         synced({
           decision: { kind: 'already-synced', sha: 'b' },
@@ -196,21 +246,10 @@ describe('press one-click publish', () => {
         }),
     })
     setOpen(null)
-    const path = 'content/press/articles/private-by-default/index.json'
-    files.get('develop')!.add(path)
-    files.get('master')!.add(path)
-    const result = await publish(input('live'))
-    assert.equal(result.ok, true)
-    assert.deepEqual(
-      result.steps.map((step) => [step.key, step.status]),
-      [
-        ['merge', 'skipped'],
-        ['promote', 'skipped'],
-        ['live-build', 'done'],
-        ['notify', 'done'],
-      ]
-    )
-    assert.ok(!calls.some(([name]) => name === 'promotedBy'))
+    const result = await publish(input('live', 'retract'))
+    assert.equal(result.alreadyLive, true)
+    assert.match(result.steps.at(-1)!.message, /Already removed from live/)
+    assert.ok(!calls.some(([name]) => name === 'notify' || name === 'build'))
   })
 
   it('refuses a draft record', async () => {

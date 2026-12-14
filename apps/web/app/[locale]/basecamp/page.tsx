@@ -6,6 +6,9 @@ import type {
 } from '@repo/content/schemas'
 
 import basecampRelease from '@/lib/data/basecamp-release.snapshot.json' with { type: 'json' }
+import basecampPlatforms from '@/lib/data/basecamp-platforms.snapshot.json' with { type: 'json' }
+
+import { applyBasecampPlatforms } from '@/lib/basecamp-platforms'
 
 import { ROUTES } from '@/constants/routes'
 import { createPageMetadata } from '@/lib/page-metadata'
@@ -57,13 +60,17 @@ export default async function BasecampRoutePage({
   )
   return (
     <div className="basecamp-renewal">
-      <Hero copy={section.hero} badges={badges} releaseTag={basecampRelease.tag} />
+      <Hero
+        copy={section.hero}
+        badges={badges}
+        releaseTag={basecampRelease.tag}
+      />
       <Subnavigation copy={section.subnav} />
       <About copy={section.about} />
       <HowItWorks copy={section.how} />
       <LocalFirst copy={section.local} />
       <RunANode copy={section.run} />
-      <Apps copy={section.apps} />
+      <Apps copy={applyBasecampPlatforms(section.apps, basecampPlatforms)} />
       <Build copy={section.build} />
       <GetStarted copy={section.started} />
     </div>

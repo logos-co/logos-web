@@ -1,6 +1,7 @@
 import type { FieldStationCaseStudyCopySection } from '@repo/content/schemas'
 import { ButtonArrowIcon } from '@/components/ui'
 import { Button } from './button'
+import { ROUTES } from '@/constants/routes'
 import { Link } from '@/i18n/navigation'
 import { InstallButton } from './install-button'
 import { Photo } from './shared'
@@ -73,11 +74,18 @@ export function BuildAndClosing({
           </div>
           <p className="field-case-disclaimer">{closing.disclaimer}</p>
         </div>
-        <Link className="field-case-next-link" href={closing.next.href}>
-          <span>{closing.nextLabel}</span>
-          <strong>{closing.next.label}</strong>
-          <ButtonArrowIcon />
-        </Link>
+        <nav className="field-case-next-row">
+          <Link href={ROUTES.caseStudies} className="cursor-pointer">
+            {closing.allCaseStudies}
+          </Link>
+          <Link
+            className="field-case-next-link cursor-pointer"
+            href={closing.next.href}
+          >
+            <strong>{closing.next.label}</strong>
+            <ButtonArrowIcon />
+          </Link>
+        </nav>
       </section>
     </>
   )

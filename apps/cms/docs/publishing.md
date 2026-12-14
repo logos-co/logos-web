@@ -22,10 +22,6 @@ The CMS uses the provider in
 [`provider.ts`](../src/services/site-publish/provider.ts). Both modes use the dashboard's
 **Staging** and **Live** cards. **Publish live** always opens a confirmation dialog.
 
-Only administrators can trigger **Publish live** or **Sync production**. Both actions are disabled
-by default on Vercel and `dev-*`/`staging-*` CMS instances unless `CMS_ALLOW_PRODUCTION=true` is
-set. Signed-in editors can still view status and trigger **Build staging**.
-
 In Vercel mode, **Build staging** requests a new `develop` deployment. **View staging** opens
 the Vercel branch preview. Confirming **Publish live** requests a new `master` deployment for
 logos.co. Staging is optional. The dashboard follows the GitHub Actions run. The run verifies
@@ -35,6 +31,25 @@ In infrastructure mode, **Build staging** builds from `develop` and fast-forward
 `deploy-develop`. **View staging** opens dev.logos.co. The live confirmation names the staging
 build. Live builds from `master`, which is a fast-forward of the reviewed `develop` commit, so it
 holds the same press files and calendar snapshot. **View live** opens logos.co.
+
+## Who can publish live and sync production
+
+Only administrators can use **Publish live** and **Sync production**. Signed-in editors can still
+view status and use **Build staging**.
+
+The CMS also blocks both production actions on instances that should not touch production. By
+default it blocks them when the `VERCEL` environment variable is set, or when the hostname in
+`NEXT_PUBLIC_SERVER_URL` starts with `dev-` or `staging-`, and allows them everywhere else,
+including local development. Set `CMS_ALLOW_PRODUCTION` to override that detection: `true` enables
+both actions, and any other non-empty value, such as `false`, disables them, even on a self-hosted
+production CMS. An unset or empty value falls back to the automatic detection.
+`docker-compose.prod.yml` passes the variable through and leaves it empty by default.
+
+A blocked button stays disabled and the dashboard shows the reason. The **Live** card says "Live
+publishing is disabled on this CMS instance." or "Only administrators can publish live.", and the
+**Sync production** panel says "Production branch sync is disabled on this CMS instance." or "Only
+administrators can sync production." A direct `POST /api/site-publish` for `production` or
+`POST /api/content-workflow/sync-production` gets HTTP 403 with the same message.
 
 ## Set up the Vercel Deploy Hooks
 
@@ -148,7 +163,8 @@ Requests list works like this:
    check as a content PR merge, the CMS App fast-forwards `master` to the `develop` commit it
    checked.
 3. Otherwise, or when that fast-forward fails, the CMS opens a release PR and links to it. A
-   maintainer reviews it on GitHub, and an editor clicks Sync production again after the approval.
+   maintainer reviews it on GitHub, and an administrator clicks Sync production again after the
+   approval.
 
 The response's `promotion.kind` says which path ran: `fast-forward`, `release-pr` (just opened),
 `release-pr-pending`, `release-pr-fast-forward` or `release-pr-refused`. When a fast-forward is
@@ -180,6 +196,8 @@ add `--force`.
 - The CMS GitHub App with **Contents: read and write**, **Pull requests: read and write**,
   **Metadata: read** and **Actions: read**. Accept any installation permission update after
   changing them. The dispatch itself uses Contents, and the status checks use Actions.
+  The CMS requests each installation token for the configured repository only and with just these
+  permissions, even when the installation grants more.
 - The `SIMPLECAST_ACCESS_TOKEN` repository secret, which both builds use for podcast audio. The App ID goes in the `SITE_PUBLISH_APP_ID` repository variable and a private key
   for that App in the `SITE_PUBLISH_APP_PRIVATE_KEY` secret. No Vault or CMS host variables are
   involved.

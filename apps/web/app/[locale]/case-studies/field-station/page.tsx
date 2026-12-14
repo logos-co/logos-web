@@ -33,7 +33,11 @@ export default async function FieldStationCaseStudyPage({
 
   return (
     <CaseStudyMotion className="field-case" revealContent>
-      <Cover hero={copy.hero} intro={copy.intro} />
+      <Cover
+        hero={copy.hero}
+        intro={copy.intro}
+        allCaseStudies={copy.closing.allCaseStudies}
+      />
       <Story basics={copy.basics} community={copy.community} />
       <Projects
         copy={copy.projects}
