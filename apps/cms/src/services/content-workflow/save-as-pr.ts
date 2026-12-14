@@ -12,6 +12,7 @@ import {
   getFileBlobShas,
   getGithubConfig,
 } from '@repo/content/github'
+import { createHash } from 'node:crypto'
 import type { Payload, PayloadRequest } from 'payload'
 
 import { buildContentBranchName, contentBranchStem } from './branch-naming'
@@ -148,7 +149,12 @@ export type SaveAsPullRequestInput = (
   payload: Payload
 }
 
-export type SaveAsPullRequestResult = {
+export type SaveAsPullRequestResult =
+  | SavedPullRequestResult
+  | { unchanged: true; resource?: SavedResource }
+
+export type SavedPullRequestResult = {
+  unchanged?: undefined
   branchName: string
   pullRequestNumber: number
   pullRequestUrl: string
@@ -193,6 +199,33 @@ const pruneMissingDeletions = async (
   if (kept.length === 0)
     throw new Error('None of the files this save deletes exist any more')
   return kept
+}
+
+const gitBlobSha = (content: string | Uint8Array): string => {
+  const body =
+    typeof content === 'string'
+      ? Buffer.from(content, 'utf-8')
+      : Buffer.from(content)
+  return createHash('sha1')
+    .update(Buffer.concat([Buffer.from(`blob ${body.length}\0`), body]))
+    .digest('hex')
+}
+
+const changesNothing = async (
+  changes: FileChange[],
+  parent: string,
+  getFileBlobShas: SaveAsPullRequestDependencies['getFileBlobShas']
+): Promise<boolean> => {
+  const current = await getFileBlobShas(
+    changes.map((change) => change.path),
+    parent
+  )
+  return changes.every((change) => {
+    const existing = current.get(change.path)
+    if ('deleted' in change) return existing === undefined
+    if ('blobSha' in change) return existing === change.blobSha
+    return existing === gitBlobSha(change.content)
+  })
 }
 
 /**
@@ -311,13 +344,27 @@ export const createSaveAsPullRequest =
           ))
         )
       }
-      if (!livePr) await createBranchAtSha({ newBranch: branch, sha: parent })
-      const { commitSha } = await commitFiles({
-        branch,
-        expectedHeadSha: parent,
-        message: input.commitMessage,
+      const unchanged = await changesNothing(
         changes,
-      })
+        parent,
+        dependencies.getFileBlobShas
+      )
+      if (unchanged && !livePr) {
+        await prepared?.clearRename()
+        return {
+          unchanged: true as const,
+          ...(prepared && { resource: prepared.resource }),
+        }
+      }
+      if (!livePr) await createBranchAtSha({ newBranch: branch, sha: parent })
+      const { commitSha } = unchanged
+        ? { commitSha: parent }
+        : await commitFiles({
+            branch,
+            expectedHeadSha: parent,
+            message: input.commitMessage,
+            changes,
+          })
 
       // PR body intentionally omits editor identity. The internal CCR row
       // (created below) records `createdBy` for audit; surfacing the editor's
