@@ -25,12 +25,14 @@ import {
 import { getContentWorkflowCollection } from '@/services/content-workflow/collection-metadata'
 
 import { PRESS_PUBLISH_DONE_EVENT } from './press-publish-panel'
+import { openPullRequestsOnly } from './press-publish-state'
 
 const toastId = 'content-pr-save-in-progress'
 const savedToastId = 'content-pr-save-created'
 
 type RecentPullRequest = {
   headSha: string
+  status?: string | null
   branchName?: string | null
   draft?: boolean | null
   pullRequestNumber?: number | null
@@ -340,7 +342,8 @@ export const ContentPrSaveButton = ({
           throw new Error(json.error ?? `request failed (${response.status})`)
         }
 
-        const pullRequest = json.pullRequests?.[0] ?? null
+        const pullRequest =
+          openPullRequestsOnly(json.pullRequests ?? [])[0] ?? null
         setRecentPr(pullRequest)
         setRecentPrError(null)
         if (notify && pullRequest) {
