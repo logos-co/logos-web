@@ -8,6 +8,11 @@ import {
 } from '@repo/content/github'
 import { getPayload } from 'payload'
 
+import {
+  UNPUBLISH_RECEIPT_CONTEXT,
+  type UnpublishReceipt,
+} from '@/collections/content-pr-hooks'
+
 import { readCmsRuntimeEnv } from '@/config/env'
 
 import { mergeContentPullRequest } from '../content-workflow/merge-pr'
@@ -36,6 +41,7 @@ export const publishPressRecord = createPressPublish({
   },
   loadRecord: loadPressRecord,
   unpublish: async ({ payload, user, collection, id }) => {
+    const receipt: UnpublishReceipt = {}
     await payload.update({
       collection,
       id,
@@ -43,7 +49,13 @@ export const publishPressRecord = createPressPublish({
       depth: 0,
       overrideAccess: false,
       user,
+      context: { [UNPUBLISH_RECEIPT_CONTEXT]: receipt },
     })
+    if (receipt.pullRequest === undefined)
+      throw new Error(
+        'The record moved to draft, but the CMS could not confirm the PR that removes its files. Refresh and try again.'
+      )
+    return receipt.pullRequest
   },
   findOpenChangeRequest: async (payload, targetPath) => {
     const {
