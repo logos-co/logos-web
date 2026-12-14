@@ -223,7 +223,7 @@
           ],
           [
             "Basecamp moves that work back under your control.",
-            "Your keys, data, and activity stay on your machine.",
+            "Your keys and data stay on your machine.",
             "You are the infrastructure."
           ]
         ],
@@ -413,7 +413,7 @@
           {
             "label": "Wallet",
             "typical": "Browser extension. Hosted RPC provider sees your IP and activity.",
-            "basecamp": "Your own node. Private transfers backed by zero-knowledge proofs."
+            "basecamp": "Keys on your device. L1 via your own node; LEZ via the testnet sequencer; private transfers backed by zero-knowledge proofs."
           },
           {
             "label": "Messaging",
