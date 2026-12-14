@@ -20,9 +20,17 @@ export default function SiteFooterGate({ children }: { children: ReactNode }) {
   if (isBasecamp) {
     return <div className="basecamp-footer-theme">{children}</div>
   }
+  if (route?.endsWith(ROUTES.gateway)) {
+    return (
+      <div className="gateway-footer-theme" data-header-tone="dark">
+        {children}
+      </div>
+    )
+  }
   if (
     route?.endsWith(ROUTES.muster) ||
-    route?.endsWith(ROUTES.fieldStationCaseStudy)
+    route?.endsWith(ROUTES.fieldStationCaseStudy) ||
+    route?.endsWith(ROUTES.caseStudies)
   ) {
     return <div data-header-tone="dark">{children}</div>
   }

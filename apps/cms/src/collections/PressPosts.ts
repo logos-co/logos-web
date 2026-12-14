@@ -31,9 +31,10 @@ export const pressRow = (...fields: Field[]): Field => ({
   fields,
 })
 
-export const pressSlugField = ({
-  legacyCase = false,
-}: { legacyCase?: boolean } = {}): Field => ({
+export const pressSlugField = (
+  sourceField: 'title' | 'name',
+  { legacyCase = false }: { legacyCase?: boolean } = {}
+): Field => ({
   name: 'slug',
   type: 'text',
   required: true,
@@ -51,7 +52,12 @@ export const pressSlugField = ({
         : {}
     ) ?? true) satisfies TextFieldSingleValidation,
   admin: {
-    components: { Field: '@/components/admin/press-fields#PressSlug' },
+    components: {
+      Field: {
+        path: '@/components/admin/press-fields#PressSlug',
+        clientProps: { sourceField },
+      },
+    },
   },
 })
 
@@ -144,7 +150,7 @@ const postFields = (kind: 'article' | 'episode'): Field[] => [
     { name: 'title', type: 'text', required: true },
     { name: 'subtitle', type: 'text' }
   ),
-  pressRow(pressSlugField({ legacyCase: true }), {
+  pressRow(pressSlugField('title', { legacyCase: true }), {
     name: 'publishedAt',
     label: 'Publish date',
     type: 'date',

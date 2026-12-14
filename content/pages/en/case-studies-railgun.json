@@ -410,21 +410,13 @@
         "shouldNotNeed": "should not need",
         "permission": "permission.",
         "readThePrifiThesis": "Read the PriFi thesis",
-        "nextCaseStudy": "Next case study",
+        "allCaseStudies": "All case studies",
         "gatewayFm": "Gateway.fm",
         "lineBreaks": {
           "mobile": {
             "aParallelSocietyNeeds": "A parallel society needs an\neconomy."
           }
         }
-      },
-      "gateway": {
-        "nextCaseStudyGateway": "Next case study: Gateway.fm",
-        "gateway": "Gateway.fm",
-        "backToRailgun": "Back to RAILGUN",
-        "nextCaseStudy": "Next case study",
-        "gatewayFm": "Gateway.fm",
-        "howGatewayFmRuns": "How Gateway.fm runs rollup infrastructure on Logos. Case study in production."
       }
     }
   ]

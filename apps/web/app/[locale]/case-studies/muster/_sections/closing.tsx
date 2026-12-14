@@ -1,6 +1,7 @@
 import type { MusterCopySection } from '@repo/content/schemas'
 
 import { Button, ButtonArrowIcon } from '@/components/ui'
+import { ROUTES } from '@/constants/routes'
 import { Link } from '@/i18n/navigation'
 
 export function Closing({
@@ -43,8 +44,10 @@ export function Closing({
         >
           {copy.cta.label}
         </Button>
-        <div className="muster-next">
-          <p>{copy.nextLabel}</p>
+        <nav className="muster-next">
+          <Link href={ROUTES.caseStudies} className="cursor-pointer">
+            {copy.allCaseStudies}
+          </Link>
           {nextAvailable ? (
             <Link
               href={copy.next.href}
@@ -61,7 +64,7 @@ export function Closing({
               {nextCase}
             </span>
           )}
-        </div>
+        </nav>
       </div>
     </section>
   )
