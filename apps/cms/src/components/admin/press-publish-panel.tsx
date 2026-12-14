@@ -8,6 +8,8 @@ import {
 } from '@payloadcms/ui'
 import { useEffect, useState, type CSSProperties } from 'react'
 
+import { publicationState } from './press-publish-state'
+
 export const PRESS_PUBLISH_DONE_EVENT = 'press-publish:done'
 
 type Target = 'staging' | 'live'
@@ -31,6 +33,7 @@ type Step = {
 
 type PublishResponse = {
   ok?: boolean
+  alreadyLive?: boolean
   steps?: Step[]
   error?: string
 }
@@ -102,11 +105,12 @@ export const PressPublishPanel = () => {
   const {
     collectionSlug,
     id,
+    incrementVersionCount,
     setHasPublishedDoc,
     setUnpublishedVersionCount,
     unpublishedVersionCount,
   } = useDocumentInfo()
-  const { submit } = useForm()
+  const { reset, submit } = useForm()
   const modified = useFormModified()
   const status = useFormFields(([fields]) => fields._status?.value)
   const [running, setRunning] = useState(false)
@@ -115,7 +119,7 @@ export const PressPublishPanel = () => {
   const [confirming, setConfirming] = useState<`${Action}-${Target}` | null>(
     null
   )
-  const [retracted, setRetracted] = useState(false)
+  const [alreadyLive, setAlreadyLive] = useState<Action | null>(null)
   const [liveBlockedReason, setLiveBlockedReason] = useState<string | null>(
     null
   )
@@ -141,9 +145,26 @@ export const PressPublishPanel = () => {
 
   if (!collectionSlug || id === undefined || id === null) return null
 
+  const refreshDocument = async () => {
+    const response = await fetch(
+      `/api/${collectionSlug}/${id}?depth=0&draft=true`,
+      { credentials: 'same-origin' }
+    ).catch(() => null)
+    if (!response?.ok) return
+    const doc = (await response.json()) as Record<string, unknown> & {
+      _status?: string
+    }
+    await reset(doc)
+    const state = publicationState(doc._status)
+    setHasPublishedDoc(state.hasPublishedDoc)
+    setUnpublishedVersionCount(state.unpublishedVersionCount)
+    incrementVersionCount()
+  }
+
   const run = async (target: Target, action: Action) => {
     setConfirming(null)
     setError(null)
+    setAlreadyLive(null)
     setRunning(true)
     const needsSave =
       action === 'publish' &&
@@ -200,7 +221,7 @@ export const PressPublishPanel = () => {
         throw new Error(
           json.error ?? `The request failed (${response.status}).`
         )
-      if (action === 'retract') setRetracted(true)
+      setAlreadyLive(json.alreadyLive === true ? action : null)
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : String(caught))
       setSteps((current) =>
@@ -211,6 +232,7 @@ export const PressPublishPanel = () => {
         )
       )
     } finally {
+      await refreshDocument().catch(() => undefined)
       setRunning(false)
       window.dispatchEvent(new Event(PRESS_PUBLISH_DONE_EVENT))
     }
@@ -352,10 +374,11 @@ export const PressPublishPanel = () => {
           {error}
         </p>
       ) : null}
-      {retracted ? (
-        <p style={{ fontSize: 13, margin: '8px 0 0' }}>
-          The record is now a draft.{' '}
-          <a href={window.location.href}>Reload the page</a> to see it.
+      {alreadyLive ? (
+        <p style={{ fontSize: 13, fontWeight: 700, margin: '8px 0 0' }}>
+          {alreadyLive === 'retract'
+            ? 'Already removed from live. Nothing to promote, so no build or Discord message.'
+            : 'Already live. Nothing to promote, so no build or Discord message.'}
         </p>
       ) : null}
     </div>

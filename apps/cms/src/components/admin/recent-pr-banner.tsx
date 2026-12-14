@@ -5,6 +5,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { getContentWorkflowCollectionLabel } from '@/services/content-workflow/collection-metadata'
 
+import { PRESS_PUBLISH_DONE_EVENT } from './press-publish-panel'
+import { openPullRequestsOnly } from './press-publish-state'
+
 type RecentPullRequest = {
   headSha: string
   id: string | number
@@ -99,6 +102,17 @@ const RecentPrBannerInner = ({
   const [mergeError, setMergeError] = useState<string | null>(null)
   const [mergedPr, setMergedPr] = useState<MergePrResult | null>(null)
   const [mergingPr, setMergingPr] = useState<number | null>(null)
+  const [refreshKey, setRefreshKey] = useState(0)
+
+  useEffect(() => {
+    const refresh = () => {
+      setMergedPr(null)
+      setMergeError(null)
+      setRefreshKey((key) => key + 1)
+    }
+    window.addEventListener(PRESS_PUBLISH_DONE_EVENT, refresh)
+    return () => window.removeEventListener(PRESS_PUBLISH_DONE_EVENT, refresh)
+  }, [])
 
   const dismissKey = useMemo(() => {
     if (!collection || !result || result.pullRequests.length === 0) return null
@@ -125,7 +139,10 @@ const RecentPrBannerInner = ({
         if (cancelled) return
         setResult(
           res.ok
-            ? json
+            ? {
+                ...json,
+                pullRequests: openPullRequestsOnly(json.pullRequests),
+              }
             : {
                 pullRequests: [],
                 error: json.error ?? `request failed (${res.status})`,
@@ -147,7 +164,7 @@ const RecentPrBannerInner = ({
     return () => {
       cancelled = true
     }
-  }, [collection, page, slug])
+  }, [collection, page, refreshKey, slug])
 
   useEffect(() => {
     if (!dismissKey) return

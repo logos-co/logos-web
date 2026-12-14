@@ -74,6 +74,18 @@ export const publishPressRecord = createPressPublish({
       ? { pullRequestNumber: open.pullRequestNumber, commitSha: open.commitSha }
       : null
   },
+  awaitingLiveBuild: async (payload, targetPath) => {
+    const { totalDocs } = await payload.count({
+      collection: 'content-change-requests',
+      where: {
+        targetPath: { equals: targetPath },
+        status: { equals: 'merged' },
+        promotedAt: { exists: true },
+        publishedAt: { exists: false },
+      },
+    })
+    return totalDocs > 0
+  },
   mergeContentPullRequest,
   readFile: readContentText,
   triggerPublish: (environment) => triggerPublish(environment),
