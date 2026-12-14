@@ -17,7 +17,7 @@
     "sync:active-circles": "tsx --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/sync-active-circles.ts",
     "sync:broadcast-events": "tsx --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/sync-broadcast-events.ts",
     "generate:media-assets": "tsx --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/generate-media-assets.ts",
-    "build:assets": "concurrently --kill-others-on-fail --success all --prefix \"[{name}]\" --names basecamp,circles,events,media,zines,cities \"pnpm sync:basecamp-release\" \"pnpm sync:active-circles\" \"pnpm sync:broadcast-events --use-snapshot\" \"pnpm generate:media-assets\" \"pnpm generate:zines\" \"pnpm generate:city-chunks\"",
+    "build:assets": "concurrently --kill-others-on-fail --success all --prefix \"[{name}]\" --names basecamp,platforms,circles,events,media,zines,cities \"pnpm sync:basecamp-release\" \"pnpm sync:basecamp-platforms\" \"pnpm sync:active-circles\" \"pnpm sync:broadcast-events --use-snapshot\" \"pnpm generate:media-assets\" \"pnpm generate:zines\" \"pnpm generate:city-chunks\"",
     "generate:city-chunks": "tsx scripts/build-city-snapshot.ts",
     "build:export": "pnpm build",
     "build:copy-past-present-future": "bash scripts/copy-past-present-future.sh",
@@ -33,7 +33,8 @@
     "generate:fonts": "tsx scripts/generate-fonts.ts && pnpm -w exec prettier --write apps/web/app/google-fonts.ts apps/web/app/google-fonts-fallback.css",
     "generate:zines": "tsx scripts/generate-zine-assets.ts",
     "generate:programme-images": "tsx scripts/generate-programme-images.ts",
-    "generate:lambda-prize-images": "tsx scripts/generate-lambda-prize-images.ts"
+    "generate:lambda-prize-images": "tsx scripts/generate-lambda-prize-images.ts",
+    "sync:basecamp-platforms": "tsx scripts/sync-basecamp-platforms.ts"
   },
   "dependencies": {
     "@acid-info/logos-tokens": "workspace:*",

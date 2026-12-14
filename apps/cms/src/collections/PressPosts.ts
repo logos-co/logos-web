@@ -27,7 +27,7 @@ export const pressRow = (...fields: Field[]): Field => ({
   fields,
 })
 
-export const pressSlugField = (): Field => ({
+export const pressSlugField = (sourceField: 'title' | 'name'): Field => ({
   name: 'slug',
   type: 'text',
   required: true,
@@ -36,7 +36,12 @@ export const pressSlugField = (): Field => ({
   validate: (value: unknown, { data }: { data: Record<string, unknown> }) =>
     pressSlugError(value, data._status) ?? true,
   admin: {
-    components: { Field: '@/components/admin/press-fields#PressSlug' },
+    components: {
+      Field: {
+        path: '@/components/admin/press-fields#PressSlug',
+        clientProps: { sourceField },
+      },
+    },
   },
 })
 
@@ -141,7 +146,7 @@ const postFields = (kind: 'article' | 'episode'): Field[] => [
     { name: 'title', type: 'text', required: true },
     { name: 'subtitle', type: 'text' }
   ),
-  pressRow(pressSlugField(), {
+  pressRow(pressSlugField('title'), {
     name: 'publishedAt',
     label: 'Publish date',
     type: 'date',

@@ -173,3 +173,39 @@ describe('draft-aware content PR hooks', () => {
     }
   })
 })
+
+describe('press slug fields', () => {
+  const slugSource = (fields: unknown): unknown => {
+    for (const field of fields as Array<Record<string, unknown>>) {
+      if (field.name === 'slug') {
+        const component = (
+          field.admin as { components: { Field: { clientProps: unknown } } }
+        ).components.Field
+        return (component.clientProps as { sourceField: string }).sourceField
+      }
+      if (field.fields) {
+        const found = slugSource(field.fields)
+        if (found) return found
+      }
+    }
+    return undefined
+  }
+
+  it('regenerates each slug from a field the collection has', () => {
+    for (const collection of [
+      PressArticles,
+      PressEpisodes,
+      PressShows,
+      PressAuthors,
+      PressTags,
+    ]) {
+      const source = slugSource(collection.fields)
+      assert.ok(
+        JSON.stringify(collection.fields).includes(`"name":"${source}"`),
+        `${collection.slug} slug source ${String(source)} is not a field`
+      )
+    }
+    assert.equal(slugSource(PressAuthors.fields), 'name')
+    assert.equal(slugSource(PressTags.fields), 'name')
+  })
+})

@@ -370,7 +370,7 @@
         "right": ["is built in", "the real world."],
         "body": "Field Station shows what happens when a technology stack\nbuilt for parallel societies meets a movement with local\nproblems in mind.",
         "disclaimer": "Field Station / Rajasthan was a Logos residency run with ZuGrama at Dhun. All\nprojects shown are prototypes built by independent residents. None has been\naudited. They run on test networks, and none should be used with real money.",
-        "nextLabel": "Next case study",
+        "allCaseStudies": "All case studies",
         "next": {
           "label": "Muster",
           "href": "/case-studies/muster"
