@@ -72,7 +72,10 @@ export const PressShows: CollectionConfig = {
   },
   fields: [
     pressPublishField(),
-    pressRow({ name: 'title', type: 'text', required: true }, pressSlugField()),
+    pressRow(
+      { name: 'title', type: 'text', required: true },
+      pressSlugField('title')
+    ),
     ...pressImageField('logo', 'Logo'),
     writingField('description'),
     pressRelations('hosts', 'Hosts', 'press-authors'),
@@ -119,7 +122,10 @@ export const PressAuthors: CollectionConfig = {
     deletePressAuthorAsPullRequest
   ),
   fields: [
-    pressRow({ name: 'name', type: 'text', required: true }, pressSlugField()),
+    pressRow(
+      { name: 'name', type: 'text', required: true },
+      pressSlugField('name')
+    ),
     ...pressImageField('avatar', 'Avatar'),
     pressLegacyIdField(),
   ],
@@ -143,7 +149,10 @@ export const PressTags: CollectionConfig = {
     deletePressTagAsPullRequest
   ),
   fields: [
-    pressRow({ name: 'name', type: 'text', required: true }, pressSlugField()),
+    pressRow(
+      { name: 'name', type: 'text', required: true },
+      pressSlugField('name')
+    ),
     pressLegacyIdField(),
   ],
   timestamps: true,
