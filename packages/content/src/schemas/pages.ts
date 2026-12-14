@@ -47,12 +47,16 @@ export type { RfpProgrammeCopySection } from './pages/rfp-programme'
 import { lambdaPrizeCopySectionSchema } from './pages/lambda-prize'
 export { lambdaPrizeCopySectionSchema } from './pages/lambda-prize'
 export type { LambdaPrizeCopySection } from './pages/lambda-prize'
+import { gatewayCopySectionSchema } from './pages/gateway'
 import { musterCopySectionSchema } from './pages/muster'
 import { fieldStationCaseStudyCopySectionSchema } from './pages/field-station-case-study'
 export type { FieldStationCaseStudyCopySection } from './pages/field-station-case-study'
 import { prifiCopySectionSchema } from './pages/prifi'
 import { railgunCopySectionSchema } from './pages/railgun'
 export type { RailgunCopySection } from './pages/railgun'
+import { caseStudiesIndexCopySectionSchema } from './pages/case-studies-index'
+export { caseStudiesIndexCopySectionSchema } from './pages/case-studies-index'
+export type { CaseStudiesIndexCopySection } from './pages/case-studies-index'
 import { basecampRenewalSectionSchema } from './pages/basecamp-renewal'
 import { developerProgrammesCopySectionSchema } from './pages/developer-programmes'
 import { sectionKeySchema } from './pages/shared'
@@ -94,6 +98,7 @@ export type {
   ResearchCopySection,
   RoadmapCopySection,
 } from './pages/page-copy-sections'
+export type { GatewayCopySection, GatewayText } from './pages/gateway'
 export type { MusterCopySection } from './pages/muster'
 export type { PrifiCopySection } from './pages/prifi'
 export type { BasecampRenewalSection } from './pages/basecamp-renewal'
@@ -487,10 +492,12 @@ export const pageSectionSchema = z.discriminatedUnion('componentType', [
   mediaCalendarCopySectionSchema,
   mediaCopySectionSchema,
   podcastCopySectionSchema,
+  gatewayCopySectionSchema,
   musterCopySectionSchema,
   fieldStationCaseStudyCopySectionSchema,
   prifiCopySectionSchema,
   railgunCopySectionSchema,
+  caseStudiesIndexCopySectionSchema,
   broadcastCopySectionSchema,
   activistBuilderCopySectionSchema,
   activistLeaderStewardCopySectionSchema,

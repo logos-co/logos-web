@@ -9,7 +9,6 @@ import { RailgunMotion } from './_motion/railgun-motion'
 import { Basics } from './_sections/basics'
 import { Build } from './_sections/build'
 import { Closing } from './_sections/closing'
-import { Gateway } from './_sections/gateway'
 import { Hero } from './_sections/hero'
 import { Intro } from './_sections/intro'
 import { Privacy } from './_sections/privacy'
@@ -46,7 +45,7 @@ export default async function RailgunPage({
 
   return (
     <RailgunMotion className={newsreader.variable}>
-      <Hero copy={copy.hero} />
+      <Hero copy={copy.hero} allCaseStudies={copy.closing.allCaseStudies} />
       <div className="sheet">
         <Intro copy={copy.intro} />
         <Basics copy={copy.basics} />
@@ -58,7 +57,6 @@ export default async function RailgunPage({
         <Build copy={copy.build} />
         <Closing copy={copy.closing} />
       </div>
-      <Gateway copy={copy.gateway} />
     </RailgunMotion>
   )
 }

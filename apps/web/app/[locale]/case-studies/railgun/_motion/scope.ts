@@ -55,7 +55,6 @@ export function createMotionScope(root: HTMLElement) {
       for (const cleanup of cleanups.reverse()) cleanup()
       for (const animation of root.getAnimations({ subtree: true }))
         animation.cancel()
-      document.body.classList.remove('railgun-lock')
     },
   }
 }
