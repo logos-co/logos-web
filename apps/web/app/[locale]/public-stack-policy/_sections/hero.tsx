@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import Image from 'next/image'
 import type { PublicStackPolicyCopySection } from '@repo/content/schemas'
 
@@ -15,12 +16,12 @@ export function Hero({ copy }: { copy: PublicStackPolicyCopySection['hero'] }) {
           sizes="calc(100vw - 24px)"
           className="psp-hero-image"
         />
-        <span className="psp-hero-scrim" aria-hidden="true" />
         <h1 className="psp-hero-title">
-          {copy.title.split('\n').map((line) => (
-            <span key={line} className="psp-hero-title-line">
-              {line}
-            </span>
+          {copy.title.split('\n').map((line, index) => (
+            <Fragment key={index}>
+              {index > 0 && ' '}
+              <span className="psp-hero-title-line">{line}</span>
+            </Fragment>
           ))}
         </h1>
       </div>

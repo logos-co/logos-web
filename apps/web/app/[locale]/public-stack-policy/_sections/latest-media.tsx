@@ -1,73 +1,42 @@
 import Image from 'next/image'
 import type { PublicStackPolicyCopySection } from '@repo/content/schemas'
 
-import { ButtonArrowIcon } from '@/components/ui'
-import type { BlogArticleListingRow } from '@/lib/blog-engine'
 import { MediaLink } from '@/app/[locale]/media/_sections/blog-atoms'
 
-import { ArticleRow } from './article-row'
-import { SectionHeading, sectionHeadingId } from './atoms'
+import { ArrowCta, Lines, SectionHeading, sectionHeadingId } from './atoms'
+import { MediaEntry } from './media-entry'
 
-export const FEATURED_ARTICLE_COUNT = 2
-export const LISTED_ARTICLE_COUNT = 4
+type LatestMediaCopy = PublicStackPolicyCopySection['latestMedia']
 
-function FeaturedCard({
-  article,
-  kind,
-  cta,
-}: {
-  article: BlogArticleListingRow
-  kind: string
-  cta: string
-}) {
-  const hasSummary =
-    article.summary.length > 0 && article.summary !== article.description
+function FeaturedCard({ item }: { item: LatestMediaCopy['featured'][number] }) {
   return (
     <li>
-      <MediaLink href={article.href} className="psp-media-card cursor-pointer">
+      <MediaLink href={item.href} className="psp-media-card cursor-pointer">
         <div className="psp-media-image">
           <Image
-            src={article.cardImage}
-            alt=""
+            src={item.image.src}
+            alt={item.image.alt}
             fill
             sizes="(min-width: 768px) calc((100vw - 60px) / 2), calc(100vw - 48px)"
             className="psp-cover"
           />
         </div>
         <div className="psp-media-text">
-          <p className="psp-kind">{kind}</p>
-          <h3 className="psp-display">{article.title}</h3>
-          {article.description && (
-            <p className="psp-body-l psp-media-short">{article.description}</p>
-          )}
-          {hasSummary && <p className="psp-media-long">{article.summary}</p>}
+          <p className="psp-kind">{item.kind}</p>
+          <h3 className="psp-display">
+            <Lines>{item.title}</Lines>
+          </h3>
         </div>
         <span className="psp-card-link">
-          <span className="psp-cta inline-flex items-center gap-1.5 text-brand-dark-green">
-            <span className="font-mono text-xs leading-[1.35] font-semibold whitespace-nowrap uppercase">
-              {cta}
-            </span>
-            <ButtonArrowIcon />
-          </span>
+          <ArrowCta label={item.cta} />
         </span>
       </MediaLink>
     </li>
   )
 }
 
-export function LatestMedia({
-  copy,
-  articles,
-}: {
-  copy: PublicStackPolicyCopySection['latestMedia']
-  articles: BlogArticleListingRow[]
-}) {
+export function LatestMedia({ copy }: { copy: LatestMediaCopy }) {
   const headingId = sectionHeadingId('latest-media')
-  const featured = articles.slice(0, FEATURED_ARTICLE_COUNT)
-  const listed = articles.slice(
-    FEATURED_ARTICLE_COUNT,
-    FEATURED_ARTICLE_COUNT + LISTED_ARTICLE_COUNT
-  )
   return (
     <section
       id="latest-media"
@@ -76,18 +45,13 @@ export function LatestMedia({
     >
       <SectionHeading id={headingId}>{copy.heading}</SectionHeading>
       <ul className="psp-media-grid">
-        {featured.map((article, index) => (
-          <FeaturedCard
-            key={article.href}
-            article={article}
-            kind={copy.kind}
-            cta={copy.featuredCtas[index]}
-          />
+        {copy.featured.map((item) => (
+          <FeaturedCard key={item.href} item={item} />
         ))}
       </ul>
       <ul className="psp-article-rows">
-        {listed.map((article) => (
-          <ArticleRow key={article.href} article={article} />
+        {copy.entries.map((entry) => (
+          <MediaEntry key={entry.href} entry={entry} />
         ))}
       </ul>
     </section>

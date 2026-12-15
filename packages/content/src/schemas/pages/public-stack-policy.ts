@@ -42,8 +42,31 @@ export const publicStackPolicyCopySectionSchema = z.object({
   }),
   latestMedia: z.object({
     heading: text,
-    kind: text,
-    featuredCtas: z.array(text).length(2),
+    featured: z
+      .array(
+        z.object({
+          kind: text,
+          title: text,
+          href: linkHrefSchema,
+          image: mediaRefSchema,
+          cta: text,
+        })
+      )
+      .length(2),
+    entries: z
+      .array(
+        z.object({
+          date: text,
+          author: text.optional(),
+          title: text,
+          titleFont: z.enum(['serif', 'sans']),
+          summary: text,
+          href: linkHrefSchema,
+          image: mediaRefSchema,
+          cta: text,
+        })
+      )
+      .min(1),
   }),
   library: z.object({
     heading: text,

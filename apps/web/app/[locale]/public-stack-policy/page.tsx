@@ -3,17 +3,12 @@ import { isActiveLocale } from '@repo/content/locales'
 import type { PublicStackPolicyCopySection } from '@repo/content/schemas'
 
 import { ROUTES } from '@/constants/routes'
-import { getBlogArticleListing } from '@/lib/blog-engine'
 import { createPageMetadata } from '@/lib/page-metadata'
 import { createSectionFinder } from '@/lib/page-sections'
 
 import { rhymesText } from './_sections/fonts'
 import { Hero } from './_sections/hero'
-import {
-  FEATURED_ARTICLE_COUNT,
-  LatestMedia,
-  LISTED_ARTICLE_COUNT,
-} from './_sections/latest-media'
+import { LatestMedia } from './_sections/latest-media'
 import { Library } from './_sections/library'
 import { Subnav } from './_sections/subnav'
 import { WhatWeDo } from './_sections/what-we-do'
@@ -48,17 +43,7 @@ export default async function PublicStackPolicyPage({
     )
   }
 
-  const [page, listing] = await Promise.all([
-    getPageCopy(ROUTE, locale),
-    getBlogArticleListing(),
-  ])
-  const articles = listing
-    .filter((article) => article.cardImage.length > 0)
-    .slice(0, FEATURED_ARTICLE_COUNT + LISTED_ARTICLE_COUNT)
-  if (articles.length === 0) {
-    throw new Error('Public Stack Policy page requires at least one article')
-  }
-
+  const page = await getPageCopy(ROUTE, locale)
   const copy = findSection<PublicStackPolicyCopySection>(
     page.sections,
     'publicStackPolicyCopy',
@@ -69,9 +54,9 @@ export default async function PublicStackPolicyPage({
     <div className={`psp ${rhymesText.variable}`}>
       <Hero copy={copy.hero} />
       <Subnav copy={copy.subnav} />
-      <WhatWeDo copy={copy.whatWeDo} />
       <WhatWeLookAt copy={copy.whatWeLookAt} />
-      <LatestMedia copy={copy.latestMedia} articles={articles} />
+      <WhatWeDo copy={copy.whatWeDo} />
+      <LatestMedia copy={copy.latestMedia} />
       <Library copy={copy.library} />
     </div>
   )

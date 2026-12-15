@@ -14,8 +14,21 @@
   .psp-hero-photo {
     --psp-u: calc(100vw / 1440);
   }
+  .psp-hero-intro,
+  .psp .psp-body-l {
+    line-height: 1.1;
+  }
   .psp-hero-intro {
     max-width: 715px;
+  }
+  .psp-focus-body {
+    line-height: 1.2;
+  }
+  .psp-article-serif {
+    line-height: 1.1;
+  }
+  .psp-article-sans {
+    line-height: 1.15;
   }
 
   .psp-what-we-do {
@@ -23,6 +36,9 @@
   }
   .psp-do-text {
     height: auto;
+  }
+  .psp-do-text .psp-display {
+    white-space: normal;
   }
 
   .psp-latest-media {
@@ -38,10 +54,13 @@
   .psp-media-card {
     min-height: 0;
   }
+  .psp-media-text {
+    height: auto;
+  }
   .psp-article-row {
     grid-template-columns: 107px minmax(0, 1.3fr) minmax(0, 1fr) auto;
   }
-  .psp-article-time {
+  .psp-article-cta {
     margin-left: 32px;
   }
 
@@ -150,24 +169,14 @@
   .psp-media-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .psp-media-image {
-    aspect-ratio: 16 / 9;
-  }
   .psp .psp-media-card .psp-display {
     font-size: 36px;
   }
-  .psp-media-text,
-  .psp-media-short,
-  .psp-media-long {
-    max-width: none;
-  }
-
   .psp-article-row {
     grid-template-columns: 107px minmax(0, 1fr);
     align-items: center;
-    min-height: 0;
   }
-  .psp-article-time {
+  .psp-article-cta {
     display: none;
   }
 }

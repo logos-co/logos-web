@@ -21,7 +21,9 @@ export function WhatWeLookAt({
             <h3 className="psp-body-l">
               <Lines>{card.title}</Lines>
             </h3>
-            <p className="psp-focus-body">{card.body}</p>
+            <p className="psp-focus-body">
+              <Lines>{card.body}</Lines>
+            </p>
           </li>
         ))}
       </ul>
