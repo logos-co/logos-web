@@ -21,6 +21,10 @@ The CMS uses the provider in
 [`provider.ts`](../src/services/site-publish/provider.ts). Both modes use the dashboard's
 **Staging** and **Live** cards. **Publish live** always opens a confirmation dialog.
 
+Only administrators can trigger **Publish live** or **Sync production**. Both actions are disabled
+by default on Vercel and `dev-*`/`staging-*` CMS instances unless `CMS_ALLOW_PRODUCTION=true` is
+set. Signed-in editors can still view status and trigger **Build staging**.
+
 In Vercel mode, **Build staging** requests a new `develop` deployment. **View staging** opens
 the Vercel branch preview. Confirming **Publish live** requests a new `master` deployment for
 logos.co. Staging is optional. The dashboard follows the GitHub Actions run. The run verifies
@@ -30,25 +34,6 @@ In infrastructure mode, **Build staging** captures the published media once, bui
 `develop` and fast-forwards `deploy-develop`. **View staging** opens dev.logos.co. The live
 confirmation names the staging build. Live builds from `master` with the reviewed staging
 media and calendar snapshots. **View live** opens logos.co.
-
-## Who can publish live and sync production
-
-Only administrators can use **Publish live** and **Sync production**. Signed-in editors can still
-view status and use **Build staging**.
-
-The CMS also blocks both production actions on instances that should not touch production. By
-default it blocks them when the `VERCEL` environment variable is set, or when the hostname in
-`NEXT_PUBLIC_SERVER_URL` starts with `dev-` or `staging-`, and allows them everywhere else,
-including local development. Set `CMS_ALLOW_PRODUCTION` to override that detection: `true` enables
-both actions, and any other non-empty value, such as `false`, disables them, even on a self-hosted
-production CMS. An unset or empty value falls back to the automatic detection.
-`docker-compose.prod.yml` passes the variable through and leaves it empty by default.
-
-A blocked button stays disabled and the dashboard shows the reason. The **Live** card says "Live
-publishing is disabled on this CMS instance." or "Only administrators can publish live.", and the
-**Sync production** panel says "Production branch sync is disabled on this CMS instance." or "Only
-administrators can sync production." A direct `POST /api/site-publish` for `production` or
-`POST /api/content-workflow/sync-production` gets HTTP 403 with the same message.
 
 ## Set up the Vercel Deploy Hooks
 
@@ -62,7 +47,7 @@ administrators can sync production." A direct `POST /api/site-publish` for `prod
    messages and logs.
 4. Once the workflow is merged to `develop` and the updated CMS is deployed, start a staging
    build and verify that Vercel rebuilds `develop`. The CMS uses the existing
-   GitHub App.
+   GitHub App and needs no new runtime configuration or database migration.
 
 When infrastructure is available again, restore the domain routing and switch the provider
 in code to `infra`. The infrastructure workflow and its existing credentials remain available.
@@ -99,48 +84,6 @@ fast-forward (content-only or an approved release PR) takes it to `master`, and 
 `publishedAt` when a live publish follows that promotion. A push to `master` made outside the CMS is
 not recorded there.
 
-## Publishing a press record
-
-Press articles, episodes and shows can go all the way to the site from their record page, without
-the dashboard. The record page has **Publish to staging**, **Publish to live**, **Retract from
-staging** and **Retract from live** in the sidebar. Any signed-in editor can use them; the CMS merges
-its own PR, as **Merge** already does. The editor workflow is in [press.md](press.md#publishing-from-the-record).
-
-The buttons call `POST /api/press-publish` with `collection`, `id`, `target` (`staging` or `live`)
-and `action` (`publish` or `retract`), a same-origin JSON request like the other buttons
-([`publish-record.ts`](../src/services/press-publish/publish-record.ts)). The route reuses the
-existing services and stops at the first step that fails:
-
-1. Retract only: if the record is published, it moves it back to draft. Unpublishing a published
-   press record opens a PR that deletes all of its files (the same PR an Unpublish click opens).
-2. It merges the record's open content PR into the PR base branch through the **Merge** path, which
-   sets `mergedBy`. With no open PR it skips the merge.
-3. It reads the staging branch: a published record must have its `index.json` there, a retracted one
-   must have none of its files. Otherwise it stops and says why.
-4. Staging: it requests a staging build through the site publish service and stops there.
-5. Live: it runs **Sync production** (setting `promotedBy` when `master` moves), checks the files on
-   the production branch the same way, requests a live build (setting `publishedBy`) and posts to
-   Discord when `PRESS_DISCORD_WEBHOOK_URL` is set. A live publish does not request a staging build,
-   because a running build blocks the next request in Vercel mode.
-
-Live publish and live retraction follow the dashboard's instance rule: they are refused, and the
-buttons disabled, wherever `isProductionActionsAllowed` says no (Vercel and `dev-`/`staging-` hosts
-unless `CMS_ALLOW_PRODUCTION=true`). They do not need the admin role, but an editor who is not an
-admin can only move `master` when everything `master` lacks is this record's files, its old directory
-after a slug or show change (from `resource-renames`), plus CMS uploads; otherwise the route stops and
-asks for an admin's Sync production. The fast-forward is pinned to the `develop` commit that check
-read, even when `master` already matched `develop`. Admins get the full Sync production, as on the dashboard.
-
-Steps that are already done are skipped, so after a failure the editor clicks the same button again.
-A release PR stops the live publish with the same message as Sync production.
-Publishing live from a record is refused in infrastructure mode, which needs a reviewed staging
-build; use the dashboard there.
-
-For local runs, `SITE_PUBLISH_DISPATCH_STUB=true` simulates the build instead of requesting it (see
-[environment.md](environment.md#press-publishing)): the CMS records a finished, successful run in
-memory and reads build history from those runs instead of GitHub Actions, so reservations confirm
-at once and the dashboard cards show the simulated run. It needs no Actions permission.
-
 ## Promoting `develop` to `master`
 
 The live build runs from `master`, so merged content has to reach `master` first. `master` and
@@ -162,8 +105,7 @@ Requests list works like this:
    check as a content PR merge, the CMS App fast-forwards `master` to the `develop` commit it
    checked.
 3. Otherwise, or when that fast-forward fails, the CMS opens a release PR and links to it. A
-   maintainer reviews it on GitHub, and an administrator clicks Sync production again after the
-   approval.
+   maintainer reviews it on GitHub, and an editor clicks Sync production again after the approval.
 
 The response's `promotion.kind` says which path ran: `fast-forward`, `release-pr` (just opened),
 `release-pr-pending`, `release-pr-fast-forward` or `release-pr-refused`. When a fast-forward is
@@ -192,11 +134,10 @@ add `--force`.
 ## What infrastructure publishing needs
 
 - The workflow merged to `develop` and the current CMS code deployed.
-- The CMS GitHub App with **Contents: read and write**, **Pull requests: read and write**,
-  **Metadata: read** and **Actions: read**. Accept any installation permission update after
-  changing them. The dispatch itself uses Contents, and the status and snapshot checks use Actions.
-  The CMS requests each installation token for the configured repository only and with just these
-  permissions, even when the installation grants more.
+- The CMS GitHub App with **Contents: read and write**, **Pull requests: read and write** and
+  **Metadata: read**. Accept any installation permission update after changing them. The CMS
+  dispatches the workflow and reads its runs and artifacts with the same repository-scoped token:
+  logos-co/logos-web is public, so run status needs no Actions permission.
 - The `STRAPI_API_KEY` and `SIMPLECAST_ACCESS_TOKEN` repository secrets, which the staging build
   already uses. The App ID goes in the `SITE_PUBLISH_APP_ID` repository variable and a private key
   for that App in the `SITE_PUBLISH_APP_PRIVATE_KEY` secret. No Vault or CMS host variables are
@@ -218,25 +159,17 @@ successful staging preview from this workflow and that its artifact has not expi
 check fails, build staging again. The snapshot never lands in the public export, and remote media
 URLs stay remote: the snapshot records the list of published items, not copies of every file.
 
-## Build request reservations
+## Infrastructure deployment reservations
 
-Every build request, from the dashboard or from a press record, first takes a row in
-`payload.site_publish_reservations` ([`reservations.ts`](../src/services/site-publish/reservations.ts)).
-There is one row per environment (`key` is `dev` or `production`), inserted in Postgres, so two
-requests for the same environment never both reach GitHub, across all CMS replicas. In Vercel mode a
-pending staging request does not hold up a live one; in infrastructure mode a pending request for
-either environment blocks both, and a request that finds the other environment reserved gives up.
-The infrastructure workflow also runs in a single `site-publish` concurrency group.
+The infrastructure workflow runs in a single `site-publish` concurrency group. The CMS also uses a
+row in `payload.site_publish_reservations` with a unique `key` of `site`, inserted in Postgres, which
+serialises the two environments across all CMS replicas. The row stays until GitHub Actions reports
+a newer run, so a request whose response got lost keeps its reservation rather than inviting a
+retry that GitHub may have already accepted. A dispatch the CMS can see was rejected releases it
+straight away.
 
-The row stays until GitHub Actions reports a newer run for that environment, so a request whose
-response got lost keeps its reservation rather than inviting a retry that GitHub may have already
-accepted. A dispatch the CMS can see was rejected releases it straight away. While a row is held the
-card says a build request is awaiting confirmation.
-
-Each row expires 10 minutes after it was taken. A dispatch GitHub accepted shows up as a queued run
-within seconds, so a row that old belongs to a request that never started, and the next request takes
-it over. Nobody has to delete rows by hand; if a build seems lost, wait out the 10 minutes and check
-the Actions tab before you retry.
+Infrastructure reservations never expire. If a request was interrupted and no run ever appeared, check that no
+site publish workflow is pending or running before deleting the row by hand.
 
 ## Why an infrastructure publish can be refused
 
