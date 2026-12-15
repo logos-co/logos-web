@@ -1,4 +1,3 @@
-import { isPressPreviewArticle } from '@/lib/press-preview'
 import { ROUTES } from '@/constants/routes'
 import {
   stripBlogHtml,
@@ -84,6 +83,6 @@ export function buildMediaSearchDocuments(
   basePath = ''
 ): MediaSearchDocument[] {
   return posts
-    .filter((post) => isPublishedPost(post) || isPressPreviewArticle(post))
+    .filter(isPublishedPost)
     .map((post) => toDocument(post, manifest, basePath))
 }

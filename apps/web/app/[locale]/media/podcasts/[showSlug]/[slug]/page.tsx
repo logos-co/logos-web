@@ -1,4 +1,3 @@
-import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 
 import { isActiveLocale } from '@repo/content/locales'
@@ -10,7 +9,7 @@ import { routing } from '@/i18n/routing'
 import {
   getBlogPodcastDetail,
   getBlogPodcastPaths,
-  PressPostUnavailableError,
+  getBlogSocialImage,
 } from '@/lib/blog-content'
 import { withLocalMediaImages } from '@/lib/media-image-manifest'
 import { absoluteUrl, createDefaultMetadata } from '@/lib/metadata'
@@ -21,19 +20,8 @@ import {
 
 export const dynamicParams = false
 
-/**
- * A post the CMS listed but that is unreadable during an outage, with
- * ALLOW_CONTENT_FETCH_FAILURE=1, renders the 404 page instead of stopping the
- * export. Every other failure still stops it.
- */
-async function loadPodcast(showSlug: string, slug: string) {
-  try {
-    return await getBlogPodcastDetail(showSlug, slug)
-  } catch (error) {
-    if (error instanceof PressPostUnavailableError) notFound()
-    throw error
-  }
-}
+const socialImage = (showSlug: string, slug: string) =>
+  getBlogSocialImage({ type: 'episode', show: showSlug, slug })
 
 export async function generateStaticParams() {
   const paths = await getBlogPodcastPaths()
@@ -56,14 +44,17 @@ export async function generateMetadata({
     throw new Error(`generateMetadata received non-active locale "${locale}"`)
   }
 
-  const podcast = await loadPodcast(showSlug, slug)
+  const [podcast, image] = await Promise.all([
+    getBlogPodcastDetail(showSlug, slug),
+    socialImage(showSlug, slug),
+  ])
   return createDefaultMetadata({
     title: `${podcast.title} | Logos`,
     description: podcast.description,
     locale,
     path: ROUTES.mediaPodcast(podcast.showSlug, podcast.slug),
     noindex: podcast.isDraft,
-    image: podcast.ogImage ?? podcast.coverImage,
+    image,
   })
 }
 
@@ -77,12 +68,9 @@ export default async function PodcastPage({
     throw new Error(`PodcastPage received non-active locale "${locale}"`)
   }
 
-  // The slug came from generateStaticParams, so a failure here means the CMS
-  // is down or the content is malformed, and the export should stop rather
-  // than publish a 404 in place of a real page (loadPodcast has the one outage
-  // exception).
-  const [podcast, t] = await Promise.all([
-    loadPodcast(showSlug, slug),
+  const [podcast, image, t] = await Promise.all([
+    getBlogPodcastDetail(showSlug, slug),
+    socialImage(showSlug, slug),
     getTranslations('mediaDetail'),
   ])
 
@@ -121,7 +109,7 @@ export default async function PodcastPage({
           path: podcastPath,
           name: podcast.title,
           description: podcast.description,
-          image: podcast.ogImage?.url ?? podcast.coverImage?.url,
+          image: image && absoluteUrl(image.url),
           datePublished: podcast.publishedAt,
           episodeNumber: podcast.episodeNumber,
           series: podcast.show

@@ -126,6 +126,7 @@ describe('strapiToPress', () => {
       'featured',
       'relatedPosts',
       'blocks',
+      'fromWakuBlog',
     ])
     expect(index).toMatchObject({
       legacyId: 7,
@@ -134,7 +135,11 @@ describe('strapiToPress', () => {
       tags: ['blockchain-2', 'blockchain'],
       ogImage: { src: '/cms/uploads/og_1234567890.jpg', width: 1200 },
       relatedPosts: [{ type: 'article', slug: 'other' }],
+      fromWakuBlog: true,
     })
+    expect(
+      JSON.parse(files.get('content/press/articles/other/index.json')!)
+    ).not.toHaveProperty('fromWakuBlog')
     expect(files.get('content/press/articles/April-progress/body.html')).toBe(
       '<p>Hi <img src="/cms/uploads/a_1234567890.png"></p>\n<p>Two</p>\n'
     )

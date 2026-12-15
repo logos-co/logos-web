@@ -67,7 +67,6 @@ if (app === 'apps/cms')
     'apps/web/app/google-fonts.ts',
     'apps/web/app/google-fonts-fallback.css',
     'apps/web/css',
-    'apps/web/lib/press-preview-articles.json',
     'apps/web/messages/en.json',
     'apps/web/public/fonts',
   ])

@@ -643,6 +643,10 @@ export interface PressArticle {
   slug: string;
   publishedAt: string;
   featured?: boolean | null;
+  /**
+   * The body already starts with the cover and summary, so the page does not repeat them, and old blog.waku.org links to this post point here.
+   */
+  fromWakuBlog?: boolean | null;
   coverImage?: (number | null) | Media;
   /**
    * Leave empty to use the alt text of the media item.
@@ -1433,6 +1437,7 @@ export interface PressArticlesSelect<T extends boolean = true> {
   slug?: T;
   publishedAt?: T;
   featured?: T;
+  fromWakuBlog?: T;
   coverImage?: T;
   coverImageAlt?: T;
   coverImageCaption?: T;

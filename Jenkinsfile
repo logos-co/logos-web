@@ -16,7 +16,6 @@ pipeline {
 
   options {
     disableConcurrentBuilds()
-    copyArtifactPermission('/website/logos.co')
     buildDiscarder(logRotator(
       numToKeepStr: '20',
       daysToKeepStr: '30',
@@ -33,11 +32,6 @@ pipeline {
       name: 'SITE_PUBLISH',
       defaultValue: false,
       description: 'Rebuild the static site from the CMS without rebuilding the Payload image.',
-    )
-    string(
-      name: 'PREVIEW_BUILD',
-      defaultValue: '',
-      description: 'For a manual live publish, the develop build number reviewed on dev.logos.co.',
     )
     string(
       name: 'NEXT_PUBLIC_HCAPTCHA_SITEKEY',
@@ -68,60 +62,27 @@ pipeline {
 
   stages {
 
-    stage('Restore reviewed media') {
-      when { expression { params.SITE_PUBLISH && isMasterBranch() } }
-      steps {
-        script {
-          if (!(params.PREVIEW_BUILD ==~ /[1-9][0-9]*/)) {
-            error('Review dev.logos.co and select its successful build number before publishing live.')
-          }
-          // The deployed website jobs are named after domains, not Git branches.
-          copyArtifacts(
-            projectName: '/website/dev.logos.co',
-            selector: specific(params.PREVIEW_BUILD),
-            filter: 'press-snapshot.json,apps/web/lib/data/broadcast-events.snapshot.json',
-            fingerprintArtifacts: true,
-          )
-        }
-      }
-    }
-
     stage('Build the web app') {
       steps {
         script {
-          /* The /media pages are built from the blog CMS (Strapi) and Simplecast,
-           * so the build fails without these. */
           withCredentials([
-            string(credentialsId: 'logos-web-strapi-api-key', variable: 'STRAPI_API_KEY'),
             string(credentialsId: 'logos-web-simplecast-access-token', variable: 'SIMPLECAST_ACCESS_TOKEN'),
           ]) {
             withEnv([
               "NEXT_PUBLIC_LOGOS_API_URL=${logosApiUrl()}",
               "NEXT_PUBLIC_HCAPTCHA_SITEKEY=${params.NEXT_PUBLIC_HCAPTCHA_SITEKEY}",
               "NEXT_PUBLIC_API_MODE=${apiMode()}",
+              "BROADCAST_EVENTS_SNAPSHOT=${env.WORKSPACE}/apps/web/lib/data/broadcast-events.snapshot.json",
             ]) {
-              if (!(params.SITE_PUBLISH && isMasterBranch())) {
-                // Resolve media once so feeds, cards and article pages use the same content.
-                nix.develop('pnpm --filter web exec tsx scripts/capture-press-snapshot.ts',
-                  keepEnv: ['STRAPI_API_KEY', 'SIMPLECAST_ACCESS_TOKEN', 'NEXT_PUBLIC_API_MODE'])
-              }
-              withEnv([
-                "PRESS_CONTENT_SNAPSHOT=${env.WORKSPACE}/press-snapshot.json",
-                "BROADCAST_EVENTS_SNAPSHOT=${env.WORKSPACE}/apps/web/lib/data/broadcast-events.snapshot.json",
-              ]) {
-                // External CMS changes do not change Turbo's source hash.
-                nix.develop('pnpm turbo run build --filter=web --force',
-                  keepEnv: [
-                    'NEXT_PUBLIC_LOGOS_API_URL',
-                    'NEXT_PUBLIC_HCAPTCHA_SITEKEY',
-                    'NEXT_PUBLIC_API_MODE',
-                    'STRAPI_API_KEY',
-                    'SIMPLECAST_ACCESS_TOKEN',
-                    'PRESS_CONTENT_SNAPSHOT',
-                    'BROADCAST_EVENTS_SNAPSHOT'
-                  ]
-                )
-              }
+              nix.develop('pnpm turbo run build --filter=web',
+                keepEnv: [
+                  'NEXT_PUBLIC_LOGOS_API_URL',
+                  'NEXT_PUBLIC_HCAPTCHA_SITEKEY',
+                  'NEXT_PUBLIC_API_MODE',
+                  'SIMPLECAST_ACCESS_TOKEN',
+                  'BROADCAST_EVENTS_SNAPSHOT'
+                ]
+              )
             }
           }
         }
@@ -179,10 +140,6 @@ pipeline {
     }
   }
   post {
-    success {
-      // Only successful previews expose a promotable snapshot to the master job.
-      archiveArtifacts artifacts: 'press-snapshot.json,apps/web/lib/data/broadcast-events.snapshot.json', fingerprint: true
-    }
     cleanup { cleanWs() }
   }
 }

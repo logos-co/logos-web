@@ -8,6 +8,7 @@ export function allowContentFetchFailure(
   sourceOverride?:
     | 'ALLOW_ACTIVE_CIRCLES_FETCH_FAILURE'
     | 'ALLOW_BROADCAST_EVENTS_FETCH_FAILURE'
+    | 'ALLOW_SIMPLECAST_FETCH_FAILURE'
 ): void {
   const flag =
     sourceOverride && env[sourceOverride]

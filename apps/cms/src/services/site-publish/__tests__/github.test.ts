@@ -24,7 +24,6 @@ const workflowRun = (
 })
 const api = (overrides: Partial<GithubPublishApi> = {}): GithubPublishApi => ({
   listRuns: async () => [workflowRun()],
-  listArtifacts: async () => [{ name: 'press-snapshot', expired: false }],
   dispatch: async () => {},
   ...overrides,
 })
@@ -51,7 +50,6 @@ describe('GitHub App site publishing', () => {
       (await client.listRuns('production')).map((run) => run.id),
       [45]
     )
-    assert.equal((await client.listRuns('dev'))[0]?.hasSnapshot, true)
   })
   it('maps queued, running and failed workflow runs without promoting them', async () => {
     for (const [status, conclusion, state] of [
@@ -62,8 +60,6 @@ describe('GitHub App site publishing', () => {
       const client = createGithubPublishClient(
         api({
           listRuns: async () => [workflowRun({ status, conclusion })],
-          listArtifacts: async () =>
-            assert.fail('must not read an unsuccessful snapshot'),
         }),
         'develop',
         'infra'
@@ -71,31 +67,9 @@ describe('GitHub App site publishing', () => {
       const run = (await client.listRuns('dev'))[0]!
       assert.equal(run.state, state)
       assert.equal(run.succeeded, false)
-      assert.equal(run.hasSnapshot, false)
     }
   })
-  it('rejects missing, expired and deleted snapshots', async () => {
-    for (const artifacts of [
-      [],
-      [{ name: 'other', expired: false }],
-      [{ name: 'press-snapshot', expired: true }],
-      [
-        {
-          name: 'press-snapshot',
-          expired: false,
-          expires_at: '2000-01-01T00:00:00Z',
-        },
-      ],
-    ]) {
-      const client = createGithubPublishClient(
-        api({ listArtifacts: async () => artifacts }),
-        'develop',
-        'infra'
-      )
-      assert.equal((await client.listRuns('dev'))[0]?.hasSnapshot, false)
-    }
-  })
-  it('dispatches reviewed live media and omits preview IDs on staging requests', async () => {
+  it('dispatches the reviewed staging build and omits it on staging requests', async () => {
     const submitted: unknown[] = []
     const client = createGithubPublishClient(
       api({
@@ -143,15 +117,13 @@ describe('GitHub App site publishing', () => {
   })
 })
 
-it('dispatches Vercel live without reading or sending a staging snapshot', async () => {
+it('dispatches Vercel live without a staging build number', async () => {
   const submitted: unknown[] = []
   const client = createGithubPublishClient(
     api({
       dispatch: async (payload) => {
         submitted.push(payload)
       },
-      listArtifacts: async () =>
-        assert.fail('Vercel must not read GitHub Actions artifacts'),
     }),
     'develop',
     'vercel'
