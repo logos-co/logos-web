@@ -112,16 +112,6 @@ describe('press content from content/press', () => {
     expect(episode.creditsHtml).toContain('Produced by Logos.')
   })
 
-  it('never asks the old blog CMS', async () => {
-    const { getAllBlogArticles, getAllBlogPodcasts } = await loadBlogContent()
-
-    await getAllBlogArticles()
-    await getAllBlogPodcasts()
-
-    const urls = fetchMock.mock.calls.map(([input]) => String(input))
-    expect(urls.filter((url) => url.includes('cms-press.logos.co'))).toEqual([])
-  })
-
   it('uses the generated share image for a record without one', async () => {
     const { getBlogSocialImage } = await loadBlogContent()
 

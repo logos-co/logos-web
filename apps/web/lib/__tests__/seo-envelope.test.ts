@@ -91,8 +91,8 @@ describe('social card URLs', () => {
     ['/images/muster/cover.jpg', `${preview}/images/muster/cover.jpg`],
     ['https://logos.co/og.jpeg?v=2', `${preview}/og.jpeg?v=2`],
     [
-      'https://cms-press.logos.co/cover.jpg',
-      'https://cms-press.logos.co/cover.jpg',
+      'https://example.com/cover.jpg',
+      'https://example.com/cover.jpg',
     ],
   ])(
     'resolves %s for the current preview deployment',
