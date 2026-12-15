@@ -32,7 +32,7 @@
         },
         "versions": {
           "label": "View all versions →",
-          "href": "https://github.com/logos-co/logos-basecamp/releases",
+          "href": "https://github.com/logos-co/logos-basecamp/releases/latest",
           "external": true
         },
         "platforms": [
