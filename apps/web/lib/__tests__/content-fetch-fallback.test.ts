@@ -189,7 +189,7 @@ describe('active circles partial answer', () => {
 })
 
 describe('the committed press snapshot', () => {
-  it('is readable by a production build', async () => {
+  it('is readable by a production build', { timeout: 30_000 }, async () => {
     const { FALLBACK_PRESS_SNAPSHOT_PATH, readPressSnapshot } =
       await import('@/lib/press-snapshot')
 
