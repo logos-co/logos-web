@@ -28,8 +28,10 @@ FROM base AS deps
 # Copy the workspace manifest layer first for better layer caching.
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json .npmrc ./
 COPY apps/cms/package.json apps/cms/package.json
+COPY apps/web/package.json apps/web/package.json
 COPY packages/config/package.json packages/config/package.json
 COPY packages/content/package.json packages/content/package.json
+COPY packages/media/package.json packages/media/package.json
 COPY packages/tokens/package.json packages/tokens/package.json
 COPY packages/types/package.json packages/types/package.json
 COPY packages/ui/package.json packages/ui/package.json
@@ -58,7 +60,7 @@ ENV NODE_ENV=production \
 # monorepo sources on top.
 COPY --from=deps /app/ ./
 COPY . .
-RUN pnpm --filter cms build
+RUN pnpm --filter @acid-info/logos-ui build && pnpm --filter cms build
 
 # -----------------------------------------------------------------------------
 # runner — production runtime. Runs `next start` via pnpm.

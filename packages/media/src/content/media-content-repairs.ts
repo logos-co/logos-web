@@ -1,6 +1,5 @@
-import migratedWakuSlugs from './press-preview-articles.json'
-import { normaliseYoutubeFrameUrl, youtubeVideoId } from '@repo/media/content'
 import type { MediaHtmlTree } from './media-html-anchors'
+import { normaliseYoutubeFrameUrl, youtubeVideoId } from './media-embed'
 
 type HtmlNode = MediaHtmlTree['children'][number]
 type HtmlElement = Extract<HtmlNode, { type: 'element' }>
@@ -35,7 +34,10 @@ function classes(node: HtmlElement): string[] {
   return Array.isArray(value) ? value.map(String) : []
 }
 
-function repairHref(href: string): string | null {
+function repairHref(
+  href: string,
+  migratedWakuSlugs: ReadonlySet<string>
+): string | null {
   let url: URL
   try {
     url = new URL(href)
@@ -64,13 +66,17 @@ function repairHref(href: string): string | null {
   const original = url.pathname.replace(/^\/+|\/+$/g, '')
   if (!original) return '/media/articles'
   const slug = original.replace(/^\d{4}-\d{2}-\d{2}-/, '')
-  if (migratedWakuSlugs.includes(slug)) {
+  if (migratedWakuSlugs.has(slug)) {
     return `/media/article/${slug}${url.search}${url.hash}`
   }
   return null
 }
 
-function rewrite(node: HtmlChild, insideTableWrapper = false): HtmlChild[] {
+function rewrite(
+  node: HtmlChild,
+  migratedWakuSlugs: ReadonlySet<string>,
+  insideTableWrapper = false
+): HtmlChild[] {
   if (node.type === 'text') {
     return [{ ...node, value: replaceRetiredDiscordInvites(node.value) }]
   }
@@ -90,10 +96,10 @@ function rewrite(node: HtmlChild, insideTableWrapper = false): HtmlChild[] {
     names.includes('media-detail-table') ||
     (node.tagName === 'figure' && names.includes('table'))
   const children = node.children.flatMap((child) =>
-    rewrite(child, tableWrapper)
+    rewrite(child, migratedWakuSlugs, tableWrapper)
   )
   if (node.tagName === 'a' && typeof node.properties.href === 'string') {
-    const href = repairHref(node.properties.href)
+    const href = repairHref(node.properties.href, migratedWakuSlugs)
     if (href === null) {
       return node.properties.id
         ? [
@@ -149,11 +155,13 @@ function rewrite(node: HtmlChild, insideTableWrapper = false): HtmlChild[] {
   return [result]
 }
 
-export function rehypeMediaContentRepairs() {
+export function rehypeMediaContentRepairs(
+  migratedWakuSlugs: ReadonlySet<string>
+) {
   return (tree: MediaHtmlTree): MediaHtmlTree => ({
     ...tree,
     children: tree.children.flatMap<HtmlNode>((node) =>
-      node.type === 'doctype' ? [node] : rewrite(node)
+      node.type === 'doctype' ? [node] : rewrite(node, migratedWakuSlugs)
     ),
   })
 }
