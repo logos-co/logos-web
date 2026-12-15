@@ -168,13 +168,12 @@ describe('Next deployment configuration', () => {
 
 describe('self-host deployment environment wiring', () => {
   it('passes only the Server Actions key into the Docker build', async () => {
-    const [composeFile, dockerfile, envExample, jenkinsfile] =
-      await Promise.all([
-        readFile('../../docker-compose.prod.yml', 'utf8'),
-        readFile('Dockerfile', 'utf8'),
-        readFile('.env.docker.example', 'utf8'),
-        readFile('../../Jenkinsfile', 'utf8'),
-      ])
+    const [composeFile, dockerfile, envExample, jenkinsfile] = await Promise.all([
+      readFile('../../docker-compose.prod.yml', 'utf8'),
+      readFile('Dockerfile', 'utf8'),
+      readFile('.env.docker.example', 'utf8'),
+      readFile('../../Jenkinsfile', 'utf8'),
+    ])
 
     assert.match(
       composeFile,

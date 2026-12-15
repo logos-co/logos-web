@@ -10,23 +10,6 @@ Articles imported from blog.waku.org have **Migrated from blog.waku.org** ticked
 
 The Summary, Body, Credits, Transcript and show Description fields share one editor. Its toolbar covers headings, bold, italic, underline, strikethrough, inline code, sub and superscript, links, lists, quotes, horizontal rules, tables, code blocks, YouTube videos, footnotes and images from the media library. Images must be raster files uploaded to **Media**; the alt text comes from the media item unless you set one on the image itself.
 
-## Publishing from the record
-
-Once an article, episode or show is saved, its sidebar has a **Site** panel with four buttons. Each asks you to confirm, then lists every step with a tick, a dash for a step that was not needed, or a cross and the reason it stopped.
-
-| Button                   | What it does                                                                                                   |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| **Publish to staging**   | Publishes your changes (opening or updating the PR), merges the PR into `develop` and starts a staging build.  |
-| **Publish to live**      | Does the same merge, then moves `master` up to `develop`, starts a logos.co build and posts to Discord.        |
-| **Retract from staging** | Moves the record back to draft, which opens a PR that deletes its files, merges it and starts a staging build. |
-| **Retract from live**    | Does the same, then releases it to logos.co and posts to Discord. The record stays in the CMS as a draft.      |
-
-You do not need a second editor: any signed-in editor can publish and retract, and the CMS merges its own PR. The live buttons are disabled on CMS instances where live publishing is off (staging and Vercel CMS hosts unless `CMS_ALLOW_PRODUCTION=true`). If `master` is also missing changes from other records, an editor's live action stops and asks an admin to run Sync production first; an admin's releases everything merged into `develop`. If a step fails, for example because another build is still running, fix the cause or wait and click the same button again; finished steps are skipped. The mechanics, the audit fields and the failure cases are in [publishing.md](publishing.md#publishing-a-press-record).
-
-**Unpublish** in the document header also opens the PR that deletes the record's files, but it stops there: merge it with **Merge**, or use a Retract button to finish the job. **Save Draft** on a published record never touches the site.
-
-The Discord message keeps the wording of the notification editors had before the CMS ("Post published" with the logos.co link, or "Post unpublished") and needs `PRESS_DISCORD_WEBHOOK_URL`, see [environment.md](environment.md#press-publishing).
-
 ## Preview
 
 Articles and episodes have a **Live Preview** button in the record header. It opens the record as logos.co will show it, beside the form, and updates as you type, before you save. **Preview** opens the same page in a new tab; that page shows the last saved draft and needs a reload to pick up later saves.
@@ -34,6 +17,23 @@ Articles and episodes have a **Live Preview** button in the record header. It op
 The preview pages are `/preview/article/<id>` and `/preview/episode/<id>` on the CMS origin. They need the same sign-in as the admin, send signed-out visitors to the login page and ask search engines not to index them. They render the [`@repo/media`](../../../packages/media/README.md) components with the site's fonts, Tailwind setup and copy from `apps/web`, so a change to the article page shows in both places. Images load from the CMS upload, since a draft has no resized copy yet. Links to other site pages go to `NEXT_PUBLIC_WEB_URL`. Forum replies and podcast audio fetched at site build time (Simplecast, Apple Podcasts) do not show in the preview.
 
 The code is in [`src/app/(frontend)/preview/`](<../src/app/(frontend)/preview/>) and [`src/services/press/preview.ts`](../src/services/press/preview.ts).
+
+## Publishing from the record
+
+Once an article, episode or show is saved, its sidebar has a **Site** panel with four buttons. Each asks you to confirm, then lists every step with a tick, a dash for a step that was not needed, or a cross and the reason it stopped.
+
+| Button | What it does |
+| --- | --- |
+| **Publish to staging** | Publishes your changes (opening or updating the PR), merges the PR into `develop` and starts a staging build. |
+| **Publish to live** | Does the same merge, then moves `master` up to `develop`, starts a logos.co build and posts to Discord. |
+| **Retract from staging** | Moves the record back to draft, which opens a PR that deletes its files, merges it and starts a staging build. |
+| **Retract from live** | Does the same, then releases it to logos.co and posts to Discord. The record stays in the CMS as a draft. |
+
+You do not need a second editor: any signed-in editor can publish and retract, and the CMS merges its own PR. The live buttons are disabled on CMS instances where live publishing is off (staging and Vercel CMS hosts unless `CMS_ALLOW_PRODUCTION=true`). If `master` is also missing changes from other records, an editor's live action stops and asks an admin to run Sync production first; an admin's releases everything merged into `develop`. If a step fails, for example because another build is still running, fix the cause or wait and click the same button again; finished steps are skipped. The mechanics, the audit fields and the failure cases are in [publishing.md](publishing.md#publishing-a-press-record).
+
+**Unpublish** in the document header also opens the PR that deletes the record's files, but it stops there: merge it with **Merge**, or use a Retract button to finish the job. **Save Draft** on a published record never touches the site.
+
+The Discord message keeps the wording of the notification editors had before the CMS ("Post published" with the logos.co link, or "Post unpublished") and needs `PRESS_DISCORD_WEBHOOK_URL`, see [environment.md](environment.md#press-publishing).
 
 ## Files
 
