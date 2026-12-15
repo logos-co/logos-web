@@ -1,13 +1,64 @@
 'use client'
 
-import { useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import type { Renewal } from './atoms'
 import { Lines, LinkButton } from './atoms'
+import {
+  BASECAMP_APP_QUERY_PARAM,
+  buildAppQueryUrl,
+  extractBasecampAppPackage,
+  findBasecampAppByPackage,
+} from './app-launch'
+import { AppLaunchDialog } from './app-launch-dialog'
 import { InstallLink } from './install-link'
+
+type AppCard = Renewal['apps']['cards'][number]
 
 export function Apps({ copy }: { copy: Renewal['apps'] }) {
   const [filter, setFilter] = useState(copy.filters[0])
+  const [selectedCard, setSelectedCard] = useState<AppCard | null>(null)
+  const triggerRef = useRef<HTMLButtonElement | null>(null)
+
+  useEffect(() => {
+    function syncFromLocation() {
+      const appParam = new URLSearchParams(window.location.search).get(
+        BASECAMP_APP_QUERY_PARAM
+      )
+      setSelectedCard(findBasecampAppByPackage(copy.cards, appParam))
+    }
+
+    syncFromLocation()
+    window.addEventListener('popstate', syncFromLocation)
+    return () => window.removeEventListener('popstate', syncFromLocation)
+  }, [copy.cards])
+
+  const openCard = useCallback((card: AppCard, trigger: HTMLButtonElement) => {
+    triggerRef.current = trigger
+    setSelectedCard(card)
+    const pkg = extractBasecampAppPackage(card.action.href)
+    if (pkg) {
+      window.history.replaceState(
+        null,
+        '',
+        buildAppQueryUrl(window.location.href, pkg)
+      )
+    }
+  }, [])
+
+  const closeCard = useCallback((options?: { restoreFocus?: boolean }) => {
+    setSelectedCard(null)
+    window.history.replaceState(
+      null,
+      '',
+      buildAppQueryUrl(window.location.href, null)
+    )
+    if (options?.restoreFocus !== false) {
+      triggerRef.current?.focus()
+    }
+    triggerRef.current = null
+  }, [])
+
   const cards =
     filter === copy.filters[0]
       ? copy.cards
@@ -52,9 +103,13 @@ export function Apps({ copy }: { copy: Renewal['apps'] }) {
               <h3>{card.title}</h3>
               <p>{card.description}</p>
               <div className="bc-app-actions">
-                <a href={card.action.href} className="cursor-pointer">
+                <button
+                  type="button"
+                  className="bc-app-action-trigger cursor-pointer"
+                  onClick={(event) => openCard(card, event.currentTarget)}
+                >
                   {card.action.label}
-                </a>
+                </button>
                 <a href={card.guide.href} className="cursor-pointer">
                   {card.guide.label}
                 </a>
@@ -102,6 +157,11 @@ export function Apps({ copy }: { copy: Renewal['apps'] }) {
           ))}
         </div>
       </div>
+      <AppLaunchDialog
+        card={selectedCard}
+        copy={copy.launchDialog}
+        onClose={closeCard}
+      />
     </section>
   )
 }

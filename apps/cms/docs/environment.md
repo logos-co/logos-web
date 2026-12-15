@@ -57,7 +57,7 @@ The Admin "Create PR" action needs these. It authenticates as a GitHub App insta
 | `GITHUB_PRODUCTION_BRANCH`      | `master`   | Production branch, see [publishing.md](publishing.md#promoting-develop-to-master).     |
 | `GITHUB_CONTENT_BRANCH_PREFIX`  | `content/` | Prefix for every branch the CMS creates.                                               |
 | `CONTENT_DIRECT_COMMIT_ENABLED` | `false`    | While false, the CMS refuses direct commits to the staging or production branch. Only set `true` in local dev. |
-| `CMS_ALLOW_PRODUCTION`          | auto       | Controls live site publishing and production branch sync. Defaults to `false` on Vercel (`VERCEL` set) and `dev-*`/`staging-*` `NEXT_PUBLIC_SERVER_URL` hosts, and `true` otherwise. Set `true` or `false` to override. |
+| `CMS_ALLOW_PRODUCTION`          | auto       | Controls whether this CMS instance allows live site publishing and production branch sync. When unset or empty, it is `false` on Vercel (`VERCEL` set) and when the `NEXT_PUBLIC_SERVER_URL` hostname starts with `dev-` or `staging-`, and `true` otherwise. Set `true` (case-insensitive) to allow both; any other value blocks them. Only administrators can run either action, whatever this is set to. |
 
 ## Docker Compose
 
@@ -70,4 +70,4 @@ The Admin "Create PR" action needs these. It authenticates as a GitHub App insta
 | `CMS_SYNC_ON_BOOT`                                                                       | Default `true`: every boot seeds or refreshes the database from git `content/`. Set `false` once editors manage content in Admin, or git content overwrites their changes on each boot. |
 | `JENKINS_DEV_JOB_URL`, `JENKINS_PRODUCTION_JOB_URL`, `JENKINS_USER`, `JENKINS_API_TOKEN` | Optional. Compose passes them to the container, but the CMS code no longer reads them; it publishes through GitHub Actions.  |
 
-`.env.docker.example` also lists `PAYLOAD_SECRET`, `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY`, `NEXT_PUBLIC_SERVER_URL`, `NEXT_PUBLIC_WEB_URL`, `PAYLOAD_DB_SCHEMA`, `PAYLOAD_DB_POOL_MAX`, `PAYLOAD_DB_PUSH` and the `GITHUB_*` variables, which behave as described above.
+`.env.docker.example` also lists `PAYLOAD_SECRET`, `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY`, `NEXT_PUBLIC_SERVER_URL`, `NEXT_PUBLIC_WEB_URL`, `PAYLOAD_DB_SCHEMA`, `PAYLOAD_DB_POOL_MAX`, `PAYLOAD_DB_PUSH`, `CMS_ALLOW_PRODUCTION` and the `GITHUB_*` variables, which behave as described above. Compose passes `CMS_ALLOW_PRODUCTION` through empty when you leave it unset, so the CMS falls back to the automatic default.

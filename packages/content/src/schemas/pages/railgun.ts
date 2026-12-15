@@ -261,16 +261,8 @@ export const railgunCopySectionSchema = z.object({
     shouldNotNeed: text,
     permission: text,
     readThePrifiThesis: text,
-    nextCaseStudy: text,
+    allCaseStudies: text,
     gatewayFm: text,
-  }),
-  gateway: z.object({
-    nextCaseStudyGateway: text,
-    gateway: text,
-    backToRailgun: text,
-    nextCaseStudy: text,
-    gatewayFm: text,
-    howGatewayFmRuns: text,
   }),
 })
 
