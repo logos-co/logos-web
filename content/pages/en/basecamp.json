@@ -336,9 +336,9 @@
             },
             {
               "app": "LEZ Explorer",
-              "path": "LEZ Explorer → LEZ Indexer → HTTPS / RPC → Runtime",
-              "description": "Reads blocks and transactions through the LEZ Indexer module.",
-              "modules": ["LEZ Indexer"],
+              "path": "LEZ Explorer → LEZ Core → HTTPS / RPC → Runtime",
+              "description": "Reads blocks and transactions through the LEZ Core module.",
+              "modules": ["LEZ Core"],
               "network": 1
             },
             {
@@ -364,8 +364,8 @@
             },
             {
               "app": "Ethereum Wallet",
-              "path": "Ethereum Wallet → Tx Sender · Assets · Token List · Fees · Ethereum RPC · Keystore → EVM endpoints → Runtime",
-              "description": "One backend composes six EVM modules. Keys never leave the Keystore module.",
+              "path": "Ethereum Wallet → Tx Sender · Assets · Token List · Fees · Ethereum RPC · Keystore · Signer → EVM endpoints → Runtime",
+              "description": "One backend composes seven EVM modules. Keys never leave the Keystore module.",
               "modules": [
                 "Tx Sender",
                 "Assets",
@@ -391,9 +391,9 @@
             },
             {
               "app": "Accounts",
-              "path": "Accounts → Runtime",
-              "description": "A UI with no module dependencies. It loads straight onto the runtime.",
-              "modules": [],
+              "path": "Accounts → LEZ Core · libp2p → Runtime",
+              "description": "Creates and manages Logos accounts and their keys through the LEZ Core and libp2p modules.",
+              "modules": ["LEZ Core", "libp2p"],
               "network": null
             }
           ],
@@ -538,7 +538,7 @@
           "iconOverride": "download"
         },
         "demo": {
-          "label": "▶  Watch the demo",
+          "label": "▶  Basecamp tutorials",
           "href": "https://www.youtube.com/playlist?list=PLKLihqaY2Vc0",
           "external": true
         }
@@ -560,7 +560,7 @@
             },
             "guide": {
               "label": "Guide",
-              "href": "https://docs.logos.co/lez/get-started/run-lez-wallet-ui-and-initiate-native-token-transfers",
+              "href": "https://docs.logos.co/lez/get-started/run-lez-wallet-app-initiate-native-token-transfers",
               "external": true
             }
           },
@@ -592,7 +592,7 @@
             },
             "guide": {
               "label": "Guide",
-              "href": "https://docs.logos.co/blockchain/get-started/run-a-logos-blockchain-node-from-basecamp",
+              "href": "https://docs.logos.co/blockchain/get-started/run-blockchain-node-from-basecamp",
               "external": true
             }
           },
@@ -640,7 +640,7 @@
             },
             "guide": {
               "label": "Guide",
-              "href": "https://docs.logos.co/storage/get-started/set-up-and-use-logos-storage-ui",
+              "href": "https://docs.logos.co/storage/get-started/run-storage-node-from-basecamp",
               "external": true
             }
           },
@@ -664,7 +664,7 @@
           {
             "icon": "/images/basecamp/renewal/app-icons/verified-proxy.png",
             "title": "Verified Proxy",
-            "description": "Configure and operate light-client-verfied Ethereum Proxy",
+            "description": "Configure and operate light-client-verified Ethereum proxy.",
             "categories": ["other"],
             "platforms": ["macos", "linux", "windows"],
             "action": {
@@ -954,7 +954,7 @@
             },
             {
               "label": "Install and load a module",
-              "href": "https://docs.logos.co/basecamp/install-and-load-a-module-in-logos-basecamp"
+              "href": "https://docs.logos.co/basecamp/install-and-load-module-in-basecamp"
             }
           ]
         },
