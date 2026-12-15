@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import type { BlogArticleDetail } from '@/lib/blog-content'
+import type { BlogArticleDetail } from '@repo/media/content'
 
 const state = vi.hoisted(() => ({
   PRESS_CONTENT_SNAPSHOT: undefined as string | undefined,

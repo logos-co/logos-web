@@ -12,6 +12,7 @@ This monorepo holds the public Logos website (logos.co), the Payload CMS that ed
 | `apps/past-present-future` | `past-present-future`     | SvelteKit app served at `/past-present-future` inside the web site | 3006 |
 | `packages/content`         | `@repo/content`           | Schemas and loaders for `content/**`, GitHub helpers, locales      |      |
 | `packages/funnel`          | `@repo/funnel`            | Funnel questions, option ids and required fields                   |      |
+| `packages/media`           | `@repo/media`             | Media article and episode renderer, shared by web and CMS preview  |      |
 | `packages/ui`              | `@acid-info/logos-ui`     | React primitives and SVG icons                                     |      |
 | `packages/tokens`          | `@acid-info/logos-tokens` | Design tokens as CSS                                               |      |
 | `packages/types`           | `@repo/types`             | Shared types, including the Payload-generated ones                 |      |

@@ -2,15 +2,18 @@ import { rehype } from 'rehype'
 import rehypeHighlight from 'rehype-highlight'
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize'
 
-import type {
-  BlogArticleDetail,
-  BlogContentBlock,
-  BlogDynamicCodeBlock,
-  BlogPodcastDetail,
-  BlogPostMeta,
-} from './blog-content'
-import { prepareCmsLinks } from './html-links'
-import { defaultMediaAnchorPrefix } from './media-anchors'
+import {
+  defaultMediaAnchorPrefix,
+  prepareCmsLinks,
+  type BlogArticleDetail,
+  type BlogContentBlock,
+  type BlogDynamicCodeBlock,
+  type BlogPodcastDetail,
+  type BlogPostMeta,
+} from '@repo/media/content'
+
+import { ROUTES } from '@/constants/routes'
+
 import { mediaAnchorScope, type MediaHtmlTree } from './media-html-anchors'
 import { rehypeMediaMath, rehypeRecoverMediaMath } from './media-math'
 import {
@@ -228,7 +231,9 @@ function sanitisePost<T extends MediaPost>(
   // IDs in other fragments, such as credits and footnotes, are valid link targets.
   mapHtml(post, (html) => {
     if (html && !prepared.has(html)) {
-      const tree = mediaHtml.runSync(mediaHtml.parse(prepareCmsLinks(html)))
+      const tree = mediaHtml.runSync(
+        mediaHtml.parse(prepareCmsLinks(html, ROUTES))
+      )
       tree.children.forEach(anchors.collect)
       prepared.set(html, tree)
     }

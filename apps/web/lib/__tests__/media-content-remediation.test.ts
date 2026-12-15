@@ -1,7 +1,7 @@
 import { rehype } from 'rehype'
 import { describe, expect, it } from 'vitest'
 
-import type { BlogArticleDetail } from '../blog-content'
+import type { BlogArticleDetail } from '@repo/media/content'
 import { sanitiseMediaArticle } from '../media-html'
 
 const parser = rehype().data('settings', { fragment: true })
