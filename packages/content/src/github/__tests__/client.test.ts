@@ -5,7 +5,6 @@ import { createAppAuth } from '@octokit/auth-app'
 import { Octokit } from '@octokit/rest'
 
 import {
-  CMS_ACTIONS_PERMISSIONS,
   CMS_INSTALLATION_PERMISSIONS,
   createScopedAppAuth,
   GithubAppPermissionError,
@@ -148,19 +147,15 @@ describe('createScopedAppAuth', () => {
     assert.equal(attempts, 2)
   })
 
-  it('keeps content tokens free of Actions and Actions tokens free of content', () => {
+  it('mints content tokens without the Actions permission', () => {
     assert.deepEqual(CMS_INSTALLATION_PERMISSIONS, {
       contents: 'write',
       metadata: 'read',
       pull_requests: 'write',
     })
-    assert.deepEqual(CMS_ACTIONS_PERMISSIONS, {
-      actions: 'read',
-      metadata: 'read',
-    })
   })
 
-  it('mints an Actions token with only the Actions permission', async () => {
+  it('reads workflow runs with the content token', async () => {
     const { authCalls, stub } = createStubAuth()
     const octokit = new Octokit({
       authStrategy: createScopedAppAuth,
@@ -170,7 +165,7 @@ describe('createScopedAppAuth', () => {
           '-----BEGIN RSA PRIVATE KEY-----\nabc\n-----END RSA PRIVATE KEY-----',
         installationId: 67890,
         repositoryNames: ['logos-web'],
-        permissions: { ...CMS_ACTIONS_PERMISSIONS },
+        permissions: { ...CMS_INSTALLATION_PERMISSIONS },
         createAuth: () => stub,
       },
       request: {
@@ -191,7 +186,7 @@ describe('createScopedAppAuth', () => {
         type: 'installation',
         installationId: 67890,
         repositoryNames: ['logos-web'],
-        permissions: CMS_ACTIONS_PERMISSIONS,
+        permissions: CMS_INSTALLATION_PERMISSIONS,
       },
     ])
   })
@@ -214,7 +209,7 @@ describe('createScopedAppAuth', () => {
           '-----BEGIN RSA PRIVATE KEY-----\nabc\n-----END RSA PRIVATE KEY-----',
         installationId: 67890,
         repositoryNames: ['logos-web'],
-        permissions: { ...CMS_ACTIONS_PERMISSIONS },
+        permissions: { ...CMS_INSTALLATION_PERMISSIONS },
         createAuth: () => refusing,
       },
       request: {
@@ -238,7 +233,7 @@ describe('createScopedAppAuth', () => {
         (error: Error) =>
           error instanceof GithubAppPermissionError &&
           error.message.startsWith(
-            'The CMS GitHub App installation does not grant "Actions: read".'
+            'The CMS GitHub App installation does not grant "Contents: read and write", "Pull requests: read and write".'
           ) &&
           !('status' in error)
       )
@@ -265,7 +260,7 @@ describe('createScopedAppAuth', () => {
           '-----BEGIN RSA PRIVATE KEY-----\nabc\n-----END RSA PRIVATE KEY-----',
         installationId: 67890,
         repositoryNames: ['logos-web'],
-        permissions: { ...CMS_ACTIONS_PERMISSIONS },
+        permissions: { ...CMS_INSTALLATION_PERMISSIONS },
         createAuth: () => refusing,
       },
       request: {
