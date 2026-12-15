@@ -1,17 +1,15 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import {
-  CMS_PRESS_ORIGIN,
-  getBlogArticleDetail,
-  type BlogArticleDetail,
-} from '@/lib/blog-content'
+import type { BlogArticleDetail } from '@repo/media/content'
+import { CMS_PRESS_ORIGIN, getBlogArticleDetail } from '@/lib/blog-content'
 import { absoluteUrl } from '@/lib/metadata'
 
 import ArticlePage, { generateMetadata } from '../page'
 
 vi.mock('next-intl/server', () => ({
-  getTranslations: async () => (key: string) => key,
+  getTranslations: async () =>
+    Object.assign((key: string) => key, { raw: (key: string) => key }),
 }))
 vi.mock('@/lib/blog-content', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/blog-content')>()),
@@ -20,7 +18,7 @@ vi.mock('@/lib/blog-content', async (importOriginal) => ({
 vi.mock('@/lib/media-image-manifest', () => ({
   withLocalMediaImages: (article: BlogArticleDetail) => article,
 }))
-vi.mock('../_sections/article-detail-page', () => ({
+vi.mock('@repo/media', () => ({
   ArticleDetailPage: () => null,
 }))
 

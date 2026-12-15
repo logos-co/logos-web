@@ -2,6 +2,8 @@ import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 
 import { isActiveLocale } from '@repo/content/locales'
+import { ArticleDetailPage, type ArticleDetailCopy } from '@repo/media'
+import type { BlogArticleDetail } from '@repo/media/content'
 
 import { JsonLd } from '@/components/seo/json-ld'
 import { ROUTES } from '@/constants/routes'
@@ -10,17 +12,14 @@ import {
   getBlogArticleDetail,
   PressPostUnavailableError,
   getBlogArticleSlugs,
-  type BlogArticleDetail,
 } from '@/lib/blog-content'
 import { withLocalMediaImages } from '@/lib/media-image-manifest'
+import pressPreviewSlugs from '@/lib/press-preview-articles.json'
 import { absoluteUrl, createDefaultMetadata } from '@/lib/metadata'
 import {
   createArticleJsonLd,
   createBreadcrumbListJsonLd,
 } from '@/lib/structured-data'
-
-import { ArticleDetailPage } from './_sections/article-detail-page'
-import type { ArticleDetailCopy } from './_sections/types'
 
 export const dynamicParams = false
 
@@ -108,6 +107,19 @@ export default async function ArticlePage({
     fromSameAuthors: t('article.fromSameAuthors'),
     footnotes: t('article.footnotes'),
     minRead: t('article.minRead', { count: article.readingTime }),
+    interactiveContent: t('interactiveContent'),
+    discussion: {
+      comments: {
+        one: t.raw('article.comments.one') as string,
+        other: t.raw('article.comments.other') as string,
+      },
+      discussion: t('article.discussion'),
+      joinDiscussion: t('article.joinDiscussion'),
+      noDiscussion: t('article.noDiscussion'),
+      readFullArticle: t('article.readFullArticle'),
+      startDiscussion: t('article.startDiscussion'),
+      viewFullDiscussion: t('article.viewFullDiscussion'),
+    },
   }
   const articlePath = ROUTES.mediaArticle(article.slug)
   const canonicalUrl = absoluteUrl(articlePath, locale)
@@ -136,10 +148,12 @@ export default async function ArticlePage({
         )}
       />
       <ArticleDetailPage
-        article={withLocalMediaImages(article)}
+        article={article}
         breadcrumbs={parentCrumbs}
         copy={copy}
         canonicalUrl={canonicalUrl}
+        hideDuplicateHero={pressPreviewSlugs.includes(article.slug)}
+        resolveImages={withLocalMediaImages}
       />
     </>
   )

@@ -195,7 +195,8 @@ add `--force`.
 - The CMS GitHub App with **Contents: read and write**, **Pull requests: read and write** and
   **Metadata: read**. Accept any installation permission update after changing them. The CMS
   dispatches the workflow and reads its runs and artifacts with the same repository-scoped token:
-  logos-co/logos-web is public, so run status needs no Actions permission.
+  logos-co/logos-web is public, so run status needs no Actions permission. Each token is scoped to
+  the configured repository and to these permissions only, even when the installation grants more.
 - The `STRAPI_API_KEY` and `SIMPLECAST_ACCESS_TOKEN` repository secrets, which the staging build
   already uses. The App ID goes in the `SITE_PUBLISH_APP_ID` repository variable and a private key
   for that App in the `SITE_PUBLISH_APP_PRIVATE_KEY` secret. No Vault or CMS host variables are

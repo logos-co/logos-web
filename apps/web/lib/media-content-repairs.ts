@@ -1,5 +1,5 @@
 import migratedWakuSlugs from './press-preview-articles.json'
-import { normaliseYoutubeFrameUrl, youtubeVideoId } from './media-embed'
+import { normaliseYoutubeFrameUrl, youtubeVideoId } from '@repo/media/content'
 import type { MediaHtmlTree } from './media-html-anchors'
 
 type HtmlNode = MediaHtmlTree['children'][number]
