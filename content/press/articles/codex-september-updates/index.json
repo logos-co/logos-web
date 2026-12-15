@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 257,
+  "slug": "codex-september-updates",
+  "title": "Codex September Updates",
+  "summary": "Level up with the Codex decentralised storage protocol newsletter. Each month, we will explore key developments, updates, and insights. Together, we will craft a future where you own your data. It is time to end censorship.",
+  "publishedAt": "2024-10-04T00:00:00.000Z",
+  "authors": [
+    "nasrudin",
+    "guru"
+  ],
+  "tags": [
+    "codex"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/900a482b54a0271b_September_Blog_0748f134f7.png",
+    "alt": "",
+    "width": 1450,
+    "height": 817
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

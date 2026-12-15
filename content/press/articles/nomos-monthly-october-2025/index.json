@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 193,
+  "slug": "nomos-monthly-october-2025",
+  "title": "Nomos Monthly October 2025",
+  "summary": "October was a defining month for the Nomos project, marked by development and a conference appearance.",
+  "publishedAt": "2025-11-04T00:00:00.000Z",
+  "authors": [
+    "logos-team"
+  ],
+  "tags": [
+    "news"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/207d5b6cecec9cf7_Chat_GPT_Image_Nov_4_2025_10_12_08_AM_303aaac604.png",
+    "alt": "",
+    "width": 1023,
+    "height": 563
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

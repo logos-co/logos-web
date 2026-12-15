@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 141,
+  "slug": "movement-recap-testnet",
+  "title": "Building the Parallel Beside Logos Testnet v0.1",
+  "subtitle": "The actions taken and tools built to support the Logos testnet release",
+  "summary": "<p>From its launch at Parallel Society to Circles’ global expansion and hacking on the stack, we recap the Logos movement’s support of Testnet v0.1’s release.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-07-17T00:00:00.000Z",
+  "authors": [
+    "bathang"
+  ],
+  "tags": [
+    "activism",
+    "circles",
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_recap_testnet_v1_fc2985bdd1.jpg",
+    "alt": "",
+    "width": 6720,
+    "height": 4480
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_movement_recap_testnet_f76d4f34ef.jpg",
+    "alt": "og-movement-recap-testnet.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "testnet-v01-retrospective"
+    },
+    {
+      "type": "article",
+      "slug": "lambda-prize"
+    },
+    {
+      "type": "article",
+      "slug": "radical-humility"
+    }
+  ],
+  "blocks": []
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 218,
+  "slug": "fri-based-commitments-for-data-availability",
+  "title": "FRI-based Commitments for Data Availability",
+  "summary": "The FRI scheme is renowned as a cornerstone of STARKs and can also serve as the basis for a polynomial commitment scheme using the DEEP-FRI method.",
+  "publishedAt": "2024-11-29T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "nomosda",
+    "data-availability",
+    "polynomial-commitment-scheme"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/144c5783c2f03f1e_nomos_blog_291124_2_df7b3cb60d.jpg",
+    "alt": "",
+    "width": 1200,
+    "height": 800
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

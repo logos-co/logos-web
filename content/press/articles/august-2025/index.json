@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 87,
+  "slug": "august-2025",
+  "title": "State of the Logos Network: August 2025",
+  "subtitle": "Your roundup of recent developments from the Logos community and ecosystem",
+  "summary": "<p>\"Farewell to Westphalia\" preorders live and publishing date revealed, LA Circle activates, Parallel Society date revealed, Waku vibe coding, Nomos v1 specs complete, and Codex collaborates with Qubetics.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2025-09-09T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos",
+    "storage",
+    "blockchain",
+    "messaging"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_august_farewell_to_westphalia_671a92960c.png",
+    "alt": "",
+    "width": 1999,
+    "height": 1409
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "july-2025"
+    },
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    },
+    {
+      "type": "article",
+      "slug": "spirit-of-freedom"
+    }
+  ],
+  "blocks": []
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 168,
+  "slug": "scaling-waku-progress-update",
+  "title": "Scaling Waku: A Progress Update",
+  "summary": "A glance into how Waku has progressed its scaling capabilities throughout 2023",
+  "publishedAt": "2023-09-25T00:00:00.000Z",
+  "authors": [
+    "mf"
+  ],
+  "tags": [
+    "waku",
+    "scaling",
+    "progress",
+    "milestones"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/waku_3ae5003f9014_black_waku_logo_with_name_27fa70829e.png",
+    "alt": "",
+    "width": 2040,
+    "height": 885
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

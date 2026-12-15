@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 137,
+  "slug": "testnet-v02-live",
+  "title": "Logos Testnet v0.2 Is Now Live",
+  "subtitle": "The latest version of the Logos testnet improves the developer experience and the usability of the stack.",
+  "summary": "<p>With the release of Logos Testnet v0.2, nodes can now run all core capabilities: blockchain, messaging, and storage.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-06-30T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Testnet_v0_2_1700defc6b.png",
+    "alt": "",
+    "width": 2000,
+    "height": 1050
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_testnet_v02_live_067a47247e.jpg",
+    "alt": "og-testnet-v02-live.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

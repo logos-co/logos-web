@@ -150,6 +150,20 @@ describe('press HTML and Lexical', () => {
     )
   })
 
+  it('trims link hrefs and keeps the text of invalid links', () => {
+    const trimmed = htmlToLexical('<p><a href="https://logos.co/a ">a</a></p>')
+    assert.deepEqual(trimmed.unsupported, [])
+    assert.equal(
+      lexicalToHtml(trimmed.value, new Map()),
+      '<p><a href="https://logos.co/a">a</a></p>'
+    )
+    for (const href of ['https://logos.co/a b', 'https://https://logos.co']) {
+      const invalid = htmlToLexical(`<p><a href="${href}">a</a></p>`)
+      assert.deepEqual(invalid.unsupported, ['<a> with an invalid href'])
+      assert.equal(lexicalToHtml(invalid.value, new Map()), '<p>a</p>')
+    }
+  })
+
   it('keeps generated heading ids and flags custom ones', () => {
     assert.deepEqual(
       htmlToLexical('<h2 id="the-plan">The plan</h2>').unsupported,

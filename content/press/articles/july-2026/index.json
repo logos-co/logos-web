@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 146,
+  "slug": "july-2026",
+  "title": "State of the Logos Network: July 2026",
+  "subtitle": "Your roundup of recent developments from the Logos social movement and tech stack",
+  "summary": "<p>Testnet v0.2 released, Bota Jardemalie shares her decade-long plight on LBN, tools and action at DWeb Camp, devs building on Logos, Sovereignty Superspace goes live, and more. We recap July’s progress from the Logos movement.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-08-04T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "activism",
+    "circles",
+    "logos"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_movement_update_july_2026_0084c00e15.jpg",
+    "alt": "",
+    "width": 1800,
+    "height": 945
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "movement-recap-testnet"
+    },
+    {
+      "type": "article",
+      "slug": "radical-humility"
+    },
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    }
+  ],
+  "blocks": []
+}

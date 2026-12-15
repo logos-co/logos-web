@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 98,
+  "slug": "2025-dev-retrospective",
+  "title": "Logos Dev Update: What’s Next for the Technology Stack in 2026",
+  "subtitle": "Looking back on 2025’s technical achievements as we head into another packed year of protocol development and movement building",
+  "summary": "<p>This Logos Press Engine retrospective looks at how the Logos technology stack changed in 2025, what matured technically, and how the technologies are positioned to evolve through 2026.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-01-13T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos-stack",
+    "blockchain",
+    "messaging",
+    "storage"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Tech_Meta_logos_2025_update_5450d1f6ee.png",
+    "alt": "",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "realfi-hack"
+    },
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    },
+    {
+      "type": "article",
+      "slug": "2025-recap"
+    }
+  ],
+  "blocks": []
+}

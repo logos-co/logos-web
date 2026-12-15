@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 245,
+  "slug": "codex-february-updates",
+  "title": "Codex February Updates",
+  "summary": "Welcome to the Codex newsletter. Our monthly update offers a regular look into the development of the decentralised durability engine and peer-to-peer storage protocol.",
+  "publishedAt": "2025-03-05T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "codex"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/d02d6785a38c2209_codex_february_updates_f429f57ea9.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

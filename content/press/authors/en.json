@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "items": [
+    {
+      "slug": "amelia-trapp",
+      "name": "Amelia Trapp",
+      "legacyId": 28
+    },
+    {
+      "slug": "bathang",
+      "name": "Bathang",
+      "legacyId": 5
+    },
+    {
+      "slug": "bitzu",
+      "name": "Bitzu",
+      "legacyId": 16
+    },
+    {
+      "slug": "christian-noguera",
+      "name": "Christian Noguera",
+      "legacyId": 7
+    },
+    {
+      "slug": "community",
+      "name": "Community",
+      "legacyId": 20
+    },
+    {
+      "slug": "csaba-kiraly",
+      "name": "Csaba Kiraly",
+      "legacyId": 35
+    },
+    {
+      "slug": "daniel-kashepava",
+      "name": "Daniel Kashepava",
+      "legacyId": 32
+    },
+    {
+      "slug": "demetrick-ferguson",
+      "name": "Demetrick Ferguson",
+      "legacyId": 4
+    },
+    {
+      "slug": "dr-corey-petty",
+      "name": "Dr. Corey Petty",
+      "legacyId": 2
+    },
+    {
+      "slug": "franck",
+      "name": "Franck",
+      "legacyId": 25
+    },
+    {
+      "slug": "g-irl",
+      "name": "G IRL",
+      "legacyId": 22
+    },
+    {
+      "slug": "giuliano-mega",
+      "name": "Giuliano Mega",
+      "legacyId": 33
+    },
+    {
+      "slug": "guru",
+      "name": "Guru",
+      "legacyId": 29
+    },
+    {
+      "slug": "guy-louis-grau",
+      "name": "Guy-Louis Grau",
+      "legacyId": 13,
+      "avatar": {
+        "src": "/cms/uploads/guy_luis_avatar_bw_3c8bd99586.png",
+        "alt": "",
+        "width": 400,
+        "height": 400
+      }
+    },
+    {
+      "slug": "jarrad-hope",
+      "name": "Jarrad Hope",
+      "legacyId": 1
+    },
+    {
+      "slug": "jessie-santiago",
+      "name": "Jessie Santiago",
+      "legacyId": 3
+    },
+    {
+      "slug": "joel-adewole",
+      "name": "Joel Adewole",
+      "legacyId": 30
+    },
+    {
+      "slug": "josiahwarren",
+      "name": "JosiahWarren",
+      "legacyId": 14
+    },
+    {
+      "slug": "leonardo-bautista-gomez",
+      "name": "Leonardo Bautista-Gomez",
+      "legacyId": 34
+    },
+    {
+      "slug": "logos",
+      "name": "Logos",
+      "legacyId": 8
+    },
+    {
+      "slug": "logos-team",
+      "name": "Logos Team",
+      "legacyId": 31
+    },
+    {
+      "slug": "mariana-carmona",
+      "name": "Mariana Carmona",
+      "legacyId": 19
+    },
+    {
+      "slug": "mf",
+      "name": "mf",
+      "legacyId": 27
+    },
+    {
+      "slug": "michiel-mf",
+      "name": "Michiel Mf",
+      "legacyId": 36
+    },
+    {
+      "slug": "nasrudin",
+      "name": "Nasrudin",
+      "legacyId": 23
+    },
+    {
+      "slug": "nenad",
+      "name": "Nenad",
+      "legacyId": 24
+    },
+    {
+      "slug": "pavol-luptak",
+      "name": "Pavol Lupták",
+      "legacyId": 12
+    },
+    {
+      "slug": "peter-ludlow",
+      "name": "Peter Ludlow",
+      "legacyId": 9
+    },
+    {
+      "slug": "richard",
+      "name": "Richard",
+      "legacyId": 26
+    },
+    {
+      "slug": "sev-bonnet",
+      "name": "Sev Bonnet",
+      "legacyId": 18
+    },
+    {
+      "slug": "sterlin-lujan",
+      "name": "Sterlin Lujan",
+      "legacyId": 11,
+      "avatar": {
+        "src": "/cms/uploads/Sterlin_67e4546637.jpg",
+        "alt": "",
+        "width": 960,
+        "height": 960
+      }
+    },
+    {
+      "slug": "tom-w-bell",
+      "name": "Tom W. Bell",
+      "legacyId": 10
+    }
+  ]
+}

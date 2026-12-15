@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 247,
+  "slug": "qaku-decentralised-q-a-with-persistence-enabled-by-codex",
+  "title": "Qaku: Decentralised Q&A with Persistence Enabled by Codex",
+  "summary": "While decentralised storage has a range of use cases across established industries, it is also immediately beneficial to decentralised apps (dapps) that aim to function without centralised data storage providers.",
+  "publishedAt": "2025-02-25T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "codex"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/acebc2756b3c0eda_Qaku_69b965fe1f.png",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

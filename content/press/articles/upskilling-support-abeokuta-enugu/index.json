@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 134,
+  "slug": "upskilling-support-abeokuta-enugu",
+  "title": "Logos Circles Nigeria: Upskilling & Support from Abeokuta to Enugu",
+  "subtitle": "When institutions fall short, Logos Circles take action without waiting for permission",
+  "summary": "<p>Through Logos Circles, Nigerians are taking agency over their own futures. Logos Circle / Abeokuta is upskilling women with digital training and education, while Logos Circle / Enugu is providing mental health support to youngsters in need.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-06-23T00:00:00.000Z",
+  "authors": [
+    "bathang"
+  ],
+  "tags": [
+    "activism",
+    "circles",
+    "movement"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_circles_nigeria_featured_0fe402d277.jpg",
+    "alt": "",
+    "width": 2000,
+    "height": 1050
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_upskilling_support_abeokuta_enugu_e7e95433f1.jpg",
+    "alt": "og-upskilling-support-abeokuta-enugu.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "circles-liberland-cleanup"
+    },
+    {
+      "type": "article",
+      "slug": "radical-humility"
+    },
+    {
+      "type": "article",
+      "slug": "logos-circles-winnable-issues"
+    }
+  ],
+  "blocks": []
+}

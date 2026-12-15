@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 154,
+  "slug": "field-station-rajasthan",
+  "title": "Field Station / Rajasthan: A Coliving Residency to Build the Parallel",
+  "subtitle": "A parallel society experiment with Zu-Grama",
+  "summary": "<p>From 23–31 October, Logos and Zu-Grama are bringing around 30 people together in Dhun, Rajasthan, for Field Station / Rajasthan: an eight-night builder and activist residency focused on turning ideas about sovereignty, privacy, and human agency into real-world impact.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-09-14T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos-stack",
+    "tech",
+    "activism"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Zugrama_1_e61928dab8.jpg",
+    "alt": "",
+    "width": 1585,
+    "height": 832
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_field_station_rajasthan_a3f3745b4c.jpg",
+    "alt": "og-field-station-rajasthan.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "basecamp-v02"
+    },
+    {
+      "type": "article",
+      "slug": "bota-jardemalie-interview"
+    },
+    {
+      "type": "article",
+      "slug": "radical-humility"
+    }
+  ],
+  "blocks": []
+}

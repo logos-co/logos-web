@@ -1,0 +1,30 @@
+<p>Logos provides monthly updates on the state of the technology stack and the development of its various modules, giving developers a clear snapshot of what has been built over the past month.</p>
+<p>November was spent bringing together the&nbsp;<a href="https://logos.co/media/article/testnet-v04-live">recently released Logos Testnet v0.4</a>, with work landing across almost every part of the stack.</p>
+<p>The updates listed here are some of the most important highlights from the past month. Work progresses on many facets of the stack simultaneously, and a more complete technical breakdown is available at&nbsp;<a href="https://roadmap.logos.co">roadmap.logos.co</a>.</p>
+<p>For developer-focused highlights on X, please follow&nbsp;<a href="https://x.com/Logos_devs">Logos Tech</a>. For broader updates on the Logos movement as a whole, stay tuned to the main&nbsp;<a href="https://x.com/Logos_network">Logos</a> account.</p>
+<h2>Logos Testnet v0.4 - Outpost is live</h2>
+<p><a href="https://logos.co/media/article/testnet-v04-live">Logos Testnet v0.4</a>, Outpost, went live on 30 November. Existing Logos Execution Zone programs will need updating, and the&nbsp;<a href="https://docs.logos.co/run-a-node">node operator guide</a> and&nbsp;<a href="https://github.com/logos-co/roadmap/blob/v5/content/testnets/v04-release.md">release notes</a> cover the rest.</p>
+<h3>A settled programming model for the LEZ</h3>
+<p>The Logos Execution Zone now uses a transactional actor model, in which each program holds its own state, composes atomically with others, and exchanges messages asynchronously across public and private execution. It completes the breaking changes begun with incremental state updates in v0.3, with further ones planned only where security requires them.</p>
+<h3>Self-healing group chats</h3>
+<p>Most of November's Chat work went into recovering from group forks. New groups now default to a group type whose content is routed through Scalable Data Sync, members converge on a single commit order after a fork, and forks are reported to the application, with each conversation's debug data visible in the Chat developer tools.</p>
+<h3>Messaging API general availability</h3>
+<p>The Messaging API reached general availability after reliability and scale validation across 1,000 nodes. Sending now returns the message hash immediately and refuses unacceptable sends with a typed error, and Logos Delivery moved to a monthly release cadence, shipping twice during the month.</p>
+<h3>Mix inside Logos Delivery</h3>
+<p>Mix is now part of Logos Delivery, with participation gated on an RLN membership held separately from the relay membership. Mix keys now rotate on a local timer, adding forward secrecy, and a 25-minute test run delivered all 72 messages over the mixnet.</p>
+<h3>Private routes for wallets</h3>
+<p>Alongside the new Bitcoin and Zcash wallets, much of the month's wallet work went into keeping traffic private. The Bitcoin, Monero, and Zcash wallets gained a per-network Tor setting, node settings now open with a choice between your own node and public sources, and the Bitcoin and Monero node apps can send transactions over Tor.</p>
+<h3>Package trust in Basecamp</h3>
+<p>Basecamp now shows who signed each package at install, and refuses packages that are damaged or wrongly signed. The Package Manager ships inside Basecamp, with the App Manager split out as its own app.</p>
+<h3>Faster, simpler downloads over Mix</h3>
+<p>The transport carrying Logos Storage downloads over Mix had its first official release, with performance gains of up to 20 per cent over earlier versions. Both Storage and Delivery now use&nbsp;<a href="https://github.com/logos-storage/logos-storage-nim/pull/1582">service discovery</a>, with Storage leveraging the protocol to find Mix relays and NAT traversal services rather than hardcoded configuration, so any node can provide them.</p>
+<h2>Cheaper proofs for RLN</h2>
+<p>The&nbsp;<a href="https://github.com/vacp2p/zerokit/releases/tag/v3.1.0">latest Zerokit release</a> adds the Poseidon2 hash function, and a&nbsp;<a href="https://github.com/logos-storage/dynamic-groth16">standalone implementation of dynamic Groth16 proofs</a> now reuses intermediate results across proofs to substantially lower their amortised cost, with Zerokit integration underway.</p>
+<h2>Disputes in the Logos Oracle Network</h2>
+<p>The dispute mechanism is now part of the&nbsp;<a href="https://github.com/logos-co/logos-lips/blob/master/docs/anoncomms/raw/logos-oracle-zone.md">Logos Oracle Network specification</a>, covering the full end-to-end flow, and a first implementation of the dispute window has been merged.</p>
+<h2>Logos Broadcast Network and Circles</h2>
+<p>Throughout November, Logos contributors continued to host online and IRL Circles around the world, creating digital and physical space to solve real-world problems with privacy-preserving technology.</p>
+<p>The Logos Broadcast Network continued to deliver regular programming, from Dev Club sessions and weekly technical updates to office hours every Friday at 14:00 UTC. Join these office hours to learn more about building on the Logos stack or to get help with specific issues.</p>
+<p>Full schedules and participation details are available at&nbsp;<a href="http://press.logos.co/calendar">press.logos.co/calendar</a> and&nbsp;<a href="http://logos.co/circles">logos.co/circles</a>. For a full list of upcoming Logos events, check out the event page on&nbsp;<a href="https://luma.com/logosevents">Luma</a>.</p>
+<p>To get the latest developer updates from the Logos stack, follow&nbsp;<a href="https://x.com/Logos_devs">Logos Tech</a> on X. Stay tuned to the main&nbsp;<a href="https://x.com/Logos_network">Logos</a> account for news on the wider global movement.</p>
+<section class="footnotes-container">&nbsp;</section>

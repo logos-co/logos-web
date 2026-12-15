@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 187,
+  "slug": "story-of-the-network-from-cybernetics-to-blockchain-communities",
+  "title": "Story of the Network: From Cybernetics to Blockchain Communities",
+  "summary": "The tech enabling parallel societies had to be deliberately engineered with the goal of expanding human freedoms.",
+  "publishedAt": "2026-01-13T00:00:00.000Z",
+  "authors": [
+    "sterlin-lujan"
+  ],
+  "tags": [
+    "parallel-societies",
+    "network-states"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/6f75110b68ce0962_Chat_GPT_Image_Jan_13_2026_11_06_13_AM_1_7910b513a7.png",
+    "alt": "",
+    "width": 1536,
+    "height": 821
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

@@ -1,3 +1,4 @@
+import { validateUrl } from '@payloadcms/richtext-lexical'
 import { parseFragment, type DefaultTreeAdapterMap } from 'parse5'
 
 import {
@@ -169,13 +170,17 @@ const inlineNode = (
     return inlineFrom(node.childNodes, format | INLINE_FORMATS[tag]!, context)
   }
   if (tag === 'a') {
-    const href = attr(node, 'href')
+    const href = attr(node, 'href')?.trim()
     checkAttrs(node, context, ['href', 'target', 'rel'])
     const target = attr(node, 'target')
     if (target !== undefined && target !== '_blank') flag(context, '<a target>')
     const children = inlineFrom(node.childNodes, format, context)
     if (!href) {
       flag(context, '<a> without href')
+      return children
+    }
+    if (!validateUrl(href)) {
+      flag(context, '<a> with an invalid href')
       return children
     }
     return [linkNode(href, target === '_blank', children)]

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 251,
+  "slug": "how-to-install-and-run-the-codex-testnet",
+  "title": "How to Install and Run the Codex Testnet",
+  "summary": "The Codex public testnet is now live, allowing anyone to run a node and contribute to the future of distributed censorship-resistant data storage.Codex is a Decentralised Durability Engine (DDE) designed to offer a robust and censorship-resistant alternative to centralised storage platforms. The peer-to-peer storage network protocol aims to help keep essential data alive and resistant to censorship, hacks, and outages.",
+  "publishedAt": "2025-02-03T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "codex-storage"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/bc729b1395541f75_codex_blog_280125_1a7d50bff0.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

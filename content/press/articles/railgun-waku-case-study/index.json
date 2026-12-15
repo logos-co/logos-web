@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 176,
+  "slug": "railgun-waku-case-study",
+  "title": "Deep Dive Into RAILGUN: Powered by Waku",
+  "summary": "Learn more about how RAILGUN uses Waku to build a privacy layer on top of EVM based chains",
+  "publishedAt": "2024-04-26T00:00:00.000Z",
+  "authors": [
+    "guru"
+  ],
+  "tags": [
+    "waku"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/waku_71ae12b4c699_railguncover_250f99dbb7.png",
+    "alt": "",
+    "width": 1456,
+    "height": 816
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

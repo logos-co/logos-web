@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 235,
+  "slug": "deploying-a-codex-node-on-akash-network",
+  "title": "Deploying a Codex Node on Akash Network",
+  "summary": "Codex is a decentralised storage protocol designed to persist data durably and reliably across a distributed storage network. ",
+  "publishedAt": "2025-06-17T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "codex"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/9d39e719f09d3b24_codex_blog_160625_9dceaf27ba.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

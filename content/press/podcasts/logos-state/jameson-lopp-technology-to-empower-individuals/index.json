@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 60,
+  "slug": "jameson-lopp-technology-to-empower-individuals",
+  "title": "Jameson Lopp: Technology to Empower Individuals",
+  "summary": "<p>This week Jarrad Hope spoke to <a href=\"https://www.lopp.net/\">Jameson Lopp</a> to discuss his decade-long effort to promote self-custody in Bitcoin by lowering technical barriers for users, emphasizing the fight against human nature's preference for convenience over security.&nbsp;Lopp traces his journey into Bitcoin and Cypherpunk ideology, highlighting the appeal of cryptography in creating open and fair systems resistant to manipulation.</p><p>&nbsp;</p><p>Both Lopp and Hope explore various technological solutions and the challenges inherent in privacy and decentralization, such as the pitfalls of centralization in legacy protocols and the need for vigilant, iterative improvements in Bitcoin.</p><p>&nbsp;</p><p>Finally, Lopp underscores the importance of evolving Bitcoin's base protocol to foster more innovation at the second layer, while maintaining the decentralized ethos of the network.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2024-09-05T00:00:00.000Z",
+  "authors": [],
+  "tags": [],
+  "coverImage": {
+    "src": "/cms/uploads/LSP_Jameson_Lopp_0013_5f1e4cd512.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": [],
+  "show": "logos-state",
+  "episodeNumber": 13,
+  "channels": [
+    {
+      "name": "Youtube",
+      "url": "https://youtu.be/laxVtXbj6YY"
+    },
+    {
+      "name": "Spotify",
+      "url": "https://open.spotify.com/episode/5BJJnuFnMpbLRRoVsNrk2K?si=Ao5fU0LRTn2Xd2XNUJ3LrA"
+    },
+    {
+      "name": "Apple_Podcasts",
+      "url": "https://podcasts.apple.com/us/podcast/logos-podcast-with-jarrad-hope/id1000457699?i=1000668499181"
+    }
+  ],
+  "credits": "<p>Hosted by Jarrad Hope</p><p>Produced &amp; Edited by Christian Noguera</p><section class=\"footnotes-container\">&nbsp;</section>"
+}

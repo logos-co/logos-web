@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 165,
+  "slug": "nic-merrill-interview",
+  "title": "Nick Merrill: The FBI Letter He Couldn’t Tell Anyone About",
+  "subtitle": "In 2004, an FBI agent handed Nick Merrill a letter he wasn't allowed to tell anyone about. Twenty-five years after the PATRIOT Act became law, he tells the whole story.",
+  "summary": "<p>Three years after 9/11 and the US government's enacted surveillance act (The PATRIOT Act), Nick Merrill - an ISP provider serving customers since the 90's, received a letter from the FBI accompanied by a gag order. He spent years challenging in court. Twenty-five years later, he tells the whole story.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-10-26T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [],
+  "coverImage": {
+    "src": "/cms/uploads/Nick_banner_colourised_5a3f43674c.jpg",
+    "alt": "",
+    "width": 1774,
+    "height": 887
+  },
+  "ogImage": {
+    "src": "/cms/uploads/Nick_banner_colourised_5a3f43674c.jpg",
+    "alt": "og-nic-merrill-interview.jpg",
+    "width": 1774,
+    "height": 887
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

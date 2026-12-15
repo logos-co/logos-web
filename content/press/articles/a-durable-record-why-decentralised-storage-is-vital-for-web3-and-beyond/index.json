@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 258,
+  "slug": "a-durable-record-why-decentralised-storage-is-vital-for-web3-and-beyond",
+  "title": "A Durable Record: Why Decentralised Storage is Vital for Web3 and Beyond",
+  "summary": "Our digital world now generates 400 million terabytes of data every day, and the vulnerabilities of centralised storage systems have become increasingly apparent. Decentralised storage offers a more efficient, censorship-resistant, and resilient solution for preserving data in the web3 era.",
+  "publishedAt": "2024-09-26T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "archival-data",
+    "codex"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/8a793c22fb235e6c_image_2_0d6b23039e.png",
+    "alt": "",
+    "width": 1000,
+    "height": 563
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

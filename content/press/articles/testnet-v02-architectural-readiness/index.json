@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 142,
+  "slug": "testnet-v02-architectural-readiness",
+  "title": "Logos Testnet v0.2: From Convergence to Architectural Readiness",
+  "subtitle": "Hardening foundational protocols and bringing core privacy components online.",
+  "summary": "<p>Testnet v0.2 deploys and hardens the core protocols of the modular stack, evolving into a usable, private-by-default architecture.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-07-20T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "logos",
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Testnet_v0_2_Blog_header_284836c1a5.png",
+    "alt": "",
+    "width": 1800,
+    "height": 945
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_testnet_v02_architectural_readiness_789de36e80.jpg",
+    "alt": "og-testnet-v02-architectural-readiness.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "discourseTopicId": 1810,
+  "relatedPosts": [],
+  "blocks": []
+}

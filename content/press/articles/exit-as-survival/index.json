@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 119,
+  "slug": "exit-as-survival",
+  "title": "Sovereignty When it Matters: Exit as Survival",
+  "subtitle": "If the systems we build don’t hold when they’re needed most, are we all just LARPing?",
+  "summary": "<p>This community-submitted article recalls Porto Circle steward G IRL's experience presenting a privacy-focused egress app for domestic abuse victims to Logos developers and the community at Parallel Society. G IRL urgently needs developer support. &lt;a href=\"https://forum.logos.co/t/circle-dev-exchange-idea/1569\"&gt;<br>Learn more and help victims.&lt;/a&gt;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-04-07T00:00:00.000Z",
+  "authors": [
+    "g-irl",
+    "community"
+  ],
+  "tags": [
+    "community-84",
+    "circles",
+    "activism"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/sovereignty_at_the_edge_featured_logos_press_engine_2d72d34eb2.png",
+    "alt": "",
+    "width": 1999,
+    "height": 1175
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "how-blockchain-transactions-leak-data"
+    },
+    {
+      "type": "article",
+      "slug": "freedom-without-gatekeepers"
+    },
+    {
+      "type": "article",
+      "slug": "spirit-of-freedom"
+    }
+  ],
+  "blocks": []
+}

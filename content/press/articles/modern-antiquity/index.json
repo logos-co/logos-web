@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 259,
+  "slug": "modern-antiquity",
+  "title": "Modern Antiquity: Untying the Gordian Knot of Data Preservation",
+  "summary": "I am passionate about the future of durable, decentralised storage infrastructure to preserve vital archival records, knowledge, and documents. Before being involved with the Codex organisation and the p2p storage ecosystem, I had a weak grasp of the importance and intricacies of data storage — I was blissfully uninformed and ignorant.",
+  "publishedAt": "2024-09-19T00:00:00.000Z",
+  "authors": [
+    "sterlin-lujan"
+  ],
+  "tags": [
+    "codex",
+    "archival-data",
+    "data-persistence",
+    "data-storage"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/2749b7238967c6d4_imagecodexblog_583947b8bf.jpg",
+    "alt": "codex.storage",
+    "width": 1280,
+    "height": 721
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

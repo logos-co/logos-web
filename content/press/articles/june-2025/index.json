@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 82,
+  "slug": "june-2025",
+  "title": "State of the Logos Network: June 2025",
+  "subtitle": "Your roundup of recent developments from the Logos community and ecosystem",
+  "summary": "<p>Brno Circle activates, a Keycard manifesto, Operators enter Epoch 3, building on Waku at W3PN Hacks, and Codex explores integrations.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2025-07-07T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos",
+    "messaging",
+    "blockchain",
+    "storage"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_updates_070725_57a26b4167.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "may-2025"
+    },
+    {
+      "type": "article",
+      "slug": "april-2025"
+    },
+    {
+      "type": "article",
+      "slug": "march-2025"
+    }
+  ],
+  "blocks": []
+}

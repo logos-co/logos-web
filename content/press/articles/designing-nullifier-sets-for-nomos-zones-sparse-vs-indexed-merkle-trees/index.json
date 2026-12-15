@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 207,
+  "slug": "designing-nullifier-sets-for-nomos-zones-sparse-vs-indexed-merkle-trees",
+  "title": "Designing Nullifier Sets for Nomos Zones: Sparse vs Indexed Merkle Trees",
+  "summary": "A comparative analysis of SMTs and IMTs from the perspective of nullifier sets for Nomos zones.",
+  "publishedAt": "2025-03-17T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "nullifiers",
+    "notes",
+    "cryptarchia"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/a7b38c74fb0cf952_nomos_blog_050325_74b97c62a1.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

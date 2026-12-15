@@ -31,4 +31,36 @@ describe('press slugs', () => {
     assert.equal(pressSlugError('a-b', 'published'), null)
     assert.equal(pressSlugError(null, 'draft'), null)
   })
+
+  it('keeps an unchanged mixed-case slug on an imported record', () => {
+    assert.equal(
+      pressSlugError('April-progress', 'published', {
+        legacyId: 7,
+        previousSlug: 'April-progress',
+      }),
+      null
+    )
+    assert.equal(
+      pressSlugError('April-progress', 'published', { legacyId: 7 }),
+      null
+    )
+  })
+
+  it('keeps new records and edited slugs lowercase', () => {
+    assert.match(
+      pressSlugError('April-progress', 'published') ?? '',
+      /lowercase/
+    )
+    assert.match(
+      pressSlugError('April-Progress', 'published', {
+        legacyId: 7,
+        previousSlug: 'April-progress',
+      }) ?? '',
+      /lowercase/
+    )
+    assert.match(
+      pressSlugError('April--progress', 'published', { legacyId: 7 }) ?? '',
+      /hyphens/
+    )
+  })
 })

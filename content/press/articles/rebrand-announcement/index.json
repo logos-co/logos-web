@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 191,
+  "slug": "rebrand-announcement",
+  "title": "Rebrand Announcement",
+  "summary": "Nomos will now be known as the Logos Blockchain module of the Logos technology stack.",
+  "publishedAt": "2025-11-24T00:00:00.000Z",
+  "authors": [
+    "logos-team"
+  ],
+  "tags": [
+    "news"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/316ad060abccf3bd_06cd0ca3a96da99d09b84623b238ea3d47bff128_200x200_2_7d83ee790d.png",
+    "alt": "",
+    "width": 1156,
+    "height": 472
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 78,
+  "slug": "save-the-songs",
+  "title": "Save the Songs: Decentralise the Internet Archive's Music Collection",
+  "summary": "<p>Our Internet Archive is under threat. We must take a stand now against record labels that value their shareholders over our collective musical heritage.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2025-05-29T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos",
+    "archive",
+    "storage"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_press_save_the_song_internet_archive_e82e985263.png",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "april-2025"
+    },
+    {
+      "type": "article",
+      "slug": "crisis-homogeneous-authoritative-systems-future-modern-tribes"
+    }
+  ],
+  "blocks": []
+}

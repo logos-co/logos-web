@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 180,
+  "slug": "message-reliability",
+  "title": "Message Reliability",
+  "summary": "An introduction to message reliability and the role of Waku protocols in ensuring it.",
+  "publishedAt": "2024-06-20T00:00:00.000Z",
+  "authors": [
+    "franck"
+  ],
+  "tags": [
+    "waku",
+    "progress"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/waku_3ae5003f9014_black_waku_logo_with_name_27fa70829e.png",
+    "alt": "",
+    "width": 2040,
+    "height": 885
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

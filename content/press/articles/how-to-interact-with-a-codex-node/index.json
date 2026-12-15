@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 236,
+  "slug": "how-to-interact-with-a-codex-node",
+  "title": "How to Interact with a Codex Node",
+  "summary": "Codex is a decentralised peer-to-peer (P2P) storage network that enables users to share and persist data in a distributed and verifiable way. ",
+  "publishedAt": "2025-06-12T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "codex"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/38b21a1703275109_codex_blog_200525_acb020ffc4.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

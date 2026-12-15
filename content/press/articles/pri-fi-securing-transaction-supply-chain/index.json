@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 155,
+  "slug": "pri-fi-securing-transaction-supply-chain",
+  "title": "PriFi and the Incomplete Institution: Securing the Transaction Supply Chain",
+  "subtitle": "Extending imperative credibility beyond transaction settlement to reduce risks and costs",
+  "summary": "<p>Blockchains solved one of the oldest economic problems: how to make a promise hold even when the party making it would prefer otherwise. But transactions do not begin or end at settlement. If security is concentrated at the moment value moves, while information and discretion remain exposed everywhere around it, the transaction remains vulnerable. PriFi aims to secure the entire transaction supply chain.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-09-15T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "privacy",
+    "tech",
+    "prifi"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/image2_af1bbaee50.png",
+    "alt": "",
+    "width": 1800,
+    "height": 945
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_pri_fi_securing_transaction_supply_chain_36105decc0.jpg",
+    "alt": "og-pri-fi-securing-transaction-supply-chain.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "basecamp-v02"
+    },
+    {
+      "type": "article",
+      "slug": "basecamp-on-hodl-up"
+    },
+    {
+      "type": "article",
+      "slug": "developer-update-aug-2026"
+    }
+  ],
+  "blocks": []
+}

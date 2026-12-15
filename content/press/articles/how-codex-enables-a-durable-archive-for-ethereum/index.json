@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 256,
+  "slug": "how-codex-enables-a-durable-archive-for-ethereum",
+  "title": "How Codex Enables a Durable Archive for Ethereum",
+  "summary": "The public testnet for the Codex storage network and decentralised durability engine (DDE) is now live. Anyone can run a node and help build the future of distributed censorship-resistant data storage.",
+  "publishedAt": "2024-10-15T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "archival-data"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/e3219c308e237712_Safeguard_Blog_Banner_7629b6ed0c.png",
+    "alt": "",
+    "width": 1000,
+    "height": 563
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}
