@@ -39,6 +39,8 @@ it(
         return []
       },
       getBranchSha: async () => 'base',
+      getFileBlobShas: async (files) =>
+        new Map(files.map((file) => [file, 'existing-blob'])),
       createBranchAtSha: async ({ sha }) => {
         branches++
         return { sha }

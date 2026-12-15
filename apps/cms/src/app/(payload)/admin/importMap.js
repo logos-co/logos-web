@@ -3,6 +3,7 @@ import { RecentCollectionPrBanner as RecentCollectionPrBanner_a102a2e2c84a5d6790
 import { RecentDocumentPrBanner as RecentDocumentPrBanner_a102a2e2c84a5d6790a167d2e193e7bc } from '@/components/admin/recent-pr-banner.tsx'
 import { ContentPrSaveButton as ContentPrSaveButton_eff21f8e3c112d205ed6bcb1ea85fe6f } from '@/components/admin/content-pr-save-button.tsx'
 import { TimezoneField as TimezoneField_675c144de479f7a98214bb815213c778 } from '@/components/admin/timezone-field.tsx'
+import { PressPublishPanel as PressPublishPanel_3b2c8c997da0032b6195f1fee76e8671 } from '@/components/admin/press-publish-panel.tsx'
 import { PressSlug as PressSlug_6b96a7d57cc854177c6365a217dc3d18 } from '@/components/admin/press-fields'
 import { FeaturedSwitch as FeaturedSwitch_6b96a7d57cc854177c6365a217dc3d18 } from '@/components/admin/press-fields'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -45,6 +46,7 @@ export const importMap = {
   "@/components/admin/recent-pr-banner.tsx#RecentDocumentPrBanner": RecentDocumentPrBanner_a102a2e2c84a5d6790a167d2e193e7bc,
   "@/components/admin/content-pr-save-button.tsx#ContentPrSaveButton": ContentPrSaveButton_eff21f8e3c112d205ed6bcb1ea85fe6f,
   "@/components/admin/timezone-field.tsx#TimezoneField": TimezoneField_675c144de479f7a98214bb815213c778,
+  "@/components/admin/press-publish-panel.tsx#PressPublishPanel": PressPublishPanel_3b2c8c997da0032b6195f1fee76e8671,
   "@/components/admin/press-fields#PressSlug": PressSlug_6b96a7d57cc854177c6365a217dc3d18,
   "@/components/admin/press-fields#FeaturedSwitch": FeaturedSwitch_6b96a7d57cc854177c6365a217dc3d18,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,

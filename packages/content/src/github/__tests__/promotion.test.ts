@@ -118,6 +118,22 @@ describe('syncProductionBranchToStaging', () => {
     assert.equal(result.updated, true)
   })
 
+  it('refuses to promote a different staging commit than the one checked', async () => {
+    const { calls, sync } = createSync()
+    const result = await sync({ expectedStagingSha: 'older-sha' })
+    assert.deepEqual(calls, [])
+    assert.deepEqual(result.decision, {
+      kind: 'blocked',
+      reason: 'develop moved since it was checked. Try again.',
+    })
+    assert.deepEqual(
+      (await sync({ expectedStagingSha: 'develop-sha' })).promotion,
+      {
+        kind: 'fast-forward',
+      }
+    )
+  })
+
   it('opens a release PR instead of fast-forwarding code', async () => {
     const { calls, sync } = createSync({
       isContentOnly: async () => {

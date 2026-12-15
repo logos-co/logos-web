@@ -24,11 +24,15 @@ import {
 
 import { getContentWorkflowCollection } from '@/services/content-workflow/collection-metadata'
 
+import { PRESS_PUBLISH_DONE_EVENT } from './press-publish-panel'
+import { openPullRequestsOnly } from './press-publish-state'
+
 const toastId = 'content-pr-save-in-progress'
 const savedToastId = 'content-pr-save-created'
 
 type RecentPullRequest = {
   headSha: string
+  status?: string | null
   branchName?: string | null
   draft?: boolean | null
   pullRequestNumber?: number | null
@@ -270,7 +274,8 @@ export const ContentPrSaveButton = ({
 }: {
   publish?: boolean
 }) => {
-  const { uploadStatus } = useDocumentInfo()
+  const { setHasPublishedDoc, setUnpublishedVersionCount, uploadStatus } =
+    useDocumentInfo()
   const { submit } = useForm()
   const { t } = useTranslation()
   const collection = useCollectionSlug()
@@ -337,7 +342,8 @@ export const ContentPrSaveButton = ({
           throw new Error(json.error ?? `request failed (${response.status})`)
         }
 
-        const pullRequest = json.pullRequests?.[0] ?? null
+        const pullRequest =
+          openPullRequestsOnly(json.pullRequests ?? [])[0] ?? null
         setRecentPr(pullRequest)
         setRecentPrError(null)
         if (notify && pullRequest) {
@@ -389,6 +395,16 @@ export const ContentPrSaveButton = ({
     setStatusPanelDismissed(false)
   }, [collection, listingPage, slug])
 
+  useEffect(() => {
+    const refresh = () => {
+      setMergeResult(null)
+      void loadRecentPullRequest()
+      void loadSyncStatus()
+    }
+    window.addEventListener(PRESS_PUBLISH_DONE_EVENT, refresh)
+    return () => window.removeEventListener(PRESS_PUBLISH_DONE_EVENT, refresh)
+  }, [loadRecentPullRequest, loadSyncStatus])
+
   useHotkey(
     {
       cmdCtrlKey: true,
@@ -413,9 +429,13 @@ export const ContentPrSaveButton = ({
     setRecentPrError(null)
     setMergeResult(null)
     startFeedback()
-    return void submit(
-      publish ? { overrides: { _status: 'published' } } : undefined
-    )
+    if (!publish) return void submit()
+    void submit({ overrides: { _status: 'published' } }).then((saved) => {
+      if (saved && saved.res.status < 400) {
+        setUnpublishedVersionCount(0)
+        setHasPublishedDoc(true)
+      }
+    })
   }
 
   const onMerge = async () => {
