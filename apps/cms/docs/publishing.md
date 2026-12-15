@@ -193,11 +193,10 @@ add `--force`.
 ## What infrastructure publishing needs
 
 - The workflow merged to `develop` and the current CMS code deployed.
-- The CMS GitHub App with **Contents: read and write**, **Pull requests: read and write**,
-  **Metadata: read** and **Actions: read**. Accept any installation permission update after
-  changing them. The dispatch itself uses Contents, and the status checks use Actions.
-  The CMS requests each installation token for the configured repository only and with just these
-  permissions, even when the installation grants more.
+- The CMS GitHub App with **Contents: read and write**, **Pull requests: read and write** and
+  **Metadata: read**. Accept any installation permission update after changing them. The CMS
+  dispatches the workflow and reads its runs with the same repository-scoped token:
+  logos-co/logos-web is public, so run status needs no Actions permission.
 - The `SIMPLECAST_ACCESS_TOKEN` repository secret, which both builds use for podcast audio. The App ID goes in the `SITE_PUBLISH_APP_ID` repository variable and a private key
   for that App in the `SITE_PUBLISH_APP_PRIVATE_KEY` secret. No Vault or CMS host variables are
   involved.

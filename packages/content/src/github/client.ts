@@ -16,13 +16,7 @@ export const CMS_INSTALLATION_PERMISSIONS = {
   pull_requests: 'write',
 } as const
 
-export const CMS_ACTIONS_PERMISSIONS = {
-  actions: 'read',
-  metadata: 'read',
-} as const
-
 const PERMISSION_LABELS: Record<string, string> = {
-  actions: 'Actions',
   contents: 'Contents',
   metadata: 'Metadata',
   pull_requests: 'Pull requests',
@@ -187,7 +181,6 @@ export const createScopedAppAuth = (
  * `@octokit/auth-app`.
  */
 let cached: Octokit | null = null
-let cachedActions: Octokit | null = null
 
 const createOctokit = (permissions: Record<string, string>): Octokit => {
   const config = getGithubConfig()
@@ -214,15 +207,9 @@ export const getOctokit = (): Octokit => {
   return cached
 }
 
-export const getActionsOctokit = (): Octokit => {
-  cachedActions ??= createOctokit(CMS_ACTIONS_PERMISSIONS)
-  return cachedActions
-}
-
 /**
  * Test-only helper. Production code should not reset the client at runtime.
  */
 export const __resetOctokitForTests = (): void => {
   cached = null
-  cachedActions = null
 }
