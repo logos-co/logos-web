@@ -14,7 +14,7 @@ Articles and episodes have a **Live Preview** button in the record header. It op
 
 The preview pages are `/preview/article/<id>` and `/preview/episode/<id>` on the CMS origin. They need the same sign-in as the admin, send signed-out visitors to the login page and ask search engines not to index them. They render the [`@repo/media`](../../../packages/media/README.md) components with the site's fonts, Tailwind setup and copy from `apps/web`, so a change to the article page shows in both places. Images load from the CMS upload, since a draft has no resized copy yet. Links to other site pages go to `NEXT_PUBLIC_WEB_URL`. Forum replies and podcast audio fetched at site build time (Simplecast, Apple Podcasts) do not show in the preview.
 
-The code is in [`src/app/(frontend)/preview/`](<../src/app/(frontend)/preview/>) and [`src/services/press/preview.ts`](../src/services/press/preview.ts).
+The code is in [`src/app/(frontend)/preview/`](<../src/app/(frontend)/preview/>) and [`src/services/press/preview.ts`](../src/services/press/preview.ts). The preview has its own `layout.tsx` in that folder, which loads the fonts and Tailwind styles. The CMS home page, its layout and its `globals.css` sit in a separate `(home)` route group under `src/app/(frontend)/`, so neither set of styles reaches the other or the admin.
 
 ## Publishing from the record
 
