@@ -21,7 +21,6 @@ const cards = [
   {
     key: 'sampleApps' as const,
     ctas: [
-      { labelKey: 'atomicSwapsCta' as const, href: EXTERNAL_URLS.atomicSwaps },
       { labelKey: 'multisigCta' as const, href: EXTERNAL_URLS.multisig },
     ],
   },

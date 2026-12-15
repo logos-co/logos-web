@@ -71,7 +71,6 @@ const sectionData: GetStartedCopySection = {
       },
       viewDocsCta: 'View the docs',
       learnMoreCta: 'Learn more',
-      atomicSwapsCta: 'Atomic swaps',
       multisigCta: 'Multisig',
     },
     community: {

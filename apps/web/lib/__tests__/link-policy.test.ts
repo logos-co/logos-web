@@ -59,7 +59,8 @@ const basecampLinuxArm64DownloadHref = basecampRelease.downloads.linuxArm64
 const basecampLinuxX64DownloadHref = basecampRelease.downloads.linuxX64
 const basecampMacArm64DownloadHref = basecampRelease.downloads.macArm64
 const basecampWindowsX64DownloadHref = basecampRelease.downloads.windowsX64
-const runNodeCliDocsHref = 'https://docs.logos.co/'
+const runNodeCliDocsHref =
+  'https://docs.logos.co/blockchain/get-started/run-blockchain-node-from-cli'
 const docsLabels = new Set(['docs', 'documentation', 'view the docs'])
 const routeUsageAllowlist = new Set([
   'apps/web/app/[locale]/work-with-us/page.tsx',
