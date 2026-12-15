@@ -1,0 +1,26 @@
+# Press articles and episodes
+
+How editors write press articles, podcast episodes, shows, authors and tags in the admin, and how the [press collections](../src/collections/PressPosts.ts) turn them into files under `content/press/`. logos.co still reads press from Strapi until the switch in logos-co/logos-web#373, so publishing here does not change the live site yet.
+
+## Writing
+
+Open **Press** in the admin sidebar. Articles, Episodes and Podcast shows keep drafts: **Save Draft** stores your work in the CMS only and opens no pull request. **Publish changes** opens (or updates) one content PR with the record's files, and the record page then shows the PR and a **Merge** button. Authors and Tags have no drafts; **Save** opens a PR straight away.
+
+The Summary, Body, Credits, Transcript and show Description fields share one editor. Its toolbar covers headings, bold, italic, underline, strikethrough, inline code, sub and superscript, links, lists, quotes, horizontal rules, tables, code blocks, YouTube videos, footnotes and images from the media library. Images must be raster files uploaded to **Media**; the alt text comes from the media item unless you set one on the image itself.
+
+## Files
+
+| Record | Files |
+| --- | --- |
+| Article | `content/press/articles/<slug>/index.json`, `body.html` |
+| Episode | `content/press/podcasts/<show>/<slug>/index.json`, `body.html`, `transcript.html` |
+| Show | `content/press/shows/<slug>.json` |
+| Authors, tags | `content/press/authors/en.json`, `content/press/tags/en.json` |
+
+Bodies and transcripts are HTML files with one block per line, so a PR diff shows what changed. An empty body or transcript deletes its file. Changing an article slug, or an episode's slug or show, moves its files in the same PR. Renaming a show moves all its episodes. The CMS refuses to rename or delete an author, tag, article or episode that a published record still references; remove the reference and publish that record first.
+
+The schema and loader live in [`packages/content/src/schemas/press.ts`](../../../packages/content/src/schemas/press.ts) and [`packages/content/src/loaders/press.ts`](../../../packages/content/src/loaders/press.ts).
+
+## Imported HTML
+
+`pnpm sync-from-content` seeds the press collections from `content/press/` and converts each HTML field into the editor format ([`html-to-lexical.ts`](../src/services/press/html-to-lexical.ts)). The original HTML is kept beside the record. Until you edit a field, publishing writes that original HTML back byte for byte. Some imported markup has no editor equivalent (image captions, column widths, iframes, `<details>`, custom heading ids, Ghost cards). Such fields show a warning naming the markup; editing the field rewrites it from the editor ([`lexical-to-html.ts`](../src/services/press/lexical-to-html.ts)) and drops that markup. The sync leaves alone any record that has an unpublished draft.

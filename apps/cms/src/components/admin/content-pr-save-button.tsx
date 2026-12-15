@@ -265,7 +265,11 @@ const LoadingIcon = () => (
   </svg>
 )
 
-export const ContentPrSaveButton = () => {
+export const ContentPrSaveButton = ({
+  publish = false,
+}: {
+  publish?: boolean
+}) => {
   const { uploadStatus } = useDocumentInfo()
   const { submit } = useForm()
   const { t } = useTranslation()
@@ -409,7 +413,9 @@ export const ContentPrSaveButton = () => {
     setRecentPrError(null)
     setMergeResult(null)
     startFeedback()
-    return void submit()
+    return void submit(
+      publish ? { overrides: { _status: 'published' } } : undefined
+    )
   }
 
   const onMerge = async () => {
@@ -539,7 +545,13 @@ export const ContentPrSaveButton = () => {
             }}
           >
             {pending ? <LoadingIcon /> : null}
-            <span>{pending ? 'Creating PR...' : t('general:save')}</span>
+            <span>
+              {pending
+                ? 'Creating PR...'
+                : publish
+                  ? t('version:publishChanges')
+                  : t('general:save')}
+            </span>
           </span>
         </FormSubmit>
         <button

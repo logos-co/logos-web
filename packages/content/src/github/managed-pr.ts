@@ -80,6 +80,7 @@ export const getManagedPullRequest = async (number: number) => {
 
 const isContentPath = (path: string) => {
   if (path.startsWith('content/') && path.endsWith('.json')) return true
+  if (path.startsWith('content/press/') && path.endsWith('.html')) return true
   const upload =
     /^apps\/web\/public\/cms\/uploads\/[^/]+\.([a-zA-Z0-9]+)$/.exec(path)
   const mime = upload && lookup(upload[1]!)
@@ -128,7 +129,7 @@ export const verifyContentDiff = async (
     )
   )
     throw new Error(
-      'The complete PR diff must contain only content JSON and CMS uploads'
+      'The complete PR diff must contain only content JSON, press HTML and CMS uploads'
     )
   if (
     !allowLegacyUploads &&

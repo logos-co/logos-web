@@ -27,9 +27,10 @@ After any collection or schema change, run `pnpm generate-types` from the root a
 
 ## Rules
 
-- Collections live in `src/collections/`: users, media, pages, builder-hub-settings, builder-listing-settings, site-settings-content, site-navigation-content, site-footer-content, rfps, ideas, builder-resources, circles, circle-events, circle-initiatives, circle-resources, content-change-requests, site-publish-reservations, resource-renames.
-- Never write published content straight to Postgres. The 13 content collections change `content/**` through the PR workflow in `src/services/content-workflow/`.
-- Reuse the existing PR helpers instead of writing a new PR flow: `save-as-pr.ts` plus the per-collection `save-page-as-pr.ts`, `save-idea-as-pr.ts`, `save-rfp-as-pr.ts`, `save-circle-as-pr.ts`, `save-circle-event-as-pr.ts`, `save-circle-initiative-as-pr.ts`, `save-circle-resource-as-pr.ts`, `save-builder-resource-as-pr.ts`, `save-builder-hub-settings-as-pr.ts`, `save-builder-listing-settings-as-pr.ts` and `save-site-content-as-pr.ts`.
+- Collections live in `src/collections/`; registered in `payload.config.ts`.
+- Never write published content straight to Postgres. The 18 content collections change `content/**` through the PR workflow in `src/services/content-workflow/`.
+- Reuse the PR helpers instead of writing a new PR flow: `save-as-pr.ts` plus the per-collection `save-*-as-pr.ts` savers.
+- Press articles, episodes and shows open a PR only on publish (`isPublishedContent`). Keep the `pressHtmlSources` round-trip guard in `src/services/press/` intact.
 - When a collection edits `content/**`, keep the Payload collection, the `@repo/content` schema and loader, fixtures and generated types in sync. Follow `packages/content/AGENTS.md`.
 
 ## Caveats
@@ -44,3 +45,4 @@ After any collection or schema change, run `pnpm generate-types` from the root a
 - [docs/environment.md](docs/environment.md): env vars and defaults
 - [docs/deployment.md](docs/deployment.md): Docker, migrations, first admin, health check
 - [docs/publishing.md](docs/publishing.md): site publish workflow and reservations
+- [docs/press.md](docs/press.md): press collections, files and imported HTML

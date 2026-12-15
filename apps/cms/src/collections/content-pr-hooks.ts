@@ -40,6 +40,13 @@ const getEditor = (user: User): SavePrEditor => ({
 const shouldSkipContentPr = (context: Record<string, unknown>): boolean =>
   context[SKIP_CONTENT_PR_CONTEXT] === true
 
+export const isPublishedContent = (doc: unknown): boolean => {
+  if (typeof doc !== 'object' || doc === null || !('_status' in doc))
+    return true
+  const status = (doc as { _status: unknown })._status
+  return status === undefined || status === null || status === 'published'
+}
+
 // Take the same record lock before an update locks the row or a deletion locks the list.
 export const lockResourceBeforeChange: CollectionBeforeChangeHook = async ({
   collection,
@@ -82,7 +89,8 @@ export const createChangePullRequestHook =
     save,
   }: CreateChangePullRequestHookInput<TDoc>): CollectionAfterChangeHook =>
   async ({ context, doc, previousDoc, req }) => {
-    if (shouldSkipContentPr(context) || !req.user) return doc
+    if (shouldSkipContentPr(context) || !req.user || !isPublishedContent(doc))
+      return doc
 
     const result = await save({
       doc: doc as TDoc,
@@ -137,6 +145,7 @@ export const createDeletePullRequestHook =
       req,
       depth: 0,
     })) as TDoc
+    if (!isPublishedContent(doc)) return
 
     await save({
       doc,

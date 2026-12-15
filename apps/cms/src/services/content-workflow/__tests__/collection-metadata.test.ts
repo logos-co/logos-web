@@ -23,6 +23,11 @@ describe('content workflow collection metadata', () => {
       'circle-resources',
       'ideas',
       'rfps',
+      'press-articles',
+      'press-episodes',
+      'press-shows',
+      'press-authors',
+      'press-tags',
     ]
 
     for (const collection of expected) {
@@ -35,6 +40,25 @@ describe('content workflow collection metadata', () => {
         `${collection} should have a status label`
       )
     }
+  })
+
+  it('builds press target paths', () => {
+    assert.equal(
+      getContentWorkflowTargetPath('press-articles', { slug: 'a' }),
+      'content/press/articles/a/index.json'
+    )
+    assert.equal(
+      getContentWorkflowTargetPath('press-shows', { slug: 'logos-state' }),
+      'content/press/shows/logos-state.json'
+    )
+    assert.equal(
+      getContentWorkflowTargetPath('press-tags', {}),
+      'content/press/tags/en.json'
+    )
+    assert.equal(
+      getContentWorkflowTargetPath('press-episodes', { slug: 'e' }),
+      null
+    )
   })
 
   it('builds slug-derived and fixed target paths for live PR lookup', () => {

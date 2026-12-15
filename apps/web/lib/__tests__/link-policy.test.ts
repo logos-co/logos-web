@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
@@ -46,11 +46,6 @@ const skippedDirectories = new Set(['.next', 'node_modules', 'out'])
 const skippedFiles = new Set([
   join(repoRoot, 'apps/web/lib/data/press.snapshot.json'),
 ])
-const repoPressArticlePaths = [
-  'content/press',
-  'packages/content/src/loaders/press.ts',
-  'packages/content/src/schemas/press.ts',
-].map((path) => join(repoRoot, path))
 const jobsHref = 'https://free.technology/jobs'
 const discordHref = 'https://discord.gg/Ykv4eZyHUJ'
 const onboardingCalendarHref = 'https://cal.com/team/logos-onboarding/intro'
@@ -607,13 +602,5 @@ describe('link policy', () => {
     })
 
     expect(offenders).toEqual([])
-  })
-
-  it('does not keep repo-owned Press article fixtures or loaders', () => {
-    const existingPaths = repoPressArticlePaths
-      .filter((path) => existsSync(path))
-      .map((path) => relative(repoRoot, path))
-
-    expect(existingPaths).toEqual([])
   })
 })

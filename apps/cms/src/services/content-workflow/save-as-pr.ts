@@ -8,10 +8,10 @@ import {
   verifyContentDiff,
   compareContentFiles,
   readContentJson,
+  readContentText,
   getFileBlobShas,
   getGithubConfig,
 } from '@repo/content/github'
-import type { BuilderResourceLocale } from '@repo/content/schemas'
 import type { Payload, PayloadRequest } from 'payload'
 
 import { buildContentBranchName, contentBranchStem } from './branch-naming'
@@ -26,6 +26,7 @@ export class PublishedResourceMirrorError extends Error {}
 export interface SaveAsPullRequestDependencies {
   withContentPathLock: typeof withContentPathLock
   readContentJson: typeof readContentJson
+  readContentText: typeof readContentText
   getFileBlobShas: typeof getFileBlobShas
   compareContentFiles: typeof compareContentFiles
   recordContentChangeRequest: typeof recordContentChangeRequest
@@ -111,7 +112,7 @@ export type SaveAsPullRequestInput = (
           req: PayloadRequest
         ) => Promise<{
           change: FileChange
-          resource: BuilderResourceLocale
+          resource: SavedResource
           clearRename: () => Promise<void>
         }>
       }
@@ -126,6 +127,11 @@ export type SaveAsPullRequestInput = (
   prTitle: string
   /** PR body (markdown). The submitter line is appended automatically. */
   prBody?: string
+  /**
+   * Drop deletions of files that do not exist on the commit the save builds
+   * on, so a record can delete every path it may have written before.
+   */
+  pruneMissingDeletions?: boolean
   /** Open the PR as a draft (recommended for first-cut wiring). */
   draft?: boolean
   /**
@@ -148,8 +154,10 @@ export type SaveAsPullRequestResult = {
   pullRequestUrl: string
   commitSha: string
   contentChangeRequestId: string | number
-  resource?: BuilderResourceLocale
+  resource?: SavedResource
 }
+
+export type SavedResource = Record<string, unknown> & { slug: string }
 
 const defaults = {
   withContentPathLock,
@@ -164,8 +172,27 @@ const defaults = {
   verifyContentDiff,
   compareContentFiles,
   readContentJson,
+  readContentText,
   getFileBlobShas,
   getGithubConfig,
+}
+
+const pruneMissingDeletions = async (
+  changes: FileChange[],
+  parent: string,
+  getFileBlobShas: SaveAsPullRequestDependencies['getFileBlobShas']
+): Promise<FileChange[]> => {
+  const deletions = changes
+    .filter((change) => 'deleted' in change)
+    .map((change) => change.path)
+  if (deletions.length === 0) return changes
+  const existing = await getFileBlobShas(deletions, parent)
+  const kept = changes.filter(
+    (change) => !('deleted' in change) || existing.has(change.path)
+  )
+  if (kept.length === 0)
+    throw new Error('None of the files this save deletes exist any more')
+  return kept
 }
 
 /**
@@ -256,7 +283,15 @@ export const createSaveAsPullRequest =
             req
           )
         : undefined
-      const contentChanges = prepared ? [prepared.change] : input.changes!
+      const contentChanges = prepared
+        ? [prepared.change]
+        : input.pruneMissingDeletions
+          ? await pruneMissingDeletions(
+              input.changes!,
+              parent,
+              dependencies.getFileBlobShas
+            )
+          : input.changes!
       const mediaChanges = await collectReferencedCmsUploadChanges({
         changes: contentChanges,
       })

@@ -22,6 +22,11 @@ const CMS_COLLECTION_SLUGS = [
   'circle-events',
   'circle-initiatives',
   'circle-resources',
+  'press-articles',
+  'press-episodes',
+  'press-shows',
+  'press-authors',
+  'press-tags',
   'content-change-requests',
 ] as const
 

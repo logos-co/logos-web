@@ -77,6 +77,7 @@ const createDependencies = (
     ] as never,
   }),
   readContentJson: async () => null,
+  readContentText: async () => null,
   getFileBlobShas: async () => new Map(),
   buildContentBranchName: () => 'content/page-home-20261104-1111',
   collectReferencedCmsUploadChanges: async ({ changes }) => {

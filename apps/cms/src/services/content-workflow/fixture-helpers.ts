@@ -31,6 +31,14 @@ export const toJsonFileChange = (path: string, value: unknown): FileChange => ({
   content: `${JSON.stringify(value, null, 2)}\n`,
 })
 
+export const toTextFileChange = (
+  path: string,
+  content: string
+): FileChange => ({
+  path,
+  content,
+})
+
 export const createFixturePair = ({
   locale,
   targetDir,
