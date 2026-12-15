@@ -464,7 +464,7 @@
             "title": "Install Basecamp",
             "body": "Installing…",
             "detail": "0 accounts · 0 third parties · 0 cloud",
-            "calloutTitle": "Step 1 · Install Basecamp · macOS / Linux / Windows",
+            "calloutTitle": "Step 1 · Install Basecamp · macOS / Linux (Windows: via WSL2)",
             "calloutBody": "Download Basecamp for your machine."
           },
           {

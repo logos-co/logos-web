@@ -46,7 +46,7 @@
           "label": "Basecamp node guide (v0.3)",
           "href": "https://docs.logos.co/blockchain/get-started/run-a-logos-blockchain-node-from-basecamp"
         },
-        "platforms": "macOS (Apple silicon), Linux and Windows",
+        "platforms": "macOS (Apple silicon) and Linux. On Windows, use WSL2.",
         "versionLabel": "Basecamp v{version}",
         "testnetLabel": "Testnet v0.3",
         "image": {
