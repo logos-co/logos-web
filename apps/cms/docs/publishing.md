@@ -134,9 +134,10 @@ add `--force`.
 ## What infrastructure publishing needs
 
 - The workflow merged to `develop` and the current CMS code deployed.
-- The CMS GitHub App with **Contents: read and write**, **Pull requests: read and write**,
-  **Metadata: read** and **Actions: read**. Accept any installation permission update after
-  changing them. The dispatch itself uses Contents, and the status and snapshot checks use Actions.
+- The CMS GitHub App with **Contents: read and write**, **Pull requests: read and write** and
+  **Metadata: read**. Accept any installation permission update after changing them. The CMS
+  dispatches the workflow and reads its runs and artifacts with the same repository-scoped token:
+  logos-co/logos-web is public, so run status needs no Actions permission.
 - The `STRAPI_API_KEY` and `SIMPLECAST_ACCESS_TOKEN` repository secrets, which the staging build
   already uses. The App ID goes in the `SITE_PUBLISH_APP_ID` repository variable and a private key
   for that App in the `SITE_PUBLISH_APP_PRIVATE_KEY` secret. No Vault or CMS host variables are

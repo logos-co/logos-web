@@ -1,5 +1,4 @@
 import {
-  getActionsOctokit,
   getGithubConfig,
   getOctokit,
   PRESS_SNAPSHOT_ARTIFACT,
@@ -119,12 +118,11 @@ export const getGithubPublishClient = (): ReturnType<
 > => {
   const { owner, repo, stagingBranch } = getGithubConfig()
   const octokit = getOctokit()
-  const actions = getActionsOctokit()
   return createGithubPublishClient(
     {
       listRuns: async () =>
         (
-          await actions.rest.actions.listWorkflowRuns({
+          await octokit.rest.actions.listWorkflowRuns({
             owner,
             repo,
             workflow_id: SITE_PUBLISH_WORKFLOW,
@@ -134,7 +132,7 @@ export const getGithubPublishClient = (): ReturnType<
         ).data.workflow_runs,
       listArtifacts: async (runId) =>
         (
-          await actions.rest.actions.listWorkflowRunArtifacts({
+          await octokit.rest.actions.listWorkflowRunArtifacts({
             owner,
             repo,
             run_id: runId,
