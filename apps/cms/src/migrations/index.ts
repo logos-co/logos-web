@@ -6,6 +6,7 @@ import * as migration_20261105_091120_user_roles from './20261105_091120_user_ro
 import * as migration_20261125_164040_change_request_audit from './20261125_164040_change_request_audit';
 import * as migration_20261209_175452_press_collections from './20261209_175452_press_collections';
 import * as migration_20261209_185916_press_image_overrides from './20261209_185916_press_image_overrides';
+import * as migration_20261209_222607_press_publish_reservations from './20261209_222607_press_publish_reservations';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261209_185916_press_image_overrides.up,
     down: migration_20261209_185916_press_image_overrides.down,
-    name: '20261209_185916_press_image_overrides'
+    name: '20261209_185916_press_image_overrides',
+  },
+  {
+    up: migration_20261209_222607_press_publish_reservations.up,
+    down: migration_20261209_222607_press_publish_reservations.down,
+    name: '20261209_222607_press_publish_reservations'
   },
 ];

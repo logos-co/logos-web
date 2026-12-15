@@ -59,6 +59,15 @@ The Admin "Create PR" action needs these. It authenticates as a GitHub App insta
 | `CONTENT_DIRECT_COMMIT_ENABLED` | `false`    | While false, the CMS refuses direct commits to the staging or production branch. Only set `true` in local dev. |
 | `CMS_ALLOW_PRODUCTION`          | auto       | Controls whether this CMS instance allows live site publishing and production branch sync. When unset or empty, it is `false` on Vercel (`VERCEL` set) and when the `NEXT_PUBLIC_SERVER_URL` hostname starts with `dev-` or `staging-`, and `true` otherwise. Set `true` (case-insensitive) to allow both; any other value blocks them. Only administrators can run either action, whatever this is set to. |
 
+## Press publishing
+
+| Variable                     | Default | Notes |
+| ---------------------------- | ------- | ----- |
+| `PRESS_DISCORD_WEBHOOK_URL`  | none    | Discord webhook that gets a message when a press record is published to or retracted from logos.co, see [press.md](press.md#publishing-from-the-record). Unset means no message. Treat it as a secret: the CMS never logs it. |
+| `SITE_PUBLISH_DISPATCH_STUB` | none    | Local runs only. `true` simulates every staging and live build: nothing is dispatched, the CMS logs a line and keeps a finished, successful run in memory, and build status reads those runs instead of GitHub Actions. Use it to try the publish buttons against sandbox branches without a deployment. The runs are lost when the dev server restarts. Ignored when `NODE_ENV=production` or on Vercel. |
+
+Both are read in [`src/config/env.ts`](../src/config/env.ts).
+
 ## Docker Compose
 
 `docker-compose.prod.yml` reads these from `.env.docker` at the repo root.

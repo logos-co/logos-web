@@ -8,7 +8,7 @@ import {
   withPublishReservation,
   type PublishReservations,
 } from './reservations'
-import { createTriggerPublish, PublishBlockedError } from './trigger-publish'
+import { createTriggerPublish } from './trigger-publish'
 
 export { isPublishEnvironment } from './environments'
 export { PublishBlockedError } from './trigger-publish'
@@ -28,27 +28,17 @@ const reservations: PublishReservations = {
   release: async (token) => (await getReservations()).release(token),
 }
 
-const loadInfraStatus = withPublishReservation(loadGithubStatus, reservations)
-const triggerInfraPublish = createTriggerPublish({
-  dispatch: (environment, previewBuild) =>
-    getGithubPublishClient().dispatch(environment, previewBuild),
+const dispatch = (environment: PublishEnvironment, previewBuild?: number) =>
+  getGithubPublishClient().dispatch(environment, previewBuild)
+
+export const loadPublishStatus = withPublishReservation(
+  loadGithubStatus,
+  reservations,
+  SITE_PUBLISH_PROVIDER
+)
+export const triggerPublish = createTriggerPublish({
+  dispatch,
   loadStatus: loadGithubStatus,
+  provider: SITE_PUBLISH_PROVIDER,
   reservations,
 })
-
-const triggerVercelPublish = async (environment: PublishEnvironment) => {
-  const { status } = await loadGithubStatus()
-  if (!status[environment].canPublish)
-    throw new PublishBlockedError(
-      status[environment].blockedReason ?? 'Publishing is unavailable.'
-    )
-  await getGithubPublishClient().dispatch(environment)
-  return { environment, label: status[environment].label }
-}
-
-export const loadPublishStatus =
-  SITE_PUBLISH_PROVIDER === 'vercel' ? loadGithubStatus : loadInfraStatus
-export const triggerPublish =
-  SITE_PUBLISH_PROVIDER === 'vercel'
-    ? triggerVercelPublish
-    : triggerInfraPublish

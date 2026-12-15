@@ -14,5 +14,6 @@ export const SitePublishReservations: CollectionConfig = {
     { name: 'token', type: 'text', required: true },
     { name: 'environment', type: 'text', required: true },
     { name: 'baselineBuild', type: 'number', required: true },
+    { name: 'expiresAt', type: 'date', required: true, index: true },
   ],
 }

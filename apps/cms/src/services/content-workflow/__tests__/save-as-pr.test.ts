@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { mkdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, describe, it } from 'node:test'
@@ -17,7 +18,16 @@ import {
   createSaveAsPullRequest,
   type SaveAsPullRequestDependencies,
   type SaveAsPullRequestInput,
+  type SavedPullRequestResult,
 } from '../save-as-pr'
+
+const createOpeningSave =
+  (dependencies?: Partial<SaveAsPullRequestDependencies>) =>
+  async (input: SaveAsPullRequestInput): Promise<SavedPullRequestResult> => {
+    const result = await createSaveAsPullRequest(dependencies)(input)
+    assert.ok(!result.unchanged, 'expected the save to open a PR')
+    return result
+  }
 
 const publicRoot = join(process.cwd(), 'tmp-save-as-pr-public')
 
@@ -149,10 +159,96 @@ afterEach(async () => {
   await rm(publicRoot, { recursive: true, force: true })
 })
 
+const gitBlobSha = (content: string): string => {
+  const body = Buffer.from(content, 'utf-8')
+  return createHash('sha1')
+    .update(Buffer.concat([Buffer.from(`blob ${body.length}\0`), body]))
+    .digest('hex')
+}
+
+describe('no-op saves', () => {
+  const home = JSON.stringify({ hero: { title: 'Home' } })
+  const writes: string[] = []
+  const tracking = (
+    overrides: Partial<SaveAsPullRequestDependencies> = {}
+  ): SaveAsPullRequestDependencies =>
+    createDependencies({
+      getFileBlobShas: async (paths) =>
+        new Map(
+          paths
+            .filter((path) => path === 'content/pages/en/home.json')
+            .map((path) => [path, gitBlobSha(home)])
+        ),
+      createBranchAtSha: async () => {
+        writes.push('branch')
+        return { sha: 'base-sha' }
+      },
+      commitFiles: async () => {
+        writes.push('commit')
+        return { commitSha: 'commit-sha' }
+      },
+      createOrGetPullRequest: async () => {
+        writes.push('pr')
+        throw new Error('must not open a PR')
+      },
+      ...overrides,
+    })
+
+  it('opens no branch, commit or PR when the files already match the base', async () => {
+    writes.length = 0
+    const { payload } = createPayload()
+    const result = await createSaveAsPullRequest(tracking())(
+      createInput(payload)
+    )
+    assert.deepEqual(writes, [])
+    assert.equal(result.unchanged, true)
+  })
+
+  it('treats deleting a missing file as no change', async () => {
+    writes.length = 0
+    const { payload } = createPayload()
+    const result = await createSaveAsPullRequest(tracking())({
+      ...createInput(payload),
+      changes: [
+        { path: 'content/pages/en/home.json', content: home },
+        { path: 'content/pages/en/gone.json', deleted: true },
+      ],
+    })
+    assert.deepEqual(writes, [])
+    assert.equal(result.unchanged, true)
+  })
+
+  it('still commits when a file differs', async () => {
+    writes.length = 0
+    const { payload } = createPayload()
+    const result = await createOpeningSave(
+      tracking({
+        createOrGetPullRequest: async ({ branchName }) => ({
+          baseBranch: 'develop',
+          branchName,
+          changedFiles: 1,
+          draft: true,
+          htmlUrl: 'https://github.com/logos-co/logos-co/pull/123',
+          merged: false,
+          nodeId: 'node-123',
+          number: 123,
+          state: 'open',
+          title: 'content(page): update home',
+        }),
+      })
+    )({
+      ...createInput(payload),
+      changes: [{ path: 'content/pages/en/home.json', content: '{}' }],
+    })
+    assert.deepEqual(writes, ['branch', 'commit'])
+    assert.equal(result.unchanged, undefined)
+  })
+})
+
 describe('createSaveAsPullRequest', () => {
   it('throws when there are no file changes', async () => {
     const { payload } = createPayload()
-    const save = createSaveAsPullRequest(createDependencies())
+    const save = createOpeningSave(createDependencies())
 
     await assert.rejects(
       save({ ...createInput(payload), changes: [] }),
@@ -174,7 +270,7 @@ describe('createSaveAsPullRequest', () => {
     it(`checks the managed PR head after a lost creation response: ${headSha}`, async () => {
       const { payload } = createPayload()
       let created = false
-      const save = createSaveAsPullRequest(
+      const save = createOpeningSave(
         createDependencies({
           buildContentBranchName: () => managedPr.branchName,
           listManagedPullRequests: async () =>
@@ -196,7 +292,7 @@ describe('createSaveAsPullRequest', () => {
     const { payload } = createPayload([
       [{ id: 'old', branchName: 'schema/code' }],
     ])
-    const save = createSaveAsPullRequest(
+    const save = createOpeningSave(
       createDependencies({
         commitFiles: async ({ branch, expectedHeadSha }) => {
           assert.equal(branch, 'content/page-home-20261104-1111')
@@ -210,7 +306,7 @@ describe('createSaveAsPullRequest', () => {
 
   it('recovers a managed PR by record and commits on the verified parent', async () => {
     const { payload } = createPayload()
-    const save = createSaveAsPullRequest(
+    const save = createOpeningSave(
       createDependencies({
         listManagedPullRequests: async () => [
           managedPr,
@@ -233,7 +329,7 @@ describe('createSaveAsPullRequest', () => {
 
   it('rejects a matching branch containing a different record before writing', async () => {
     const { payload } = createPayload()
-    const save = createSaveAsPullRequest(
+    const save = createOpeningSave(
       createDependencies({
         listManagedPullRequests: async () => [managedPr],
         verifyContentDiff: async () => ['content/pages/en/other.json'],
@@ -245,7 +341,7 @@ describe('createSaveAsPullRequest', () => {
 
   it('rejects multiple managed PRs for the same record', async () => {
     const { payload } = createPayload()
-    const save = createSaveAsPullRequest(
+    const save = createOpeningSave(
       createDependencies({
         listManagedPullRequests: async () => [
           managedPr,
@@ -269,7 +365,7 @@ describe('createSaveAsPullRequest', () => {
         ...managedPr,
         branchName: `content/${contentType}-first-20261101-1111`,
       }
-      const save = createSaveAsPullRequest(
+      const save = createOpeningSave(
         createDependencies({
           buildContentBranchName,
           listManagedPullRequests: async () => [first],
@@ -305,7 +401,7 @@ describe('createSaveAsPullRequest', () => {
       ...managedPr,
       branchName: 'content/circle-event-demo-20261101-1111',
     }
-    const save = createSaveAsPullRequest(
+    const save = createOpeningSave(
       createDependencies({
         buildContentBranchName,
         listManagedPullRequests: async () => [legacy],
@@ -348,7 +444,7 @@ describe('createSaveAsPullRequest', () => {
   it('reuses a legacy settings PR by its fixed file after the editor renames its slug', async () => {
     const { payload } = createPayload()
     const targetPath = 'content/site/en/settings.json'
-    const save = createSaveAsPullRequest(
+    const save = createOpeningSave(
       createDependencies({
         buildContentBranchName,
         listManagedPullRequests: async () => [
@@ -382,7 +478,7 @@ describe('createSaveAsPullRequest', () => {
     const path = 'content/pages/en/home.json',
       added = 'apps/web/public/cms/uploads/new.webp',
       modified = 'apps/web/public/cms/uploads/existing.webp'
-    const save = createSaveAsPullRequest(
+    const save = createOpeningSave(
       createDependencies({
         listManagedPullRequests: async () => [managedPr],
         verifyContentDiff: async () => [path, added, modified],
@@ -395,6 +491,7 @@ describe('createSaveAsPullRequest', () => {
           }
         },
         getFileBlobShas: async (files, ref) => {
+          if (ref === managedPr.headSha) return new Map()
           assert.equal(ref, 'base')
           assert.deepEqual(files, [added, modified])
           return new Map([[modified, 'original-blob']])
@@ -452,6 +549,7 @@ describe('createSaveAsPullRequest', () => {
       }),
       verifyContentDiff,
       getFileBlobShas: async (files, ref) => {
+        if (ref === managedPr.headSha) return new Map()
         assert.equal(ref, 'base')
         assert.deepEqual(files, [addedSvg, modifiedSvg])
         return new Map([[modifiedSvg, 'base-svg-blob']])
@@ -533,7 +631,7 @@ describe('createSaveAsPullRequest', () => {
       return { status: 200, headers: {}, url: options.url, data } as never
     })
     try {
-      const save = createSaveAsPullRequest(dependencies)
+      const save = createOpeningSave(dependencies)
       const result = await save(createInput(payload, { withMedia: true }))
       assert.equal(result.pullRequestNumber, managedPr.number)
       assert.equal(diff.get(newImage), 'added')
@@ -550,7 +648,7 @@ describe('createSaveAsPullRequest', () => {
 
   it('rejects a recovered PR carrying an upload not referenced by the saved record', async () => {
     const { payload } = createPayload()
-    const save = createSaveAsPullRequest(
+    const save = createOpeningSave(
       createDependencies({
         listManagedPullRequests: async () => [managedPr],
         verifyContentDiff: async () => [
@@ -575,7 +673,7 @@ describe('createSaveAsPullRequest', () => {
       commitSha: managedPr.headSha,
     }
     const { payload } = createPayload([[cached]])
-    const save = createSaveAsPullRequest(
+    const save = createOpeningSave(
       createDependencies({
         listManagedPullRequests: async () => [
           { ...managedPr, title: 'content(page): update home' },
@@ -610,7 +708,7 @@ describe('createSaveAsPullRequest', () => {
       ],
     ])
     const file = 'apps/web/public/cms/uploads/other.svg'
-    const save = createSaveAsPullRequest(
+    const save = createOpeningSave(
       createDependencies({
         listManagedPullRequests: async () => [
           { ...managedPr, title: 'content(page): update home' },
@@ -630,7 +728,7 @@ describe('createSaveAsPullRequest', () => {
   it('does not create a branch when a referenced image fails validation, including retries', async () => {
     const { payload } = createPayload()
     let branches = 0
-    const save = createSaveAsPullRequest(
+    const save = createOpeningSave(
       createDependencies({
         createBranchAtSha: async () => {
           branches++
@@ -650,7 +748,7 @@ describe('createSaveAsPullRequest', () => {
     await mkdir(join(publicRoot, 'cms/uploads'), { recursive: true })
     await writeFile(join(publicRoot, 'cms/uploads/hero.webp'), 'fake-image')
     const { payload } = createPayload()
-    const save = createSaveAsPullRequest(createDependencies())
+    const save = createOpeningSave(createDependencies())
 
     const result = await save(createInput(payload, { withMedia: true }))
 
