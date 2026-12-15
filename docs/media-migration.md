@@ -1,6 +1,6 @@
 # blog.logos.co redirect map
 
-blog.logos.co is moving to logos.co/media. The redirects live in Cloudflare, in the `logos.co` zone's dynamic redirect ruleset in [status-im/infra-sites](https://github.com/status-im/infra-sites/blob/master/redirects.tf). logos.co is served by nginx, so a `_redirects` file in this repo would do nothing. Inside the site, [`apps/web/lib/html-links.ts`](../apps/web/lib/html-links.ts) rewrites links to old blog URLs in CMS content to their new /media path.
+blog.logos.co is moving to logos.co/media. The redirects live in Cloudflare, in the `logos.co` zone's dynamic redirect ruleset in [status-im/infra-sites](https://github.com/status-im/infra-sites/blob/master/redirects.tf). logos.co is served by nginx, so a `_redirects` file in this repo would do nothing. Inside the site, [`packages/media/src/content/media-links.ts`](../packages/media/src/content/media-links.ts) rewrites links to old blog URLs in CMS content to their new /media path.
 
 Deploy the /media pages to logos.co first and check a few of them, then turn the redirects on. Every rule is a 301 that keeps the query string, and rules run top to bottom with the first match winning.
 
@@ -53,6 +53,6 @@ These infrastructure rules are managed outside this repository. Leave article an
 
 ## Nomos and Codex
 
-The 41 public Nomos articles and 46 public Codex articles captured on 26 November 2026 are published in `cms-press.logos.co`. Their 255 images and one PDF are stored in the CMS upload storage. The site reads them through the normal media loader and keeps published content in the standard outage snapshot. Article fragments and footnotes use the header offset in [the media styles](../apps/web/app/[locale]/media/media-detail.css), keeping the target visible below the navigation. Temporary migration scripts, source files and asset directories are no longer site inputs.
+The 41 public Nomos articles and 46 public Codex articles captured on 26 November 2026 are published in `cms-press.logos.co`. Their 255 images and one PDF are stored in the CMS upload storage. The site reads them through the normal media loader and keeps published content in the standard outage snapshot. Article fragments and footnotes use the header offset in [the media styles](../packages/media/src/media-detail.css), keeping the target visible below the navigation. Temporary migration scripts, source files and asset directories are no longer site inputs.
 
 After verifying the production destinations, configure the old hosts to redirect `/<slug>` to `https://logos.co/media/article/<slug>` for the captured article map, preserving query strings. Redirect each blog home to `https://logos.co/media/articles`. Retain the external source capture, asset backup, import receipt and redirect map until the infrastructure redirects have been verified.

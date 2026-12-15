@@ -955,10 +955,6 @@
             {
               "label": "Install and load a module",
               "href": "https://docs.logos.co/basecamp/install-and-load-a-module-in-logos-basecamp"
-            },
-            {
-              "label": "Swap ETH and LEZ tokens",
-              "href": "https://docs.logos.co/basecamp/atomic-swaps-poc"
             }
           ]
         },

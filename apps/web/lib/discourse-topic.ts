@@ -1,8 +1,12 @@
 import { rehype } from 'rehype'
 import rehypeSanitize from 'rehype-sanitize'
 
-import { EXTERNAL_URLS } from '@/constants/routes'
-import { prepareCmsLinks } from '@/lib/html-links'
+import { EXTERNAL_URLS, ROUTES } from '@/constants/routes'
+import {
+  prepareCmsLinks,
+  type BlogDiscussion,
+  type BlogDiscussionPost,
+} from '@repo/media/content'
 
 /**
  * Reads the public Discourse topic behind a /media article. Shared by the
@@ -68,23 +72,6 @@ const replyHtml = rehype()
   })
   .freeze()
 
-export interface BlogDiscussionPost {
-  id: string
-  avatarUrl: string
-  createdAt: string
-  displayName: string
-  html: string
-}
-
-export interface BlogDiscussion {
-  id: number
-  posts: BlogDiscussionPost[]
-  postsCount: number
-  slug: string
-  title: string
-  url: string
-}
-
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null
 
@@ -105,7 +92,8 @@ function parseReply(post: Record<string, unknown>): BlogDiscussionPost | null {
   const html = String(
     replyHtml.processSync(
       prepareCmsLinks(
-        cooked.replace(/href="\/u\//g, `href="${FORUM_ORIGIN}/u/`)
+        cooked.replace(/href="\/u\//g, `href="${FORUM_ORIGIN}/u/`),
+        ROUTES
       )
     )
   ).trim()

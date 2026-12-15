@@ -6,16 +6,40 @@ import { getGithubConfig } from './config'
 type AppAuthInterface = ReturnType<typeof createAppAuth>
 
 /**
- * Minimal repository permissions minted on every CMS installation token.
+ * Minimal repository permissions minted on every CMS content and PR token.
  * Matches the documented CMS App permissions so tokens never exceed what the
  * CMS needs even if broader permissions exist on the installation.
  */
 export const CMS_INSTALLATION_PERMISSIONS = {
-  actions: 'read',
   contents: 'write',
   metadata: 'read',
   pull_requests: 'write',
 } as const
+
+const PERMISSION_LABELS: Record<string, string> = {
+  contents: 'Contents',
+  metadata: 'Metadata',
+  pull_requests: 'Pull requests',
+}
+
+const describePermissions = (permissions: Record<string, string>): string =>
+  Object.entries(permissions)
+    .filter(([name]) => name !== 'metadata')
+    .map(
+      ([name, level]) =>
+        `"${PERMISSION_LABELS[name] ?? name}: ${level === 'write' ? 'read and write' : level}"`
+    )
+    .join(', ')
+
+export class GithubAppPermissionError extends Error {
+  constructor(permissions: Record<string, string>, cause: unknown) {
+    super(
+      `The CMS GitHub App installation does not grant ${describePermissions(permissions)}. Ask a GitHub admin to add it to the App and accept the permission update on the installation.`,
+      { cause }
+    )
+    this.name = 'GithubAppPermissionError'
+  }
+}
 
 const APP_AUTH_PATH =
   /^\/(?:app(?:\/|$)|marketplace_listing\/|(?:orgs|users|enterprises)\/[^/]+\/installation$|repos\/[^/]+\/[^/]+\/installation$)/i
@@ -106,6 +130,16 @@ export const createScopedAppAuth = (
       installationId: options.installationId,
       repositoryNames,
       permissions,
+    }).catch((error: unknown) => {
+      if (
+        getErrorStatus(error) !== 422 ||
+        !(error instanceof Error) ||
+        !/permissions requested are not granted/i.test(error.message)
+      )
+        throw error
+      const refused = new GithubAppPermissionError(permissions, error)
+      console.error(`[github-app] ${refused.message}`)
+      throw refused
     })
     endpoint.headers.authorization = `token ${authResult.token}`
     const createdAtMs =
@@ -148,6 +182,20 @@ export const createScopedAppAuth = (
  */
 let cached: Octokit | null = null
 
+const createOctokit = (permissions: Record<string, string>): Octokit => {
+  const config = getGithubConfig()
+  return new Octokit({
+    authStrategy: createScopedAppAuth,
+    auth: {
+      appId: config.appId,
+      privateKey: config.appPrivateKey,
+      installationId: config.installationId,
+      repositoryNames: [config.repo],
+      permissions: { ...permissions },
+    },
+  })
+}
+
 /**
  * Build an authenticated Octokit using GitHub App installation auth scoped to
  * the configured repository and minimal CMS permissions.
@@ -155,19 +203,7 @@ let cached: Octokit | null = null
  * never attributed to an individual account.
  */
 export const getOctokit = (): Octokit => {
-  if (cached) return cached
-  const config = getGithubConfig()
-
-  cached = new Octokit({
-    authStrategy: createScopedAppAuth,
-    auth: {
-      appId: config.appId,
-      privateKey: config.appPrivateKey,
-      installationId: config.installationId,
-      repositoryNames: [config.repo],
-      permissions: { ...CMS_INSTALLATION_PERMISSIONS },
-    },
-  })
+  cached ??= createOctokit(CMS_INSTALLATION_PERMISSIONS)
   return cached
 }
 
