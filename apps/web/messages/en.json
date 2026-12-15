@@ -276,7 +276,10 @@
       "footnotes": "Footnotes",
       "minRead": "{count} min",
       "discussion": "Discussion",
-      "comments": "{count, plural, one {# comment} other {# comments}}",
+      "comments": {
+        "one": "{count} comment",
+        "other": "{count} comments"
+      },
       "joinDiscussion": "Join Discussion",
       "noDiscussion": "No discussion yet.",
       "readFullArticle": "Read the full article",

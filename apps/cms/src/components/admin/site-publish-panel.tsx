@@ -22,7 +22,7 @@ export const SitePublishPanel = () => {
     environment: PublishEnvironment
     message: string
   } | null>(null)
-  const [unavailable, setUnavailable] = useState(false)
+  const [unavailable, setUnavailable] = useState<string | null>(null)
   const [pending, setPending] = useState<PublishEnvironment | null>(null)
   const accepted = useRef<{
     environment: PublishEnvironment
@@ -30,6 +30,7 @@ export const SitePublishPanel = () => {
   } | null>(null)
 
   const readStatus = useCallback(async () => {
+    let serverError: string | undefined
     try {
       const res = await fetch(STATUS_ENDPOINT, {
         credentials: 'same-origin',
@@ -39,12 +40,14 @@ export const SitePublishPanel = () => {
         status?: PublishStatus
         error?: string
       }
-      if (!res.ok || !json.status)
+      if (!res.ok || !json.status) {
+        serverError = json.error
         throw new Error(
           json.error ?? t('sitePublish:requestFailed', { status: res.status })
         )
+      }
       setStatus(json.status)
-      setUnavailable(false)
+      setUnavailable(null)
       if (accepted.current) {
         const run = json.status[accepted.current.environment].latestRun
         if (
@@ -59,7 +62,7 @@ export const SitePublishPanel = () => {
       }
     } catch {
       setStatus(null)
-      setUnavailable(true)
+      setUnavailable(serverError || t('sitePublish:unavailable'))
     }
   }, [t])
 
@@ -124,7 +127,7 @@ export const SitePublishPanel = () => {
             }
           }
           unavailable={unavailable}
-          loading={!status && !unavailable}
+          loading={!status && unavailable === null}
           error={error?.environment === environment ? error.message : null}
           onPublish={() => {
             if (environment === 'dev') {

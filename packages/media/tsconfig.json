@@ -1,0 +1,11 @@
+{
+  "extends": "../config/typescript/react-library.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["src", "vitest.config.ts"],
+  "exclude": [
+    "node_modules",
+    "src/content/__tests__/media-interactive-frame-dom.test.ts"
+  ]
+}
