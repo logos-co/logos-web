@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 41,
+  "slug": "logos-network-april-2024",
+  "title": "State of the Logos Network: April 2024",
+  "subtitle": "Your roundup of recent developments from the Logos ecosystem",
+  "summary": "<p>Since our last&nbsp;<a href=\"https://press.logos.co/article/state-of-the-logos-network-october-2023\">State of the Logos Network</a>, we’ve made great strides both in terms of community building and technological development. Going forward, you can expect more frequent communications from across the Logos ecosystem via these State of the Logos Network updates.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2024-05-02T00:00:00.000Z",
+  "authors": [
+    "bathang"
+  ],
+  "tags": [
+    "logos",
+    "storage",
+    "blockchain",
+    "messaging"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Header1_2edf4920b5.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "state-of-the-logos-network-october-2023"
+    }
+  ],
+  "blocks": []
+}

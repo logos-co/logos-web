@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 123,
+  "slug": "testnet-v0-1-review",
+  "title": "Logos Testnet v0.1 in Review",
+  "subtitle": "What the numbers say about a promising first testnet run",
+  "summary": "<p>This article looks at what the data from Testnet v0.1 shows, the most common issues reported by users, and how v0.1.2 improves on its predecessor.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-04-17T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "tech",
+    "blockchain",
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_blockchain_testnet_review_featured_333068396b.jpg",
+    "alt": "",
+    "width": 1700,
+    "height": 1130
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_testnet_v0_1_review_d897846868.jpg",
+    "alt": "og-testnet-v0-1-review.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "anonymous-block-proposers"
+    },
+    {
+      "type": "article",
+      "slug": "how-blockchain-transactions-leak-data"
+    },
+    {
+      "type": "article",
+      "slug": "decentralise-log-not-server"
+    }
+  ],
+  "blocks": []
+}

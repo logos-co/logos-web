@@ -1,0 +1,222 @@
+<h2 id="the-waku-roadmap-h2-2023"><strong>The Waku Roadmap H2 2023</strong></h2>
+<p>A comprehensive review of the Waku roadmap for H2 2023</p>
+<h3 id="background-on-waku">Background on Waku</h3>
+<p>To understand why Waku exists, you need only to consider the centralised internet. Technology giants can dictate what we see and with whom we can communicate. The centralised platforms we regularly use to communicate have privileged access to outlandish realms of personal data that powerful commercial and political institutions can leverage. In contrast, <a href="https://waku.org/">Waku</a> empowers internet users to circumvent these actions, offering a decentralised, open-source suite of privacy-preserving, peer-to-peer messaging protocols. The protocols are designed to flourish in resource-restricted environments to be accessible to people across the globe and can run on phones, servers, or browsers. Waku can be used for general messaging with humans, machines, or a hybrid situation.</p>
+<p>We apply <a href="https://hackmd.io/@vac/main/%2FYYlZYBCURFyO_ZG1EiteWg#11WAKU2-RELAY-gossipsub">Waku Relay</a> on top of the gossip protocol <a href="https://docs.libp2p.io/concepts/pubsub/overview/">GossipSub</a> from libp2p to route messages and information with a subset of connected peers, increasing security and privacy. A gossip protocol is a peer-to-peer protocol in which nodes periodically exchange information about themselves and other associated nodes. Currently, it is possible to use the Waku Network and join a public gossipsub network in a permissionless manner. Some projects using Waku that opt to do this include <a href="https://status.app/">Status Desktop and Mobile</a>, <a href="https://docs.railgun.org/wiki/learn/privacy-system/community-relayers">Railgun</a>, and <a href="https://docs.graphops.xyz/graphcast/design-principles">TheGraph</a>.</p>
+<h3 id="achievements-in-h1-2023">Achievements in H1 2023</h3>
+<p>One of the critical limitations of Waku is its reliance on a single GossipSub network for all users, which necessitates that each user relay traffic for all applications. As the adoption of Waku continues to grow, the bandwidth consumption skyrockets. Users with limited bandwidth capabilities are marginalised and unable to participate fully in the Waku Relay network. The key focus of the Waku development team in the first half of this year was to resolve some of these limitations around scaling to support the Status app’s goal of serving one million users.</p>
+<p>We met our milestone of providing a Waku network that can scale to approximately ten thousand active users within a <a href="https://status.app/">Status Community</a>, primarily thanks to implementing static sharding. Instead of having one relay network, we split the Waku Network into several relay (gossipsub) networks so that the end user is not required to relay the traffic of all applications, but rather just the traffic on the same shard. <a href="/media/article/scaling-waku-progress-update">We have also developed opt-in message signing</a> as another stopgap solution to match the Status app timeline and needs. The Community signs the messages with a single key belonging to the entire Community, presenting a more private solution than having individual signatures. This solution set, in addition to protocol and software improvements, should enable the Status team to launch the Status apps with reasonable bandwidth usage.</p>
+<p>The manual coordination of shard assignment with static sharding requires the actions of a central entity. While it is still permissionless, and anyone could run a node on any shard, the lack of coordination would deteriorate the user experience. Being able to scale Waku to support one million users on the Status app is dependent on our ability to improve on our H1 deliveries, which we will be stress testing and running through simulations.</p>
+<p>The Waku team also deployed basic protections. The Denial of Service (DoS) protections are very light and do not give any guarantees regarding bandwidth usage. Users running a node, such as Status Desktop, will not want it to hog their bandwidth. What was delivered in H1 has caveats in terms of permissionless and relative DOS protection. It is possible to build an application with either properties, but not both. You will find our approach to resolving this in the H2 roadmap below.</p>
+<p>You can read more about all of the deliveries in H1 <a href="/media/article/scaling-waku-progress-update">here.</a></p>
+<h3 id="roadmap-milestones-in-h2-2023">Roadmap milestones in H2 2023</h3>
+<p>Waku’s core milestone for H2 is launching and bootstrapping Waku Network Gen 0. There are an additional two milestones for 2024 that we have begun working on; those are:</p>
+<ul>
+<li><a href="https://github.com/waku-org/pm/milestone/2">Add support for multiple platforms</a><u>:</u></li>
+</ul>
+<p>We will be researching and experimenting with nim in 2023 to lay the groundwork for supporting multiple platforms.</p>
+<ul>
+<li><a href="https://github.com/waku-org/pm/milestone/3">Instate quality assurance processes</a><u>;</u></li>
+</ul>
+<p>This workstream has been initiated this year.</p>
+<h5 id="waku-network-gen-0">Waku Network Gen 0</h5>
+<p>The <a href="https://hackmd.io/6Q_bHochRMOvTRXN0vCr5A?both#Waku-Network-Gen-0">Waku Network Gen 0</a> builds on H1 2023’s network sharding innovations and uses rate limiting from work done in 2021 and 2022. The goal is to create one permissionless, auto-scalable, DoS protected public network. The auto-sharding protocol automatically allocates messages for an application and does not require a centralised, manual allocator.</p>
+<p>Through rate limiting, we will be working to ensure that users (or attackers) cannot flood the network beyond the maximum expected bandwidth usage. We will protect abuse through our RLN DoS protection, capping publishers to 1 message per second. We are also working on a dimensioning mechanism that would give publishers a maximum allocation of messages per day, limiting the maximum size of these messages within the overall network. Individuals can join a group on-chain and prove their membership in each message in a zero-knowledge manner – that is, without revealing which member they are. The number of members in the group is likely to be capped initially to guarantee maximum bandwidth usage by the network, although we will be able to review those when launching subsequent versions.</p>
+<p>Running nodes that fully participate in the Waku Relay Network should be encouraged. We aim to do so by optimising the software and making participation permissionless. With such innovations, the community can benefit from more neutral contributions to the network, hence the backbone of a secure, scalable network, and a more extensive set of nodes to get sender and recipient <a href="https://vac.dev/rlog/wakuv2-relay-anon?">k-anonymity</a>.</p>
+<p>It’s important to note that all current and future issues need to be solved while preserving our principles:</p>
+<ul>
+<li>Private</li>
+<li>Modular</li>
+<li>Scalable</li>
+<li>Censorship resistant</li>
+<li>Portable: works on mobile and browser</li>
+</ul>
+<h4 id="development-roadmap-tracks">Development Roadmap tracks</h4>
+<p>We have organised our research and development work into three tracks:</p>
+<p>General Track;</p>
+<p>Service Protocols;</p>
+<p>DoS protection.</p>
+<p>We will review each track in more detail below.</p>
+<h5 id="general-track">General Track</h5>
+<p>The foundational work focuses on creating a scalable and auto-sharded Waku Network. Here, we determine specifications, design, and implement strategies based on our research and development that aid in scaling the Waku Network.</p>
+<p>You can view the latest progress from the General Track <a href="https://github.com/orgs/waku-org/projects/2/views/2?filterQuery=E%3A+1.+">here</a>. Below are the key milestones and associated tasks from this track.</p>
+<ul>
+<li><strong><a href="https://github.com/waku-org/research/issues/6">1.1: Network requirements and design</a></strong>
+<ul>
+<li>Goal: 22 Sep 2023</li>
+<li>Key Activities:
+<ul>
+<li>Determine network specifications and design.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong><a href="https://github.com/waku-org/pm/issues/65">1.2: Auto-sharding for autoscaling</a></strong>
+<ul>
+<li>Goal: 30 Sep 2023</li>
+<li>Key Activities:
+<ul>
+<li>Design and implement auto-sharding strategy.</li>
+<li>Launch a limited number of shards.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong><a href="https://github.com/waku-org/pm/issues/66">1.3: Node bandwidth management mechanism</a></strong>
+<ul>
+<li>Goal: 31 Oct 2023</li>
+<li>Key Activities:
+<ul>
+<li>Implement bandwidth management to choose shards based on availability for relay nodes dynamically</li>
+<li>Design predictable bandwidth limits per shard</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong><a href="https://github.com/waku-org/pm/issues/67">1.4: Peer management and discovery</a></strong>
+<ul>
+<li>Goal: 30 Nov 2023</li>
+<li>Key Activities:
+<ul>
+<li>Design transparent interaction between applications and shards</li>
+<li>Peer management system to track and discover public shared peers</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong><a href="https://github.com/waku-org/research/issues/1">1.5: Launch and dogfood integrated public Waku Network MVP</a></strong>
+<ul>
+<li>Goal: 31 Jan 2024</li>
+<li>Key Activities:
+<ul>
+<li>Launch Waku Network MVP</li>
+<li>Gather feedback and improve</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h5 id="service-protocols"><strong>Service Protocols</strong></h5>
+<p>Our focus within <a href="https://docs.waku.org/overview/concepts/protocols">Service Protocols</a> is required to upkeep and expand protocols such as filter, lightpush, peer exchange and store within the public network in a decentralised manner. Work within this track also involves ongoing efforts to incentivise our network.</p>
+<p>You can view the latest progress from the Service Protocols Track <a href="https://github.com/orgs/waku-org/projects/2/views/2?filterQuery=E%3A+2.+">here</a>. Below are the key milestones and associated tasks from this track.</p>
+<ul>
+<li><strong><a href="https://github.com/waku-org/pm/issues/49">2.1: Production testing of existing protocols</a></strong>
+<ul>
+<li>Goal: 30 Nov 2023</li>
+<li>Key Activities:
+<ul>
+<li>Test and improve current service protocols: <a href="https://rfc.vac.dev/spec/12/">filter</a>, <a href="https://rfc.vac.dev/spec/19/">lightpush</a>, and <a href="https://rfc.vac.dev/spec/34/">peer-exchange</a>.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong><a href="https://github.com/waku-org/pm/issues/63">2.2: Sharded capability discovery for light protocols</a></strong>
+<ul>
+<li>Goal: 30 Sep 2023</li>
+<li>Key Activities:
+<ul>
+<li>Peer selection mechanism that translates content topics to their underlying shard</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong><a href="https://github.com/waku-org/pm/issues/64">2.3: Basic distributed store services</a></strong>
+<ul>
+<li>Goal: 30 Nov 2023 (integrate in 2024)</li>
+<li>Key Activities:
+<ul>
+<li>Discover Store nodes for specific content topics and time ranges.</li>
+<li>Service nodes to advertise their store services</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong><a href="https://github.com/waku-org/pm/issues/80">2.4: Basic design for service incentivisation</a></strong>
+<ul>
+<li>Goal: 31 Dec 2023</li>
+<li>Key Activities:
+<ul>
+<li>Incentivize service provision of the Waku Network</li>
+<li>Tokenomics implementation</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h5 id="dos-protection"><strong>DoS Protection</strong></h5>
+<p>Denial of Service (DoS) mitigation is a challenge within any network. Bandwidth is a scarce resource for the Waku network; DoS protection is about stopping an attacker from flooding the network or for a Waku node to hog all of a user’s bandwidth. This track covers consensus mechanisms such as our rate-limiting designs.</p>
+<p>We balance free traffic with a fairly incentivised structure that doesn’t exhaust the overall bandwidth. We must implement measures to ensure the bandwidth usage is feasible for additional protocol-wide DOS protection. We need to assist node operators in maximising the use of their resources and allocate shard support depending on current traffic so that we can assure ongoing service guarantees.</p>
+<p>You can view the latest progress from the DoS Protection Track <a href="https://github.com/orgs/waku-org/projects/2/views/2?filterQuery=E%3A+3.+">here</a>. Below are the key milestones and associated tasks from this track.</p>
+<ul>
+<li><strong><a href="https://github.com/waku-org/pm/issues/69">3.1: DoS requirements and design</a></strong>
+<ul>
+<li>Goal: 22 Sep 2023</li>
+<li>Key Activities:
+<ul>
+<li>Define DoS/spam protection specifications</li>
+<li>Design initial membership mechanisms</li>
+<li><a href="https://hackmd.io/@alrevuelta/rkqbPKaoo">Free and or paid traffic design</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong><a href="https://github.com/waku-org/pm/issues/70">3.2: Basic DoS protection in production</a></strong>
+<ul>
+<li>Goal: 31 Oct 2023</li>
+<li>Key Activities:
+<ul>
+<li>Implement and launch the RLN mechanism</li>
+<li>Implement rate limiting</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong><a href="https://github.com/waku-org/pm/issues/71">3.3: Membership for Status Communities</a></strong>
+<ul>
+<li>Goal: 30 Nov 2023</li>
+<li>Key Activities:
+<ul>
+<li>Design membership assignments for community members</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong><a href="https://github.com/waku-org/pm/issues/72">3.4: Further memberships</a></strong>
+<ul>
+<li>Goal: 31 Dec 2023</li>
+<li>Key Activities:
+<ul>
+<li>Expanding memberships to third parties</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h4 id="anticipated-risks-to-delivering-our-h2-milestones">Anticipated risks to delivering our H2 milestones</h4>
+<p>We have identified several challenges that may impact our ability to deliver on our roadmap milestones.</p>
+<p><strong>1. Ongoing structural design changes due to practical implications:</strong></p>
+<p>Our network dimensioning on modelling and assumptions may need to be modified when applied in real-world use cases. For example, we have designed the network not to allow more than one message published per second by each publisher. We have set message sizes to a maximum of 150 KB, implemented a 20-second grace period, and divided all traffic among 8 defined network shards. The risk is that, despite our modelling and research, the structural changes might not be helpful for all applications.</p>
+<p>We are committed to building in the open and accept that our <a href="https://github.com/waku-org/pm/blob/master/README.md">project management process</a> could be better. This principle of openness is why we are dedicating effort to producing easily digestible content, such as our documentation at <a href="https://docs.waku.org/">docs.waku.org</a>.</p>
+<p><strong>2. Interactions between applications and nodes:</strong></p>
+<p>Waku Relay is the foundation for building decentralised communications. There is uncertainty on how applications will interact with the underlying nodes to ensure that all app traffic gets routed seamlessly and transparently, all while having a balanced data load throughout eight different routing shards.</p>
+<p><strong>3. Navigating Bandwidth Management</strong></p>
+<p>Bandwidth in peer-to-peer networks is a luxury that needs to be acutely observed and managed. To maintain a large group of peers hosting nodes, we must be capable of securely managing bandwidth allocation to their nodes.</p>
+<h4 id="become-a-part-of-the-waku-ecosystem">Become a part of the Waku ecosystem</h4>
+<p>If you have questions about Waku’s development roadmap or want to join a like-minded community focused on bringing peer-to-peer communications to millions of users, join the Waku <a href="https://discord.waku.org/">Discord</a> or follow us on <a href="https://twitter.com/Waku_org">X</a>.</p>
+<p>If the technology speaks to you, <a href="https://https://status.app/jobs/">check out our open job positions</a> or crack some of our <a href="https://github.org/waku-org/bounties">bounties</a>.</p>
+<p>You can also help to ensure that we stay decentralised by <a href="https://docs.waku.org/guides/nwaku/run-node">running your own Waku Node!</a></p>
+<p>To integrate Waku into your application, check the table below for the necessary links. You can always get further support from us on Discord.</p>
+<div class="media-detail-table"><table><tbody><tr><td>
+    </td><td><strong>Integrate Waku into your application</strong>
+    </td></tr><tr><td>docs
+    </td><td><a href="https://docs.waku.org/">https://docs.waku.org</a>
+    </td></tr><tr><td>nwaku
+    </td><td><a href="https://github.com/waku-org/nwaku">https://github.com/waku-org/nwaku</a>
+    </td></tr><tr><td>browser (JS/TS)
+    </td><td><a href="https://github.com/waku-org/js-waku">https://github.com/waku-org/js-waku</a>
+    </td></tr><tr><td>Go
+    </td><td><a href="https://github.com/waku-org/go-waku">https://github.com/waku-org/go-waku</a>
+    </td></tr><tr><td>Rust
+    </td><td><a href="https://github.com/waku-org/waku-rust-bindings">https://github.com/waku-org/waku-rust-bindings</a>
+    </td></tr></tbody></table></div>
+<p>We look forward to connecting and hearing your feedback on our roadmap.</p>

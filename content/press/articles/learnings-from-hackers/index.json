@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 183,
+  "slug": "learnings-from-hackers",
+  "title": "Key Learnings from Waku Hackers in 2023",
+  "summary": "A review of the key learnings from Waku hackathon participants this year and what we are doing to improve developers' experience.",
+  "publishedAt": "2023-12-20T00:00:00.000Z",
+  "authors": [
+    "amelia-trapp"
+  ],
+  "tags": [
+    "waku"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/waku_3ae5003f9014_black_waku_logo_with_name_27fa70829e.png",
+    "alt": "",
+    "width": 2040,
+    "height": 885
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

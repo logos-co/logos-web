@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 89,
+  "slug": "logos-circles-winnable-issues",
+  "title": "Logos Circles: Tackling Winnable Issues With Grassroots Action",
+  "subtitle": "Revitalising civil society by solving local problems with local people",
+  "summary": "<p>Logos Circles are self-organising groups that act as the local chapters of the Logos network. They are an effort to revitalise civil society by building local community hubs to solve local problems.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2025-09-30T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos",
+    "circles",
+    "activism"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_circle_featured_image_1937536f6c.png",
+    "alt": "",
+    "width": 1081,
+    "height": 603
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    },
+    {
+      "type": "article",
+      "slug": "how-to-ethically-build-public-goods-infrastructure"
+    },
+    {
+      "type": "article",
+      "slug": "keycard-manifesto"
+    }
+  ],
+  "blocks": []
+}

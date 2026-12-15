@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 159,
+  "slug": "september-2026",
+  "title": "State of the Logos Network: September 2026",
+  "subtitle": "Your roundup of recent developments from the Logos social movement and tech stack",
+  "summary": "<p>Testnet v0.3 released, PriFi in the spotlight, make “Life Choices” in Past. Present. Future., LAN zine drops, Freequencies and Field Station coming soon, and&nbsp;new λPrize winners.&nbsp;Logos Blog recalls the biggest movement news from September 2026.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-10-06T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "activism",
+    "circles",
+    "movement"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/state_of_the_network_september_a58a17d7a5.jpg",
+    "alt": "",
+    "width": 1585,
+    "height": 832
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "bota-jardemalie-interview"
+    },
+    {
+      "type": "article",
+      "slug": "basecamp-v02"
+    },
+    {
+      "type": "article",
+      "slug": "anonymous-block-proposers"
+    }
+  ],
+  "blocks": []
+}

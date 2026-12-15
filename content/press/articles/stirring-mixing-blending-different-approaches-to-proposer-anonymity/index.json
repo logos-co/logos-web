@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 201,
+  "slug": "stirring-mixing-blending-different-approaches-to-proposer-anonymity",
+  "title": "Stirring, Mixing, Blending: Different Approaches to Proposer Anonymity",
+  "summary": "Proposer anonymity strategies can be compared to the ways a drink is made: by stirring, mixing, or blending.",
+  "publishedAt": "2025-07-10T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "blend",
+    "bedrock-services"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/3b2d750b7e4bb422_nomos_blog_190625_1_384cc3ca66.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

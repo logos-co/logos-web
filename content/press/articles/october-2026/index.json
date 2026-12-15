@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 185,
+  "slug": "october-2026",
+  "title": "State of the Logos Network: October 2026",
+  "subtitle": "Your roundup of recent developments from the Logos social movement and tech stack",
+  "summary": "<p>Field Station builds the parallel in Rajasthan, Nedu’s story tackles corruption, Nick Merrill shares his plight, the Museum of Civil Liberties opens to community curation, and more. Logos Blog recalls the biggest movement news from October 2026.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-11-05T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "movement",
+    "circles",
+    "logos"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_october_network_update_2848a747ad.jpg",
+    "alt": "",
+    "width": 1400,
+    "height": 735
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "collective-action-snowball-liberland"
+    },
+    {
+      "type": "article",
+      "slug": "bota-jardemalie-interview"
+    },
+    {
+      "type": "article",
+      "slug": "nic-merrill-interview"
+    }
+  ],
+  "blocks": []
+}

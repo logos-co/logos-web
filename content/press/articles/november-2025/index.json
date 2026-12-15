@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 96,
+  "slug": "november-2025",
+  "title": "State of the Logos Network: November 2025",
+  "subtitle": "Your roundup of recent developments from the Logos community and ecosystem",
+  "summary": "<p><i>Logos consolidates stack, prepping for testnet and node programme, hacktivations and Circles in Buenos Aires, Parallel Society details coming soon, tech updates, and more.</i></p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2025-12-08T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "circles",
+    "activism",
+    "logos-stack",
+    "parallel-society"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_november_update_featured_39596bcb52.png",
+    "alt": "",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "discourseTopicId": 1480,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "october-2025"
+    },
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    },
+    {
+      "type": "article",
+      "slug": "how-to-ethically-build-public-goods-infrastructure"
+    }
+  ],
+  "blocks": []
+}

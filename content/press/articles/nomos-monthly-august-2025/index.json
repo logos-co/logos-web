@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 197,
+  "slug": "nomos-monthly-august-2025",
+  "title": "Nomos Monthly August 2025",
+  "summary": "The Nomos V1 specifications are now complete, and lots more updates in this Nomos Monthly.",
+  "publishedAt": "2025-09-03T00:00:00.000Z",
+  "authors": [
+    "logos-team"
+  ],
+  "tags": [
+    "news"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/beac912905928536_monthly_update_7df6dcc342.jpg",
+    "alt": "",
+    "width": 1021,
+    "height": 766
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

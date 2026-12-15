@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 138,
+  "slug": "developer-update-june-2026",
+  "title": "Logos Dev Update: June 2026",
+  "subtitle": "Your monthly update on the development of the Logos technology stack.",
+  "summary": "<p>June saw the release of Logos Testnet v0.2, the biggest release of the unified stack so far, allowing a single node to run blockchain, messaging, and storage together for the first time.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-07-13T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos-stack",
+    "logos"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Logos_Tech_v0_1_retro_2a8e0b7d57.jpg",
+    "alt": "",
+    "width": 2000,
+    "height": 1050
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_developer_update_june_2026_321a4991ff.jpg",
+    "alt": "og-developer-update-june-2026.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

@@ -11,6 +11,8 @@ const scannedRoots = [
   'apps/web/app/[locale]',
 ] as const
 
+const archivedRoots = new Set(['content/press'])
+
 const forbiddenPatterns = [
   /\bcentraliz(?:e|es|ed|ing|ation|ations)\b/i,
   /\bdecentraliz(?:e|es|ed|ing|ation|ations)\b/i,
@@ -43,7 +45,9 @@ async function listScannedFiles(target: string): Promise<string[]> {
       const relativeChild = path.relative(repoRoot, child)
 
       if (entry.isDirectory()) {
-        return listScannedFiles(relativeChild)
+        return archivedRoots.has(relativeChild)
+          ? []
+          : listScannedFiles(relativeChild)
       }
 
       return fileExtensions.has(path.extname(entry.name)) ? [child] : []

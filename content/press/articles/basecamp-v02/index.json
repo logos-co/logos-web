@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 144,
+  "slug": "basecamp-v02",
+  "title": "Basecamp in Testnet v0.2: The Local-First Launcher for Privacy-Preserving Applications",
+  "subtitle": "Basecamp in Logos Testnet v0.2 is easier to set up and features expanded capabilities.",
+  "summary": "<p>Basecamp allows you to run the Logos stack on your own machine through a single, open-source installation.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-07-28T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Basecamp_V0_2_Cover_image_d7dae8f89f.png",
+    "alt": "",
+    "width": 1800,
+    "height": 945
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_basecamp_v02_73253f3970.jpg",
+    "alt": "og-basecamp-v02.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

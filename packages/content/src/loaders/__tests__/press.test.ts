@@ -12,6 +12,7 @@ import {
   getPressEpisodes,
   getPressLibrary,
   getPressShows,
+  validatePressLibrary,
 } from '../press'
 
 const fixtureRoot = resolve(import.meta.dirname, 'fixtures', 'press-content')
@@ -82,6 +83,43 @@ describe('press loaders', () => {
     } finally {
       await writeFile(path, original)
     }
+  })
+
+  it('keeps a legacy mixed-case article slug', async () => {
+    const dir = join(root, 'press/articles/April-progress')
+    await cp(join(root, 'press/articles/private-by-default'), dir, {
+      recursive: true,
+    })
+    const path = join(dir, 'index.json')
+    const index = JSON.parse(await readFile(path, 'utf8'))
+    await writeFile(
+      path,
+      JSON.stringify({ ...index, slug: 'April-progress', legacyId: 999 })
+    )
+    try {
+      const article = await getPressArticle('April-progress')
+      assert.equal(article.slug, 'April-progress')
+      await getPressLibrary()
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('rejects post slugs that differ only by case', async () => {
+    const library = await getPressLibrary()
+    const [article] = library.articles
+    assert.ok(article)
+    assert.throws(
+      () =>
+        validatePressLibrary({
+          ...library,
+          articles: [
+            ...library.articles,
+            { ...article, slug: article.slug.toUpperCase() },
+          ],
+        }),
+      /differ only by letter case/
+    )
   })
 
   it('rejects an episode stored under another show', async () => {

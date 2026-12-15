@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 52,
+  "slug": "niklas-anzinger-logos-podcast",
+  "title": "Niklas Anzinger: Decentralised Cities & Crypto-Driven Biotech",
+  "summary": "<p>Jarrad Hope talks to Niklas Anzinger, Founder &amp; CEO of <a href=\"https://vitalia.city/\">Vitalia City</a> and Founder &amp; General Partner at <a href=\"https://infinitavc.com/\">Infinita VC</a>, about building a decentralised city for crypto-driven biotech and the regulatory challenges these types of communities face.</p><p>&nbsp;</p><p>RESOURCES:</p><p>Niklas Anzinger X - <a href=\"https://x.com/NiklasAnzinger\">https://x.com/NiklasAnzinger</a></p><p>Stranded Technologies - <a href=\"https://www.strandedtechnologies.com/\">https://www.strandedtechnologies.com/</a></p><p>&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2024-07-04T00:00:00.000Z",
+  "authors": [],
+  "tags": [
+    "biotech",
+    "special-economic-zones",
+    "regulation"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/LSP_Niklas_Anzinger_0010_ae86237311.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": [],
+  "show": "logos-state",
+  "episodeNumber": 10,
+  "channels": [
+    {
+      "name": "Youtube",
+      "url": "https://youtu.be/GaXfbxfJ6So"
+    },
+    {
+      "name": "Simplecast",
+      "url": "https://the-bitcoin-podcast-network.simplecast.com/episodes/niklas-anzinger-decentralised-cities-crypto-driven-biotech-logos-podcast-with-jarrad-hope"
+    },
+    {
+      "name": "Spotify",
+      "url": "https://open.spotify.com/episode/2Fdcf4Hb35WrhsO5e3M5Ac?si=79c99e9aa6274beb"
+    },
+    {
+      "name": "Apple_Podcasts",
+      "url": "https://podcasts.apple.com/us/podcast/logos-podcast-with-jarrad-hope/id1000457699?i=1000661154462"
+    }
+  ],
+  "credits": "<p>Episode host - Jarrad Hope</p><p>Produced by - Christian Noguera&nbsp;</p><p>Edited by - Christian Noguera</p><section class=\"footnotes-container\">&nbsp;</section>"
+}

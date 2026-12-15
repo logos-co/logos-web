@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 217,
+  "slug": "why-we-chose-kzg-for-nomosda",
+  "title": "Why We Chose KZG for NomosDA",
+  "summary": "We decided on the KZG scheme as the PCS for NomosDA, for reasons that will be explained in this conclusion to the PCS series.",
+  "publishedAt": "2024-12-06T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "data-availability",
+    "nomosda",
+    "polynomial-commitment-scheme"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/d4046ac873a8eae1_nomos_blog_2_061224_232af09300.jpg",
+    "alt": "",
+    "width": 1200,
+    "height": 800
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

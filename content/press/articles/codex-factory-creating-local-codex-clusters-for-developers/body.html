@@ -1,0 +1,27 @@
+<p>In a recent demonstration, the Codex team provided an overview of <a href="https://github.com/codex-storage/codex-factory"><u>Codex Factory</u></a>, a new CLI tool developed in-house and designed to streamline the setup of local Codex clusters for development and testing purposes.</p>
+<p>Built by Adam Uhlíř from the Codex team, Codex Factory allows developers to spin up a functional network of Codex nodes using Docker, completely isolated from the testnet and the wider internet.</p>
+<p>This tool is especially valuable for developers building applications on top of Codex or contributing to the Codex ecosystem. It provides a predictable, repeatable environment with no dependency on the state or uptime of the public testnet.</p>
+<p>Check out the video walkthrough of Codex Factory below and read on for more on how it works.</p>
+<figure class="kg-card kg-embed-card"><div class="media-detail-video-frame"><div class="media-detail-video-aspect"><iframe width="200" height="113" src="https://www.youtube.com/embed/ecDKGyT-KTw?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="Codex Factory" class="media-detail-video"></iframe></div></div></figure>
+<h2 id="what-codex-factory-does">What Codex Factory Does</h2>
+<p>Codex Factory spins up a complete mini-network of Codex nodes on your local machine. It uses Docker containers to launch a local blockchain, a bootnode (which also acts as a client), and several host nodes. </p>
+<p>All of this is done with a single command, requiring you to have Node.js and Docker installed.</p>
+<p>When the tool is run using the <code>npx codex-factory start</code> command, it does the following:</p>
+<ul><li>Creates a local Docker network.</li><li>Launches a local blockchain (using Hardhat), complete with pre-funded accounts and testnet tokens.</li><li>Starts a bootnode that acts as the coordination point.</li><li>Spawns several host nodes (four by default) that connect to the bootnode and simulate real-world Codex hosts.</li></ul>
+<p>The result is a self-contained, functioning Codex environment, running entirely on localhost, which can be used for development or automated testing.</p>
+<h2 id="configuration-persistence-and-detached-mode">Configuration, Persistence, and Detached Mode</h2>
+<p>The number of nodes can be configured. The default is one bootnode/client and four host nodes, and this can be scaled down if needed. </p>
+<p>Each node exposes its API on a dedicated port, beginning with the default for the client and incremented for each additional host. Port remapping is not currently supported, but this feature could be added via community pull requests.</p>
+<p>Codex Factory does not automatically configure the host nodes with availabilities, meaning that while the nodes are running and capable of providing storage, they are not yet participating in the storage marketplace. </p>
+<p>This gives developers full control over their environment, which is useful for testing specific flows or triggering custom API calls to simulate marketplace behaviour.</p>
+<p>Availability setup, storage requests, and data seeding are planned for future subcommands, which will make it even easier to prepare a testbed for realistic workflows.</p>
+<p>Codex Factory can also be run in detached mode, allowing the cluster to start in the background and free up the terminal session. This is particularly useful for CI pipelines or when working on multiple terminal tabs.</p>
+<p>The containers are persistent by default. If you stop the cluster using the stop command, it retains its state, and when you restart it, it picks up where it left off.</p>
+<p>If you need a clean state, using the <code>--fresh</code> argument with the <code>codex-factory start</code> command will delete the state and recreate everything from scratch. The state can also be deleted when stopping the cluster by using <code>codex-factory stop --rm</code> when stopping the cluster.</p>
+<p>Codex Factory can also be run with a specific version of Codex. As long as a Docker image exists for that commit, Codex Factory can pull and run it. </p>
+<p>You can also configure the tool to always download and use the newest build of Codex.</p>
+<p>Codex Factory already offers a solid framework for developers and testers, and it is designed with extensibility in mind. </p>
+<p>Future iterations could include tools for seeding data, configuring availabilities programmatically, and handling custom port mapping. </p>
+<p>The architecture is simple and developer-friendly, making it easy to contribute or extend based on project needs. We encourage developers to check out the tool’s <a href="https://github.com/codex-storage/codex-factory"><u>GitHub repository</u></a> and contribute to the project.</p>
+<p>If you’re interested in joining the Codex network and running a node in Altruistic Mode on the Non-Incentivised Testnet, head over to <a href="https://docs.codex.storage/"><u>docs.codex.storage</u></a> to get started.</p>
+<p>To stay up to date with the latest news, follow us on <a href="https://x.com/Codex_storage?ref=blog.codex.storage"><u>social media</u></a> or join the <a href="https://discord.gg/zsGeeSQs?ref=blog.codex.storage"><u>Codex Discord</u></a>. </p>

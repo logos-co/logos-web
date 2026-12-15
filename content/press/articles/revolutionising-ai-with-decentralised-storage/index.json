@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 248,
+  "slug": "revolutionising-ai-with-decentralised-storage",
+  "title": "Revolutionising AI with Decentralised Storage",
+  "summary": "Global storage demands continue to grow rapidly, and the advent of artificial intelligence only amplifies this surge in the need for data capacity.",
+  "publishedAt": "2025-02-20T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "codex"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/7e10e4e4cc03cf42_codex_blog_180225_8bf20c2cc6.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

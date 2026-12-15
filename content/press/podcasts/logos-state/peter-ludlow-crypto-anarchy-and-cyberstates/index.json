@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 19,
+  "slug": "peter-ludlow-crypto-anarchy-and-cyberstates",
+  "title": "Peter Ludlow: Crypto Anarchy and Cyberstates",
+  "summary": "<p>Peter Ludlow’s book&nbsp;'<i>Crypto Anarchy, Cyberstates, and Pirate Utopias'</i> inspired Jarrad Hope’s early interest in crypto anarchy. Jarrad Hope is the co-founder of Logos, a grassroots movement building the technology and community to launch corruption-resistant institutions. Together, they wrote <a href=\"https://logos.co/farewell-to-westphalia/\"><i>Farewell to Westphalia</i></a>, exploring blockchain's application to all levels of human governance.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2024-01-31T00:00:00.000Z",
+  "authors": [],
+  "tags": [
+    "crypto-anarchy",
+    "cyberstates"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_pod_peter_ludlow_c1a4b24837.png",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": [],
+  "show": "logos-state",
+  "episodeNumber": 3,
+  "channels": [
+    {
+      "name": "Youtube",
+      "url": "https://youtu.be/gew826t_cx4"
+    },
+    {
+      "name": "Google_Podcasts",
+      "url": "https://podcasts.google.com/feed/aHR0cHM6Ly9mZWVkcy5zaW1wbGVjYXN0LmNvbS94Q1FyM3lrYw==/episode/Mzc3NmUwMDctZTg4NS00MmYwLTk1NDktNDgyMTZjOTA4ZmVk"
+    },
+    {
+      "name": "Apple_Podcasts",
+      "url": "https://podcasts.apple.com/us/podcast/logos-press-engine/id1000457699?i=1000643675316"
+    }
+  ],
+  "credits": "<p>Episode host - Jarrad Hope &amp; Al Ghaff</p><p>Guest - Peter Ludlow</p><p>Production and editing - Christian Noguera</p><section class=\"footnotes-container\">&nbsp;</section>"
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 67,
+  "slug": "what-is-polycentric-law",
+  "title": "What Is Polycentric Law?",
+  "subtitle": "To make legal systems better, we must make them compete against each other",
+  "summary": "<p>Do you like having options when you look for a new bank, dry cleaner, or veterinarian? Of course you do. You want to find the service that will best satisfy your particular demands, after all, and you know that when banks, cleaners, and vets have to compete they have a powerful incentive to make you happy. A monopoly, in contrast, can take its customers for granted.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2024-10-21T00:00:00.000Z",
+  "authors": [
+    "tom-w-bell"
+  ],
+  "tags": [
+    "polycentric-law",
+    "governance",
+    "voluntaryism"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/LPE_Polycentric_Law_Cover_ec4c0fb546.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    }
+  ],
+  "blocks": []
+}

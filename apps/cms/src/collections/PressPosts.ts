@@ -1,5 +1,10 @@
 import { pressChannelNameSchema } from '@repo/content/schemas'
-import type { CollectionConfig, Field, RelationshipField } from 'payload'
+import type {
+  CollectionConfig,
+  Field,
+  RelationshipField,
+  TextFieldSingleValidation,
+} from 'payload'
 
 import {
   deletePressArticleAsPullRequest,
@@ -26,14 +31,26 @@ export const pressRow = (...fields: Field[]): Field => ({
   fields,
 })
 
-export const pressSlugField = (sourceField: 'title' | 'name'): Field => ({
+export const pressSlugField = (
+  sourceField: 'title' | 'name',
+  { legacyCase = false }: { legacyCase?: boolean } = {}
+): Field => ({
   name: 'slug',
   type: 'text',
   required: true,
   unique: true,
   index: true,
-  validate: (value: unknown, { data }: { data: Record<string, unknown> }) =>
-    pressSlugError(value, data._status) ?? true,
+  validate: ((value, { data, previousValue }) =>
+    pressSlugError(
+      value,
+      (data as { _status?: unknown })._status,
+      legacyCase
+        ? {
+            legacyId: (data as { legacyId?: unknown }).legacyId,
+            previousSlug: previousValue,
+          }
+        : {}
+    ) ?? true) satisfies TextFieldSingleValidation,
   admin: {
     components: {
       Field: {
@@ -156,7 +173,7 @@ const postFields = (kind: 'article' | 'episode'): Field[] => [
     { name: 'title', type: 'text', required: true },
     { name: 'subtitle', type: 'text' }
   ),
-  pressRow(pressSlugField('title'), {
+  pressRow(pressSlugField('title', { legacyCase: true }), {
     name: 'publishedAt',
     label: 'Publish date',
     type: 'date',

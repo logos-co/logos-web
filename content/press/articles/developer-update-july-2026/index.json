@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 150,
+  "slug": "developer-update-july-2026",
+  "title": "Logos Dev Update: July 2026",
+  "subtitle": "Your monthly update on the development of the Logos technology stack.",
+  "summary": "<p>Following June's Testnet v0.2 release, July was a month of consolidation, with anonymous messaging over the mix network becoming usable and documented for the first time.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-08-06T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Logos_Dev_Banner_822c8e63fa.jpg",
+    "alt": "",
+    "width": 1200,
+    "height": 630
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_developer_update_july_2026_8f719de12b.jpg",
+    "alt": "og-developer-update-july-2026.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

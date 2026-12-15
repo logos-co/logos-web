@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 80,
+  "slug": "keycard-manifesto",
+  "title": "We Need Sovereign Tools: A Keycard Manifesto",
+  "subtitle": "Self-custody is the cornerstone of digital freedom and the tools that facilitate it must be open, secure, and simple to use",
+  "summary": "<p>Almost every aspect of human experience is now digital – our identities, our conversations, our transactions, and our coordination are online. Yet the infrastructure underpinning this digital existence remains fragile, opaque, and subject to external control. As people become more interconnected, the tools needed to secure our right to privacy and autonomy have not kept pace. This disconnect has led to a growing dependence on systems that are neither transparent nor trustworthy.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2025-06-25T00:00:00.000Z",
+  "authors": [
+    "guy-louis-grau"
+  ],
+  "tags": [
+    "logos",
+    "keycard",
+    "hardware"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/keycard_shell_featured_gutenberg_68fc35b5f7.png",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": true,
+  "discourseTopicId": 1385,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    },
+    {
+      "type": "article",
+      "slug": "what-is-a-network-state"
+    },
+    {
+      "type": "article",
+      "slug": "how-to-ethically-build-public-goods-infrastructure"
+    }
+  ],
+  "blocks": []
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 26,
+  "slug": "ben-wizner-speech-privacy-and-technology-logos-podcast-with-jarrad-hope",
+  "title": "Ben Wizner: Speech, Privacy, and Technology",
+  "summary": "<p>Jarrad Hope, co-founder of Logos, sits down with Ben Wizner –&nbsp;Director of the ACLU’s Speech, Privacy, and Technology Project- for an in depth conversation about the intersection of technology and human rights. Since July of 2013, Wizner has been the principal legal advisor to NSA whistleblower Edward Snowden.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2024-02-15T00:00:00.000Z",
+  "authors": [],
+  "tags": [
+    "privacy",
+    "technology",
+    "free-speech",
+    "civil-liberties"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/LSP_Ben_Wizner_0004_ccc88a3f5f.png",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": [],
+  "show": "logos-state",
+  "episodeNumber": 4,
+  "channels": [
+    {
+      "name": "Youtube",
+      "url": "https://youtu.be/rdBnCcOA5RY"
+    },
+    {
+      "name": "Google_Podcasts",
+      "url": "https://podcasts.google.com/?feed=aHR0cHM6Ly9mZWVkcy5zaW1wbGVjYXN0LmNvbS94Q1FyM3lrYw%3D%3D&episode=ZDkwOGRhNjItZTAzZS00MDYxLWE1ZTgtMmE1NDRiMzUxYmQ4"
+    },
+    {
+      "name": "Apple_Podcasts",
+      "url": "https://podcasts.apple.com/us/podcast/logos-press-engine/id1000457699?i=1000645463874"
+    }
+  ],
+  "credits": "<p>Episode hosts - Jarrad Hope</p><p>Produced by - Christian Noguera&nbsp;</p><p>And edited by - Christian Noguera</p><section class=\"footnotes-container\">&nbsp;</section>"
+}

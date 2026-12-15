@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 224,
+  "slug": "wealth-concentration-in-pos-and-stake-relativisation",
+  "title": "Preventing Wealth Concentration in PoS Systems: The Role of Stake Relativisation",
+  "summary": "The recent transition of DarkFi from the PoS-based Ouroboros Crypsinous protocol due to wealth concentration findings motivated us to investigate the matter. We found that wealth concentration does not emerge from a PoS system driven by Crypsinous leader election function if certain conditions are met.",
+  "publishedAt": "2024-05-21T00:00:00.000Z",
+  "authors": [
+    "logos-team"
+  ],
+  "tags": [
+    "consensus",
+    "blockchain",
+    "pos",
+    "nomos"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/cd793b6736aba6e3_nomos_blog_1_180524_1_df13a97408.jpg",
+    "alt": "",
+    "width": 1200,
+    "height": 800
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

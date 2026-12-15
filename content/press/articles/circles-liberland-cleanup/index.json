@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 128,
+  "slug": "circles-liberland-cleanup",
+  "title": "You Can Just Do Things: A Circles-Driven Liberland Cleanup",
+  "subtitle": "Logos empowers people, whether that's via permissionless systems or inspiring them to take action to improve their own local communities",
+  "summary": "<p>We recall a recent collective action undertaken on the border of Liberland and Serbia. Rubbish had been piling up, with no one wanting to take responsibility. We didn’t wait for permission; we formed a pop-up Circle and got to work.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-05-13T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "activism",
+    "circles",
+    "movement"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Liberland_Rubbish_logos_circles_f3ad169f33.jpg",
+    "alt": "",
+    "width": 2000,
+    "height": 1050
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_circles_liberland_cleanup_bce8672365.jpg",
+    "alt": "og-circles-liberland-cleanup.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "logos-circles-winnable-issues"
+    },
+    {
+      "type": "article",
+      "slug": "freedom-without-gatekeepers"
+    },
+    {
+      "type": "article",
+      "slug": "exit-as-survival"
+    }
+  ],
+  "blocks": []
+}

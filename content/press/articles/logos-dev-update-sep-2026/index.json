@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 161,
+  "slug": "logos-dev-update-sep-2026",
+  "title": "Logos Dev Update: September 2026",
+  "subtitle": "Your monthly update on the development of the Logos technology stack.",
+  "summary": "<p>September saw the release of Logos Testnet v0.3, which brought proof-of-work participation, decentralised sequencing, and the first wallets for existing assets to the stack.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-10-07T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/computer_lab_2_ab8e6a7c0d.jpg",
+    "alt": "",
+    "width": 1585,
+    "height": 832
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_logos_dev_update_sep_2026_a0891e3ee1.jpg",
+    "alt": "og-logos-dev-update-sep-2026.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

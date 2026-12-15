@@ -27,6 +27,12 @@ export type PressImage = z.infer<typeof pressImageSchema>
 
 const legacyIdSchema = z.number().int().positive()
 
+export const PRESS_POST_SLUG_PATTERN = /^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/
+export const pressPostSlugSchema = z
+  .string()
+  .min(1)
+  .regex(PRESS_POST_SLUG_PATTERN, 'slug must be kebab-case')
+
 export const pressBlockSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('rich-text'), body: z.string() }),
   z.object({
@@ -47,8 +53,12 @@ export const pressBlockSchema = z.discriminatedUnion('type', [
 export type PressBlock = z.infer<typeof pressBlockSchema>
 
 export const pressPostRefSchema = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('article'), slug: slugSchema }),
-  z.object({ type: z.literal('episode'), show: slugSchema, slug: slugSchema }),
+  z.object({ type: z.literal('article'), slug: pressPostSlugSchema }),
+  z.object({
+    type: z.literal('episode'),
+    show: slugSchema,
+    slug: pressPostSlugSchema,
+  }),
 ])
 export type PressPostRef = z.infer<typeof pressPostRefSchema>
 
@@ -58,7 +68,7 @@ const uniqueSlugs = (values: readonly string[]) =>
 const pressPostIndexShape = {
   schemaVersion: schemaVersion(1),
   legacyId: legacyIdSchema.optional(),
-  slug: slugSchema,
+  slug: pressPostSlugSchema,
   title: z.string().min(1),
   subtitle: z.string().min(1).optional(),
   summary: z.string().optional(),
