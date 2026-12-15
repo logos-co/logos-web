@@ -6,14 +6,14 @@ import type {
 import type { PressImage, PressPostRef } from '@repo/content/schemas'
 
 import {
-  normaliseArticleHtml,
-  normaliseSummaryHtml,
   stripBlogHtml,
   type BlogArticleDetail,
   type BlogImage,
   type BlogPodcastDetail,
   type BlogPostMeta,
-} from '../blog-content'
+} from '@repo/media/content'
+
+import { normaliseArticleHtml, normaliseSummaryHtml } from '../blog-content'
 import { sanitiseMediaArticle, sanitiseMediaPodcast } from '../media-html'
 import type { PressSnapshot } from '../press-snapshot'
 import { blockBoundaryInsensitiveHtml } from './html-blocks'
