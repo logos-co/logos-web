@@ -176,6 +176,13 @@ export const validatePressLibrary = (library: PressLibrary): void => {
     ),
   ])
   const problems: string[] = []
+  const caseless = new Map<string, string>()
+  for (const key of posts) {
+    const folded = key.toLowerCase()
+    const other = caseless.get(folded)
+    if (other) problems.push(`${key} and ${other} differ only by letter case`)
+    else caseless.set(folded, key)
+  }
   const check =
     (owner: string, kind: string, known: Set<string>) => (value: string) => {
       if (!known.has(value))

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 94,
+  "slug": "realfi-hack",
+  "title": "Hacking for Real World Impact with Funding the Commons & Tor",
+  "subtitle": "Celebrating the innovators building much-needed privacy tools at the Logos-sponsored RealFi Hack",
+  "summary": "<p>Starting 23 September, Logos unveiled a major campaign to bring privacy technologies and tools built on them to real people who need them. Privacy in Practice is a multipart campaign, the first of which was our sponsorship of RealFi Hack, a virtual hackathon supported by Funding the Commons, Internet Archive Europe, Tor Project, and others.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2025-10-24T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/realfi_hack_winners_article_8f9052c0a5.png",
+    "alt": "",
+    "width": 2956,
+    "height": 1846
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "september-2025"
+    },
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    },
+    {
+      "type": "article",
+      "slug": "how-to-ethically-build-public-goods-infrastructure"
+    }
+  ],
+  "blocks": []
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 102,
+  "slug": "freedom-without-gatekeepers",
+  "title": "Building Freedom Without Gatekeepers",
+  "subtitle": "Parallel institutions, peaceful exit, and the infrastructure of choice",
+  "summary": "<p>This final article in a community-submitted trilogy explores the concept of building voluntary, opt-in governance systems and how Logos technologies enable freedom, pluralism, and coordination without gatekeepers.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-01-30T00:00:00.000Z",
+  "authors": [
+    "josiahwarren",
+    "community"
+  ],
+  "tags": [
+    "community-84",
+    "philosophy",
+    "logos"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_press_freedom_without_gatekeepers_153f84c27e.jpg",
+    "alt": "",
+    "width": 1280,
+    "height": 853
+  },
+  "featured": true,
+  "discourseTopicId": 1513,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "spirit-of-freedom"
+    },
+    {
+      "type": "article",
+      "slug": "fall-democracy"
+    },
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    }
+  ],
+  "blocks": []
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 116,
+  "slug": "anonymous-block-proposers",
+  "title": "Anonymous Block Proposers: How Logos Solves Leader Privacy",
+  "subtitle": "Logos delivers anonymity for block proposers through its Private Proof-of-Stake (PPoS) consensus.",
+  "summary": "<p>Private Proof-of-Stake allows block proposers to remain anonymous and unlinkable to their stake. This is achieved by combining two systems: Cryptarchia and Blend.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-03-24T00:00:00.000Z",
+  "authors": [
+    "dr-corey-petty"
+  ],
+  "tags": [
+    "blockchain"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Anon_Pioneer_881a29916e.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": true,
+  "discourseTopicId": 1578,
+  "relatedPosts": [],
+  "blocks": []
+}

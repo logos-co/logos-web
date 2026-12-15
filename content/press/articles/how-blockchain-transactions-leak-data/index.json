@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 101,
+  "slug": "how-blockchain-transactions-leak-data",
+  "title": "The Anatomy of Exposure: How Blockchain Transactions Leak Information at Every Layer",
+  "subtitle": "A full-stack look at where blockchain privacy breaks down",
+  "summary": "<p>Public blockchains leak sensitive metadata at nearly every stage of a transaction: from messaging and wallets to RPCs, mempools, and block builders. This article shows why blockchain privacy is a full-stack problem, and why cryptography alone can’t protect users in an increasingly centralised surveillance ecosystem.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-01-26T00:00:00.000Z",
+  "authors": [
+    "dr-corey-petty"
+  ],
+  "tags": [
+    "tech",
+    "privacy",
+    "blockchain"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_blockchain_leak_info_featured_c295ddbf75.jpg",
+    "alt": "",
+    "width": 1280,
+    "height": 854
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    },
+    {
+      "type": "article",
+      "slug": "realfi-hack"
+    },
+    {
+      "type": "article",
+      "slug": "stepped-reckoner-to-smart-contracts"
+    }
+  ],
+  "blocks": []
+}

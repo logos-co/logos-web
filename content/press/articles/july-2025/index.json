@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 85,
+  "slug": "july-2025",
+  "title": "State of the Logos Network: July 2025",
+  "subtitle": "Your roundup of recent developments from the Logos community and ecosystem",
+  "summary": "<p>Road to PSF arrives in Zanzibar, Logos Circles emerge online and IRL, new Nwaku release, Codex restructures, and Nomos specs finalised.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2025-08-06T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos",
+    "storage",
+    "messaging",
+    "blockchain"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/LPE_featured_july_logos_update_ebf9200679.png",
+    "alt": "",
+    "width": 3004,
+    "height": 1684
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "why-build-network-state"
+    },
+    {
+      "type": "article",
+      "slug": "how-to-ethically-build-public-goods-infrastructure"
+    },
+    {
+      "type": "article",
+      "slug": "spirit-of-freedom"
+    }
+  ],
+  "blocks": []
+}

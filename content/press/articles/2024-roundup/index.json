@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 70,
+  "slug": "2024-roundup",
+  "title": "State of the Logos Network: 2024 Roundup",
+  "subtitle": "Your roundup of this year's developments from the Logos ecosystem",
+  "summary": "<p>As we wrap up 2024, Logos is proud to reflect on the years’ achievements both in terms of technical development and building a movement to advance post-nation-state governance systems.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2024-12-28T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos",
+    "blockchain",
+    "storage",
+    "messaging"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Header1_2edf4920b5.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "logos-network-aug-2024"
+    },
+    {
+      "type": "article",
+      "slug": "logos-network-may-2024"
+    },
+    {
+      "type": "article",
+      "slug": "logos-network-april-2024"
+    }
+  ],
+  "blocks": []
+}

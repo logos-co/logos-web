@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 156,
+  "slug": "private-local-first-coordination-tools",
+  "title": "Building the Tools for Private and Local-First Coordination",
+  "subtitle": "Why PriFi needs more than a private blockchain",
+  "summary": "<p>Most privacy work in this industry revolves around the cryptography and security of a transaction when it is added to a blockchain. Logos is building a stack that brings privacy to every layer of a transaction – beginning with coordination.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-09-21T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "messaging",
+    "prifi",
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/private_local_coordination_logos_ab57bf910c.png",
+    "alt": "",
+    "width": 1800,
+    "height": 945
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_private_local_first_coordination_tools_4660ee305e.jpg",
+    "alt": "og-private-local-first-coordination-tools.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "developer-update-aug-2026"
+    },
+    {
+      "type": "article",
+      "slug": "pri-fi-securing-transaction-supply-chain"
+    },
+    {
+      "type": "article",
+      "slug": "field-station-rajasthan"
+    }
+  ],
+  "blocks": []
+}

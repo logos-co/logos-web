@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 209,
+  "slug": "nomos-cryptarchia-improving-on-ouroboros-crypsinous",
+  "title": "Nomos’ Cryptarchia: Improving on Ouroboros Crypsinous",
+  "summary": "Cryptarchia is a PPoS protocol based on Ouroboros Crypsinous, designed specifically for Nomos.",
+  "publishedAt": "2025-02-21T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "consensus",
+    "cryptarchia",
+    "ouroboros"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/a97e2351933759e0_nomos_blog_cryptarchia_0785f8a782.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

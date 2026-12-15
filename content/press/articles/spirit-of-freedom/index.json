@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 83,
+  "slug": "spirit-of-freedom",
+  "title": "What Happened to the Spirit of Freedom?",
+  "subtitle": "Rekindling the flame that sparked a revolution",
+  "summary": "<p><i>This op-ed on reigniting the Spirit of Freedom is part of a series of articles written by Logos community member JosiahWarren. Logos Press Engine is actively looking for community submissions to support our mission to educate about the promise of blockchain-based governance. &lt;a href=\"https://discord.gg/logosnetwork\" target=\"_blank\"&gt;Join us in the Logos Discord&lt;/a&gt; and ask about contributing to the LPE in the &lt;a href=\"https://discord.com/channels/973324189794697286/1235020168456048680\" target=\"_blank\"&gt;#General channel&lt;/a&gt;.</i></p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2025-07-04T00:00:00.000Z",
+  "authors": [
+    "josiahwarren",
+    "community"
+  ],
+  "tags": [
+    "community-84",
+    "logos",
+    "philosophy"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/LPE_040725_flag_457e113677.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    },
+    {
+      "type": "article",
+      "slug": "rewilding-the-community"
+    },
+    {
+      "type": "article",
+      "slug": "what-is-polycentric-law"
+    }
+  ],
+  "blocks": []
+}

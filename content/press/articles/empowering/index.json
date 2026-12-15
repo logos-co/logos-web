@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 163,
+  "slug": "empowering",
+  "title": "EmPoWering: Joining Logos Blockchain Without an Intermediary",
+  "subtitle": "Earn your participation in the Logos network without a traceable on-ramp.",
+  "summary": "<p>Taking part in a blockchain usually begins with acquiring its tokens through an exchange, a bridge, or a faucet, and each of those routes can identify you before any privacy protection applies - EmPoWering gives anyone a way to obtain testnet tokens on Logos Blockchain using computational work alone.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-10-20T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/climber_v1_490004ce38.jpg",
+    "alt": "",
+    "width": 1585,
+    "height": 832
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_empowering_b92e8ad8d9.jpg",
+    "alt": "og-empowering.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

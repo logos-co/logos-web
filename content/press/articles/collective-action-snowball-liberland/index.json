@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 162,
+  "slug": "collective-action-snowball-liberland",
+  "title": "Setting the Collective Action Snowball in Motion: A Journey in Liberland",
+  "subtitle": "Insights from two Logos-driven community river cleanups",
+  "summary": "<p>Small acts of collective action can spark a snowball effect, inspiring others to take responsibility for their communities and create meaningful change without waiting for permission. Two community cleanups in Liberland show how small victories can inspire others and build momentum from the ground up.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-10-13T00:00:00.000Z",
+  "authors": [
+    "nenad"
+  ],
+  "tags": [
+    "activism",
+    "movement",
+    "circles"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/liberland_logos_circles_featured_bd3963ef52.jpg",
+    "alt": "",
+    "width": 1585,
+    "height": 832
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_collective_action_snowball_liberland_6e3818aed6.jpg",
+    "alt": "og-collective-action-snowball-liberland.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "september-2026"
+    },
+    {
+      "type": "article",
+      "slug": "parallel-education-delhi"
+    },
+    {
+      "type": "article",
+      "slug": "radical-humility"
+    }
+  ],
+  "blocks": []
+}

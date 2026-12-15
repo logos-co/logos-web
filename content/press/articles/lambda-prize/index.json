@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 122,
+  "slug": "lambda-prize",
+  "title": "Logos Launches λPrize Rewards for Developers",
+  "subtitle": "Builder incentive programme will award up to $500,000 in total prizes for privacy-preserving software built on Logos.",
+  "summary": "<p>The λPrize programme will award up to $500,000 in total prizes to builders who create real-world applications on the Logos stack.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-04-21T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Lambda_Prize_b74625a6f3.jpg",
+    "alt": "",
+    "width": 3500,
+    "height": 1837
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_lambda_prize_adc2b4d5c3.jpg",
+    "alt": "og-lambda-prize.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "discourseTopicId": 1604,
+  "relatedPosts": [],
+  "blocks": []
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 221,
+  "slug": "kzg-commitments-for-data-availability",
+  "title": "KZG Commitments for Data Availability",
+  "summary": "The KZG scheme was designed to reduce communication costs. This scheme is therefore a popular choice for use in data availability layers.",
+  "publishedAt": "2024-11-02T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "nomosda",
+    "data-availability",
+    "polynomial-commitment-scheme",
+    "kzg"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/24a7eda52fc2d046_nomos_blog_011124_5bbb6bd16f.jpg",
+    "alt": "",
+    "width": 1200,
+    "height": 800
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

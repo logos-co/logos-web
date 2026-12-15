@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 186,
+  "slug": "dev-update-oct-2026",
+  "title": "Logos Dev Update: October 2026",
+  "subtitle": "Your monthly update on the development of the Logos technology stack.",
+  "summary": "<p>October was a month of hardening and measurement following the Testnet v0.3 release, strengthening decentralised sequencing and publishing benchmarks for service discovery and the Logos Oracle Network.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-11-13T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Dev_Update_October_b32a908028.jpg",
+    "alt": "",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

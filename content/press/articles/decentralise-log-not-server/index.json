@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 117,
+  "slug": "decentralise-log-not-server",
+  "title": "Decentralise the Log, Not the Server",
+  "subtitle": "Rethinking open-source infrastructure with Logos",
+  "summary": "<p>This article explores why conventional state sharing fails, how replicated logs on Logos Blockchain offer a better approach, and how its channel architecture enables practical networked applications.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-03-30T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "blockchain",
+    "tech",
+    "logos-stack"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_blockchain_decentralise_log_featured_db49a4cae3.png",
+    "alt": "",
+    "width": 750,
+    "height": 729
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "anonymous-block-proposers"
+    },
+    {
+      "type": "article",
+      "slug": "sovereign-zone-interoperability"
+    },
+    {
+      "type": "article",
+      "slug": "browser-betrayed-you"
+    }
+  ],
+  "blocks": []
+}

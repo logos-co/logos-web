@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 110,
+  "slug": "feb-2026",
+  "title": "State of the Logos Network: February 2026",
+  "subtitle": "Your roundup of recent developments from the Logos social movement",
+  "summary": "<p>Logos Testnet v0.1 imminent, Parallel Society final tickets and stage times available, Farewell to Westphalia translated into Spanish, and new Logos Improvement Proposal process. Logos Press Engine recaps the movement’s progress during February 2026.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-03-05T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "movement",
+    "circles",
+    "activism"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_feb_featured_2dfe21f886.jpg",
+    "alt": "",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "discourseTopicId": 1558,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "logos-as-an-operating-system"
+    },
+    {
+      "type": "article",
+      "slug": "2025-dev-retrospective"
+    }
+  ],
+  "blocks": []
+}

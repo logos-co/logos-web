@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 232,
+  "slug": "bridging-protocols-integrating-codex-with-bittorrent",
+  "title": "Bridging Protocols: Integrating Codex with BitTorrent",
+  "summary": "The world of peer-to-peer file sharing has evolved significantly since the BitTorrent protocol emerged as a revolutionary technology. ",
+  "publishedAt": "2025-06-23T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "codex"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/1b7886e435bf06c4_bittorent_integration_article_image_55d5b9ea91.png",
+    "alt": "",
+    "width": 1456,
+    "height": 816
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

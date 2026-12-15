@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 246,
+  "slug": "measuring-codex-performance-for-content-delivery",
+  "title": "Measuring Codex Performance for Content Delivery",
+  "summary": "One of the key aspects of storage systems is download (retrieval) performance. Keeping tabs on performance and making sure we are at least on par with existing, widely deployed peer-to-peer (P2P) content distribution systems is therefore among one of our primary goals and, in that sense, Bittorrent arguably makes for an excellent baseline: it has been deployed at scale, it is fast, it has battle-tested open source implementations we can measure against, and is a well-understood system.",
+  "publishedAt": "2025-03-04T00:00:00.000Z",
+  "authors": [
+    "giuliano-mega"
+  ],
+  "tags": [],
+  "coverImage": {
+    "src": "/cms/uploads/c172bc11e990938b_codex_2_a46444632d.png",
+    "alt": "",
+    "width": 1080,
+    "height": 1081
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

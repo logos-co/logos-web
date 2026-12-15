@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 135,
+  "slug": "june-2026",
+  "title": "State of the Logos Network: June 2026",
+  "subtitle": "Your roundup of recent developments from the Logos movement",
+  "summary": "<p>Raising awareness on UK debt interest, building tools and taking action in Berlin, Logos stack runs DOOM, Dweb and Dark Prague on the horizon. We round up the latest developments from across the Logos movement.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-07-01T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "activism",
+    "circles",
+    "movement"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Lambada_Banner_june_logos_update_8d54a8c2ca.png",
+    "alt": "",
+    "width": 1200,
+    "height": 630
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_june_2026_31be212345.jpg",
+    "alt": "og-june-2026.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "logos-basecamp"
+    },
+    {
+      "type": "article",
+      "slug": "radical-humility"
+    },
+    {
+      "type": "article",
+      "slug": "freedom-without-gatekeepers"
+    }
+  ],
+  "blocks": []
+}

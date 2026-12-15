@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 188,
+  "slug": "2025-year-in-review",
+  "title": "2025 Year in Review",
+  "summary": "Learn about the progress made by the Logos Blockchain team over the course of 2025.",
+  "publishedAt": "2026-01-08T00:00:00.000Z",
+  "authors": [
+    "logos-team"
+  ],
+  "tags": [
+    "news"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/4b0b4cec612bec1d_Chat_GPT_Image_Jan_7_2026_04_06_16_PM_1_98c81b0b42.png",
+    "alt": "",
+    "width": 1536,
+    "height": 1024
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}
