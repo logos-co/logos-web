@@ -165,6 +165,7 @@ export const EXTERNAL_URLS = {
   logosGenealogyArticle: '/media/article/a-genealogy-of-logos',
   lambdaPrizes: 'https://github.com/logos-co/lambda-prize/tree/master/prizes',
   basecampRelease: `${BASECAMP_RELEASES}/latest`,
+  basecampReleaseNotes: `${BASECAMP_RELEASES}/tag/${encodeURIComponent(basecampRelease.tag)}`,
   basecampLinuxArm64Download: basecampRelease.downloads.linuxArm64,
   basecampLinuxX64Download: basecampRelease.downloads.linuxX64,
   basecampMacArm64Download,
