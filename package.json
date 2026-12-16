@@ -1,5 +1,5 @@
 {
-  "name": "logos-turborepo-next-tailwind-i18n-template",
+  "name": "logos-web",
   "private": true,
   "scripts": {
     "build": "turbo run build",
