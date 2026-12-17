@@ -1,8 +1,12 @@
 import { getOctokit } from './client'
 import { getGithubConfig } from './config'
 import { getBranchSha } from './mutations'
-import { getManagedPullRequest, verifyContentDiff } from './managed-pr'
-import { createOrGetPullRequest } from './pull-requests'
+import {
+  getAppLogin,
+  getManagedPullRequest,
+  verifyContentDiff,
+} from './managed-pr'
+import { createPullRequest } from './pull-requests'
 
 export type BranchComparisonStatus =
   | 'ahead'
@@ -49,6 +53,7 @@ interface ReleasePullRequestRef {
 
 export type BranchPromotion =
   | { kind: 'fast-forward' }
+  | ({ kind: 'release-pr-blocked' } & ReleasePullRequestRef)
   | ({ kind: 'release-pr-fast-forward' } & ReleasePullRequestRef)
   | ({ kind: 'release-pr-pending' } & ReleasePullRequestRef)
   | ({ kind: 'release-pr-refused' } & ReleasePullRequestRef)
@@ -171,7 +176,15 @@ export const compareProductionToStaging =
 export interface ReleasePullRequest {
   headSha: string
   htmlUrl: string
+  /** Opened by the CMS GitHub App or by someone with write access. */
+  isTrusted: boolean
   number: number
+}
+
+export interface PullRequestAuthor {
+  authorAssociation: string
+  login: string
+  type: string
 }
 
 export interface PullRequestReview {
@@ -211,6 +224,18 @@ export const isReleasePullRequestApproved = (
     )
   )
 }
+
+/**
+ * Anyone who can read a public repo can open a `develop` to `master` PR, and
+ * GitHub allows only one open PR per head and base, so only a PR from the CMS
+ * App or a writer counts as the release PR.
+ */
+export const isTrustedReleasePullRequestAuthor = (
+  author: PullRequestAuthor,
+  appLogin: string
+): boolean =>
+  (author.type === 'Bot' && author.login === appLogin) ||
+  writeAccessAuthorAssociations.has(author.authorAssociation)
 
 export interface SyncProductionDependencies {
   compareProductionToStaging: () => Promise<BranchSyncComparison>
@@ -279,6 +304,33 @@ export const createSyncProductionBranchToStaging =
       }
     }
 
+    const isContentOnly = await dependencies
+      .isContentOnly({
+        baseSha: comparison.productionSha,
+        headSha: decision.sha,
+      })
+      .then(
+        () => true,
+        () => false
+      )
+    if (isContentOnly) {
+      try {
+        await dependencies.fastForward({
+          branch: productionBranch,
+          sha: decision.sha,
+        })
+        return {
+          comparison,
+          decision,
+          links,
+          promotion: { kind: 'fast-forward' },
+          updated: true,
+        }
+      } catch (error) {
+        options.onFastForwardRefused?.(error)
+      }
+    }
+
     const releasePullRequest = await dependencies.findReleasePullRequest({
       base: productionBranch,
       head: stagingBranch,
@@ -287,6 +339,15 @@ export const createSyncProductionBranchToStaging =
       const ref = {
         pullRequestNumber: releasePullRequest.number,
         pullRequestUrl: releasePullRequest.htmlUrl,
+      }
+      if (!releasePullRequest.isTrusted) {
+        return {
+          comparison,
+          decision,
+          links,
+          promotion: { kind: 'release-pr-blocked', ...ref },
+          updated: false,
+        }
       }
       const pending: BranchSyncResult = {
         comparison,
@@ -340,54 +401,26 @@ export const createSyncProductionBranchToStaging =
       }
     }
 
-    const openReleasePullRequest = async (
-      reason: ReleasePullRequestReason
-    ): Promise<BranchSyncResult> => {
-      const pr = await dependencies.createReleasePullRequest({
-        base: productionBranch,
-        branchName: stagingBranch,
-        title: `Release ${stagingBranch} to ${productionBranch}`,
-        body: releasePullRequestBody(reason),
-      })
-      return {
-        comparison,
-        decision,
-        links,
-        promotion: {
-          kind: 'release-pr',
-          reason,
-          pullRequestNumber: pr.number,
-          pullRequestUrl: pr.htmlUrl,
-        },
-        updated: false,
-      }
-    }
-
-    try {
-      await dependencies.isContentOnly({
-        baseSha: comparison.productionSha,
-        headSha: decision.sha,
-      })
-    } catch {
-      return openReleasePullRequest('code-changes')
-    }
-
-    try {
-      await dependencies.fastForward({
-        branch: productionBranch,
-        sha: decision.sha,
-      })
-    } catch (error) {
-      options.onFastForwardRefused?.(error)
-      return openReleasePullRequest('fast-forward-refused')
-    }
-
+    const reason: ReleasePullRequestReason = isContentOnly
+      ? 'fast-forward-refused'
+      : 'code-changes'
+    const pr = await dependencies.createReleasePullRequest({
+      base: productionBranch,
+      branchName: stagingBranch,
+      title: `Release ${stagingBranch} to ${productionBranch}`,
+      body: releasePullRequestBody(reason),
+    })
     return {
       comparison,
       decision,
       links,
-      promotion: { kind: 'fast-forward' },
-      updated: true,
+      promotion: {
+        kind: 'release-pr',
+        reason,
+        pullRequestNumber: pr.number,
+        pullRequestUrl: pr.htmlUrl,
+      },
+      updated: false,
     }
   }
 
@@ -414,9 +447,21 @@ export const syncProductionBranchToStaging =
         per_page: 1,
       })
       const pr = data[0]
-      return pr
-        ? { headSha: pr.head.sha, htmlUrl: pr.html_url, number: pr.number }
-        : null
+      if (!pr) return null
+      const author = {
+        authorAssociation: pr.author_association,
+        login: pr.user?.login ?? '',
+        type: pr.user?.type ?? '',
+      }
+      return {
+        headSha: pr.head.sha,
+        htmlUrl: pr.html_url,
+        isTrusted: isTrustedReleasePullRequestAuthor(
+          author,
+          await getAppLogin()
+        ),
+        number: pr.number,
+      }
     },
     getBranchSha,
     listReviews: async (pullRequestNumber) => {
@@ -433,7 +478,7 @@ export const syncProductionBranchToStaging =
       }))
     },
     createReleasePullRequest: (input) =>
-      createOrGetPullRequest({ ...input, draft: false }),
+      createPullRequest({ ...input, draft: false }),
     fastForward: async ({ branch, sha }) => {
       const { owner, repo } = getGithubConfig()
       await getOctokit().git.updateRef({
