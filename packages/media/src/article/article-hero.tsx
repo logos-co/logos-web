@@ -1,4 +1,4 @@
-import { MEDIA_BODY_IMAGE_SIZES, type ArticleHeroVisibility } from '../content'
+import { MEDIA_BODY_IMAGE_SIZES } from '../content'
 
 import { MediaBreadcrumb } from '../components/media-breadcrumb'
 import { MediaImage } from '../components/media-image'
@@ -9,7 +9,6 @@ import type { ArticleBreadcrumbProps, ArticleDetailSectionProps } from './types'
 interface ArticleHeroProps
   extends ArticleDetailSectionProps, ArticleBreadcrumbProps {
   canonicalUrl: string
-  visibility: ArticleHeroVisibility
 }
 
 function formatDate(iso: string | null) {
@@ -29,7 +28,6 @@ export function ArticleHero({
   breadcrumbs,
   copy,
   canonicalUrl,
-  visibility: { showCover, showSummary },
 }: ArticleHeroProps) {
   const date = formatDate(article.publishedAt)
 
@@ -107,7 +105,7 @@ export function ArticleHero({
         />
       </div>
 
-      {article.coverImage && showCover ? (
+      {article.coverImage ? (
         <figure className="my-10 w-full max-md:my-6">
           <div className="relative aspect-[1200/630] w-full overflow-hidden bg-brand-dark-green/10">
             <MediaImage
@@ -123,9 +121,7 @@ export function ArticleHero({
         </figure>
       ) : null}
 
-      {showSummary ? (
-        <MediaSummary html={article.summaryHtml} text={article.summary} />
-      ) : null}
+      <MediaSummary html={article.summaryHtml} text={article.summary} />
     </header>
   )
 }

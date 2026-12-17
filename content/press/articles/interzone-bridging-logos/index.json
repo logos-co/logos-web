@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 147,
+  "feedGuid": "147",
   "slug": "interzone-bridging-logos",
   "title": "Interzone Bridging: Moving Value Between Zones on Logos",
   "subtitle": "How Logos Zones move tokens and messages between each other without a trusted intermediary.",

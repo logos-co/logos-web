@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 174,
+  "feedGuid": "174",
   "slug": "2024-waku-network-tech-overview",
   "title": "The Waku Network: Technical Overview",
   "summary": "A comprehensive overview of the Waku Network.",
@@ -21,6 +21,5 @@
   },
   "featured": false,
   "relatedPosts": [],
-  "blocks": [],
-  "fromWakuBlog": true
+  "blocks": []
 }

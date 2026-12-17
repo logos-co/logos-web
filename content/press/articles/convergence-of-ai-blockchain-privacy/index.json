@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 173,
+  "feedGuid": "173",
   "slug": "convergence-of-ai-blockchain-privacy",
   "title": "The convergence of AI, Blockchain and Privacy",
   "summary": "An overview of the need for decentralised and privacy-preserving artificial intelligence.",
@@ -16,10 +16,10 @@
     "src": "/cms/uploads/waku_b7abd7bdd47e_ai_waku_58b2a86374.png",
     "alt": "",
     "width": 1200,
-    "height": 675
+    "height": 675,
+    "caption": "Image generated with MidJourney"
   },
   "featured": false,
   "relatedPosts": [],
-  "blocks": [],
-  "fromWakuBlog": true
+  "blocks": []
 }

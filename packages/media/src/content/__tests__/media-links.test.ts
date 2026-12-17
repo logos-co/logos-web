@@ -111,10 +111,9 @@ describe('prepareCmsLinks', () => {
 })
 
 describe('sanitised uploaded documents', () => {
-  test('keep their new tab after the content repairs', () => {
+  test('keep their new tab after sanitising', () => {
     const { sanitiseMediaArticle } = createMediaHtmlSanitiser({
       routes: TEST_ROUTES,
-      migratedWakuSlugs: [],
     })
     const article = {
       type: 'article',

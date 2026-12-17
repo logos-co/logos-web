@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 168,
+  "feedGuid": "168",
   "slug": "scaling-waku-progress-update",
   "title": "Scaling Waku: A Progress Update",
   "summary": "A glance into how Waku has progressed its scaling capabilities throughout 2023",
@@ -22,6 +22,5 @@
   },
   "featured": false,
   "relatedPosts": [],
-  "blocks": [],
-  "fromWakuBlog": true
+  "blocks": []
 }

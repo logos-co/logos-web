@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 209,
+  "feedGuid": "209",
   "slug": "nomos-cryptarchia-improving-on-ouroboros-crypsinous",
   "title": "Nomos’ Cryptarchia: Improving on Ouroboros Crypsinous",
   "summary": "Cryptarchia is a PPoS protocol based on Ouroboros Crypsinous, designed specifically for Nomos.",

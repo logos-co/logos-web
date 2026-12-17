@@ -252,7 +252,6 @@ export const syncPressContent = async (
       {
         slug: author.slug,
         name: author.name,
-        legacyId: author.legacyId ?? null,
         ...imageData('avatar', author.avatar),
       },
       false
@@ -262,7 +261,7 @@ export const syncPressContent = async (
       'press-tags',
       tag.slug,
       tag.slug,
-      { slug: tag.slug, name: tag.name, legacyId: tag.legacyId ?? null },
+      { slug: tag.slug, name: tag.name },
       false
     )
   for (const show of library.shows) {
@@ -275,7 +274,6 @@ export const syncPressContent = async (
       {
         slug: show.slug,
         title: show.title,
-        legacyId: show.legacyId ?? null,
         ...imageData('logo', show.logo),
         description,
         hosts: show.hosts.map((host) => idOf('press-authors', host)),
@@ -296,7 +294,7 @@ export const syncPressContent = async (
     subtitle: post.subtitle ?? null,
     publishedAt: post.publishedAt,
     featured: post.featured,
-    legacyId: post.legacyId ?? null,
+    feedGuid: post.feedGuid ?? null,
     discourseTopicId: post.discourseTopicId ?? null,
     ...imageData('coverImage', post.coverImage),
     ...imageData('ogImage', post.ogImage),
@@ -316,11 +314,7 @@ export const syncPressContent = async (
         'press-articles',
         article.slug,
         article.slug,
-        {
-          ...data,
-          fromWakuBlog: article.fromWakuBlog ?? false,
-          pressHtmlSources: sources,
-        },
+        { ...data, pressHtmlSources: sources },
         true
       )
     )

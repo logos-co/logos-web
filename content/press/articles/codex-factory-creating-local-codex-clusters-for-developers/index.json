@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 230,
+  "feedGuid": "230",
   "slug": "codex-factory-creating-local-codex-clusters-for-developers",
   "title": "Codex Factory: Creating Local Codex Clusters for Developers",
   "summary": "In a recent demonstration, the Codex team provided an overview of Codex Factory, a new CLI tool developed in-house and designed to streamline the setup of local Codex clusters for development and testing purposes.",

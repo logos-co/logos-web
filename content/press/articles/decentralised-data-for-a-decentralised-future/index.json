@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 267,
+  "feedGuid": "267",
   "slug": "decentralised-data-for-a-decentralised-future",
   "title": "Decentralised Data For a Decentralised Future",
   "summary": "The Codex organisation is innovating around decentralised data storage. The org and the blockchain community are building solutions to decentralise data storage and guarantee robust data durability. This article examines the current problem with modern data storage techniques, including their weaknesses and challenges. The piece further explores solutions in the form of decentralised data storage and erasure coding, the hurdles of implementing it, and what the future holds in an era of a more decentralised, open, and fault-tolerant internet landscape.",

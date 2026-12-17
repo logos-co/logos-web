@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 180,
+  "feedGuid": "180",
   "slug": "message-reliability",
   "title": "Message Reliability",
   "summary": "An introduction to message reliability and the role of Waku protocols in ensuring it.",
@@ -20,6 +20,5 @@
   },
   "featured": false,
   "relatedPosts": [],
-  "blocks": [],
-  "fromWakuBlog": true
+  "blocks": []
 }

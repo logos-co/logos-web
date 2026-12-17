@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 256,
+  "feedGuid": "256",
   "slug": "how-codex-enables-a-durable-archive-for-ethereum",
   "title": "How Codex Enables a Durable Archive for Ethereum",
   "summary": "The public testnet for the Codex storage network and decentralised durability engine (DDE) is now live. Anyone can run a node and help build the future of distributed censorship-resistant data storage.",

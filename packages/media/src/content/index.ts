@@ -1,4 +1,3 @@
-export * from './article-hero-visibility'
 export * from './media-anchors'
 export * from './media-article-html'
 export * from './media-embed'

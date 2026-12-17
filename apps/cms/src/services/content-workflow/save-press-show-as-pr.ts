@@ -40,7 +40,6 @@ export interface PressShowDocLike {
   _status?: 'draft' | 'published' | null
   slug: string
   title: string
-  legacyId?: number | null
   description?: unknown
   logo?: RelationValue
   hosts?: RelationValue[] | null
@@ -58,7 +57,6 @@ export const buildPressShowChange = async (
   ])
   const show: PressShow = pressShowSchema.parse({
     schemaVersion: 1,
-    ...(doc.legacyId && { legacyId: doc.legacyId }),
     slug: doc.slug,
     title: doc.title,
     description: pressRichTextHtml(doc, 'description', media),

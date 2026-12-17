@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 218,
+  "feedGuid": "218",
   "slug": "fri-based-commitments-for-data-availability",
   "title": "FRI-based Commitments for Data Availability",
   "summary": "The FRI scheme is renowned as a cornerstone of STARKs and can also serve as the basis for a polynomial commitment scheme using the DEEP-FRI method.",

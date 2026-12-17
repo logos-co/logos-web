@@ -32,16 +32,18 @@ describe('press slugs', () => {
     assert.equal(pressSlugError(null, 'draft'), null)
   })
 
-  it('keeps an unchanged mixed-case slug on an imported record', () => {
+  it('keeps an unchanged mixed-case slug', () => {
     assert.equal(
       pressSlugError('April-progress', 'published', {
-        legacyId: 7,
         previousSlug: 'April-progress',
       }),
       null
     )
+  })
+
+  it('accepts a mixed-case slug from content/press during sync', () => {
     assert.equal(
-      pressSlugError('April-progress', 'published', { legacyId: 7 }),
+      pressSlugError('April-progress', 'published', { isContentSync: true }),
       null
     )
   })
@@ -53,13 +55,14 @@ describe('press slugs', () => {
     )
     assert.match(
       pressSlugError('April-Progress', 'published', {
-        legacyId: 7,
         previousSlug: 'April-progress',
       }) ?? '',
       /lowercase/
     )
     assert.match(
-      pressSlugError('April--progress', 'published', { legacyId: 7 }) ?? '',
+      pressSlugError('April--progress', 'published', {
+        isContentSync: true,
+      }) ?? '',
       /hyphens/
     )
   })

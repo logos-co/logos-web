@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 206,
+  "feedGuid": "206",
   "slug": "nomos-notes-and-the-common-zone-ledger",
   "title": "Nomos Notes and the Common Zone Ledger",
   "summary": "Learn how Nomos implements notes, the partitioned zone ledger, and how this structure facilitates cross-zone transactions.",

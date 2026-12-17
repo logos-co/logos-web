@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 170,
+  "feedGuid": "170",
   "slug": "tictactoe-tutorial",
   "title": "Building a Tic-Tac-Toe Game with Waku",
   "summary": "In this beginner-friendly tutorial, we will be building a basic TicTacToe game that can be played by two players who are connected using Waku.",
@@ -20,6 +20,5 @@
   },
   "featured": false,
   "relatedPosts": [],
-  "blocks": [],
-  "fromWakuBlog": true
+  "blocks": []
 }

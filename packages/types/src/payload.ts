@@ -643,10 +643,6 @@ export interface PressArticle {
   slug: string;
   publishedAt: string;
   featured?: boolean | null;
-  /**
-   * The body already starts with the cover and summary, so the page does not repeat them, and old blog.waku.org links to this post point here.
-   */
-  fromWakuBlog?: boolean | null;
   coverImage?: (number | null) | Media;
   /**
    * Leave empty to use the alt text of the media item.
@@ -740,10 +736,7 @@ export interface PressArticle {
           }
       )[]
     | null;
-  /**
-   * Kept so RSS readers do not see imported posts as new.
-   */
-  legacyId?: number | null;
+  feedGuid?: string | null;
   pressHtmlSources?:
     | {
         [k: string]: unknown;
@@ -774,10 +767,6 @@ export interface PressAuthor {
   avatarAlt?: string | null;
   avatarCaption?: string | null;
   avatarDecorative?: boolean | null;
-  /**
-   * Kept so RSS readers do not see imported posts as new.
-   */
-  legacyId?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -791,10 +780,6 @@ export interface PressTag {
   id: number;
   name: string;
   slug: string;
-  /**
-   * Kept so RSS readers do not see imported posts as new.
-   */
-  legacyId?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -943,10 +928,7 @@ export interface PressEpisode {
           }
       )[]
     | null;
-  /**
-   * Kept so RSS readers do not see imported posts as new.
-   */
-  legacyId?: number | null;
+  feedGuid?: string | null;
   pressHtmlSources?:
     | {
         [k: string]: unknown;
@@ -998,10 +980,6 @@ export interface PressShow {
     hasNextPage?: boolean;
     totalDocs?: number;
   };
-  /**
-   * Kept so RSS readers do not see imported posts as new.
-   */
-  legacyId?: number | null;
   pressHtmlSources?:
     | {
         [k: string]: unknown;
@@ -1437,7 +1415,6 @@ export interface PressArticlesSelect<T extends boolean = true> {
   slug?: T;
   publishedAt?: T;
   featured?: T;
-  fromWakuBlog?: T;
   coverImage?: T;
   coverImageAlt?: T;
   coverImageCaption?: T;
@@ -1483,7 +1460,7 @@ export interface PressArticlesSelect<T extends boolean = true> {
               blockName?: T;
             };
       };
-  legacyId?: T;
+  feedGuid?: T;
   pressHtmlSources?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1555,7 +1532,7 @@ export interface PressEpisodesSelect<T extends boolean = true> {
               blockName?: T;
             };
       };
-  legacyId?: T;
+  feedGuid?: T;
   pressHtmlSources?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1575,7 +1552,6 @@ export interface PressShowsSelect<T extends boolean = true> {
   description?: T;
   hosts?: T;
   episodes?: T;
-  legacyId?: T;
   pressHtmlSources?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1592,7 +1568,6 @@ export interface PressAuthorsSelect<T extends boolean = true> {
   avatarAlt?: T;
   avatarCaption?: T;
   avatarDecorative?: T;
-  legacyId?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1603,7 +1578,6 @@ export interface PressAuthorsSelect<T extends boolean = true> {
 export interface PressTagsSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
-  legacyId?: T;
   updatedAt?: T;
   createdAt?: T;
 }

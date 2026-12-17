@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 123,
+  "feedGuid": "123",
   "slug": "testnet-v0-1-review",
   "title": "Logos Testnet v0.1 in Review",
   "subtitle": "What the numbers say about a promising first testnet run",

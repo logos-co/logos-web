@@ -27,7 +27,6 @@ import {
   pressPublishField,
   pressHtmlSourcesField,
   pressImageField,
-  pressLegacyIdField,
   pressRelations,
   pressRow,
   pressSlugField,
@@ -85,7 +84,6 @@ export const PressShows: CollectionConfig = {
       collection: 'press-episodes',
       on: 'show',
     },
-    pressLegacyIdField(),
     pressHtmlSourcesField(),
   ],
   timestamps: true,
@@ -127,7 +125,6 @@ export const PressAuthors: CollectionConfig = {
       pressSlugField('name')
     ),
     ...pressImageField('avatar', 'Avatar'),
-    pressLegacyIdField(),
   ],
   timestamps: true,
 }
@@ -153,7 +150,6 @@ export const PressTags: CollectionConfig = {
       { name: 'name', type: 'text', required: true },
       pressSlugField('name')
     ),
-    pressLegacyIdField(),
   ],
   timestamps: true,
 }

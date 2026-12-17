@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 172,
+  "feedGuid": "172",
   "slug": "february-roundup",
   "title": "February EcoDev Roundup",
   "summary": "Updates from the EcoDev team in February 2024, plus highlights from the community call.",
@@ -20,6 +20,5 @@
   },
   "featured": false,
   "relatedPosts": [],
-  "blocks": [],
-  "fromWakuBlog": true
+  "blocks": []
 }

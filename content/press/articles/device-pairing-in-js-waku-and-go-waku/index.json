@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 167,
+  "feedGuid": "167",
   "slug": "device-pairing-in-js-waku-and-go-waku",
   "title": "Device Pairing in Js-waku and Go-waku",
   "summary": "Device pairing and secure message exchange using Waku and noise protocol.",
@@ -20,6 +20,5 @@
   },
   "featured": false,
   "relatedPosts": [],
-  "blocks": [],
-  "fromWakuBlog": true
+  "blocks": []
 }

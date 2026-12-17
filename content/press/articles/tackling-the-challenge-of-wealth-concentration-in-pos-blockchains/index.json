@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 226,
+  "feedGuid": "226",
   "slug": "tackling-the-challenge-of-wealth-concentration-in-pos-blockchains",
   "title": "Tackling the Challenge of Wealth Concentration in PoS Blockchains",
   "summary": "While Proof of Stake (PoS) systems are often praised for their scalability and energy efficiency, centralisation concerns have drawn criticism to the system. Beyond centralisation, there are other issues to be concerned about, such as the possibility of wealth concentration and self-censorship. These can seriously jeopardise the fundamental principles of blockchain if not appropriately addressed. The recent transition of DarkFi from the PoS-based Ouroboros Crypsinous protocol due to wealth concentration findings motivated us at Nomos to investigate the matter. Before looking into our research a bit deeper, examining a few crucial terms is necessary.",

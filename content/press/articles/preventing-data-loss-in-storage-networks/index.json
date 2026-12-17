@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 272,
+  "feedGuid": "272",
   "slug": "preventing-data-loss-in-storage-networks",
   "title": "Preventing Data Loss in Storage Networks",
   "summary": "Using a mix of encoding and dispersal to guarantee data durability",

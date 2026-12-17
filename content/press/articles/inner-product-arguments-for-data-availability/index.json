@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 219,
+  "feedGuid": "219",
   "slug": "inner-product-arguments-for-data-availability",
   "title": "Inner Product Arguments for Data Availability",
   "summary": "IPAs have been proposed for use in data availability sampling due to several key advantages over the more popular KZG scheme.",

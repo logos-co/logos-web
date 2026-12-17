@@ -46,4 +46,4 @@ After any collection or schema change, run `pnpm generate-types` from the root a
 - [docs/environment.md](docs/environment.md): env vars and defaults
 - [docs/deployment.md](docs/deployment.md): Docker, migrations, first admin, health check
 - [docs/publishing.md](docs/publishing.md): site publish workflow and reservations
-- [docs/press.md](docs/press.md): press collections, files and imported HTML
+- [docs/press.md](docs/press.md): press collections, files and HTML fields

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 233,
+  "feedGuid": "233",
   "slug": "exploring-filehog-decentralised-personal-storage-with-codex",
   "title": "Exploring FileHog: Decentralised Personal Storage with Codex",
   "summary": "In a recent Learn-Up session, the Codex team explored the specification for FileHog, a straightforward tool designed to upload entire folders to the Codex decentralised storage network. ",

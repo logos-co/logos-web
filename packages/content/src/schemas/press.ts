@@ -25,8 +25,6 @@ export const pressImageSchema = z.object({
 })
 export type PressImage = z.infer<typeof pressImageSchema>
 
-const legacyIdSchema = z.number().int().positive()
-
 export const PRESS_POST_SLUG_PATTERN = /^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/
 export const pressPostSlugSchema = z
   .string()
@@ -67,7 +65,7 @@ const uniqueSlugs = (values: readonly string[]) =>
 
 const pressPostIndexShape = {
   schemaVersion: schemaVersion(1),
-  legacyId: legacyIdSchema.optional(),
+  feedGuid: z.string().min(1).optional(),
   slug: pressPostSlugSchema,
   title: z.string().min(1),
   subtitle: z.string().min(1).optional(),
@@ -86,12 +84,7 @@ const pressPostIndexShape = {
   blocks: z.array(pressBlockSchema).default([]),
 }
 
-export const pressArticleIndexSchema = z
-  .object({
-    ...pressPostIndexShape,
-    fromWakuBlog: z.literal(true).optional(),
-  })
-  .strict()
+export const pressArticleIndexSchema = z.object(pressPostIndexShape).strict()
 export type PressArticleIndex = z.infer<typeof pressArticleIndexSchema>
 
 export const pressChannelNameSchema = z.enum([
@@ -123,7 +116,6 @@ export type PressEpisodeIndex = z.infer<typeof pressEpisodeIndexSchema>
 export const pressShowSchema = z
   .object({
     schemaVersion: schemaVersion(1),
-    legacyId: legacyIdSchema.optional(),
     slug: slugSchema,
     title: z.string().min(1),
     description: z.string().default(''),
@@ -140,7 +132,6 @@ export const pressAuthorSchema = z
   .object({
     slug: slugSchema,
     name: z.string().min(1),
-    legacyId: legacyIdSchema.optional(),
     avatar: pressImageSchema.optional(),
   })
   .strict()
@@ -150,7 +141,6 @@ export const pressTagSchema = z
   .object({
     slug: slugSchema,
     name: z.string().min(1),
-    legacyId: legacyIdSchema.optional(),
   })
   .strict()
 export type PressTag = z.infer<typeof pressTagSchema>

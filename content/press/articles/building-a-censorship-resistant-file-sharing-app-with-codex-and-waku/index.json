@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 242,
+  "feedGuid": "242",
   "slug": "building-a-censorship-resistant-file-sharing-app-with-codex-and-waku",
   "title": "Building a Censorship-Resistant File Sharing App with Codex and Waku",
   "summary": "In this article, I’ll be helping you deep dive into two complementary technologies within the Logos technology stack by building a simple censorship-resistant and peer-to-peer file-sharing application that leverages Codex and Waku. ",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 190,
+  "feedGuid": "190",
   "slug": "comparing-consensus-bitcoin-ethereum-and-logos",
   "title": "Comparing Consensus: Bitcoin, Ethereum, and Logos",
   "summary": "How does Logos' Cryptarchia consensus compare to Bitcoin's Nakamoto consensus and Ethereum's Gasper?",

@@ -10,28 +10,28 @@ export const slugifyPressTitle = (title: string): string =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
 
-export interface PressLegacySlug {
-  legacyId?: unknown
+export interface PressExistingSlug {
   previousSlug?: unknown
+  isContentSync?: boolean
 }
 
-const isKeptLegacySlug = (
+/** A post slug from content/press may keep capitals while it is unchanged. */
+const isKeptExistingSlug = (
   value: string,
-  { legacyId, previousSlug }: PressLegacySlug
+  { previousSlug, isContentSync }: PressExistingSlug
 ): boolean =>
-  typeof legacyId === 'number' &&
   PRESS_POST_SLUG_PATTERN.test(value) &&
-  (previousSlug === undefined || previousSlug === value)
+  (isContentSync === true || previousSlug === value)
 
 export const pressSlugError = (
   value: unknown,
   status: unknown,
-  legacy: PressLegacySlug = {}
+  existing: PressExistingSlug = {}
 ): string | null => {
   if (status === 'draft') return null
   if (typeof value !== 'string' || value.trim() === '')
     return 'Enter a slug before publishing, or use Regenerate.'
-  return PRESS_SLUG.test(value) || isKeptLegacySlug(value, legacy)
+  return PRESS_SLUG.test(value) || isKeptExistingSlug(value, existing)
     ? null
     : 'Use lowercase letters, numbers and single hyphens, with no hyphen at the start or end.'
 }

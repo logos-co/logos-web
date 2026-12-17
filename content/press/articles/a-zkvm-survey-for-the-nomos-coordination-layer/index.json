@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 216,
+  "feedGuid": "216",
   "slug": "a-zkvm-survey-for-the-nomos-coordination-layer",
   "title": "A zkVM Survey for the Nomos Coordination Layer",
   "summary": "The Nomos research team carried out a survey of the top zkVMs earlier this year, and the results are summarised in this article.",

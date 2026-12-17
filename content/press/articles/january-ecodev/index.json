@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 171,
+  "feedGuid": "171",
   "slug": "january-ecodev",
   "title": "January EcoDev Roundup",
   "summary": "Updates from the EcoDev team in January 2024, plus highlights from the first Waku community call.",
@@ -20,6 +20,5 @@
   },
   "featured": false,
   "relatedPosts": [],
-  "blocks": [],
-  "fromWakuBlog": true
+  "blocks": []
 }

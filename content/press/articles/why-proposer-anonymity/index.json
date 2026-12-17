@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 103,
+  "feedGuid": "103",
   "slug": "why-proposer-anonymity",
   "title": "The Importance of Proposer Anonymity",
   "subtitle": "Why neutral consensus depends on hiding who proposes blocks",

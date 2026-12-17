@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 182,
+  "feedGuid": "182",
   "slug": "build-dapps-using-waku",
   "title": "Build a dApp Using Waku and Vue.js",
   "summary": "Did you know that far beyond being a mere industry buzzword, decentralised communication represents a strategic response to the vulnerabilities inherent in centralised systems? It prioritises privacy, security, and censorship resistance, making it an indispensable component in web developers' toolkits.",
@@ -19,6 +19,5 @@
   },
   "featured": false,
   "relatedPosts": [],
-  "blocks": [],
-  "fromWakuBlog": true
+  "blocks": []
 }

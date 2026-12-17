@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 160,
+  "feedGuid": "160",
   "slug": "prifi-hazards",
   "title": "Mitigating Hazards from Inside and Outside Transactions with PriFi",
   "subtitle": "Two hazard classes threaten transactions: those inside the deal and (potentially) everyone else",

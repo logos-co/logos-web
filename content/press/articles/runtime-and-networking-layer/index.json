@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 133,
+  "feedGuid": "133",
   "slug": "runtime-and-networking-layer",
   "title": "Runtime and Networking: Inside the Foundations of Logos",
   "subtitle": "A technical overview of the foundational components of the Logos stack.",

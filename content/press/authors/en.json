@@ -4,73 +4,59 @@
   "items": [
     {
       "slug": "amelia-trapp",
-      "name": "Amelia Trapp",
-      "legacyId": 28
+      "name": "Amelia Trapp"
     },
     {
       "slug": "bathang",
-      "name": "Bathang",
-      "legacyId": 5
+      "name": "Bathang"
     },
     {
       "slug": "bitzu",
-      "name": "Bitzu",
-      "legacyId": 16
+      "name": "Bitzu"
     },
     {
       "slug": "christian-noguera",
-      "name": "Christian Noguera",
-      "legacyId": 7
+      "name": "Christian Noguera"
     },
     {
       "slug": "community",
-      "name": "Community",
-      "legacyId": 20
+      "name": "Community"
     },
     {
       "slug": "csaba-kiraly",
-      "name": "Csaba Kiraly",
-      "legacyId": 35
+      "name": "Csaba Kiraly"
     },
     {
       "slug": "daniel-kashepava",
-      "name": "Daniel Kashepava",
-      "legacyId": 32
+      "name": "Daniel Kashepava"
     },
     {
       "slug": "demetrick-ferguson",
-      "name": "Demetrick Ferguson",
-      "legacyId": 4
+      "name": "Demetrick Ferguson"
     },
     {
       "slug": "dr-corey-petty",
-      "name": "Dr. Corey Petty",
-      "legacyId": 2
+      "name": "Dr. Corey Petty"
     },
     {
       "slug": "franck",
-      "name": "Franck",
-      "legacyId": 25
+      "name": "Franck"
     },
     {
       "slug": "g-irl",
-      "name": "G IRL",
-      "legacyId": 22
+      "name": "G IRL"
     },
     {
       "slug": "giuliano-mega",
-      "name": "Giuliano Mega",
-      "legacyId": 33
+      "name": "Giuliano Mega"
     },
     {
       "slug": "guru",
-      "name": "Guru",
-      "legacyId": 29
+      "name": "Guru"
     },
     {
       "slug": "guy-louis-grau",
       "name": "Guy-Louis Grau",
-      "legacyId": 13,
       "avatar": {
         "src": "/cms/uploads/guy_luis_avatar_bw_3c8bd99586.png",
         "alt": "",
@@ -80,88 +66,71 @@
     },
     {
       "slug": "jarrad-hope",
-      "name": "Jarrad Hope",
-      "legacyId": 1
+      "name": "Jarrad Hope"
     },
     {
       "slug": "jessie-santiago",
-      "name": "Jessie Santiago",
-      "legacyId": 3
+      "name": "Jessie Santiago"
     },
     {
       "slug": "joel-adewole",
-      "name": "Joel Adewole",
-      "legacyId": 30
+      "name": "Joel Adewole"
     },
     {
       "slug": "josiahwarren",
-      "name": "JosiahWarren",
-      "legacyId": 14
+      "name": "JosiahWarren"
     },
     {
       "slug": "leonardo-bautista-gomez",
-      "name": "Leonardo Bautista-Gomez",
-      "legacyId": 34
+      "name": "Leonardo Bautista-Gomez"
     },
     {
       "slug": "logos",
-      "name": "Logos",
-      "legacyId": 8
+      "name": "Logos"
     },
     {
       "slug": "logos-team",
-      "name": "Logos Team",
-      "legacyId": 31
+      "name": "Logos Team"
     },
     {
       "slug": "mariana-carmona",
-      "name": "Mariana Carmona",
-      "legacyId": 19
+      "name": "Mariana Carmona"
     },
     {
       "slug": "mf",
-      "name": "mf",
-      "legacyId": 27
+      "name": "mf"
     },
     {
       "slug": "michiel-mf",
-      "name": "Michiel Mf",
-      "legacyId": 36
+      "name": "Michiel Mf"
     },
     {
       "slug": "nasrudin",
-      "name": "Nasrudin",
-      "legacyId": 23
+      "name": "Nasrudin"
     },
     {
       "slug": "nenad",
-      "name": "Nenad",
-      "legacyId": 24
+      "name": "Nenad"
     },
     {
       "slug": "pavol-luptak",
-      "name": "Pavol Lupták",
-      "legacyId": 12
+      "name": "Pavol Lupták"
     },
     {
       "slug": "peter-ludlow",
-      "name": "Peter Ludlow",
-      "legacyId": 9
+      "name": "Peter Ludlow"
     },
     {
       "slug": "richard",
-      "name": "Richard",
-      "legacyId": 26
+      "name": "Richard"
     },
     {
       "slug": "sev-bonnet",
-      "name": "Sev Bonnet",
-      "legacyId": 18
+      "name": "Sev Bonnet"
     },
     {
       "slug": "sterlin-lujan",
       "name": "Sterlin Lujan",
-      "legacyId": 11,
       "avatar": {
         "src": "/cms/uploads/Sterlin_67e4546637.jpg",
         "alt": "",
@@ -171,8 +140,7 @@
     },
     {
       "slug": "tom-w-bell",
-      "name": "Tom W. Bell",
-      "legacyId": 10
+      "name": "Tom W. Bell"
     }
   ]
 }

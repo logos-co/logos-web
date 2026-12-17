@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 175,
+  "feedGuid": "175",
   "slug": "march-progress",
   "title": "March Progress Report",
   "summary": "Highlights from the Waku team in March 2024.",
@@ -20,6 +20,5 @@
   },
   "featured": false,
   "relatedPosts": [],
-  "blocks": [],
-  "fromWakuBlog": true
+  "blocks": []
 }

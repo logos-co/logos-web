@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 178,
+  "feedGuid": "178",
   "slug": "thegraph-waku-case-study",
   "title": "Deep Dive Into The Graph: Powered by Waku",
   "summary": "Learn more about how The Graph uses Waku to build a decentralised data querying layer for blockchains",
@@ -19,6 +19,5 @@
   },
   "featured": false,
   "relatedPosts": [],
-  "blocks": [],
-  "fromWakuBlog": true
+  "blocks": []
 }

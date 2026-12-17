@@ -8,10 +8,7 @@ import { defaultMediaAnchorPrefix } from './media-anchors'
 import { mediaAnchorScope, type MediaHtmlTree } from './media-html-anchors'
 import { prepareCmsLinks } from './media-links'
 import { rehypeMediaMath, rehypeRecoverMediaMath } from './media-math'
-import {
-  rehypeMediaContentRepairs,
-  replaceRetiredDiscordInvites,
-} from './media-content-repairs'
+import { rehypeMediaHtmlStructure } from './media-html-structure'
 import type {
   BlogArticleDetail,
   BlogContentBlock,
@@ -23,7 +20,7 @@ import type {
 const anchorId: [string, RegExp] = ['id', /^\S+$/u]
 const widthStyle: [string, RegExp] = ['style', /^width:\s*\d+(?:\.\d+)?%;?$/]
 
-const createMediaHtml = (migratedWakuSlugs: ReadonlySet<string>) =>
+const createMediaHtml = () =>
   rehype()
     .data('settings', { fragment: true })
     .use(rehypeRecoverMediaMath)
@@ -113,7 +110,7 @@ const createMediaHtml = (migratedWakuSlugs: ReadonlySet<string>) =>
         'template',
       ],
     })
-    .use(rehypeMediaContentRepairs, migratedWakuSlugs)
+    .use(rehypeMediaHtmlStructure)
     .use(rehypeMediaMath)
     .use(rehypeHighlight, {
       detect: true,
@@ -155,9 +152,6 @@ function codeBlockHtml(
 function mapSummary<T extends BlogPostMeta>(post: T, transform: HtmlTransform) {
   return {
     ...post,
-    ...(post.summary && {
-      summary: replaceRetiredDiscordInvites(post.summary),
-    }),
     summaryHtml: transform(post.summaryHtml),
   }
 }
@@ -237,7 +231,6 @@ const mapPodcast: MapHtml<BlogPodcastDetail> = (
 
 export interface MediaHtmlSanitiserOptions {
   routes: MediaRoutes
-  migratedWakuSlugs: readonly string[]
 }
 
 export interface MediaHtmlSanitiser {
@@ -247,9 +240,8 @@ export interface MediaHtmlSanitiser {
 
 export function createMediaHtmlSanitiser({
   routes,
-  migratedWakuSlugs,
 }: MediaHtmlSanitiserOptions): MediaHtmlSanitiser {
-  const mediaHtml = createMediaHtml(new Set(migratedWakuSlugs))
+  const mediaHtml = createMediaHtml()
   const highlight = (block: BlogDynamicCodeBlock) =>
     codeBlockHtml(mediaHtml, block)
 

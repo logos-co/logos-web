@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 181,
+  "feedGuid": "181",
   "slug": "rln-v2-stateless-light-clients",
   "title": "Improved rate limiting and stateless light clients in The Waku Network",
   "summary": "TLDR: We have just shipped two important features to The Waku Network that offer more granularity for RLN rate-limiting and add support for stateless light clients.",
@@ -18,6 +18,5 @@
   },
   "featured": false,
   "relatedPosts": [],
-  "blocks": [],
-  "fromWakuBlog": true
+  "blocks": []
 }

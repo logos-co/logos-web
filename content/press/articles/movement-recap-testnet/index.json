@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 141,
+  "feedGuid": "141",
   "slug": "movement-recap-testnet",
   "title": "Building the Parallel Beside Logos Testnet v0.1",
   "subtitle": "The actions taken and tools built to support the Logos testnet release",

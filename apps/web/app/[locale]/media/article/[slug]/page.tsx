@@ -10,7 +10,6 @@ import {
   getBlogArticleDetail,
   getBlogArticleSlugs,
   getBlogSocialImage,
-  isWakuBlogArticle,
 } from '@/lib/blog-content'
 import { withLocalMediaImages } from '@/lib/media-image-manifest'
 import { absoluteUrl, createDefaultMetadata } from '@/lib/metadata'
@@ -72,10 +71,9 @@ export default async function ArticlePage({
     throw new Error(`ArticlePage received non-active locale "${locale}"`)
   }
 
-  const [article, image, hideDuplicateHero, t] = await Promise.all([
+  const [article, image, t] = await Promise.all([
     getBlogArticleDetail(slug),
     socialImage(slug),
-    isWakuBlogArticle(slug),
     getTranslations('mediaDetail'),
   ])
 
@@ -133,7 +131,6 @@ export default async function ArticlePage({
         breadcrumbs={parentCrumbs}
         copy={copy}
         canonicalUrl={canonicalUrl}
-        hideDuplicateHero={hideDuplicateHero}
         resolveImages={withLocalMediaImages}
       />
     </>
