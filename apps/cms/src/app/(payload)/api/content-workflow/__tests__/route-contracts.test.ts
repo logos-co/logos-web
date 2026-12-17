@@ -443,6 +443,7 @@ describe('content workflow route contracts', () => {
   for (const [kind, pattern] of [
     ['release-pr-pending', /waiting for an approval/i],
     ['release-pr-refused', /ask an admin to enable content promotion/i],
+    ['release-pr-blocked', /ask a maintainer to close it/i],
   ] as const) {
     it(`explains a ${kind} result without recording a promotion`, async () => {
       const { POST } = syncHandlers({

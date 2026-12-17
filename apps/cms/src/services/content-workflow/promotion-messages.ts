@@ -9,6 +9,9 @@ export const RELEASE_PR_PENDING_MESSAGE =
 export const RELEASE_PR_REFUSED_MESSAGE =
   'The release PR is approved, but the CMS could not fast-forward production. Ask an admin to enable content promotion.'
 
+export const RELEASE_PR_BLOCKED_MESSAGE =
+  'The changes include more than content, and an open develop to master PR that the CMS did not open blocks the release. Ask a maintainer to close it, then click Sync production again.'
+
 export const getPromotionMessage = (
   promotion: BranchPromotion | undefined
 ): string | undefined => {
@@ -21,6 +24,8 @@ export const getPromotionMessage = (
       return RELEASE_PR_PENDING_MESSAGE
     case 'release-pr-refused':
       return RELEASE_PR_REFUSED_MESSAGE
+    case 'release-pr-blocked':
+      return RELEASE_PR_BLOCKED_MESSAGE
     default:
       return undefined
   }

@@ -148,25 +148,29 @@ The live build runs from `master`, so merged content has to reach `master` first
 commit; squash and rebase merges would give it new SHAs. **Sync production** on the Content Change
 Requests list works like this:
 
-1. If a `develop` to `master` release PR is open, the CMS releases it once it is approved: some
-   reviewer with write access (owner, member or collaborator) has a latest review that approves the
-   PR's current head, and no reviewer with write access has a latest review that requests changes.
-   Reviews from accounts without write access are ignored, because anyone can review a public repo.
-   Right before the update it checks that `develop` still points at that head and that
-   `master` is an ancestor of it, then fast-forwards `master` to the head, never with force. GitHub
-   marks the PR as merged on its own once its commits are reachable from `master` (see
+1. When the whole `master...develop` diff passes the same content-only check as a content PR merge,
+   the CMS App fast-forwards `master` to the `develop` commit it checked, whether or not a release
+   PR is open. A content-only diff cannot sit on top of a code release still under review.
+2. Otherwise, or when that fast-forward fails, the CMS looks for an open `develop` to `master`
+   release PR. It counts only a PR opened by the CMS App or by someone with write access (owner,
+   member or collaborator): anyone who can read the public repo can open one, and GitHub allows only
+   one open PR per branch pair. If someone else opened it, the CMS reports the release as blocked
+   until a maintainer closes that PR.
+3. The CMS releases a trusted release PR once it is approved: some reviewer with write access has a
+   latest review that approves the PR's current head, and no reviewer with write access has a
+   latest review that requests changes. Reviews from accounts without write access are ignored,
+   because anyone can review a public repo. Right before the update it checks that `develop` still
+   points at that head and that `master` is an ancestor of it, then fast-forwards `master` to the
+   head, never with force. GitHub marks the PR as merged on its own once its commits are reachable
+   from `master` (see
    [indirect merges](https://docs.github.com/en/pull-requests/reference/pull-request-merges#indirect-merges)).
    Until then, or when `develop` has moved past the approved commit, the CMS links to the PR and
    says it is waiting for review. It never opens a second one.
-2. With no open release PR, when the whole `master...develop` diff passes the same content-only
-   check as a content PR merge, the CMS App fast-forwards `master` to the `develop` commit it
-   checked.
-3. Otherwise, or when that fast-forward fails, the CMS opens a release PR and links to it. A
-   maintainer reviews it on GitHub, and an administrator clicks Sync production again after the
-   approval.
+4. With no open release PR, the CMS opens one and links to it. A maintainer reviews it on GitHub,
+   and an administrator clicks Sync production again after the approval.
 
 The response's `promotion.kind` says which path ran: `fast-forward`, `release-pr` (just opened),
-`release-pr-pending`, `release-pr-fast-forward` or `release-pr-refused`. When a fast-forward is
+`release-pr-pending`, `release-pr-blocked`, `release-pr-fast-forward` or `release-pr-refused`. When a fast-forward is
 refused, the CMS logs GitHub's error and tells the editor to ask an admin to enable content
 promotion; it never falls back to a merge. A refused fast-forward usually means the branch rules
 below have changed.

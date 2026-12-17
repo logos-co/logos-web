@@ -31,6 +31,7 @@ type BranchPromotion =
   | {
       kind:
         | 'release-pr'
+        | 'release-pr-blocked'
         | 'release-pr-fast-forward'
         | 'release-pr-pending'
         | 'release-pr-refused'
