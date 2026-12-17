@@ -154,8 +154,10 @@ Requests list works like this:
 2. Otherwise, or when that fast-forward fails, the CMS looks for an open `develop` to `master`
    release PR. It counts only a PR opened by the CMS App or by someone with write access (owner,
    member or collaborator): anyone who can read the public repo can open one, and GitHub allows only
-   one open PR per branch pair. If someone else opened it, the CMS reports the release as blocked
-   until a maintainer closes that PR.
+   one open PR per branch pair. If someone else opened it, the CMS reports `release-pr-blocked`,
+   even when that PR is approved, and moves nothing. The editor sees "The changes include more than
+   content, and an open develop to master PR that the CMS did not open blocks the release. Ask a
+   maintainer to close it, then click Sync production again."
 3. The CMS releases a trusted release PR once it is approved: some reviewer with write access has a
    latest review that approves the PR's current head, and no reviewer with write access has a
    latest review that requests changes. Reviews from accounts without write access are ignored,
@@ -170,10 +172,12 @@ Requests list works like this:
    and an administrator clicks Sync production again after the approval.
 
 The response's `promotion.kind` says which path ran: `fast-forward`, `release-pr` (just opened),
-`release-pr-pending`, `release-pr-blocked`, `release-pr-fast-forward` or `release-pr-refused`. When a fast-forward is
-refused, the CMS logs GitHub's error and tells the editor to ask an admin to enable content
-promotion; it never falls back to a merge. A refused fast-forward usually means the branch rules
-below have changed.
+`release-pr-pending`, `release-pr-blocked`, `release-pr-fast-forward` or `release-pr-refused`.
+When GitHub refuses a fast-forward, the CMS logs GitHub's error and never falls back to a merge. A
+refused content-only fast-forward moves on to the release PR steps above, so it ends as
+`release-pr-blocked`, `release-pr-pending` or a newly opened `release-pr`. A refused fast-forward of
+an approved, trusted release PR reports `release-pr-refused` and tells the editor to ask an admin to
+enable content promotion. A refused fast-forward usually means the branch rules below have changed.
 
 The request has to come from the CMS admin itself: a same-origin JSON `POST`, like **Merge** and the
 publish buttons.
