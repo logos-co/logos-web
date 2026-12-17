@@ -24,6 +24,11 @@ pure helpers only, with no I/O and no React. A private workspace package
 zod schema from `REQUIRED_FIELDS_BY_FORM`; `apps/api` resolves submitted option
 ids back to labels and validates the required fields against the same list.
 
+`src/newsletter-ids.ts` holds `NEWSLETTER_IDS`, the Ghost newsletter ids for
+`logos`, `regional` and `nodeProgramme`. There is no separate UK Debt
+newsletter id: the /ukdebt signup form subscribes people to the `logos`
+newsletter.
+
 ## Changing a value
 
 Option ids here must match the option values in the form definitions under
