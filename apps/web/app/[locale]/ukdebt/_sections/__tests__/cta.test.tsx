@@ -5,13 +5,12 @@ import { createRoot } from 'react-dom/client'
 import type { Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const { submitNewsletterSignup } = vi.hoisted(() => ({
-  submitNewsletterSignup: vi.fn(),
+const { submitDefaultNewsletterSignup } = vi.hoisted(() => ({
+  submitDefaultNewsletterSignup: vi.fn(),
 }))
 
 vi.mock('@/lib/newsletter-signup', () => ({
-  NEWSLETTER_IDS: { ukDebt: '6a0dd2f8d5b09400014fed2e' },
-  submitNewsletterSignup,
+  submitDefaultNewsletterSignup,
 }))
 
 vi.mock('next/link', () => ({
@@ -39,7 +38,7 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount())
   container.remove()
-  submitNewsletterSignup.mockReset()
+  submitDefaultNewsletterSignup.mockReset()
 })
 
 async function submitEmail(email: string) {
@@ -64,19 +63,18 @@ async function submitEmail(email: string) {
 }
 
 describe('UK Debt Cta signup', () => {
-  it('subscribes the email to the UK Debt newsletter', async () => {
-    submitNewsletterSignup.mockResolvedValue(undefined)
+  it('subscribes the email to the default Logos newsletter', async () => {
+    submitDefaultNewsletterSignup.mockResolvedValue(undefined)
 
     await submitEmail('reader@example.com')
 
-    expect(submitNewsletterSignup).toHaveBeenCalledWith({
+    expect(submitDefaultNewsletterSignup).toHaveBeenCalledWith({
       email: 'reader@example.com',
-      newsletterId: '6a0dd2f8d5b09400014fed2e',
     })
   })
 
   it('shows the success status and clears the input', async () => {
-    submitNewsletterSignup.mockResolvedValue(undefined)
+    submitDefaultNewsletterSignup.mockResolvedValue(undefined)
 
     await submitEmail('reader@example.com')
 
@@ -90,7 +88,9 @@ describe('UK Debt Cta signup', () => {
   })
 
   it('shows the upstream error in an alert', async () => {
-    submitNewsletterSignup.mockRejectedValue(new Error('Failed to subscribe.'))
+    submitDefaultNewsletterSignup.mockRejectedValue(
+      new Error('Failed to subscribe.')
+    )
 
     await submitEmail('reader@example.com')
 

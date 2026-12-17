@@ -4,7 +4,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import Link from 'next/link'
 
-import { NEWSLETTER_IDS, submitNewsletterSignup } from '@/lib/newsletter-signup'
+import { submitDefaultNewsletterSignup } from '@/lib/newsletter-signup'
 
 import styles from '../ukdebt.module.css'
 
@@ -23,10 +23,7 @@ export function Cta() {
     setSignupMessage('')
 
     try {
-      await submitNewsletterSignup({
-        email,
-        newsletterId: NEWSLETTER_IDS.ukDebt,
-      })
+      await submitDefaultNewsletterSignup({ email })
 
       setEmail('')
       setSignupStatus('success')
