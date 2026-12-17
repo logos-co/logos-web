@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 203,
+  "feedGuid": "203",
   "slug": "how-sovereign-rollups-work-how-to-build-one-on-nomos",
   "title": "How Sovereign Rollups Work & How to Build One on Nomos",
   "summary": "Sovereign Rollups are independent modular blockchains, only relying on another chain for consensus and data availability.",

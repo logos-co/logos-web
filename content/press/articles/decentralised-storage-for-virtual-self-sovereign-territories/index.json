@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 266,
+  "feedGuid": "266",
   "slug": "decentralised-storage-for-virtual-self-sovereign-territories",
   "title": "Decentralised Storage for Virtual Self-Sovereign Territories",
   "summary": "Codex is building durable, censorship-resistant storage to achieve greater decentralisation and internet neutrality. Codex is also building decentralised storage to encourage the development of virtual self-sovereign territories. Without decentralised storage, the internet remains more vulnerable to hacks, outages, censorship, and attacks. Virtual territories would also be challenging to deploy in this environment.",

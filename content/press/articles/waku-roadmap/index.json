@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 169,
+  "feedGuid": "169",
   "slug": "waku-roadmap",
   "title": "The Waku Roadmap",
   "summary": "A comprehensive review of the Waku roadmap for H2 2023",
@@ -23,6 +23,5 @@
   },
   "featured": false,
   "relatedPosts": [],
-  "blocks": [],
-  "fromWakuBlog": true
+  "blocks": []
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 166,
+  "feedGuid": "166",
   "slug": "future-of-waku-network",
   "title": "The Future of Waku Network: Scaling, Incentivization, and Heterogeneity",
   "summary": "Learn how the Waku Network is evolving through scaling, incentivization, and diverse ecosystem development and what the future might look like.",
@@ -22,6 +22,5 @@
   },
   "featured": false,
   "relatedPosts": [],
-  "blocks": [],
-  "fromWakuBlog": true
+  "blocks": []
 }

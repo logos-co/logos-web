@@ -1,5 +1,4 @@
 import { MediaFragmentNavigation } from '../components/media-fragment-navigation'
-import { articleHeroVisibility } from '../content'
 import type { MediaImageResolver } from '../types'
 
 import { ArticleBody } from './article-body'
@@ -11,8 +10,6 @@ import type { ArticleBreadcrumbProps, ArticleDetailSectionProps } from './types'
 interface ArticleDetailPageProps
   extends ArticleDetailSectionProps, ArticleBreadcrumbProps {
   canonicalUrl: string
-  /** Hides a cover or summary the body already starts with. */
-  hideDuplicateHero?: boolean
   resolveImages?: MediaImageResolver
 }
 
@@ -23,7 +20,6 @@ export function ArticleDetailPage({
   breadcrumbs,
   copy,
   canonicalUrl,
-  hideDuplicateHero = false,
   resolveImages = keepImages,
 }: ArticleDetailPageProps) {
   const article = resolveImages(source)
@@ -46,7 +42,6 @@ export function ArticleDetailPage({
             breadcrumbs={breadcrumbs}
             copy={copy}
             canonicalUrl={canonicalUrl}
-            visibility={articleHeroVisibility(article, hideDuplicateHero)}
           />
           <ArticleBody
             article={article}

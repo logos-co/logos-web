@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 215,
+  "feedGuid": "215",
   "slug": "introduction-to-nomosda",
   "title": "Introduction to NomosDA",
   "summary": "NomosDA provides a mechanism that guarantees that all data from Nomos zones are accessible and verifiable by every network participant.",

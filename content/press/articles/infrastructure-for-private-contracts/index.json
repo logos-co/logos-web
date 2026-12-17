@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 184,
+  "feedGuid": "184",
   "slug": "infrastructure-for-private-contracts",
   "title": "Building Infrastructure to Privately Create and Sign Transactions",
   "subtitle": "A contract is only as secure as the interface within which it is presented.",

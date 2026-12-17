@@ -30,35 +30,9 @@ import { collectUploadIds, mediaKey } from './lexical-to-html'
 import { withSiteLinks } from './preview-html'
 import { PRESS_PREVIEW_ROUTES } from './preview-routes'
 
-const wakuBlogSlugs = async (
-  payload: Payload,
-  req: PayloadRequest | undefined
-): Promise<string[]> => {
-  const { docs } = await payload.find({
-    collection: 'press-articles',
-    req,
-    depth: 0,
-    pagination: false,
-    overrideAccess: true,
-    select: { slug: true },
-    where: {
-      and: [
-        { _status: { equals: 'published' } },
-        { fromWakuBlog: { equals: true } },
-      ],
-    },
-  })
-  return docs.map((doc) => String(doc.slug))
-}
-
-const previewSanitiser = async (
-  payload: Payload,
-  req: PayloadRequest | undefined
-) =>
-  createMediaHtmlSanitiser({
-    routes: PRESS_PREVIEW_ROUTES,
-    migratedWakuSlugs: await wakuBlogSlugs(payload, req),
-  })
+const { sanitiseMediaArticle, sanitiseMediaPodcast } = createMediaHtmlSanitiser(
+  { routes: PRESS_PREVIEW_ROUTES }
+)
 
 export type PressPreviewCollection = 'press-articles' | 'press-episodes'
 
@@ -71,7 +45,6 @@ export interface PressPreviewImages {
 export interface PressArticlePreview {
   post: BlogArticleDetail
   images: PressPreviewImages
-  hideDuplicateHero: boolean
 }
 
 export interface PressEpisodePreview {
@@ -302,14 +275,12 @@ export const buildPressArticlePreview = async (
   doc: Doc
 ): Promise<PressArticlePreview> => {
   const authorValues = relationList(doc.authors)
-  const [authors, tags, related, sameAuthors, { sanitiseMediaArticle }] =
-    await Promise.all([
-      namesFor(payload, req, 'press-authors', authorValues),
-      namesFor(payload, req, 'press-tags', relationList(doc.tags)),
-      findRelated(payload, req, doc, 'press-articles'),
-      sameAuthorDocs(payload, req, doc, ids(authorValues)),
-      previewSanitiser(payload, req),
-    ])
+  const [authors, tags, related, sameAuthors] = await Promise.all([
+    namesFor(payload, req, 'press-authors', authorValues),
+    namesFor(payload, req, 'press-tags', relationList(doc.tags)),
+    findRelated(payload, req, doc, 'press-articles'),
+    sameAuthorDocs(payload, req, doc, ids(authorValues)),
+  ])
   const others = [...related, ...sameAuthors]
   const media = await loadMedia(
     payload,
@@ -333,7 +304,6 @@ export const buildPressArticlePreview = async (
   return {
     post: withSiteLinks(post, pressPreviewWebUrl()),
     images: previewImages(media),
-    hideDuplicateHero: doc.fromWakuBlog === true,
   }
 }
 
@@ -381,14 +351,12 @@ export const buildPressEpisodePreview = async (
   req: PayloadRequest | undefined,
   doc: Doc
 ): Promise<PressEpisodePreview> => {
-  const [authors, tags, related, show, { sanitiseMediaPodcast }] =
-    await Promise.all([
-      namesFor(payload, req, 'press-authors', relationList(doc.authors)),
-      namesFor(payload, req, 'press-tags', relationList(doc.tags)),
-      findRelated(payload, req, doc, 'press-episodes'),
-      showPreview(payload, req, doc.show),
-      previewSanitiser(payload, req),
-    ])
+  const [authors, tags, related, show] = await Promise.all([
+    namesFor(payload, req, 'press-authors', relationList(doc.authors)),
+    namesFor(payload, req, 'press-tags', relationList(doc.tags)),
+    findRelated(payload, req, doc, 'press-episodes'),
+    showPreview(payload, req, doc.show),
+  ])
   const media = await loadMedia(
     payload,
     req,

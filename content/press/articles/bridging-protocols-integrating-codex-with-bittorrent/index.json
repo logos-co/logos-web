@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 232,
+  "feedGuid": "232",
   "slug": "bridging-protocols-integrating-codex-with-bittorrent",
   "title": "Bridging Protocols: Integrating Codex with BitTorrent",
   "summary": "The world of peer-to-peer file sharing has evolved significantly since the BitTorrent protocol emerged as a revolutionary technology. ",

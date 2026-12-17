@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 221,
+  "feedGuid": "221",
   "slug": "kzg-commitments-for-data-availability",
   "title": "KZG Commitments for Data Availability",
   "summary": "The KZG scheme was designed to reduce communication costs. This scheme is therefore a popular choice for use in data availability layers.",

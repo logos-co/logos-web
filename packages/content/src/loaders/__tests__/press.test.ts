@@ -32,7 +32,7 @@ describe('press loaders', () => {
 
   it('loads an article with its HTML body', async () => {
     const article = await getPressArticle('private-by-default')
-    assert.equal(article.legacyId, 186)
+    assert.equal(article.feedGuid, '186')
     assert.deepEqual(article.authors, ['logos', 'jarrad-hope'])
     assert.equal(article.coverImage?.src, '/cms/uploads/private-by-default.jpg')
     assert.equal(article.featured, true)
@@ -85,17 +85,14 @@ describe('press loaders', () => {
     }
   })
 
-  it('keeps a legacy mixed-case article slug', async () => {
+  it('keeps a mixed-case article slug', async () => {
     const dir = join(root, 'press/articles/April-progress')
     await cp(join(root, 'press/articles/private-by-default'), dir, {
       recursive: true,
     })
     const path = join(dir, 'index.json')
     const index = JSON.parse(await readFile(path, 'utf8'))
-    await writeFile(
-      path,
-      JSON.stringify({ ...index, slug: 'April-progress', legacyId: 999 })
-    )
+    await writeFile(path, JSON.stringify({ ...index, slug: 'April-progress' }))
     try {
       const article = await getPressArticle('April-progress')
       assert.equal(article.slug, 'April-progress')

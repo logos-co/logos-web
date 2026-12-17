@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 211,
+  "feedGuid": "211",
   "slug": "private-proof-of-stake-with-ouroboros-crypsinous",
   "title": "Private Proof of Stake with Ouroboros Crypsinous",
   "summary": "Even though Private PoS appears to be a contradiction in terms, Ouroboros Crypsinous was able to make it work.",

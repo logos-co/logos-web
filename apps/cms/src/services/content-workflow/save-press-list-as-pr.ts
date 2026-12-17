@@ -29,7 +29,6 @@ export interface PressAuthorDocLike {
   id: string | number
   slug: string
   name: string
-  legacyId?: number | null
   avatar?: RelationValue
 }
 
@@ -53,7 +52,6 @@ const lists = {
       return pressAuthorSchema.parse({
         slug,
         name: doc.name,
-        ...(doc.legacyId && { legacyId: doc.legacyId }),
         avatar: toPressImage(doc, 'avatar', media),
       })
     },
@@ -72,7 +70,6 @@ const lists = {
       return pressTagSchema.parse({
         slug,
         name: doc.name,
-        ...(doc.legacyId && { legacyId: doc.legacyId }),
       })
     },
   },

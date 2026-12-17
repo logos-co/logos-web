@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 101,
+  "feedGuid": "101",
   "slug": "how-blockchain-transactions-leak-data",
   "title": "The Anatomy of Exposure: How Blockchain Transactions Leak Information at Every Layer",
   "subtitle": "A full-stack look at where blockchain privacy breaks down",

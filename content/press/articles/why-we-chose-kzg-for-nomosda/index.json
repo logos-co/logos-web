@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 217,
+  "feedGuid": "217",
   "slug": "why-we-chose-kzg-for-nomosda",
   "title": "Why We Chose KZG for NomosDA",
   "summary": "We decided on the KZG scheme as the PCS for NomosDA, for reasons that will be explained in this conclusion to the PCS series.",

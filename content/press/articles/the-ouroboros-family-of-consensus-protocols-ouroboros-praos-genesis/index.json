@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 212,
+  "feedGuid": "212",
   "slug": "the-ouroboros-family-of-consensus-protocols-ouroboros-praos-genesis",
   "title": "The Ouroboros Family of Consensus Protocols: Ouroboros, Praos, Genesis",
   "summary": "In this article, we will discuss the original Ouroboros protocol, as well as its descendants Praos and Genesis.",

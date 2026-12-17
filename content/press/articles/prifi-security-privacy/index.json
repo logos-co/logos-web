@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 164,
+  "feedGuid": "164",
   "slug": "prifi-security-privacy",
   "title": "PriFi: Security and Privacy Against Transactional Hazards",
   "subtitle": "Exploring two complementary protections against opportunism inside transactions and predation from outside them",

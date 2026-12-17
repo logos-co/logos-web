@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 179,
+  "feedGuid": "179",
   "slug": "permissionless-community-creation",
   "title": "Permissionless Community Creation",
   "summary": "An overview of the foundational requirements of permissionless communities and Waku's research on autosharding to enhance decentralisation, privacy, and scalability.",
@@ -20,6 +20,5 @@
   },
   "featured": false,
   "relatedPosts": [],
-  "blocks": [],
-  "fromWakuBlog": true
+  "blocks": []
 }

@@ -8,6 +8,7 @@ import * as migration_20261209_175452_press_collections from './20261209_175452_
 import * as migration_20261209_185916_press_image_overrides from './20261209_185916_press_image_overrides';
 import * as migration_20261209_222607_press_publish_reservations from './20261209_222607_press_publish_reservations';
 import * as migration_20261209_223139_press_waku_blog from './20261209_223139_press_waku_blog';
+import * as migration_20261217_164331_remove_legacy_press_fields from './20261217_164331_remove_legacy_press_fields';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261209_223139_press_waku_blog.up,
     down: migration_20261209_223139_press_waku_blog.down,
-    name: '20261209_223139_press_waku_blog'
+    name: '20261209_223139_press_waku_blog',
+  },
+  {
+    up: migration_20261217_164331_remove_legacy_press_fields.up,
+    down: migration_20261217_164331_remove_legacy_press_fields.down,
+    name: '20261217_164331_remove_legacy_press_fields'
   },
 ];

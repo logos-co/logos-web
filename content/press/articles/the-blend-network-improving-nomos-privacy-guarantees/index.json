@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 198,
+  "feedGuid": "198",
   "slug": "the-blend-network-improving-nomos-privacy-guarantees",
   "title": "The Blend Network: Improving Nomos’ Privacy Guarantees",
   "summary": "The Blend Network adds privacy to Nomos by hiding the link between block proposers and their proposals.",

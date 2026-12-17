@@ -203,12 +203,6 @@ async function enrichApplePodcastsChannel(
 
 type PressPost = PressArticle | PressEpisode
 
-const recordId = (record: { legacyId?: number; slug: string }): string =>
-  record.legacyId ? String(record.legacyId) : record.slug
-
-const postId = (post: PressPost): string =>
-  post.legacyId ? String(post.legacyId) : ''
-
 const publishDate = (post: PressPost): string => post.publishedAt.slice(0, 10)
 
 function toBlogImage(
@@ -231,7 +225,7 @@ const named =
     const bySlug = new Map(records.map((record) => [record.slug, record]))
     return slugs.flatMap((slug) => {
       const record = bySlug.get(slug)
-      return record ? [{ id: recordId(record), name: record.name }] : []
+      return record ? [{ id: record.slug, name: record.name }] : []
     })
   }
 
@@ -243,7 +237,7 @@ function postMeta(post: PressPost, library: PressLibrary): BlogPostMeta {
   const rawSummary = post.summary ?? ''
   const date = publishDate(post)
   return {
-    id: postId(post),
+    id: post.feedGuid ?? '',
     slug: post.slug,
     title: post.title,
     subtitle: post.subtitle,
@@ -340,7 +334,7 @@ function toBlogShow(
 ): BlogPodcastShow | undefined {
   if (!show) return undefined
   return {
-    id: recordId(show),
+    id: show.slug,
     slug: show.slug,
     title: show.title,
     description: show.description,
@@ -358,11 +352,8 @@ interface PressContent {
 
 async function buildPressContent(): Promise<PressContent> {
   const library = await getPressLibrary()
-  const { sanitiseMediaArticle, sanitiseMediaPodcast } = siteMediaHtmlSanitiser(
-    library.articles
-      .filter((article) => article.fromWakuBlog)
-      .map((article) => article.slug)
-  )
+  const { sanitiseMediaArticle, sanitiseMediaPodcast } =
+    siteMediaHtmlSanitiser()
   const articlesBySlug = new Map(
     library.articles.map((article) => [article.slug, article])
   )
@@ -528,13 +519,6 @@ export async function getAllBlogArticles(): Promise<BlogArticleDetail[]> {
 /** Every podcast episode, newest first. */
 export async function getAllBlogPodcasts(): Promise<BlogPodcastDetail[]> {
   return (await getPressContent()).podcasts
-}
-
-export async function isWakuBlogArticle(slug: string): Promise<boolean> {
-  const { library } = await getPressContent()
-  return library.articles.some(
-    (article) => article.slug === slug && article.fromWakuBlog === true
-  )
 }
 
 export async function getBlogSocialImage(

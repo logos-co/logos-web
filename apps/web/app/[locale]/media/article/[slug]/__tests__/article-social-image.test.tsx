@@ -15,7 +15,6 @@ vi.mock('@/lib/blog-content', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/blog-content')>()),
   getBlogArticleDetail: vi.fn(),
   getBlogSocialImage: vi.fn(),
-  isWakuBlogArticle: async () => false,
 }))
 vi.mock('@/lib/media-image-manifest', () => ({
   withLocalMediaImages: (article: BlogArticleDetail) => article,

@@ -6,8 +6,6 @@ How editors write press articles, podcast episodes, shows, authors and tags in t
 
 Open **Press** in the admin sidebar. Articles, Episodes and Podcast shows keep drafts: **Save Draft** stores your work in the CMS only and opens no pull request. **Publish changes** opens (or updates) one content PR with the record's files, and the record page then shows the PR and a **Merge** button. To go further in one click, see [Publishing from the record](#publishing-from-the-record). Authors and Tags have no drafts; **Save** opens a PR straight away.
 
-Articles imported from blog.waku.org have **Migrated from blog.waku.org** ticked. Their body already starts with the cover and summary, so the page does not repeat them, and old blog.waku.org links to them point at logos.co. Leave it off for new articles.
-
 The Summary, Body, Credits, Transcript and show Description fields share one editor. Its toolbar covers headings, bold, italic, underline, strikethrough, inline code, sub and superscript, links, lists, quotes, horizontal rules, tables, code blocks, YouTube videos, footnotes and images from the media library. Images must be raster files uploaded to **Media**; the alt text comes from the media item unless you set one on the image itself.
 
 ## Preview
@@ -22,12 +20,12 @@ The code is in [`src/app/(frontend)/preview/`](<../src/app/(frontend)/preview/>)
 
 Once an article, episode or show is saved, its sidebar has a **Site** panel with four buttons. Each asks you to confirm, then lists every step with a tick, a dash for a step that was not needed, or a cross and the reason it stopped.
 
-| Button | What it does |
-| --- | --- |
-| **Publish to staging** | Publishes your changes (opening or updating the PR), merges the PR into `develop` and starts a staging build. |
-| **Publish to live** | Does the same merge, then moves `master` up to `develop`, starts a logos.co build and posts to Discord. |
+| Button                   | What it does                                                                                                   |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| **Publish to staging**   | Publishes your changes (opening or updating the PR), merges the PR into `develop` and starts a staging build.  |
+| **Publish to live**      | Does the same merge, then moves `master` up to `develop`, starts a logos.co build and posts to Discord.        |
 | **Retract from staging** | Moves the record back to draft, which opens a PR that deletes its files, merges it and starts a staging build. |
-| **Retract from live** | Does the same, then releases it to logos.co and posts to Discord. The record stays in the CMS as a draft. |
+| **Retract from live**    | Does the same, then releases it to logos.co and posts to Discord. The record stays in the CMS as a draft.      |
 
 You do not need a second editor: any signed-in editor can publish and retract, and the CMS merges its own PR. The live buttons are disabled on CMS instances where live publishing is off (staging and Vercel CMS hosts unless `CMS_ALLOW_PRODUCTION=true`). If `master` is also missing changes from other records, an editor's live action stops and asks an admin to run Sync production first; an admin's releases everything merged into `develop`. If a step fails, for example because another build is still running, fix the cause or wait and click the same button again; finished steps are skipped. The mechanics, the audit fields and the failure cases are in [publishing.md](publishing.md#publishing-a-press-record).
 
@@ -44,7 +42,7 @@ The Discord message keeps the wording of the notification editors had before the
 | Show          | `content/press/shows/<slug>.json`                                                 |
 | Authors, tags | `content/press/authors/en.json`, `content/press/tags/en.json`                     |
 
-Bodies and transcripts are HTML files with one block per line, so a PR diff shows what changed. An empty body or transcript deletes its file. Changing an article slug, or an episode's slug or show, moves its files in the same PR. Renaming a show moves all its episodes. New slugs are lowercase; an imported record keeps a legacy mixed-case slug (`April-progress`) as long as it is not changed, and the loader rejects two post slugs that differ only by case. The CMS refuses to rename or delete an author, tag, article or episode that a published record still references; remove the reference and publish that record first.
+Bodies and transcripts are HTML files with one block per line, so a PR diff shows what changed. An empty body or transcript deletes its file. Changing an article slug, or an episode's slug or show, moves its files in the same PR. Renaming a show moves all its episodes. New slugs are lowercase; a post that already has a mixed-case slug in `content/press/` (`April-progress`) keeps it as long as it is not changed, and the loader rejects two post slugs that differ only by case. The CMS refuses to rename or delete an author, tag, article or episode that a published record still references; remove the reference and publish that record first.
 
 The schema and loader live in [`packages/content/src/schemas/press.ts`](../../../packages/content/src/schemas/press.ts) and [`packages/content/src/loaders/press.ts`](../../../packages/content/src/loaders/press.ts).
 
@@ -52,6 +50,10 @@ The schema and loader live in [`packages/content/src/schemas/press.ts`](../../..
 
 The share image of an article or episode is its **Social image** when set. Leave it empty and the site build generates one from the title, authors, publish date and cover (for episodes, the cover or the show logo), in the same design as the earlier press share images; see [`generate:press-og-images`](../../web/README.md). Changing any of those regenerates it on the next build. Nothing is written back to the CMS or the record's files.
 
-## Imported HTML
+## Feed guids
 
-The archive was imported once from the previous press CMS; each record's `legacyId` is its old post id, which the feeds use as the guid so subscribers see no repeats. `pnpm sync-from-content` seeds the press collections from `content/press/` and converts each HTML field into the editor format ([`html-to-lexical.ts`](../src/services/press/html-to-lexical.ts)). The original HTML is kept beside the record. Until you edit a field, publishing writes that original HTML back byte for byte. Some imported markup has no editor equivalent (image captions, column widths, iframes, `<details>`, custom heading ids, Ghost cards). Such fields show a warning naming the markup; editing the field rewrites it from the editor ([`lexical-to-html.ts`](../src/services/press/lexical-to-html.ts)) and drops that markup. The sync leaves alone any record that has an unpublished draft.
+Some articles and episodes carry a `feedGuid` in `index.json`. It is hidden in the admin and kept as is on publish. The RSS feeds use it as the item guid, so feed readers do not show those posts as new; posts without one use their URL.
+
+## HTML fields
+
+`pnpm sync-from-content` seeds the press collections from `content/press/` and converts each HTML field into the editor format ([`html-to-lexical.ts`](../src/services/press/html-to-lexical.ts)). The HTML from the file is kept beside the record. Until you edit a field, publishing writes that HTML back byte for byte. Some markup in the files has no editor equivalent (image captions, column widths, iframes, `<details>`, custom heading ids). Such fields show a warning naming the markup; editing the field rewrites it from the editor ([`lexical-to-html.ts`](../src/services/press/lexical-to-html.ts)) and drops that markup. The sync leaves alone any record that has an unpublished draft.

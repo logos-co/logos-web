@@ -105,7 +105,7 @@ export function PressArticlePreviewPage({
   webURL,
 }: PreviewProps<PressArticlePreview>) {
   const renderer = useRenderer(webURL)
-  const { post, images, hideDuplicateHero } = useLivePost(
+  const { post, images } = useLivePost(
     initialDoc,
     initialPreview,
     serverURL,
@@ -124,7 +124,6 @@ export function PressArticlePreviewPage({
           ),
         }}
         canonicalUrl={`${webURL}${PRESS_PREVIEW_ROUTES.mediaArticle(post.slug)}`}
-        hideDuplicateHero={hideDuplicateHero}
         resolveImages={uploadImages(images, serverURL)}
       />
     </MediaRendererProvider>

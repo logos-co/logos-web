@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 200,
+  "feedGuid": "200",
   "slug": "the-ghost-fork-choice-rule-and-why-nomos-doesnt-use-it",
   "title": "The GHOST Fork Choice Rule - And Why Nomos Doesn’t Use It",
   "summary": "An analysis of the security of GHOST fork choice variants compared to the longest-chain rule.",

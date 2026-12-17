@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 225,
+  "feedGuid": "225",
   "slug": "preventing-wealth-concentration-in-pos-systems-the-role-of-fork-choice-rule-and-stake-relativization",
   "title": "Preventing Wealth Concentration in PoS Systems: The Role of Fork-Choice Rule and Stake Relativisation",
   "summary": "While Proof of Stake (PoS) systems are often praised for their scalability and energy efficiency, centralisation concerns have drawn criticism about the system. Beyond centralisation, there are other issues to be concerned about, such as the possibility of wealth concentration and self-censorship. These can seriously jeopardise the fundamental principles of blockchain if not addressed properly. The recent transition of DarkFi from the PoS-based Ouroboros Crypsinous protocol due to wealth concentration findings motivated us at Nomos to conduct our own investigation into the matter.  We found that wealth concentration does not emerge from a PoS system driven by Crypsinous leader election function if certain conditions are met. This article delves deeper into our findings about stake relativisation and the role of VRFs in the Praos leader election function.",

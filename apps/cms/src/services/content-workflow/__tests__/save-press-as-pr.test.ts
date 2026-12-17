@@ -34,7 +34,7 @@ const doc = {
   slug: 'private-by-default',
   title: 'Private by default',
   publishedAt: '2026-10-02',
-  legacyId: 186,
+  feedGuid: '186',
   coverImage: 3,
   body: seeded.value,
   pressHtmlSources: { body: seeded.source },
@@ -48,7 +48,7 @@ describe('press savers', () => {
       'content/press/articles/private-by-default/index.json'
     )
     const json = JSON.parse((index as { content: string }).content)
-    assert.equal(json.legacyId, 186)
+    assert.equal(json.feedGuid, '186')
     assert.equal(json.publishedAt, '2026-10-02T00:00:00.000Z')
     assert.deepEqual(json.coverImage, {
       src: '/cms/uploads/cover.webp',

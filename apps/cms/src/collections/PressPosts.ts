@@ -16,6 +16,7 @@ import {
 } from '@/services/content-workflow'
 
 import {
+  SKIP_CONTENT_PR_CONTEXT,
   createChangePullRequestHook,
   createDeletePullRequestHook,
   createUnpublishPullRequestHooks,
@@ -34,21 +35,21 @@ export const pressRow = (...fields: Field[]): Field => ({
 
 export const pressSlugField = (
   sourceField: 'title' | 'name',
-  { legacyCase = false }: { legacyCase?: boolean } = {}
+  { keepExistingCase = false }: { keepExistingCase?: boolean } = {}
 ): Field => ({
   name: 'slug',
   type: 'text',
   required: true,
   unique: true,
   index: true,
-  validate: ((value, { data, previousValue }) =>
+  validate: ((value, { data, previousValue, req }) =>
     pressSlugError(
       value,
       (data as { _status?: unknown })._status,
-      legacyCase
+      keepExistingCase
         ? {
-            legacyId: (data as { legacyId?: unknown }).legacyId,
             previousSlug: previousValue,
+            isContentSync: req.context[SKIP_CONTENT_PR_CONTEXT] === true,
           }
         : {}
     ) ?? true) satisfies TextFieldSingleValidation,
@@ -62,15 +63,10 @@ export const pressSlugField = (
   },
 })
 
-export const pressLegacyIdField = (): Field => ({
-  name: 'legacyId',
-  label: 'Legacy ID',
-  type: 'number',
-  admin: {
-    position: 'sidebar',
-    readOnly: true,
-    description: 'Kept so RSS readers do not see imported posts as new.',
-  },
+const pressFeedGuidField = (): Field => ({
+  name: 'feedGuid',
+  type: 'text',
+  admin: { hidden: true },
 })
 
 export const pressHtmlSourcesField = (): Field => ({
@@ -186,7 +182,7 @@ const postFields = (kind: 'article' | 'episode'): Field[] => [
     { name: 'title', type: 'text', required: true },
     { name: 'subtitle', type: 'text' }
   ),
-  pressRow(pressSlugField('title', { legacyCase: true }), {
+  pressRow(pressSlugField('title', { keepExistingCase: true }), {
     name: 'publishedAt',
     label: 'Publish date',
     type: 'date',
@@ -226,20 +222,6 @@ const postFields = (kind: 'article' | 'episode'): Field[] => [
       },
     },
   },
-  ...(kind === 'article'
-    ? [
-        {
-          name: 'fromWakuBlog',
-          label: 'Migrated from blog.waku.org',
-          type: 'checkbox',
-          defaultValue: false,
-          admin: {
-            description:
-              'The body already starts with the cover and summary, so the page does not repeat them, and old blog.waku.org links to this post point here.',
-          },
-        } satisfies Field,
-      ]
-    : []),
   ...pressImageField('coverImage', 'Cover image'),
   writingField('summary'),
   writingField('body'),
@@ -334,7 +316,7 @@ const postFields = (kind: 'article' | 'episode'): Field[] => [
       },
     ],
   },
-  pressLegacyIdField(),
+  pressFeedGuidField(),
   pressHtmlSourcesField(),
 ]
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 274,
+  "feedGuid": "274",
   "slug": "testnet-v04-live",
   "title": "Logos Testnet v0.4 – Outpost is Now Live",
   "subtitle": "Testnet v0.4 introduces a range of new features, including a new transactional actor model for the LEZ.",

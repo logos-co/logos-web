@@ -31,9 +31,8 @@ const postSummary = (post: FeedPost): string =>
   post.type === 'article' ? post.summary : post.description
 
 /**
- * blog.logos.co used the CMS post id as a non-permalink guid. Readers dedupe
- * on the guid, so keeping it stops every post resurfacing as unread once the
- * old feed URLs redirect here.
+ * Readers dedupe on the guid, so a post with a stored feed guid keeps it and
+ * every other post uses its URL.
  */
 function rssGuid(post: FeedPost, url: string): string {
   return post.id

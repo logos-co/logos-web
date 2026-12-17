@@ -6,7 +6,7 @@ The article and episode renderer behind `/media/article/<slug>` and `/media/podc
 
 `@repo/media` holds the React components:
 
-- `ArticleDetailPage` and `PodcastDetailPage`, each taking the post, its copy (`ArticleDetailCopy`, `PodcastDetailCopy`), the breadcrumbs, the canonical URL and an optional `resolveImages` (`MediaImageResolver`) applied to the post before render. `ArticleDetailPage` also takes `hideDuplicateHero` for articles whose body repeats the cover and summary.
+- `ArticleDetailPage` and `PodcastDetailPage`, each taking the post, its copy (`ArticleDetailCopy`, `PodcastDetailCopy`), the breadcrumbs, the canonical URL and an optional `resolveImages` (`MediaImageResolver`) applied to the post before render.
 - `MediaRendererProvider`, which every page using the components must sit inside. Its `MediaRenderer` value carries the `Link` component, the `MediaRoutes`, the forum URL and an optional `refreshDiscussion` loader for live forum replies.
 - `PodcastPlayerProvider`, the site-wide player, and `MediaRichContent` and `MediaImage` for other callers.
 

@@ -62,7 +62,7 @@ export interface PressPostDocLike {
   subtitle?: string | null
   publishedAt?: string | null
   featured?: boolean | null
-  legacyId?: number | null
+  feedGuid?: string | null
   discourseTopicId?: number | null
   coverImage?: RelationValue
   coverImageAlt?: string | null

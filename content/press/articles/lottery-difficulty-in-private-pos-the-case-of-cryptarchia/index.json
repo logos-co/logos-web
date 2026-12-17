@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 196,
+  "feedGuid": "196",
   "slug": "lottery-difficulty-in-private-pos-the-case-of-cryptarchia",
   "title": "Lottery Difficulty in Private PoS: The Case of Cryptarchia",
   "summary": "Learn how Nomos adjusts the consensus lottery difficulty based on network activity.",

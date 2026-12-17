@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 116,
+  "feedGuid": "116",
   "slug": "anonymous-block-proposers",
   "title": "Anonymous Block Proposers: How Logos Solves Leader Privacy",
   "subtitle": "Logos delivers anonymity for block proposers through its Private Proof-of-Stake (PPoS) consensus.",

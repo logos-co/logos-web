@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "legacyId": 183,
+  "feedGuid": "183",
   "slug": "learnings-from-hackers",
   "title": "Key Learnings from Waku Hackers in 2023",
   "summary": "A review of the key learnings from Waku hackathon participants this year and what we are doing to improve developers' experience.",
@@ -19,6 +19,5 @@
   },
   "featured": false,
   "relatedPosts": [],
-  "blocks": [],
-  "fromWakuBlog": true
+  "blocks": []
 }

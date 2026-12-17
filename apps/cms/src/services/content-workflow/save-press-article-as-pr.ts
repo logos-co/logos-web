@@ -35,9 +35,7 @@ import {
   type SaveContentAsPullRequestInput,
 } from './save-as-pr'
 
-export interface PressArticleDocLike extends PressPostDocLike {
-  fromWakuBlog?: boolean | null
-}
+export type PressArticleDocLike = PressPostDocLike
 
 export interface ResolvedPressPost {
   authors: string[]
@@ -68,7 +66,7 @@ export const buildPressPostIndex = (
   const summary = pressRichTextHtml(doc, 'summary', resolved.media)
   return {
     schemaVersion: 1 as const,
-    ...(doc.legacyId && { legacyId: doc.legacyId }),
+    ...(doc.feedGuid && { feedGuid: doc.feedGuid }),
     slug: doc.slug,
     title: doc.title,
     ...(doc.subtitle && { subtitle: doc.subtitle }),
@@ -92,10 +90,9 @@ export const buildPressArticleChanges = (
   resolved: ResolvedPressPost
 ): FileChange[] => {
   const dir = pressArticleDir(doc.slug)
-  const index: PressArticleIndex = pressArticleIndexSchema.parse({
-    ...buildPressPostIndex(doc, resolved),
-    ...(doc.fromWakuBlog && { fromWakuBlog: true }),
-  })
+  const index: PressArticleIndex = pressArticleIndexSchema.parse(
+    buildPressPostIndex(doc, resolved)
+  )
   return [
     toJsonFileChange(`${dir}/${PRESS_POST_FILES.index}`, index),
     htmlFileChange(

@@ -61,8 +61,8 @@ describe('press content from content/press', () => {
       isDraft: false,
       discourseTopicId: 4321,
       authors: [
-        { id: '8', name: 'Logos' },
-        { id: '3', name: 'Jarrad Hope' },
+        { id: 'logos', name: 'Logos' },
+        { id: 'jarrad-hope', name: 'Jarrad Hope' },
       ],
       coverImage: {
         url: '/cms/uploads/private-by-default.jpg',
@@ -98,10 +98,10 @@ describe('press content from content/press', () => {
       description: 'A conversation about charter cities.',
       episodeNumber: 14,
       show: {
-        id: '1',
+        id: 'logos-state',
         slug: 'logos-state',
         title: 'Logos Podcast',
-        hosts: [{ id: '3', name: 'Jarrad Hope' }],
+        hosts: [{ id: 'jarrad-hope', name: 'Jarrad Hope' }],
       },
       relatedEpisodes: [],
     })
@@ -118,45 +118,6 @@ describe('press content from content/press', () => {
     await expect(
       getBlogSocialImage({ type: 'article', slug: 'private-by-default' })
     ).resolves.toBeUndefined()
-  })
-})
-
-describe('articles migrated from blog.waku.org', () => {
-  let root: string
-
-  beforeEach(async () => {
-    root = await mkdtemp(join(tmpdir(), 'press-content-'))
-    const dir = join(root, 'press/articles/waku-roadmap')
-    await mkdir(dir, { recursive: true })
-    await writeFile(
-      join(dir, 'index.json'),
-      JSON.stringify({
-        schemaVersion: 1,
-        slug: 'waku-roadmap',
-        title: 'The Waku Roadmap',
-        summary: 'A review of the roadmap',
-        publishedAt: '2023-11-17T00:00:00.000Z',
-        fromWakuBlog: true,
-      })
-    )
-    await writeFile(
-      join(dir, 'body.html'),
-      '<p><a href="https://blog.waku.org/2023-11-17-waku-roadmap/">Roadmap</a></p>\n'
-    )
-    vi.stubEnv('LOGOS_CONTENT_ROOT', root)
-  })
-
-  afterEach(async () => {
-    await rm(root, { recursive: true, force: true })
-  })
-
-  it('hide the duplicate hero and keep their old links on the site', async () => {
-    const { getBlogArticleDetail, isWakuBlogArticle } = await loadBlogContent()
-
-    await expect(isWakuBlogArticle('waku-roadmap')).resolves.toBe(true)
-    const article = await getBlogArticleDetail('waku-roadmap')
-    expect(article.id).toBe('')
-    expect(article.bodyHtml).toContain('href="/media/article/waku-roadmap"')
   })
 })
 
