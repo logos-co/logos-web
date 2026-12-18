@@ -1,11 +1,17 @@
 'use client'
 
-import { FieldError, useField, useFormFields } from '@payloadcms/ui'
+import {
+  FieldDescription,
+  FieldError,
+  useField,
+  useFormFields,
+} from '@payloadcms/ui'
 import type { CheckboxFieldClientProps, TextFieldClientProps } from 'payload'
 
 import { slugifyPressTitle } from '@/services/press/slug'
 
 export function PressSlug({
+  field,
   path,
   readOnly,
   sourceField = 'title',
@@ -36,6 +42,7 @@ export function PressSlug({
           Regenerate
         </button>
       </div>
+      <FieldDescription description={field?.admin?.description} path={path} />
     </div>
   )
 }
