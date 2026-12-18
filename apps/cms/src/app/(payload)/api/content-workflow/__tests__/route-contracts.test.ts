@@ -147,8 +147,10 @@ describe('content workflow route contracts', () => {
         'http://localhost/api/content-workflow/recent-pr?collection=pages&slug=home'
       )
     )
-    const { pullRequests, awaitingRelease, onStaging } = await response.json()
+    const { pullRequests, awaitingRelease, onStaging, pendingChange } =
+      await response.json()
     assert.equal(awaitingRelease, true)
+    assert.equal(pendingChange, true)
     assert.equal(onStaging, true)
     assert.equal(pullRequests.length, 1)
     assert.equal(pullRequests[0].pullRequestUrl, live.htmlUrl)

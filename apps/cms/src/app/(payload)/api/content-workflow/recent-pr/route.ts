@@ -124,7 +124,7 @@ export const createRecentPrGetHandler =
     }
 
     const live = new Map(livePullRequests.map((pr) => [pr.number, pr]))
-    const pullRequests = (result.docs as unknown as ChangeRequestDoc[])
+    const scoped = (result.docs as unknown as ChangeRequestDoc[])
       .filter((doc) => contentTypes.has(doc.contentType ?? ''))
       .filter((doc) =>
         matchesRecentPullRequestScope(doc, {
@@ -132,6 +132,7 @@ export const createRecentPrGetHandler =
           targetPath,
         })
       )
+    const pullRequests = scoped
       .flatMap((doc) => {
         const pr = doc.pullRequestNumber && live.get(doc.pullRequestNumber)
         if (
@@ -157,7 +158,12 @@ export const createRecentPrGetHandler =
       })
       .slice(0, 3)
 
-    return NextResponse.json({ pullRequests, awaitingRelease, onStaging })
+    return NextResponse.json({
+      pullRequests,
+      pendingChange: scoped.length > 0,
+      awaitingRelease,
+      onStaging,
+    })
   }
 
 export const GET = createRecentPrGetHandler({
