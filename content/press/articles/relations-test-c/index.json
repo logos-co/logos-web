@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "slug": "relations-test-c",
+  "title": "Relations test C",
+  "publishedAt": "2026-12-18T00:00:00.000Z",
+  "authors": [
+    "relations-tester-c"
+  ],
+  "tags": [
+    "relations-c"
+  ],
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}
