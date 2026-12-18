@@ -45,6 +45,7 @@ type RecentPullRequest = {
 
 type RecentPrResult = {
   awaitingRelease?: boolean
+  pendingChange?: boolean
   onStaging?: boolean
   pullRequests?: RecentPullRequest[]
   error?: string
@@ -178,6 +179,7 @@ export const ContentPrSaveButton = ({
   const [showFeedback, setShowFeedback] = useState(false)
   const [recentPr, setRecentPr] = useState<RecentPullRequest | null>(null)
   const [awaitingRelease, setAwaitingRelease] = useState(false)
+  const [pendingChange, setPendingChange] = useState(false)
   const [onStaging, setOnStaging] = useState(true)
   const [recentPrLoaded, setRecentPrLoaded] = useState(false)
   const [recentPrError, setRecentPrError] = useState<string | null>(null)
@@ -237,6 +239,7 @@ export const ContentPrSaveButton = ({
           openPullRequestsOnly(json.pullRequests ?? [])[0] ?? null
         setRecentPr(pullRequest)
         setAwaitingRelease(json.awaitingRelease === true)
+        setPendingChange(json.pendingChange === true)
         setOnStaging(json.onStaging !== false)
         setRecentPrError(null)
         if (notify && pullRequest) {
@@ -336,6 +339,7 @@ export const ContentPrSaveButton = ({
 
       setMergeResult(json)
       setRecentPr(null)
+      setPendingChange(false)
       setAwaitingRelease(true)
       await loadSyncStatus()
     } catch (error) {
@@ -395,7 +399,7 @@ export const ContentPrSaveButton = ({
   const state: RecordState | null =
     recentPrLoaded && syncResponse
       ? contentRecordState({
-          openChange: Boolean(recentPr),
+          openChange: Boolean(recentPr) || pendingChange,
           awaitingRelease,
           onStaging,
           staging: syncResponse.updated
