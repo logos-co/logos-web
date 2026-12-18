@@ -3,7 +3,7 @@ import type { CollectionConfig } from 'payload'
 import {
   authenticatedCollectionAccess,
   createSlugField,
-  recentPrAdminComponents,
+  draftContentAdminComponents,
 } from './shared-fields'
 import { createChangePullRequestHook } from './content-pr-hooks'
 import {
@@ -14,7 +14,7 @@ import {
 export const Pages: CollectionConfig = {
   slug: 'pages',
   admin: {
-    components: recentPrAdminComponents,
+    components: draftContentAdminComponents,
     defaultColumns: ['title', 'slug', 'updatedAt'],
     useAsTitle: 'title',
     description:
