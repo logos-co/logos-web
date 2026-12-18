@@ -4,6 +4,7 @@
   "status": "published",
   "city": "Berlin",
   "country": "Germany",
+  "region": "Brandenburg",
   "coordinates": {
     "lat": 52.520008,
     "lng": 13.404954
