@@ -88,7 +88,24 @@ merge. When you replace an SVG in a tracked draft, the save also undoes the draf
 SVG (it deletes an added file and restores a modified one to its base version), so you can merge
 the same PR.
 
-**Merge** sends the PR head commit you were shown, and the CMS merges that exact commit. If someone
+## Record states and record buttons
+
+Every content record page shows its state: **Draft**, **On staging** or **Live**, plus **Unpublished
+changes** while an open content PR holds edits that are not on staging. Press articles, episodes and
+shows read it from `GET /api/press-publish?collection=<slug>&id=<id>`, which compares the blob SHA of
+the record's `index.json` (or show JSON) on the staging and production branches (two GitHub calls)
+and checks the CMS draft status and the open change request. Other collections, including press
+authors and tags, derive it from `GET /api/content-workflow/recent-pr` (open PRs, plus
+`awaitingRelease` when a merged change for the file has no `promotedAt`) and the sync-production
+status: **On staging** when such a change exists and staging is ahead of production.
+
+Non-press records have **Save**, **Add to staging** (merges the open PR) and **Release to live**
+(runs Sync production, admin only as before). Pages keep Payload's **Save Draft** and **Publish
+changes**, with the same state and buttons beside them. PR links, the draft PR note, the compare
+link, release PR links and errors sit in a collapsed inline **Details** toggle. The collection list
+banner lists open changes with an **Add to staging** button each.
+
+**Add to staging** sends the PR head commit you were shown, and the CMS merges that exact commit. If someone
 saved a newer change since you loaded the page, the CMS asks you to refresh and review the PR again
 before merging.
 
@@ -104,7 +121,8 @@ not recorded there.
 Press articles, episodes and shows can go all the way to the site from their record page, without
 the dashboard. The record page has **Publish to staging**, **Publish to live**, **Retract from
 staging** and **Retract from live** in the sidebar. Any signed-in editor can use them; the CMS merges
-its own PR, as **Merge** already does. The editor workflow is in [press.md](press.md#publishing-from-the-record).
+its own PR, as **Add to staging** already does. These records have no Merge, Sync production or
+header publish button. The editor workflow is in [press.md](press.md#publishing-from-the-record).
 
 The buttons call `POST /api/press-publish` with `collection`, `id`, `target` (`staging` or `live`)
 and `action` (`publish` or `retract`), a same-origin JSON request like the other buttons
@@ -115,13 +133,13 @@ existing services and stops at the first step that fails:
    press record opens a PR that deletes all of its files (the same PR an Unpublish click opens).
 2. Publish only, when the record links authors (article and episode `authors`, show `hosts`) or
    tags: for each linked list with an open CMS change on `content/press/authors/en.json` or
-   `content/press/tags/en.json`, it merges that change through the same **Merge** path, pinned to its
-   saved head SHA and with `mergedBy` set. If GitHub or the Merge checks refuse one (the PR moved,
+   `content/press/tags/en.json`, it merges that change through the same **Add to staging** path, pinned to its
+   saved head SHA and with `mergedBy` set. If GitHub or the merge checks refuse one (the PR moved,
    conflicts, or is not content only), it stops before touching the record and asks for an admin to
    review that change; it never merges around the checks. It then reads each list on the staging
    branch and stops, naming the slugs, if one the record uses is missing. The step is `relations`,
    skipped when nothing is open and absent when the record links no authors or tags.
-3. It merges the record's open content PR into the PR base branch through the **Merge** path, which
+3. It merges the record's open content PR into the PR base branch through the **Add to staging** path, which
    sets `mergedBy`. With no open PR it skips the merge.
 4. It reads the staging branch: a published record must have its `index.json` there, a retracted one
    must have none of its files. Otherwise it stops and says why.
@@ -189,7 +207,7 @@ refused content-only fast-forward moves on to the release PR steps above, so it 
 an approved, trusted release PR reports `release-pr-refused` and tells the editor to ask an admin to
 enable content promotion. A refused fast-forward usually means the branch rules below have changed.
 
-The request has to come from the CMS admin itself: a same-origin JSON `POST`, like **Merge** and the
+The request has to come from the CMS admin itself: a same-origin JSON `POST`, like **Add to staging** and the
 publish buttons.
 
 ### Branch rules
