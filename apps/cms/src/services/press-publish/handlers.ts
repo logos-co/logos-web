@@ -1,8 +1,12 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import type { Payload, TypedUser } from 'payload'
 
-import { githubConfigErrorResponse } from '../github-errors'
-import { isPressPublishCollection } from './records'
+import type { RecordState } from '../content-workflow/record-state'
+import { githubConfigErrorResponse, logWorkflowError } from '../github-errors'
+import {
+  isPressPublishCollection,
+  type PressPublishCollection,
+} from './records'
 import {
   LIVE_DISABLED_MESSAGE,
   type PressPublishInput,
@@ -17,6 +21,19 @@ export interface PressPublishRouteDependencies {
   productionAllowed: () => boolean
 }
 
+export interface PressRecordStateDependencies {
+  configureGithub: () => void
+  recordState: (
+    payload: Payload,
+    collection: PressPublishCollection,
+    id: number
+  ) => Promise<RecordState>
+}
+
+const isRecordId = (value: unknown): boolean =>
+  (typeof value === 'number' && Number.isSafeInteger(value)) ||
+  (typeof value === 'string' && /^\d+$/.test(value))
+
 const isTarget = (value: unknown): value is PressPublishTarget =>
   value === 'staging' || value === 'live'
 
@@ -24,17 +41,41 @@ export const createPressPublishGetHandler =
   ({
     getPayload,
     productionAllowed,
-  }: Pick<PressPublishRouteDependencies, 'getPayload' | 'productionAllowed'>) =>
+    configureGithub,
+    recordState,
+  }: Pick<PressPublishRouteDependencies, 'getPayload' | 'productionAllowed'> &
+    Partial<PressRecordStateDependencies>) =>
   async (req: NextRequest): Promise<NextResponse> => {
     const payload = await getPayload()
     const { user } = await payload.auth({ headers: req.headers })
     if (!user)
       return NextResponse.json({ error: 'unauthenticated' }, { status: 401 })
     const liveAllowed = productionAllowed()
+    const params = new URL(req.url).searchParams
+    const collection = params.get('collection')
+    const id = params.get('id')
+    let state: RecordState | undefined
+    let stateError: string | undefined
+    if (
+      recordState &&
+      configureGithub &&
+      isPressPublishCollection(collection) &&
+      isRecordId(id)
+    ) {
+      try {
+        configureGithub()
+        state = await recordState(payload, collection, Number(id))
+      } catch (error) {
+        logWorkflowError('press-publish state', error)
+        stateError = 'The site status could not be read.'
+      }
+    }
     return NextResponse.json(
       {
         liveAllowed,
         ...(!liveAllowed && { liveBlockedReason: LIVE_DISABLED_MESSAGE }),
+        ...(state && { state }),
+        ...(stateError && { stateError }),
       },
       { headers: { 'Cache-Control': 'no-store' } }
     )
@@ -65,10 +106,7 @@ export const createPressPublishPostHandler =
       !('collection' in body) ||
       !isPressPublishCollection(body.collection) ||
       !('id' in body) ||
-      !(
-        (typeof body.id === 'number' && Number.isSafeInteger(body.id)) ||
-        (typeof body.id === 'string' && /^\d+$/.test(body.id))
-      ) ||
+      !isRecordId(body.id) ||
       !('target' in body) ||
       !isTarget(body.target) ||
       !('action' in body) ||
