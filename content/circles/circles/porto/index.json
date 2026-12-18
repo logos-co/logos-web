@@ -4,7 +4,10 @@
   "status": "published",
   "city": "Porto",
   "country": "Portugal",
-  "coordinates": { "lat": 41.1579, "lng": -8.6291 },
+  "coordinates": {
+    "lat": 41.1579,
+    "lng": -8.6291
+  },
   "timezone": "Europe/Lisbon",
   "memberCount": 47,
   "discordChannel": "circle-porto",
@@ -17,6 +20,11 @@
     "width": 720,
     "height": 480
   },
-  "organizers": [{ "name": "Mariana Costa", "handle": "mariana" }],
+  "organizers": [
+    {
+      "name": "Mariana Costa",
+      "handle": "mariana"
+    }
+  ],
   "order": 3
 }
