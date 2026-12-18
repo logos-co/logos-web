@@ -70,6 +70,7 @@ it(
         id
       )
       const recent = createRecentPrGetHandler({
+        readContentText: async () => '{}',
         getPayload: async () => payload,
         listManagedPullRequests: async () => [live],
         loadGithubConfigFromEnv: () => ({}) as never,

@@ -45,6 +45,7 @@ type RecentPullRequest = {
 
 type RecentPrResult = {
   awaitingRelease?: boolean
+  onStaging?: boolean
   pullRequests?: RecentPullRequest[]
   error?: string
 }
@@ -177,6 +178,7 @@ export const ContentPrSaveButton = ({
   const [showFeedback, setShowFeedback] = useState(false)
   const [recentPr, setRecentPr] = useState<RecentPullRequest | null>(null)
   const [awaitingRelease, setAwaitingRelease] = useState(false)
+  const [onStaging, setOnStaging] = useState(true)
   const [recentPrLoaded, setRecentPrLoaded] = useState(false)
   const [recentPrError, setRecentPrError] = useState<string | null>(null)
   const [mergeResult, setMergeResult] = useState<MergePrResult | null>(null)
@@ -235,6 +237,7 @@ export const ContentPrSaveButton = ({
           openPullRequestsOnly(json.pullRequests ?? [])[0] ?? null
         setRecentPr(pullRequest)
         setAwaitingRelease(json.awaitingRelease === true)
+        setOnStaging(json.onStaging !== false)
         setRecentPrError(null)
         if (notify && pullRequest) {
           toast.success('Saved.', {
@@ -394,6 +397,7 @@ export const ContentPrSaveButton = ({
       ? contentRecordState({
           openChange: Boolean(recentPr),
           awaitingRelease,
+          onStaging,
           staging: syncResponse.updated
             ? 'identical'
             : stagingComparisonFor(syncResponse.decision?.kind),

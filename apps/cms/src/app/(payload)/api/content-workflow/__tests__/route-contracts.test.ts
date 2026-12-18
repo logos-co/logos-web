@@ -125,6 +125,7 @@ describe('content workflow route contracts', () => {
       pullRequestUrl: 'https://example.invalid/',
     }
     const handler = createRecentPrGetHandler({
+      readContentText: async () => '{}',
       listManagedPullRequests: async () => [live],
       getPayload: async () =>
         ({
@@ -146,8 +147,9 @@ describe('content workflow route contracts', () => {
         'http://localhost/api/content-workflow/recent-pr?collection=pages&slug=home'
       )
     )
-    const { pullRequests, awaitingRelease } = await response.json()
+    const { pullRequests, awaitingRelease, onStaging } = await response.json()
     assert.equal(awaitingRelease, true)
+    assert.equal(onStaging, true)
     assert.equal(pullRequests.length, 1)
     assert.equal(pullRequests[0].pullRequestUrl, live.htmlUrl)
     assert.equal(pullRequests[0].headSha, live.headSha)
@@ -155,6 +157,7 @@ describe('content workflow route contracts', () => {
 
   it('rejects unauthenticated recent PR lookups', async () => {
     const handler = createRecentPrGetHandler({
+      readContentText: async () => '{}',
       listManagedPullRequests: async () => [],
       getPayload: async () => createPayload({ user: null }),
       loadGithubConfigFromEnv: () => ({ owner: 'logos-co' }) as never,
@@ -172,6 +175,7 @@ describe('content workflow route contracts', () => {
 
   it('rejects unsupported recent PR collections', async () => {
     const handler = createRecentPrGetHandler({
+      readContentText: async () => '{}',
       listManagedPullRequests: async () => [],
       getPayload: async () => createPayload(),
       loadGithubConfigFromEnv: () => ({ owner: 'logos-co' }) as never,
@@ -189,6 +193,7 @@ describe('content workflow route contracts', () => {
 
   it('returns 500 when recent PR GitHub config cannot load', async () => {
     const handler = createRecentPrGetHandler({
+      readContentText: async () => '{}',
       listManagedPullRequests: async () => [],
       getPayload: async () => createPayload(),
       loadGithubConfigFromEnv: () => {

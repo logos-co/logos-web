@@ -92,12 +92,14 @@ the same PR.
 
 Every content record page shows its state: **Draft**, **On staging** or **Live**, plus **Unpublished
 changes** while an open content PR holds edits that are not on staging. Press articles, episodes and
-shows read it from `GET /api/press-publish?collection=<slug>&id=<id>`, which compares the blob SHA of
-the record's `index.json` (or show JSON) on the staging and production branches (two GitHub calls)
+shows read it from `GET /api/press-publish?collection=<slug>&id=<id>`, which compares the blob SHAs of
+every file the record writes (`index.json` plus `body.html` or `transcript.html`, or the show JSON) on
+the staging and production branches
 and checks the CMS draft status and the open change request. Other collections, including press
 authors and tags, derive it from `GET /api/content-workflow/recent-pr` (open PRs, plus
-`awaitingRelease` when a merged change for the file has no `promotedAt`) and the sync-production
-status: **On staging** when such a change exists and staging is ahead of production.
+`awaitingRelease` when a merged change for the file has no `promotedAt`, and `onStaging` when the
+record file exists on the staging branch) and the sync-production status: **Draft** when the file is
+not on staging, **On staging** when such a change exists and staging is ahead of production.
 
 Non-press records have **Save**, **Add to staging** (merges the open PR) and **Release to live**
 (runs Sync production, admin only as before). Pages keep Payload's **Save Draft** and **Publish

@@ -22,7 +22,10 @@ import {
   recordPromotion,
 } from '../content-workflow/record-release'
 import { syncProductionToStaging } from '../content-workflow/sync-production'
-import { pressRecordState } from '../content-workflow/record-state'
+import {
+  combinedFileSha,
+  pressRecordState,
+} from '../content-workflow/record-state'
 import { logWorkflowError } from '../github-errors'
 import { isProductionActionsAllowed } from '../production-access'
 import { triggerPublish } from '../site-publish'
@@ -89,14 +92,16 @@ export const loadPressRecordState = async (
       overrideAccess: true,
     }),
   ])
-  const [stagingSha, productionSha, open] = await Promise.all([
-    fileBlobSha(record.targetPath, stagingBranch),
-    fileBlobSha(record.targetPath, productionBranch),
+  const [stagingShas, productionShas, open] = await Promise.all([
+    Promise.all(record.files.map((path) => fileBlobSha(path, stagingBranch))),
+    Promise.all(
+      record.files.map((path) => fileBlobSha(path, productionBranch))
+    ),
     findOpenChangeRequest(payload, record.targetPath),
   ])
   return pressRecordState({
-    stagingSha,
-    productionSha,
+    stagingSha: combinedFileSha(stagingShas),
+    productionSha: combinedFileSha(productionShas),
     openChange: open !== null,
     cmsStatus: (latest as { _status?: string | null })._status,
   })
