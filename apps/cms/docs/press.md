@@ -18,7 +18,7 @@ The code is in [`src/app/(frontend)/preview/`](<../src/app/(frontend)/preview/>)
 
 ## Publishing from the record
 
-Once an article, episode or show is saved, its sidebar has a **Site** panel. The top line shows where the record is: **Draft** (not on the site), **On staging** (on staging, not live yet) or **Live**, plus **Unpublished changes** when the CMS holds edits that are not on staging yet. The state compares the record's `index.json` on the staging and production branches, so an edited live article shows **On staging** once the edit is on staging. Below are four buttons. Each asks you to confirm, then lists every step in plain words with a tick, a dash for a step that was not needed, or a cross. The reasons, PR links and branch names sit under the collapsed **Details** toggle.
+Once an article, episode or show is saved, its sidebar has a **Site** panel. The top line shows where the record is: **Draft** (not on the site), **On staging** (on staging, not live yet) or **Live**, plus **Unpublished changes** when the CMS holds edits that are not on staging yet. The state compares the record's `index.json` on the staging and production branches, so an edited live article shows **On staging** once the edit is on staging. Below are four buttons. Each asks you to confirm, then lists every step in plain words with a tick, a dash for a step that was not needed, or a cross. Once the run is over the list moves under the collapsed **Details** toggle with the reasons, PR links and branch names, and it clears when you edit the record.
 
 | Button | What it does |
 | --- | --- |

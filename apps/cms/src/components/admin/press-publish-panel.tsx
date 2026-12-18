@@ -159,6 +159,13 @@ export const PressPublishPanel = () => {
     }
   }, [collectionSlug, id, lastUpdateTime, refreshKey])
 
+  useEffect(() => {
+    if (!modified || running) return
+    setSteps([])
+    setError(null)
+    setAlreadyLive(null)
+  }, [modified, running])
+
   if (!collectionSlug || id === undefined || id === null) return null
 
   const liveBlockedReason =
@@ -260,6 +267,18 @@ export const PressPublishPanel = () => {
   }
 
   const stepDetails = steps.filter((step) => step.message || step.url)
+  const stepList = (
+    <ol aria-live="polite" className="press-publish-panel__steps">
+      {steps.map((step, index) => (
+        <li
+          className={`press-publish-panel__step press-publish-panel__step--${step.status}`}
+          key={`${index}-${step.key}`}
+        >
+          {statusMark[step.status]} {stepLabel(step.key)}
+        </li>
+      ))}
+    </ol>
+  )
 
   return (
     <div className="press-publish-panel">
@@ -346,18 +365,7 @@ export const PressPublishPanel = () => {
           </div>
         </div>
       ) : null}
-      {steps.length > 0 ? (
-        <ol aria-live="polite" className="press-publish-panel__steps">
-          {steps.map((step, index) => (
-            <li
-              className={`press-publish-panel__step press-publish-panel__step--${step.status}`}
-              key={`${index}-${step.key}`}
-            >
-              {statusMark[step.status]} {stepLabel(step.key)}
-            </li>
-          ))}
-        </ol>
-      ) : null}
+      {running ? stepList : null}
       {running ? (
         <p className="press-publish-panel__note">
           Working on it. This can take a minute.
@@ -375,10 +383,11 @@ export const PressPublishPanel = () => {
             : 'Already live. Nothing to release, so no rebuild or Discord message.'}
         </p>
       ) : null}
-      {stepDetails.length > 0 ? (
+      {!running && steps.length > 0 ? (
         <RecordDetails
           hasError={steps.some((step) => step.status === 'failed')}
         >
+          {stepList}
           {stepDetails.map((step, index) => (
             <span key={`${index}-${step.key}`}>
               <DetailsText

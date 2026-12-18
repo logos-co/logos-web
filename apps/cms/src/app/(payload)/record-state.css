@@ -247,3 +247,15 @@
     white-space: normal;
   }
 }
+
+@media (max-width: 768px) {
+  .record-bar,
+  .record-bar__row {
+    flex: 1;
+    justify-content: flex-start;
+  }
+
+  .record-bar__note {
+    text-align: left;
+  }
+}
