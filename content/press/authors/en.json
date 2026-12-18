@@ -149,6 +149,10 @@
       "legacyId": 9
     },
     {
+      "slug": "pr543-author-a",
+      "name": "PR543 Author A"
+    },
+    {
       "slug": "relations-tester-c",
       "name": "Relations Tester C"
     },
