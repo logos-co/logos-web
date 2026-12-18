@@ -65,10 +65,29 @@ export const recentPrAdminComponents = {
     '@/components/admin/recent-pr-banner.tsx#RecentCollectionPrBanner',
   ],
   edit: {
-    beforeDocumentControls: [
-      '@/components/admin/recent-pr-banner.tsx#RecentDocumentPrBanner',
-    ],
     SaveButton:
       '@/components/admin/content-pr-save-button.tsx#ContentPrSaveButton',
+  },
+} satisfies NonNullable<CollectionConfig['admin']>['components']
+
+export const draftContentAdminComponents = {
+  beforeList: recentPrAdminComponents.beforeList,
+  edit: {
+    beforeDocumentControls: [
+      {
+        path: '@/components/admin/content-pr-save-button.tsx#ContentPrSaveButton',
+        clientProps: { saveButton: false },
+      },
+    ],
+  },
+} satisfies NonNullable<CollectionConfig['admin']>['components']
+
+export const pressRelationAdminComponents = {
+  beforeList: recentPrAdminComponents.beforeList,
+  edit: {
+    SaveButton: {
+      path: '@/components/admin/content-pr-save-button.tsx#ContentPrSaveButton',
+      clientProps: { variant: 'press-relation' },
+    },
   },
 } satisfies NonNullable<CollectionConfig['admin']>['components']

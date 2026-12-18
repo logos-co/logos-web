@@ -34,7 +34,7 @@ import {
 } from './PressPosts'
 import {
   authenticatedCollectionAccess,
-  recentPrAdminComponents,
+  pressRelationAdminComponents,
 } from './shared-fields'
 
 const unpublishShow = createUnpublishPullRequestHooks<PressShowDocLike>({
@@ -113,7 +113,7 @@ export const PressAuthors: CollectionConfig = {
     defaultColumns: ['name', 'slug', 'updatedAt'],
     description:
       'Saving opens a PR that updates content/press/authors/en.json.',
-    components: recentPrAdminComponents,
+    components: pressRelationAdminComponents,
   },
   access: authenticatedCollectionAccess,
   hooks: listHooks<PressAuthorDocLike>(
@@ -140,7 +140,7 @@ export const PressTags: CollectionConfig = {
     useAsTitle: 'name',
     defaultColumns: ['name', 'slug', 'updatedAt'],
     description: 'Saving opens a PR that updates content/press/tags/en.json.',
-    components: recentPrAdminComponents,
+    components: pressRelationAdminComponents,
   },
   access: authenticatedCollectionAccess,
   hooks: listHooks<PressTagDocLike>(

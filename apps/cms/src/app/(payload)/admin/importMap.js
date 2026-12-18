@@ -1,6 +1,5 @@
 import { ProductionSyncPanel as ProductionSyncPanel_103dd02be74075f9c34760e8c992a7ba } from '@/components/admin/production-sync-panel.tsx'
 import { RecentCollectionPrBanner as RecentCollectionPrBanner_a102a2e2c84a5d6790a167d2e193e7bc } from '@/components/admin/recent-pr-banner.tsx'
-import { RecentDocumentPrBanner as RecentDocumentPrBanner_a102a2e2c84a5d6790a167d2e193e7bc } from '@/components/admin/recent-pr-banner.tsx'
 import { ContentPrSaveButton as ContentPrSaveButton_eff21f8e3c112d205ed6bcb1ea85fe6f } from '@/components/admin/content-pr-save-button.tsx'
 import { TimezoneField as TimezoneField_675c144de479f7a98214bb815213c778 } from '@/components/admin/timezone-field.tsx'
 import { PressPublishPanel as PressPublishPanel_3b2c8c997da0032b6195f1fee76e8671 } from '@/components/admin/press-publish-panel.tsx'
@@ -35,6 +34,7 @@ import { HorizontalRuleFeatureClient as HorizontalRuleFeatureClient_e70f5e05f09f
 import { WritingCount as WritingCount_6b96a7d57cc854177c6365a217dc3d18 } from '@/components/admin/press-fields'
 import { HtmlSourceWarning as HtmlSourceWarning_6b96a7d57cc854177c6365a217dc3d18 } from '@/components/admin/press-fields'
 import { RelationLabel as RelationLabel_6b96a7d57cc854177c6365a217dc3d18 } from '@/components/admin/press-fields'
+import { HiddenPublishButton as HiddenPublishButton_eff21f8e3c112d205ed6bcb1ea85fe6f } from '@/components/admin/content-pr-save-button.tsx'
 import { LogosAdminIcon as LogosAdminIcon_3f85cd2944b0930640c630ac2df975a7 } from '@/components/admin/logos-admin-icon.tsx'
 import { SitePublishPanel as SitePublishPanel_0e3e0ee296df9afe69a0971fed5db9b3 } from '@/components/admin/site-publish-panel.tsx'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
@@ -43,7 +43,6 @@ import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 export const importMap = {
   "@/components/admin/production-sync-panel.tsx#ProductionSyncPanel": ProductionSyncPanel_103dd02be74075f9c34760e8c992a7ba,
   "@/components/admin/recent-pr-banner.tsx#RecentCollectionPrBanner": RecentCollectionPrBanner_a102a2e2c84a5d6790a167d2e193e7bc,
-  "@/components/admin/recent-pr-banner.tsx#RecentDocumentPrBanner": RecentDocumentPrBanner_a102a2e2c84a5d6790a167d2e193e7bc,
   "@/components/admin/content-pr-save-button.tsx#ContentPrSaveButton": ContentPrSaveButton_eff21f8e3c112d205ed6bcb1ea85fe6f,
   "@/components/admin/timezone-field.tsx#TimezoneField": TimezoneField_675c144de479f7a98214bb815213c778,
   "@/components/admin/press-publish-panel.tsx#PressPublishPanel": PressPublishPanel_3b2c8c997da0032b6195f1fee76e8671,
@@ -78,6 +77,7 @@ export const importMap = {
   "@/components/admin/press-fields#WritingCount": WritingCount_6b96a7d57cc854177c6365a217dc3d18,
   "@/components/admin/press-fields#HtmlSourceWarning": HtmlSourceWarning_6b96a7d57cc854177c6365a217dc3d18,
   "@/components/admin/press-fields#RelationLabel": RelationLabel_6b96a7d57cc854177c6365a217dc3d18,
+  "@/components/admin/content-pr-save-button.tsx#HiddenPublishButton": HiddenPublishButton_eff21f8e3c112d205ed6bcb1ea85fe6f,
   "@/components/admin/logos-admin-icon.tsx#LogosAdminIcon": LogosAdminIcon_3f85cd2944b0930640c630ac2df975a7,
   "@/components/admin/site-publish-panel.tsx#SitePublishPanel": SitePublishPanel_0e3e0ee296df9afe69a0971fed5db9b3,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1

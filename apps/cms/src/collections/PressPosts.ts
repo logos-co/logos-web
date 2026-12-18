@@ -151,13 +151,8 @@ export const pressAdminComponents = {
     '@/components/admin/recent-pr-banner.tsx#RecentCollectionPrBanner',
   ],
   edit: {
-    beforeDocumentControls: [
-      '@/components/admin/recent-pr-banner.tsx#RecentDocumentPrBanner',
-    ],
-    PublishButton: {
-      path: '@/components/admin/content-pr-save-button.tsx#ContentPrSaveButton',
-      clientProps: { publish: true },
-    },
+    PublishButton:
+      '@/components/admin/content-pr-save-button.tsx#HiddenPublishButton',
   },
 }
 
