@@ -147,7 +147,6 @@ export const pressRelations = (
 
 export const pressAdminComponents = {
   beforeList: [
-    '@/components/admin/production-sync-panel.tsx#ProductionSyncPanel',
     '@/components/admin/recent-pr-banner.tsx#RecentCollectionPrBanner',
   ],
   edit: {
@@ -332,7 +331,7 @@ export const PressArticles: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'publishedAt', '_status', 'updatedAt'],
     description:
-      'Saving keeps a draft. Publishing opens a PR that writes content/press/articles/<slug>/.',
+      'Save Draft keeps your work in the CMS. Use the Site panel to publish the article to staging or live.',
     components: pressAdminComponents,
     ...pressPreviewAdmin('article'),
   },
@@ -370,7 +369,7 @@ export const PressEpisodes: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'show', 'episodeNumber', '_status', 'updatedAt'],
     description:
-      'Saving keeps a draft. Publishing opens a PR that writes content/press/podcasts/<show>/<slug>/.',
+      'Save Draft keeps your work in the CMS. Use the Site panel to publish the episode to staging or live.',
     components: pressAdminComponents,
     ...pressPreviewAdmin('episode'),
   },
