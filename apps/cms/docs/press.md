@@ -6,6 +6,8 @@ How editors write press articles, podcast episodes, shows, authors and tags in t
 
 Open **Press** in the admin sidebar. Articles, Episodes and Podcast shows keep drafts: **Save Draft** stores your work in the CMS only and opens no pull request. **Publish changes** opens (or updates) one content PR with the record's files, and the record page then shows the PR and a **Merge** button. To go further in one click, see [Publishing from the record](#publishing-from-the-record). Authors and Tags have no drafts; **Save** opens a PR straight away.
 
+The Authors and Hosts fields, and an episode's Podcast show, open the author or show list in a drawer: search there and click a name to add it, or use **+** to create a new one. The Authors and Podcast shows lists show each avatar or logo beside the name. On author and tag records the slug sits in the sidebar, since articles and episodes refer to it and it rarely needs changing. The imported Strapi ID is kept on every record but not shown.
+
 The Summary, Body, Credits, Transcript and show Description fields share one editor. Its toolbar covers headings, bold, italic, underline, strikethrough, inline code, sub and superscript, links, lists, quotes, horizontal rules, tables, code blocks, YouTube videos, footnotes and images from the media library. Images must be raster files uploaded to **Media**; the alt text comes from the media item unless you set one on the image itself.
 
 ## Preview

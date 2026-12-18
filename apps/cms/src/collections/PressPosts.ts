@@ -34,7 +34,11 @@ export const pressRow = (...fields: Field[]): Field => ({
 
 export const pressSlugField = (
   sourceField: 'title' | 'name',
-  { legacyCase = false }: { legacyCase?: boolean } = {}
+  {
+    legacyCase = false,
+    description,
+    sidebar = false,
+  }: { legacyCase?: boolean; description?: string; sidebar?: boolean } = {}
 ): Field => ({
   name: 'slug',
   type: 'text',
@@ -53,6 +57,8 @@ export const pressSlugField = (
         : {}
     ) ?? true) satisfies TextFieldSingleValidation,
   admin: {
+    ...(description && { description }),
+    ...(sidebar && { position: 'sidebar' as const }),
     components: {
       Field: {
         path: '@/components/admin/press-fields#PressSlug',
@@ -67,7 +73,7 @@ export const pressLegacyIdField = (): Field => ({
   label: 'Strapi ID',
   type: 'number',
   admin: {
-    position: 'sidebar',
+    hidden: true,
     readOnly: true,
     description: 'Kept so RSS readers do not see imported posts as new.',
   },
@@ -101,7 +107,13 @@ export const pressImageField = (
     type: 'upload',
     relationTo: 'media',
     filterOptions: { mimeType: { like: 'image/' } },
-    admin: { className: 'press-cover', ...(description && { description }) },
+    admin: {
+      className: 'press-cover',
+      ...(description && { description }),
+      components: {
+        Cell: '@/components/admin/press-thumbnail-cell#PressThumbnailCell',
+      },
+    },
   },
   pressRow(
     {
@@ -112,20 +124,30 @@ export const pressImageField = (
         description: 'Leave empty to use the alt text of the media item.',
       },
     },
-    { name: `${name}Caption`, label: `${label} caption`, type: 'text' }
+    {
+      name: `${name}Caption`,
+      label: `${label} caption`,
+      type: 'text',
+      admin: { description: 'Optional text shown under the image.' },
+    }
   ),
   {
     name: `${name}Decorative`,
     label: `${label} is decorative (empty alt text)`,
     type: 'checkbox',
     defaultValue: false,
+    admin: {
+      description:
+        'Tick when the image adds no information for screen readers.',
+    },
   },
 ]
 
 export const pressRelations = (
   name: 'authors' | 'tags' | 'hosts' | 'relatedPosts',
   title: string,
-  relationTo: RelationshipField['relationTo']
+  relationTo: RelationshipField['relationTo'],
+  description?: string
 ): Field =>
   ({
     name,
@@ -134,6 +156,8 @@ export const pressRelations = (
     hasMany: true,
     admin: {
       isSortable: true,
+      ...(relationTo === 'press-authors' && { appearance: 'drawer' }),
+      ...(description && { description }),
       placeholder: 'Add relation',
       className: 'press-relations',
       components: {
@@ -204,7 +228,7 @@ const postFields = (kind: 'article' | 'episode'): Field[] => [
             type: 'relationship',
             relationTo: 'press-shows',
             required: true,
-            admin: { placeholder: 'Add relation' },
+            admin: { placeholder: 'Add relation', appearance: 'drawer' },
           },
           {
             name: 'episodeNumber',
