@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "slug": "pr543-article-a",
+  "title": "PR543 Article A",
+  "summary": "<p>Summary text</p>",
+  "publishedAt": "2026-12-18T12:00:00.000Z",
+  "authors": [
+    "pr543-author-a"
+  ],
+  "tags": [
+    "pr543-tag-a"
+  ],
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}
