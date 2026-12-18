@@ -104,12 +104,16 @@
   height: calc(10 * var(--psp-u));
   padding: calc(2.5 * var(--psp-u));
   flex-shrink: 0;
-  transition: transform 200ms ease;
 }
+.psp a.psp-cta,
+.psp-media-card .psp-cta {
+  transition: color 200ms ease;
+}
+/* Figma's hover variant (CTA Type5) swaps the ink for steel teal. */
 @media (hover: hover) {
-  .psp a.psp-cta:hover svg,
-  .psp a.psp-media-card:hover .psp-cta svg {
-    transform: translateX(3px);
+  .psp a.psp-cta:hover,
+  .psp a.psp-media-card:hover .psp-cta {
+    color: var(--color-accent-steel-teal);
   }
 }
 
