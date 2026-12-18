@@ -112,6 +112,7 @@ export const PressShows: CollectionConfig = {
       defaultSort: '-publishedAt',
       admin: {
         description: 'Episodes of this show. Edit them under Episodes.',
+        defaultColumns: ['title', 'episodeNumber', 'publishedAt', '_status'],
       },
     },
     pressLegacyIdField(),
