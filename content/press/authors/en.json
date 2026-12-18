@@ -149,6 +149,10 @@
       "legacyId": 9
     },
     {
+      "slug": "relations-tester-c",
+      "name": "Relations Tester C"
+    },
+    {
       "slug": "richard",
       "name": "Richard",
       "legacyId": 26
