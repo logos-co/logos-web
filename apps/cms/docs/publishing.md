@@ -102,8 +102,11 @@ status: **On staging** when such a change exists and staging is ahead of product
 Non-press records have **Save**, **Add to staging** (merges the open PR) and **Release to live**
 (runs Sync production, admin only as before). Pages keep Payload's **Save Draft** and **Publish
 changes**, with the same state and buttons beside them. PR links, the draft PR note, the compare
-link, release PR links and errors sit in a collapsed inline **Details** toggle. The collection list
-banner lists open changes with an **Add to staging** button each.
+link, release PR links and errors sit in a collapsed inline **Details** toggle. For an editor, **Release
+to live** stays disabled and Details says only an admin can release. The collection list banner lists
+open changes with an **Add to staging** button each. Non-press lists also show a **Release to live**
+bar with the same admin rule; press lists (articles, episodes, shows, authors, tags) do not, and
+admins release those from the Content Change Requests dashboard.
 
 **Add to staging** sends the PR head commit you were shown, and the CMS merges that exact commit. If someone
 saved a newer change since you loaded the page, the CMS asks you to refresh and review the PR again

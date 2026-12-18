@@ -80,6 +80,8 @@ type BranchSyncLinks = {
 }
 
 type BranchSyncResponse = {
+  blockedReason?: string
+  canSync?: boolean
   decision?: BranchSyncDecision
   error?: string
   links?: BranchSyncLinks
@@ -146,6 +148,9 @@ const buildRecentPrHref = ({
   if (page) params.set('page', page)
   return `/api/content-workflow/recent-pr?${params.toString()}`
 }
+
+const RELEASE_BLOCKED =
+  'Only an admin can release to live, from here or the Content Change Requests dashboard.'
 
 export const HiddenPublishButton = () => null
 
@@ -372,7 +377,11 @@ export const ContentPrSaveButton = ({
     : false
   const canMerge = supportedCollection && Boolean(recentPr?.pullRequestNumber)
   const syncStatusMessage = getSyncStatusMessage(syncResponse)
+  const releaseBlocked =
+    syncResponse?.canSync === false &&
+    syncResponse.decision?.kind === 'fast-forward'
   const canSync =
+    syncResponse?.canSync !== false &&
     syncResponse?.decision?.kind === 'fast-forward' &&
     syncResponse.updated !== true &&
     !syncResponse.promotion
@@ -404,6 +413,7 @@ export const ContentPrSaveButton = ({
         releasePullRequest ||
         syncResponse?.links?.compareUrl ||
         syncStatusMessage ||
+        releaseBlocked ||
         errors.length > 0
       )
     : Boolean(recentPr?.pullRequestUrl || errors.length > 0)
@@ -441,6 +451,11 @@ export const ContentPrSaveButton = ({
               margin={false}
               onClick={() => void onSync()}
               size="medium"
+              tooltip={
+                releaseBlocked
+                  ? (syncResponse?.blockedReason ?? RELEASE_BLOCKED)
+                  : undefined
+              }
             >
               {syncing ? 'Releasing...' : 'Release to live'}
             </Button>
@@ -480,6 +495,9 @@ export const ContentPrSaveButton = ({
             <DetailsLink href={releasePullRequest.pullRequestUrl}>
               Release request #{releasePullRequest.pullRequestNumber}
             </DetailsLink>
+          ) : null}
+          {showStagingActions && releaseBlocked ? (
+            <DetailsText>{RELEASE_BLOCKED}</DetailsText>
           ) : null}
           {showStagingActions && syncStatusMessage ? (
             <DetailsText
