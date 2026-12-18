@@ -113,21 +113,31 @@ existing services and stops at the first step that fails:
 
 1. Retract only: if the record is published, it moves it back to draft. Unpublishing a published
    press record opens a PR that deletes all of its files (the same PR an Unpublish click opens).
-2. It merges the record's open content PR into the PR base branch through the **Merge** path, which
+2. Publish only, when the record links authors (article and episode `authors`, show `hosts`) or
+   tags: for each linked list with an open CMS change on `content/press/authors/en.json` or
+   `content/press/tags/en.json`, it merges that change through the same **Merge** path, pinned to its
+   saved head SHA and with `mergedBy` set. If GitHub or the Merge checks refuse one (the PR moved,
+   conflicts, or is not content only), it stops before touching the record and asks for an admin to
+   review that change; it never merges around the checks. It then reads each list on the staging
+   branch and stops, naming the slugs, if one the record uses is missing. The step is `relations`,
+   skipped when nothing is open and absent when the record links no authors or tags.
+3. It merges the record's open content PR into the PR base branch through the **Merge** path, which
    sets `mergedBy`. With no open PR it skips the merge.
-3. It reads the staging branch: a published record must have its `index.json` there, a retracted one
+4. It reads the staging branch: a published record must have its `index.json` there, a retracted one
    must have none of its files. Otherwise it stops and says why.
-4. Staging: it requests a staging build through the site publish service and stops there.
-5. Live: it runs **Sync production** (setting `promotedBy` when `master` moves), checks the files on
-   the production branch the same way, requests a live build (setting `publishedBy`) and posts to
-   Discord when `PRESS_DISCORD_WEBHOOK_URL` is set. A live publish does not request a staging build,
-   because a running build blocks the next request in Vercel mode.
+5. Staging: it requests a staging build through the site publish service and stops there.
+6. Live: it runs **Sync production** (setting `promotedBy` when `master` moves), checks the files
+   (and, on publish, the linked author and tag slugs) on the production branch the same way,
+   requests a live build (setting `publishedBy`) and posts to Discord when `PRESS_DISCORD_WEBHOOK_URL`
+   is set. A live publish does not request a staging build, because a running build blocks the next
+   request in Vercel mode.
 
 Live publish and live retraction follow the dashboard's instance rule: they are refused, and the
 buttons disabled, wherever `isProductionActionsAllowed` says no (Vercel and `dev-`/`staging-` hosts
 unless `CMS_ALLOW_PRODUCTION=true`). They do not need the admin role, but an editor who is not an
 admin can only move `master` when everything `master` lacks is this record's files, its old directory
-after a slug or show change (from `resource-renames`), plus CMS uploads; otherwise the route stops and
+after a slug or show change (from `resource-renames`), CMS uploads, and on publish the authors or
+tags list when the record links that list; otherwise the route stops and
 asks for an admin's Sync production. The fast-forward is pinned to the `develop` commit that check
 read, even when `master` already matched `develop`. Admins get the full Sync production, as on the dashboard.
 
