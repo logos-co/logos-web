@@ -648,7 +648,13 @@ export interface PressArticle {
    * Leave empty to use the alt text of the media item.
    */
   coverImageAlt?: string | null;
+  /**
+   * Optional text shown under the image.
+   */
   coverImageCaption?: string | null;
+  /**
+   * Tick when the image adds no information for screen readers.
+   */
   coverImageDecorative?: boolean | null;
   summary?: {
     root: {
@@ -703,7 +709,13 @@ export interface PressArticle {
    * Leave empty to use the alt text of the media item.
    */
   ogImageAlt?: string | null;
+  /**
+   * Optional text shown under the image.
+   */
   ogImageCaption?: string | null;
+  /**
+   * Tick when the image adds no information for screen readers.
+   */
   ogImageDecorative?: boolean | null;
   /**
    * Rendered after the body. Interactive embeds hold a full HTML document.
@@ -754,21 +766,36 @@ export interface PressArticle {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Saving opens a PR that updates content/press/authors/en.json.
+ * People credited on articles and episodes. Changes go live with the next article, episode or show that uses them.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "press-authors".
  */
 export interface PressAuthor {
   id: number;
+  /**
+   * Full name, as shown in bylines.
+   */
   name: string;
+  /**
+   * Short ID that links articles and episodes to this author. Rarely needs changing.
+   */
   slug: string;
+  /**
+   * Square photo shown next to the name.
+   */
   avatar?: (number | null) | Media;
   /**
    * Leave empty to use the alt text of the media item.
    */
   avatarAlt?: string | null;
+  /**
+   * Optional text shown under the image.
+   */
   avatarCaption?: string | null;
+  /**
+   * Tick when the image adds no information for screen readers.
+   */
   avatarDecorative?: boolean | null;
   /**
    * Kept so RSS readers do not see imported posts as new.
@@ -778,14 +805,20 @@ export interface PressAuthor {
   createdAt: string;
 }
 /**
- * Saving opens a PR that updates content/press/tags/en.json.
+ * Topics used to group articles and episodes. Changes go live with the next article, episode or show that uses them.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "press-tags".
  */
 export interface PressTag {
   id: number;
+  /**
+   * Tag name, as shown on the site.
+   */
   name: string;
+  /**
+   * Short ID that links articles and episodes to this tag. Rarely needs changing.
+   */
   slug: string;
   /**
    * Kept so RSS readers do not see imported posts as new.
@@ -814,7 +847,13 @@ export interface PressEpisode {
    * Leave empty to use the alt text of the media item.
    */
   coverImageAlt?: string | null;
+  /**
+   * Optional text shown under the image.
+   */
   coverImageCaption?: string | null;
+  /**
+   * Tick when the image adds no information for screen readers.
+   */
   coverImageDecorative?: boolean | null;
   summary?: {
     root: {
@@ -906,7 +945,13 @@ export interface PressEpisode {
    * Leave empty to use the alt text of the media item.
    */
   ogImageAlt?: string | null;
+  /**
+   * Optional text shown under the image.
+   */
   ogImageCaption?: string | null;
+  /**
+   * Tick when the image adds no information for screen readers.
+   */
   ogImageDecorative?: boolean | null;
   /**
    * Rendered after the body. Interactive embeds hold a full HTML document.
@@ -957,22 +1002,40 @@ export interface PressEpisode {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Publishing writes content/press/shows/<slug>.json. Renaming a show moves its episodes.
+ * Podcast shows group episodes on the site. Renaming a show moves its episodes to the new address.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "press-shows".
  */
 export interface PressShow {
   id: number;
+  /**
+   * Show name, as listeners see it.
+   */
   title: string;
+  /**
+   * Part of the show address. Changing it moves every episode of the show.
+   */
   slug: string;
+  /**
+   * Square artwork shown on the show page and its episodes.
+   */
   logo?: (number | null) | Media;
   /**
    * Leave empty to use the alt text of the media item.
    */
   logoAlt?: string | null;
+  /**
+   * Optional text shown under the image.
+   */
   logoCaption?: string | null;
+  /**
+   * Tick when the image adds no information for screen readers.
+   */
   logoDecorative?: boolean | null;
+  /**
+   * Short introduction shown on the show page.
+   */
   description?: {
     root: {
       type: string;
@@ -988,7 +1051,13 @@ export interface PressShow {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * People who present the show. Pick existing authors or add a new one.
+   */
   hosts?: (number | PressAuthor)[] | null;
+  /**
+   * Episodes of this show. Edit them under Episodes.
+   */
   episodes?: {
     docs?: (number | PressEpisode)[];
     hasNextPage?: boolean;
