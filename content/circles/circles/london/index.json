@@ -5,7 +5,10 @@
   "city": "London",
   "country": "United Kingdom",
   "region": "England",
-  "coordinates": { "lat": 51.5074, "lng": -0.1278 },
+  "coordinates": {
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
   "timezone": "Europe/London",
   "memberCount": 112,
   "discordChannel": "circle-london",
@@ -19,8 +22,14 @@
     "height": 480
   },
   "organizers": [
-    { "name": "Sasha Reyes", "handle": "sasha" },
-    { "name": "Idris Khan", "handle": "idris" }
+    {
+      "name": "Sasha Reyes",
+      "handle": "sasha"
+    },
+    {
+      "name": "Idris Khan",
+      "handle": "idris"
+    }
   ],
   "order": 2
 }
