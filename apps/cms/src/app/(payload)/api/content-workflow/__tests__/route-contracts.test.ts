@@ -19,6 +19,7 @@ const createPayload = ({ user = { id: 1 } }: { user?: unknown } = {}) =>
   ({
     auth: async () => ({ user }),
     find: async () => ({ docs: [] }),
+    count: async () => ({ totalDocs: 0 }),
   }) as never
 
 describe('content workflow route contracts', () => {
@@ -135,6 +136,7 @@ describe('content workflow route contracts', () => {
               { ...row, pullRequestNumber: 5 },
             ],
           }),
+          count: async () => ({ totalDocs: 1 }),
         }) as never,
       loadGithubConfigFromEnv: () => ({}) as never,
       setGithubConfig: () => undefined,
@@ -144,7 +146,8 @@ describe('content workflow route contracts', () => {
         'http://localhost/api/content-workflow/recent-pr?collection=pages&slug=home'
       )
     )
-    const { pullRequests } = await response.json()
+    const { pullRequests, awaitingRelease } = await response.json()
+    assert.equal(awaitingRelease, true)
     assert.equal(pullRequests.length, 1)
     assert.equal(pullRequests[0].pullRequestUrl, live.htmlUrl)
     assert.equal(pullRequests[0].headSha, live.headSha)

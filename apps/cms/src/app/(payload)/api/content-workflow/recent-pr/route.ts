@@ -70,6 +70,7 @@ export const createRecentPrGetHandler =
     })
     let result: Awaited<ReturnType<typeof payload.find>>
     let livePullRequests: Awaited<ReturnType<typeof listManagedPullRequests>>
+    let awaitingRelease: boolean
     try {
       const lookupResults = await Promise.all([
         payload.find({
@@ -89,9 +90,19 @@ export const createRecentPrGetHandler =
           setGithubConfig(loadGithubConfigFromEnv())
           return listManagedPullRequests()
         })(),
+        payload.count({
+          collection: 'content-change-requests',
+          where: {
+            contentType: { in: [...contentTypes] },
+            ...(targetPath && { targetPath: { equals: targetPath } }),
+            status: { equals: 'merged' },
+            promotedAt: { exists: false },
+          },
+        }),
       ])
       result = lookupResults[0]
       livePullRequests = lookupResults[1]
+      awaitingRelease = lookupResults[2].totalDocs > 0
     } catch (error) {
       logWorkflowError('recent-pr', error)
       return NextResponse.json(
@@ -134,7 +145,7 @@ export const createRecentPrGetHandler =
       })
       .slice(0, 3)
 
-    return NextResponse.json({ pullRequests })
+    return NextResponse.json({ pullRequests, awaitingRelease })
   }
 
 export const GET = createRecentPrGetHandler({

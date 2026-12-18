@@ -128,3 +128,56 @@ describe('press publish route', () => {
     })
   })
 })
+
+describe('press record state route', () => {
+  const get = (url: string, fail = false) =>
+    createPressPublishGetHandler({
+      getPayload: async () =>
+        ({ auth: async () => ({ user: { id: 1 } }) }) as unknown as Payload,
+      productionAllowed: () => true,
+      configureGithub: () => undefined,
+      recordState: async (_payload, collection, id) => {
+        if (fail) throw new Error('GitHub is down')
+        assert.equal(collection, 'press-articles')
+        assert.equal(id, 7)
+        return { stage: 'on-staging', unpublishedChanges: true }
+      },
+    })(new NextRequest(url))
+
+  it('returns the state of the requested record', async () => {
+    assert.deepEqual(
+      await (
+        await get(
+          'https://cms.example.com/api/press-publish?collection=press-articles&id=7'
+        )
+      ).json(),
+      {
+        liveAllowed: true,
+        state: { stage: 'on-staging', unpublishedChanges: true },
+      }
+    )
+  })
+
+  it('skips the state for other collections', async () => {
+    assert.deepEqual(
+      await (
+        await get(
+          'https://cms.example.com/api/press-publish?collection=pages&id=7'
+        )
+      ).json(),
+      { liveAllowed: true }
+    )
+  })
+
+  it('reports a GitHub failure without failing the request', async () => {
+    const response = await get(
+      'https://cms.example.com/api/press-publish?collection=press-articles&id=7',
+      true
+    )
+    assert.equal(response.status, 200)
+    assert.equal(
+      (await response.json()).stateError,
+      'The site status could not be read.'
+    )
+  })
+})
