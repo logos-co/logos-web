@@ -12,6 +12,13 @@ export interface PressRecordStateInput {
   cmsStatus: string | null | undefined
 }
 
+export const combinedFileSha = (
+  shas: readonly (string | null)[]
+): string | null =>
+  shas.every((sha) => sha === null)
+    ? null
+    : shas.map((sha) => sha ?? '').join(':')
+
 export const pressRecordState = ({
   stagingSha,
   productionSha,
@@ -37,15 +44,21 @@ export type StagingComparison = 'ahead' | 'identical' | 'unknown'
 export interface ContentRecordStateInput {
   openChange: boolean
   awaitingRelease: boolean
+  onStaging: boolean
   staging: StagingComparison
 }
 
 export const contentRecordState = ({
   openChange,
   awaitingRelease,
+  onStaging,
   staging,
 }: ContentRecordStateInput): RecordState => ({
-  stage: awaitingRelease && staging !== 'identical' ? 'on-staging' : 'live',
+  stage: !onStaging
+    ? 'draft'
+    : awaitingRelease && staging !== 'identical'
+      ? 'on-staging'
+      : 'live',
   unpublishedChanges: openChange,
 })
 
