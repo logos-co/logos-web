@@ -8,13 +8,18 @@ import { isAdminUser } from '../production-access'
 import type { PublishEnvironment } from '../site-publish/environments'
 import type { PublishProvider } from '../site-publish/provider'
 import type { PressNotifier } from './discord'
-import type { PressPublishCollection, PressPublishRecord } from './records'
+import type {
+  PressPublishCollection,
+  PressPublishRecord,
+  PressRecordRelation,
+} from './records'
 
 export type PressPublishTarget = 'staging' | 'live'
 export type PressPublishAction = 'publish' | 'retract'
 
 export type PressPublishStepKey =
   | 'unpublish'
+  | 'relations'
   | 'merge'
   | 'staging-build'
   | 'promote'
@@ -101,6 +106,40 @@ const CMS_UPLOAD_DIR = 'apps/web/public/cms/uploads/'
 
 class StepFailure extends Error {}
 
+const listSlugs = (text: string | null): Set<string> => {
+  if (text === null) return new Set()
+  try {
+    const parsed: unknown = JSON.parse(text)
+    const items =
+      typeof parsed === 'object' && parsed !== null && 'items' in parsed
+        ? parsed.items
+        : null
+    return new Set(
+      Array.isArray(items)
+        ? items.flatMap((item: unknown) =>
+            typeof item === 'object' &&
+            item !== null &&
+            'slug' in item &&
+            typeof item.slug === 'string'
+              ? [item.slug]
+              : []
+          )
+        : []
+    )
+  } catch {
+    return new Set()
+  }
+}
+
+const relationNoun = (relation: PressRecordRelation, count = 2) =>
+  relation.kind === 'authors'
+    ? count === 1
+      ? 'author'
+      : 'authors'
+    : count === 1
+      ? 'tag'
+      : 'tags'
+
 const plain = (error: unknown, fallback: string): string =>
   error instanceof StepFailure
     ? error.message
@@ -140,6 +179,22 @@ export const createPressPublish =
           `The ${where} branch still has files for this record. Click Unpublish to open a PR that removes them, then try again.`
         )
     }
+    const checkRelations = async (
+      record: PressPublishRecord,
+      branch: string,
+      where: string
+    ) => {
+      for (const relation of record.relations) {
+        const known = listSlugs(
+          await dependencies.readFile(relation.path, branch)
+        )
+        const missing = relation.slugs.filter((slug) => !known.has(slug))
+        if (missing.length)
+          throw new StepFailure(
+            `The ${where} branch is missing the ${relationNoun(relation, missing.length)} ${missing.join(', ')} that this record uses. Open each one, save it, then publish this record again.`
+          )
+      }
+    }
 
     try {
       if (input.target === 'live' && !dependencies.productionAllowed())
@@ -171,6 +226,40 @@ export const createPressPublish =
       } else if (!record.published) {
         throw new StepFailure(
           'This record is a draft. Click Publish changes first.'
+        )
+      }
+
+      if (!retract && record.relations.length) {
+        current = 'relations'
+        const merged: string[] = []
+        for (const relation of record.relations) {
+          const pending = await dependencies.findOpenChangeRequest(
+            input.payload,
+            relation.path
+          )
+          if (!pending) continue
+          try {
+            const result = await dependencies.mergeContentPullRequest({
+              payload: input.payload,
+              user: { id: userId },
+              pullRequestNumber: pending.pullRequestNumber,
+              headSha: pending.commitSha,
+            })
+            merged.push(`${relation.kind} (PR #${result.pullRequestNumber})`)
+          } catch (error) {
+            logWorkflowError('press-publish relations', error)
+            throw new StepFailure(
+              `The ${relation.kind} list has a saved change that could not be published, so this record was not published either. ${plain(error, 'GitHub refused it.')} Ask an admin to review it in Content Change Requests, then try again.`
+            )
+          }
+        }
+        await checkRelations(record, branches.staging, 'staging')
+        step(
+          'relations',
+          merged.length ? 'done' : 'skipped',
+          merged.length
+            ? `Merged the ${merged.join(' and ')} changes into ${branches.staging}.`
+            : 'No open authors or tags changes for this record.'
         )
       }
 
@@ -216,7 +305,10 @@ export const createPressPublish =
       if (!isAdminUser(input.user)) {
         const pending = await dependencies.pendingPromotion()
         if (pending) {
-          const own = new Set(record.files)
+          const own = new Set([
+            ...record.files,
+            ...(retract ? [] : record.relations.map(({ path }) => path)),
+          ])
           if (
             !pending.contentOnly ||
             pending.paths.some(
@@ -253,6 +345,8 @@ export const createPressPublish =
         sync.links.productionBranchUrl
       )
       await checkFiles(record, branches.production, 'production')
+      if (!retract)
+        await checkRelations(record, branches.production, 'production')
 
       if (
         !sync.updated &&

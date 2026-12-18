@@ -18,6 +18,7 @@ type Action = 'publish' | 'retract'
 type StepKey =
   | 'save'
   | 'unpublish'
+  | 'relations'
   | 'merge'
   | 'staging-build'
   | 'promote'
@@ -41,6 +42,7 @@ type PublishResponse = {
 const STEP_LABELS: Record<StepKey, string> = {
   save: 'Save and open the PR',
   unpublish: 'Move to draft and open a removal PR',
+  relations: 'Publish linked authors and tags',
   merge: 'Merge into staging',
   'staging-build': 'Build staging',
   promote: 'Move production up to staging',
