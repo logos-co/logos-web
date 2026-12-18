@@ -4,7 +4,7 @@
   "items": [
     {
       "slug": "amelia-trapp",
-      "name": "Amelia Trapp",
+      "name": "Amelia Trapp 530a",
       "legacyId": 28
     },
     {
@@ -14,7 +14,7 @@
     },
     {
       "slug": "bitzu",
-      "name": "Bitzu",
+      "name": "Probe author 30732",
       "legacyId": 16
     },
     {
@@ -24,7 +24,7 @@
     },
     {
       "slug": "community",
-      "name": "Community",
+      "name": "Community x",
       "legacyId": 20
     },
     {
@@ -164,9 +164,10 @@
       "legacyId": 11,
       "avatar": {
         "src": "/cms/uploads/Sterlin_67e4546637.jpg",
-        "alt": "",
+        "alt": "pr549 alt",
         "width": 960,
-        "height": 960
+        "height": 960,
+        "caption": "cap1"
       }
     },
     {
