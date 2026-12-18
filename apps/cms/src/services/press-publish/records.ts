@@ -1,5 +1,7 @@
 import {
+  PRESS_AUTHORS_PATH,
   PRESS_POST_FILES,
+  PRESS_TAGS_PATH,
   pressArticleDir,
   pressEpisodeDir,
   pressShowPath,
@@ -7,6 +9,7 @@ import {
 import type { Payload } from 'payload'
 
 import {
+  relationId,
   showSlugFor,
   type RelationValue,
 } from '../content-workflow/press-records'
@@ -36,7 +39,19 @@ export interface PressPublishRecord {
   files: string[]
   oldDirs: string[]
   liveUrl: string
+  relations: PressRecordRelation[]
 }
+
+export interface PressRecordRelation {
+  kind: 'authors' | 'tags'
+  path: string
+  slugs: string[]
+}
+
+export const PRESS_RELATION_LISTS = [
+  { kind: 'authors', path: PRESS_AUTHORS_PATH, collection: 'press-authors' },
+  { kind: 'tags', path: PRESS_TAGS_PATH, collection: 'press-tags' },
+] as const
 
 interface StoredRecord {
   id: string | number
@@ -44,13 +59,17 @@ interface StoredRecord {
   slug: string
   title: string
   show?: RelationValue
+  authors?: RelationValue[] | null
+  hosts?: RelationValue[] | null
+  tags?: RelationValue[] | null
 }
 
 export const describePressRecord = (
   collection: PressPublishCollection,
   doc: StoredRecord,
   showSlug?: string,
-  oldDirs: string[] = []
+  oldDirs: string[] = [],
+  relations: PressRecordRelation[] = []
 ): PressPublishRecord => {
   const base = {
     collection,
@@ -58,6 +77,7 @@ export const describePressRecord = (
     published: doc._status === 'published',
     title: doc.title,
     oldDirs,
+    relations,
   }
   if (collection === 'press-shows') {
     const path = pressShowPath(doc.slug)
@@ -120,10 +140,35 @@ export const loadPressRecord = async (
             },
           },
         })
+  const linked = {
+    authors: collection === 'press-shows' ? doc.hosts : doc.authors,
+    tags: collection === 'press-shows' ? [] : doc.tags,
+  }
+  const relations: PressRecordRelation[] = []
+  for (const list of PRESS_RELATION_LISTS) {
+    const ids = (linked[list.kind] ?? [])
+      .map(relationId)
+      .filter((value): value is string => value !== null)
+    if (!ids.length) continue
+    const { docs } = await payload.find({
+      collection: list.collection,
+      depth: 0,
+      limit: ids.length,
+      pagination: false,
+      overrideAccess: true,
+      where: { id: { in: ids } },
+    })
+    relations.push({
+      kind: list.kind,
+      path: list.path,
+      slugs: docs.map((related) => related.slug),
+    })
+  }
   return describePressRecord(
     collection,
     doc,
     showSlug,
-    renames.map((rename) => rename.fromSlug)
+    renames.map((rename) => rename.fromSlug),
+    relations
   )
 }
