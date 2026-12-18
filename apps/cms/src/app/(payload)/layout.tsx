@@ -3,6 +3,7 @@
 // form controls have no theme.
 import '@payloadcms/next/css'
 import './press-editor.css'
+import './record-state.css'
 
 import type { ReactNode } from 'react'
 

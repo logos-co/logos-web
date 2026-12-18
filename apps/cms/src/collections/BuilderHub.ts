@@ -25,7 +25,7 @@ export const BuilderHubSettings: CollectionConfig = {
     defaultColumns: ['slug', 'updatedAt'],
     useAsTitle: 'slug',
     description:
-      'Raw Builders Hub page settings. Saving validates and writes content/builders-hub/settings/en.json through a GitHub pull request.',
+      'Raw Builders Hub page settings. Saving checks the settings and keeps them for review until you add them to staging.',
   },
   access: noDeleteAccess,
   hooks: {
@@ -57,7 +57,7 @@ export const BuilderListingSettings: CollectionConfig = {
     defaultColumns: ['page', 'title', 'updatedAt'],
     useAsTitle: 'title',
     description:
-      'Settings for /builders-hub/ideas and /builders-hub/rfps listing pages. Saving writes the matching content/builders-hub/listings file through a GitHub pull request.',
+      'Settings for the /builders-hub/ideas and /builders-hub/rfps listing pages. Saving keeps the change for review until you add it to staging.',
   },
   access: noDeleteAccess,
   hooks: {

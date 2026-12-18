@@ -27,6 +27,7 @@ it(
       const payload = {
         db: { drizzle: drizzle(db), schemaName: schema },
         auth: async () => ({ user: { id: 1 } }),
+        count: async () => ({ totalDocs: 0 }),
         find: async () => ({
           docs: (
             await db.query(`SELECT id, branch_name AS "branchName", content_type AS "contentType",
@@ -70,6 +71,7 @@ it(
         id
       )
       const recent = createRecentPrGetHandler({
+        readContentText: async () => '{}',
         getPayload: async () => payload,
         listManagedPullRequests: async () => [live],
         loadGithubConfigFromEnv: () => ({}) as never,
