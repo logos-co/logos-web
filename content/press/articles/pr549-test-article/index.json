@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "slug": "pr549-test-article",
   "title": "PR549 test article",
+  "subtitle": "edited subtitle",
   "summary": "<p>Summary text</p>",
   "publishedAt": "2026-12-17T12:00:00.000Z",
   "authors": [],
