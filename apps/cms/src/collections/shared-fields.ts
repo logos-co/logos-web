@@ -83,7 +83,9 @@ export const draftContentAdminComponents = {
 } satisfies NonNullable<CollectionConfig['admin']>['components']
 
 export const pressRelationAdminComponents = {
-  beforeList: recentPrAdminComponents.beforeList,
+  beforeList: [
+    '@/components/admin/recent-pr-banner.tsx#RecentCollectionPrBanner',
+  ],
   edit: {
     SaveButton: {
       path: '@/components/admin/content-pr-save-button.tsx#ContentPrSaveButton',
