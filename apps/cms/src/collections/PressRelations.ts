@@ -111,6 +111,7 @@ export const PressShows: CollectionConfig = {
       on: 'show',
       admin: {
         description: 'Episodes of this show. Edit them under Episodes.',
+        defaultColumns: ['title', 'episodeNumber', 'publishedAt', '_status'],
       },
     },
     pressLegacyIdField(),
