@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "slug": "pr549-circle",
+  "status": "draft",
+  "city": "Paris",
+  "country": "France",
+  "coordinates": {
+    "lat": 48.85,
+    "lng": 2.35
+  },
+  "timezone": "Europe/Paris",
+  "joinUrl": "/circles"
+}
