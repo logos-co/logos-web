@@ -42,17 +42,6 @@ export const publicStackPolicyCopySectionSchema = z.object({
   }),
   latestMedia: z.object({
     heading: text,
-    featured: z
-      .array(
-        z.object({
-          kind: text,
-          title: text,
-          href: linkHrefSchema,
-          image: mediaRefSchema,
-          cta: text,
-        })
-      )
-      .length(2),
     entries: z
       .array(
         z.object({
@@ -60,7 +49,8 @@ export const publicStackPolicyCopySectionSchema = z.object({
           author: text.optional(),
           title: text,
           titleFont: z.enum(['serif', 'sans']),
-          summary: text,
+          /** Paragraphs of lines that break at every width. */
+          summary: z.array(z.array(text).min(1)).min(1),
           href: linkHrefSchema,
           image: mediaRefSchema,
           cta: text,

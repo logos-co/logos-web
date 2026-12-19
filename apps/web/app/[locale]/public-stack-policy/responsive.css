@@ -48,15 +48,6 @@
   .psp-article-row {
     padding: 0;
   }
-  .psp-media-grid {
-    padding: 0 !important;
-  }
-  .psp-media-card {
-    min-height: 0;
-  }
-  .psp-media-text {
-    height: auto;
-  }
   .psp-article-row {
     grid-template-columns: 107px minmax(0, 1.3fr) minmax(0, 1fr) auto;
   }
@@ -106,9 +97,6 @@
     min-height: 200px;
   }
 
-  .psp .psp-media-card .psp-display {
-    font-size: 40px;
-  }
   .psp-article-row {
     grid-template-columns: 107px minmax(0, 1fr) auto;
   }
@@ -166,12 +154,6 @@
     padding-top: 48px;
   }
 
-  .psp-media-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .psp .psp-media-card .psp-display {
-    font-size: 36px;
-  }
   .psp-article-row {
     grid-template-columns: 107px minmax(0, 1fr);
     align-items: center;
@@ -205,8 +187,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .psp .psp-cta svg,
-  .psp-media-image .psp-cover,
+  .psp a.psp-cta,
   .psp-subnav-tab::after {
     transition: none;
   }

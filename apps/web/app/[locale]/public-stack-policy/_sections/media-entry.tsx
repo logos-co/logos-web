@@ -31,7 +31,15 @@ export function MediaEntry({ entry }: { entry: Entry }) {
           </span>
         </span>
         <span className="psp-article-summary">
-          <Lines>{entry.summary}</Lines>
+          {entry.summary.map((paragraph, index) => (
+            <span key={index} className="psp-article-paragraph">
+              {paragraph.map((line, lineIndex) => (
+                <span key={lineIndex} className="psp-article-line">
+                  <Lines>{line}</Lines>
+                </span>
+              ))}
+            </span>
+          ))}
         </span>
         <span className="psp-article-cta">{entry.cta}</span>
       </MediaLink>

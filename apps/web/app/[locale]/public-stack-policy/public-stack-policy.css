@@ -75,14 +75,11 @@
   letter-spacing: -0.01em;
   font-weight: 400;
 }
-.psp .psp-eyebrow,
-.psp .psp-kind {
+.psp .psp-eyebrow {
   font-family: var(--font-mono);
   font-size: calc(10 * var(--psp-u));
   line-height: 1.3;
   font-weight: 500;
-}
-.psp .psp-eyebrow {
   text-transform: uppercase;
   color: rgb(21 37 33 / 60%);
 }
@@ -105,14 +102,12 @@
   padding: calc(2.5 * var(--psp-u));
   flex-shrink: 0;
 }
-.psp a.psp-cta,
-.psp-media-card .psp-cta {
+.psp a.psp-cta {
   transition: color 200ms ease;
 }
 /* Figma's hover variant (CTA Type5) swaps the ink for steel teal. */
 @media (hover: hover) {
-  .psp a.psp-cta:hover,
-  .psp a.psp-media-card:hover .psp-cta {
+  .psp a.psp-cta:hover {
     color: var(--color-accent-steel-teal);
   }
 }
@@ -289,63 +284,19 @@
 }
 
 /* Latest media */
-/* Figma ends the cards and rows 30px from the right edge. */
+/* Figma ends the rows 30px from the right edge. */
 .psp-latest-media {
   padding: calc(100 * var(--psp-u)) calc(30 * var(--psp-u)) 0 var(--psp-gutter);
 }
 .psp-latest-media .psp-heading {
   padding: 0 calc(12 * var(--psp-u));
 }
-.psp-media-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(12 * var(--psp-u));
-  margin-top: calc(24 * var(--psp-u)) !important;
-  padding: 0 0 0 calc(12 * var(--psp-u)) !important;
-}
-.psp-media-card {
-  display: flex;
-  flex-direction: column;
-  gap: calc(24 * var(--psp-u));
-  height: 100%;
-  min-height: calc(610 * var(--psp-u));
-  padding: calc(12 * var(--psp-u)) calc(12 * var(--psp-u))
-    calc(24 * var(--psp-u));
-  border-radius: calc(12 * var(--psp-u));
-  background: rgb(21 37 33 / 5%);
-  color: var(--psp-ink);
-}
-.psp-media-image {
-  position: relative;
-  flex-shrink: 0;
-  aspect-ratio: 663 / 320;
-  overflow: hidden;
-  border-radius: calc(12 * var(--psp-u));
-  background: rgb(21 37 33 / 10%);
-}
-.psp-media-image .psp-cover {
-  transition: transform 300ms ease;
-}
-@media (hover: hover) {
-  .psp-media-card:hover .psp-cover {
-    transform: scale(1.01);
-  }
-}
-.psp-media-text {
-  display: flex;
-  flex: 1 0 auto;
-  flex-direction: column;
-  /* Figma fixes this box, so a three-line title runs 2px past it. */
-  height: calc(191 * var(--psp-u));
-  gap: calc(12 * var(--psp-u));
-  padding: 0 calc(12 * var(--psp-u));
-}
-
 .psp-article-rows {
   display: flex;
   flex-direction: column;
   gap: calc(16 * var(--psp-u));
-  margin-top: calc(16 * var(--psp-u)) !important;
+  /* Figma's 80px is left over from the hidden featured cards; 40px matches What we look at. */
+  margin-top: calc(40 * var(--psp-u)) !important;
 }
 .psp-article-row {
   display: grid;
@@ -405,6 +356,13 @@
   font-family: var(--font-mono-body);
   font-size: calc(10 * var(--psp-u));
   line-height: 1.3;
+}
+.psp-article-paragraph,
+.psp-article-line {
+  display: block;
+}
+.psp-article-paragraph + .psp-article-paragraph {
+  margin-top: 1.3em;
 }
 .psp-article-cta {
   justify-self: start;
