@@ -113,7 +113,7 @@ export const publicSans = localFont({
     },
   ],
   adjustFontFallback: false,
-  fallback: ["'Public Sans Fallback'"],
+  fallback: ["'Public Sans'", "'Public Sans Fallback'"],
   variable: '--next-font-sans',
 })
 
@@ -319,7 +319,7 @@ export const openSans = localFont({
     },
   ],
   adjustFontFallback: false,
-  fallback: ["'Open Sans Fallback'"],
+  fallback: ["'Open Sans'", "'Open Sans Fallback'"],
   variable: '--next-font-article',
 })
 
@@ -531,7 +531,7 @@ export const firaCode = localFont({
     },
   ],
   adjustFontFallback: false,
-  fallback: ["'Fira Code Fallback'"],
+  fallback: ["'Fira Code'", "'Fira Code Fallback'"],
   variable: '--next-font-mono',
 })
 
@@ -563,7 +563,7 @@ export const programmeMono = localFont({
     },
   ],
   adjustFontFallback: false,
-  fallback: ["'Fira Code Fallback'"],
+  fallback: ["'Fira Code'", "'Fira Code Fallback'"],
   variable: '--developer-programmes-mono',
 })
 
@@ -740,6 +740,6 @@ export const firaMono = localFont({
     },
   ],
   adjustFontFallback: false,
-  fallback: ["'Fira Mono Fallback'"],
+  fallback: ["'Fira Mono'", "'Fira Mono Fallback'"],
   variable: '--next-font-mono-body',
 })

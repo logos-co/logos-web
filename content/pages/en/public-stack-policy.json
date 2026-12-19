@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "route": "/public-stack-policy",
+  "title": "Public Stack Policy",
+  "description": "Digital infrastructure that protects people, markets and civic life by design.",
+  "seo": {
+    "metaTitle": "Public Stack Policy / Logos",
+    "metaDescription": "Digital infrastructure that protects people, markets and civic life by design."
+  },
+  "sections": [
+    {
+      "componentType": "publicStackPolicyCopy",
+      "key": "publicStackPolicy.copy",
+      "hero": {
+        "title": "Public Stack\nPolicy",
+        "intro": "Digital infrastructure that protects people, markets and civic life\nby design.",
+        "image": {
+          "src": "/images/public-stack-policy/hero.webp",
+          "alt": "A blurred field in front of dark hills under a cloudy sky"
+        }
+      },
+      "subnav": {
+        "label": "Public Stack Policy sections",
+        "items": [
+          {
+            "id": "what-we-look-at",
+            "label": "what we look at"
+          },
+          {
+            "id": "what-we-do",
+            "label": "What we do"
+          },
+          {
+            "id": "latest-media",
+            "label": "latest media"
+          },
+          {
+            "id": "library",
+            "label": "library"
+          }
+        ]
+      },
+      "whatWeDo": {
+        "heading": "What we do",
+        "cards": [
+          {
+            "title": "Research",
+            "body": "Analysis and evidence on\nhow privacy-preserving\ntechnology embeds rights\nand established legal\nprinciples.",
+            "image": {
+              "src": "/images/public-stack-policy/research.webp",
+              "alt": ""
+            },
+            "cta": {
+              "label": "Learn more"
+            }
+          },
+          {
+            "title": "Explain",
+            "body": "Plain-language notes,\nprimers and answers to\npolicy questions.",
+            "image": {
+              "src": "/images/public-stack-policy/explain.webp",
+              "alt": ""
+            },
+            "cta": {
+              "label": "Learn more"
+            }
+          },
+          {
+            "title": "On the record",
+            "body": "Contributions to\nconsultations and policy\ndiscussions.",
+            "image": {
+              "src": "/images/public-stack-policy/on-the-record.webp",
+              "alt": ""
+            },
+            "cta": {
+              "label": "Learn more"
+            }
+          },
+          {
+            "title": "Participate",
+            "body": "Talks, panels, meetings\nwhere important issues are\ndiscussed.",
+            "image": {
+              "src": "/images/public-stack-policy/participate.webp",
+              "alt": ""
+            },
+            "cta": {
+              "label": "Learn more"
+            }
+          }
+        ]
+      },
+      "whatWeLookAt": {
+        "heading": "What we look at",
+        "cards": [
+          {
+            "title": "Open and resilient digital\ninfrastructure",
+            "body": "Public digital infrastructure needs open code\nthat anyone can inspect and build on, no\nsingle point of failure or single actor in\ncontrol, and no adversary able to capture or\ntake it down."
+          },
+          {
+            "title": "Privacy by design as\ninfrastructure",
+            "body": "Infrastructure should embed the legal\nprinciples of privacy by design. Privacy needs\nto be an architectural guarantee and not rely\non policy promises alone."
+          },
+          {
+            "title": "Confidentiality in markets",
+            "body": "Resilient and secure markets rely on\nconfidentiality guarantees for\ncompetitiveness and integrity."
+          },
+          {
+            "title": "Civic rights",
+            "body": "When civic life runs on digital infrastructure,\ncivic rights need protection by design, not\nonly by law."
+          }
+        ]
+      },
+      "latestMedia": {
+        "heading": "Latest Media",
+        "entries": [
+          {
+            "date": "02 Dec 2026",
+            "title": "BC4EU Summit 2026 - Privacy: the key to\nunlocking digital sovereignty in Europe?",
+            "titleFont": "serif",
+            "summary": [
+              [
+                "During two days of policy debates on blockchain topics,\nwe had over +400 participants in person and more online,\nwith representatives from EU institutions, academia and\nindustry discussing the most relevant trends in the\npolicy world surrounding the Web3 space."
+              ]
+            ],
+            "href": "https://www.youtube.com/watch?v=x6knJ8wx1os",
+            "image": {
+              "src": "/images/public-stack-policy/media-digital-sovereignty.webp",
+              "alt": ""
+            },
+            "cta": "Learn More"
+          },
+          {
+            "date": "02 Dec 2026",
+            "title": "BC4EU Summit 2026 - Full-stack\nguarantees and why finance needs PriFi -\nIFT",
+            "titleFont": "serif",
+            "summary": [
+              [
+                "In this video, you can rewatch the fireside chat by\nInstitute for Free Technology at our Summit, titled\n\"Full-stack guarantees and why finance needs PriFi\""
+              ],
+              [
+                "Speaker: Jarrad Hope, Co-Founder, Institute for Free\nTechnology",
+                "Moderator: Agata Ferreira, Institute for Free Technology"
+              ]
+            ],
+            "href": "https://www.youtube.com/watch?v=BYiPkBLpUDE",
+            "image": {
+              "src": "/images/public-stack-policy/media-prifi-fireside.webp",
+              "alt": ""
+            },
+            "cta": "Learn More"
+          },
+          {
+            "date": "23 Nov 2026",
+            "title": "BlackVogel: Chat Control and The Future\nof Private Communicatons",
+            "titleFont": "serif",
+            "summary": [
+              [
+                "On 23 November 2026, BlackVogel brought together experts\nin privacy, technology and policy to discuss the EU's CSA\nRegulation, known as \"Chat Control\"."
+              ]
+            ],
+            "href": "https://www.youtube.com/watch?v=v_l67Z4MQ5U",
+            "image": {
+              "src": "/images/public-stack-policy/media-blackvogel.webp",
+              "alt": ""
+            },
+            "cta": "Learn More"
+          },
+          {
+            "date": "15 Jan 2026",
+            "author": "Sterlin Lujan",
+            "title": "Privacy-by-Design for Europe’s Digital\nSovereignty",
+            "titleFont": "sans",
+            "summary": [
+              [
+                "BC4EU Webinar: This three-part webinar series is designed\nto inform policy stakeholders about our framework for\ndigital sovereignty, structured around three\ninterconnected pillars: Decentralised, Open\nInfrastructure, Privacy-by-Design and Quantum Resilience"
+              ]
+            ],
+            "href": "https://www.linkedin.com/posts/privacybydesign-digitalsovereignty-blockchain-ugcPost-7530605116727529472-iD5J/",
+            "image": {
+              "src": "/images/public-stack-policy/media-bc4eu-webinar.webp",
+              "alt": ""
+            },
+            "cta": "Learn more"
+          }
+        ]
+      },
+      "library": {
+        "heading": "Library",
+        "rows": [
+          {
+            "label": "How you start",
+            "value": "Source"
+          },
+          {
+            "label": "Who gets selected",
+            "value": "Q&A"
+          },
+          {
+            "label": "When you get Rewarded",
+            "value": "Evidence log"
+          },
+          {
+            "label": "What's judged",
+            "value": "Working code plus real adoption"
+          },
+          {
+            "label": "Typical work",
+            "value": "Applications, SDKs, running a node or protocol"
+          },
+          {
+            "label": "Best for",
+            "value": "Teams who know how to build products and grow the user base."
+          }
+        ]
+      }
+    }
+  ]
+}

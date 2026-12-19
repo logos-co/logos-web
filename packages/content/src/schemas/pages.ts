@@ -47,6 +47,12 @@ export type { RfpProgrammeCopySection } from './pages/rfp-programme'
 import { lambdaPrizeCopySectionSchema } from './pages/lambda-prize'
 export { lambdaPrizeCopySectionSchema } from './pages/lambda-prize'
 export type { LambdaPrizeCopySection } from './pages/lambda-prize'
+import { publicStackPolicyCopySectionSchema } from './pages/public-stack-policy'
+export { publicStackPolicyCopySectionSchema } from './pages/public-stack-policy'
+export type {
+  PublicStackPolicyCopySection,
+  PublicStackPolicySectionId,
+} from './pages/public-stack-policy'
 import { gatewayCopySectionSchema } from './pages/gateway'
 import { musterCopySectionSchema } from './pages/muster'
 import { fieldStationCaseStudyCopySectionSchema } from './pages/field-station-case-study'
@@ -487,6 +493,7 @@ export const pageSectionSchema = z.discriminatedUnion('componentType', [
   nodeReferralProgrammeCopySectionSchema,
   operatorsCopySectionSchema,
   lambdaPrizeCopySectionSchema,
+  publicStackPolicyCopySectionSchema,
   rfpProgrammeCopySectionSchema,
   manifestoCopySectionSchema,
   mediaCalendarCopySectionSchema,
