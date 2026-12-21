@@ -21,7 +21,7 @@ import { LambdaPrizePage } from '../_sections/lambda-prize-page'
 const copy = lambdaPrizeCopySectionSchema.parse(lambdaPrizePage.sections[0])
 const walletHref =
   'https://github.com/logos-co/lambda-prize/blob/master/prizes/LP-0021.md'
-const wallet = parsePrizeMarkdown(
+const parsedWallet = parsePrizeMarkdown(
   [
     '# LP-0021: LEZ Wallet [OPEN]',
     '**`Status: Open`**',
@@ -34,6 +34,8 @@ const wallet = parsePrizeMarkdown(
   'LP-0021',
   walletHref
 )
+if (!parsedWallet) throw new Error('Wallet fixture did not parse')
+const wallet = parsedWallet
 const draft = {
   ...wallet,
   id: 'LP-0022',

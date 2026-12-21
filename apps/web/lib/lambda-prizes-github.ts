@@ -21,7 +21,7 @@ export function parsePrizeMarkdown(
   raw: string,
   id: string,
   href: string
-): GithubPrize {
+): GithubPrize | null {
   const heading = raw.match(
     /^# (LP-\d+): (.+?)\s+\[(OPEN|DRAFT|CLOSED)\]\s*$/im
   )
@@ -39,9 +39,17 @@ export function parsePrizeMarkdown(
   }
 
   const structure = raw.split(/^## Prize Structure\s*$/im)[1]?.split(/^## /m)[0]
-  const amountText = structure?.match(
-    /^- \*\*Total Prize:\*\*\s*\$([\d,]+(?:\.\d{1,2})?)\s*$/m
-  )?.[1]
+  const prizeLine = structure?.match(
+    /^- \*\*Prize:\*\*\s*\$([\d,]+(?:\.\d{1,2})?)\b.*$/m
+  )
+  const amountText =
+    structure?.match(
+      /^- \*\*Total Prize:\*\*\s*\$([\d,]+(?:\.\d{1,2})?)\s*$/m
+    )?.[1] ??
+    prizeLine?.[0].match(
+      /total prize pool of \$([\d,]+(?:\.\d{1,2})?)\b/i
+    )?.[1] ??
+    prizeLine?.[1]
   const amount = amountText ? Number(amountText.replaceAll(',', '')) : null
   const size =
     structure?.match(/^- \*\*Effort:\*\*\s*(.+)$/m)?.[1]?.trim() ?? ''
@@ -49,7 +57,8 @@ export function parsePrizeMarkdown(
     status === 'open' &&
     (amount === null || !Number.isFinite(amount) || !size)
   ) {
-    throw new Error(`Invalid prize amount or effort in ${id}`)
+    console.warn(`Skipping ${id}: invalid prize amount or effort`)
+    return null
   }
 
   const summary =
@@ -72,7 +81,7 @@ export const fetchGithubPrizes = cache(async () => {
   if (files.length === 0)
     throw new Error('GitHub returned no prize specifications')
 
-  const prizes = await Promise.all(
+  const parsed = await Promise.all(
     files.map(async (file) => {
       const raw = await directory.read(file)
       if (!raw) throw new Error(`Failed to fetch prize ${file.name}`)
@@ -83,6 +92,7 @@ export const fetchGithubPrizes = cache(async () => {
       )
     })
   )
+  const prizes = parsed.filter((prize) => prize !== null)
   const awardedIds = new Set(
     solutionFiles
       .filter((file) => prizeFile.test(file.name))
