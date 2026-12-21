@@ -2,7 +2,7 @@ export type PressPublishTarget = 'staging' | 'live'
 export type PressPublishAction = 'publish' | 'retract'
 export type PressPublishRun = `${PressPublishAction}-${PressPublishTarget}`
 
-export type PressPublishButton = {
+export interface PressPublishButton {
   run: PressPublishRun
   label: string
   danger: boolean
