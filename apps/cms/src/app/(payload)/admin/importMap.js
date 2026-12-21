@@ -34,6 +34,7 @@ import { HorizontalRuleFeatureClient as HorizontalRuleFeatureClient_e70f5e05f09f
 import { WritingCount as WritingCount_6b96a7d57cc854177c6365a217dc3d18 } from '@/components/admin/press-fields'
 import { HtmlSourceWarning as HtmlSourceWarning_6b96a7d57cc854177c6365a217dc3d18 } from '@/components/admin/press-fields'
 import { RelationLabel as RelationLabel_6b96a7d57cc854177c6365a217dc3d18 } from '@/components/admin/press-fields'
+import { PressViewInProduction as PressViewInProduction_3354c5c534158aa6a5924017e4733510 } from '@/components/admin/press-view-in-production.tsx'
 import { HiddenPublishButton as HiddenPublishButton_eff21f8e3c112d205ed6bcb1ea85fe6f } from '@/components/admin/content-pr-save-button.tsx'
 import { LogosAdminIcon as LogosAdminIcon_3f85cd2944b0930640c630ac2df975a7 } from '@/components/admin/logos-admin-icon.tsx'
 import { SitePublishPanel as SitePublishPanel_0e3e0ee296df9afe69a0971fed5db9b3 } from '@/components/admin/site-publish-panel.tsx'
@@ -77,6 +78,7 @@ export const importMap = {
   "@/components/admin/press-fields#WritingCount": WritingCount_6b96a7d57cc854177c6365a217dc3d18,
   "@/components/admin/press-fields#HtmlSourceWarning": HtmlSourceWarning_6b96a7d57cc854177c6365a217dc3d18,
   "@/components/admin/press-fields#RelationLabel": RelationLabel_6b96a7d57cc854177c6365a217dc3d18,
+  "@/components/admin/press-view-in-production.tsx#PressViewInProduction": PressViewInProduction_3354c5c534158aa6a5924017e4733510,
   "@/components/admin/content-pr-save-button.tsx#HiddenPublishButton": HiddenPublishButton_eff21f8e3c112d205ed6bcb1ea85fe6f,
   "@/components/admin/logos-admin-icon.tsx#LogosAdminIcon": LogosAdminIcon_3f85cd2944b0930640c630ac2df975a7,
   "@/components/admin/site-publish-panel.tsx#SitePublishPanel": SitePublishPanel_0e3e0ee296df9afe69a0971fed5db9b3,

@@ -27,7 +27,7 @@ export interface PressRecordStateDependencies {
     payload: Payload,
     collection: PressPublishCollection,
     id: number
-  ) => Promise<RecordState>
+  ) => Promise<{ state: RecordState; liveUrl: string | null }>
 }
 
 const isRecordId = (value: unknown): boolean =>
@@ -55,6 +55,7 @@ export const createPressPublishGetHandler =
     const collection = params.get('collection')
     const id = params.get('id')
     let state: RecordState | undefined
+    let liveUrl: string | null = null
     let stateError: string | undefined
     if (
       recordState &&
@@ -64,7 +65,9 @@ export const createPressPublishGetHandler =
     ) {
       try {
         configureGithub()
-        state = await recordState(payload, collection, Number(id))
+        const result = await recordState(payload, collection, Number(id))
+        state = result.state
+        liveUrl = result.liveUrl
       } catch (error) {
         logWorkflowError('press-publish state', error)
         stateError = 'The site status could not be read.'
@@ -75,6 +78,7 @@ export const createPressPublishGetHandler =
         liveAllowed,
         ...(!liveAllowed && { liveBlockedReason: LIVE_DISABLED_MESSAGE }),
         ...(state && { state }),
+        ...(liveUrl && { liveUrl }),
         ...(stateError && { stateError }),
       },
       { headers: { 'Cache-Control': 'no-store' } }

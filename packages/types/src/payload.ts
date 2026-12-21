@@ -631,7 +631,7 @@ export interface CircleResource {
   createdAt: string;
 }
 /**
- * Save Draft keeps your work in the CMS. Use the Site panel to publish the article to staging or live.
+ * Save Draft keeps your work in the CMS. Use the Site panel to publish the article.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "press-articles".
@@ -795,7 +795,7 @@ export interface PressTag {
   createdAt: string;
 }
 /**
- * Save Draft keeps your work in the CMS. Use the Site panel to publish the episode to staging or live.
+ * Save Draft keeps your work in the CMS. Use the Site panel to publish the episode.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "press-episodes".

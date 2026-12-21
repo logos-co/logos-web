@@ -152,6 +152,9 @@ export const pressAdminComponents = {
   edit: {
     PublishButton:
       '@/components/admin/content-pr-save-button.tsx#HiddenPublishButton',
+    editMenuItems: [
+      '@/components/admin/press-view-in-production.tsx#PressViewInProduction',
+    ],
   },
 }
 
@@ -332,7 +335,7 @@ export const PressArticles: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'publishedAt', '_status', 'updatedAt'],
     description:
-      'Save Draft keeps your work in the CMS. Use the Site panel to publish the article to staging or live.',
+      'Save Draft keeps your work in the CMS. Use the Site panel to publish the article.',
     components: pressAdminComponents,
     ...pressPreviewAdmin('article'),
   },
@@ -378,7 +381,7 @@ export const PressEpisodes: CollectionConfig = {
       'updatedAt',
     ],
     description:
-      'Save Draft keeps your work in the CMS. Use the Site panel to publish the episode to staging or live.',
+      'Save Draft keeps your work in the CMS. Use the Site panel to publish the episode.',
     components: pressAdminComponents,
     ...pressPreviewAdmin('episode'),
   },

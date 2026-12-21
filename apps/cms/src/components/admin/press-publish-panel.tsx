@@ -12,6 +12,14 @@ import { useEffect, useState } from 'react'
 
 import type { RecordState } from '@/services/content-workflow/record-state'
 
+import {
+  PRESS_PUBLISH_DONE_EVENT,
+  pressPublishButtons,
+  pressPublishConfirm,
+  type PressPublishAction as Action,
+  type PressPublishRun,
+  type PressPublishTarget as Target,
+} from './press-publish-actions'
 import { publicationState } from './press-publish-state'
 import {
   DetailsLink,
@@ -19,9 +27,6 @@ import {
   RecordDetails,
   RecordStatePills,
 } from './record-state'
-
-type Target = 'staging' | 'live'
-type Action = 'publish' | 'retract'
 
 type StepKey =
   | 'save'
@@ -48,7 +53,7 @@ type PublishResponse = {
 }
 
 type Failure = {
-  run: `${Action}-${Target}`
+  run: PressPublishRun
   message: string
   at: string
 }
@@ -83,17 +88,7 @@ const plannedSteps = (
     : (['promote', 'live-build', 'notify'] as const)),
 ]
 
-const CONFIRM: Record<`${Action}-${Target}`, string> = {
-  'publish-staging': 'Publish this record to staging?',
-  'publish-live':
-    'Publish to logos.co? For an admin this also releases every other change already on staging.',
-  'retract-staging':
-    'Remove this record from staging? It stays in the CMS as a draft.',
-  'retract-live':
-    'Remove this record from logos.co? It stays in the CMS as a draft. For an admin this also releases every other change already on staging.',
-}
-
-const FAILED: Record<`${Action}-${Target}`, string> = {
+const FAILED: Record<PressPublishRun, string> = {
   'publish-staging': 'Publishing to staging failed.',
   'publish-live': 'Publishing to logos.co failed.',
   'retract-staging': 'Removing from staging failed.',
@@ -133,9 +128,7 @@ export const PressPublishPanel = () => {
   const isAdmin = (user as { role?: string } | null)?.role === 'admin'
   const [failure, setFailure] = useState<Failure | null>(null)
   const [copied, setCopied] = useState(false)
-  const [confirming, setConfirming] = useState<`${Action}-${Target}` | null>(
-    null
-  )
+  const [confirming, setConfirming] = useState<PressPublishRun | null>(null)
   const [alreadyLive, setAlreadyLive] = useState<Action | null>(null)
   const [panelStatus, setPanelStatus] = useState<PanelStatus | null>(null)
   const [refreshKey, setRefreshKey] = useState(0)
@@ -285,8 +278,14 @@ export const PressPublishPanel = () => {
       await refreshDocument().catch(() => undefined)
       setRunning(false)
       setRefreshKey((key) => key + 1)
+      window.dispatchEvent(new Event(PRESS_PUBLISH_DONE_EVENT))
     }
   }
+
+  const buttons = pressPublishButtons({
+    isAdmin,
+    liveAllowed: panelStatus?.liveAllowed !== false,
+  })
 
   const stepDetails = steps.filter((step) => step.message || step.url)
 
@@ -337,53 +336,40 @@ export const PressPublishPanel = () => {
         </p>
       ) : null}
       <div className="press-publish-panel__actions">
-        <Button
-          buttonStyle="secondary"
-          disabled={running}
-          margin={false}
-          onClick={() => setConfirming('publish-staging')}
-          size="medium"
-        >
-          Publish to staging
-        </Button>
-        <Button
-          buttonStyle="secondary"
-          disabled={running || Boolean(liveBlockedReason)}
-          margin={false}
-          onClick={() => setConfirming('publish-live')}
-          size="medium"
-          tooltip={liveBlockedReason ?? undefined}
-        >
-          Publish to live
-        </Button>
-        <Button
-          buttonStyle="secondary"
-          className="press-publish-panel__danger"
-          disabled={running}
-          margin={false}
-          onClick={() => setConfirming('retract-staging')}
-          size="medium"
-        >
-          Retract from staging
-        </Button>
-        <Button
-          buttonStyle="secondary"
-          className="press-publish-panel__danger"
-          disabled={running || Boolean(liveBlockedReason)}
-          margin={false}
-          onClick={() => setConfirming('retract-live')}
-          size="medium"
-          tooltip={liveBlockedReason ?? undefined}
-        >
-          Retract from live
-        </Button>
+        {buttons.map((button) => {
+          const blocked = button.needsLive ? liveBlockedReason : null
+          return (
+            <Button
+              buttonStyle={button.primary ? 'primary' : 'secondary'}
+              className={
+                button.danger ? 'press-publish-panel__danger' : undefined
+              }
+              disabled={
+                running || Boolean(blocked) || (!isAdmin && !panelStatus)
+              }
+              key={button.run}
+              margin={false}
+              onClick={() => setConfirming(button.run)}
+              size="medium"
+              tooltip={blocked ?? undefined}
+            >
+              {button.label}
+            </Button>
+          )
+        })}
       </div>
-      {liveBlockedReason ? (
+      {isAdmin && liveBlockedReason ? (
         <p className="press-publish-panel__note">{liveBlockedReason}</p>
+      ) : null}
+      {!isAdmin && panelStatus?.liveAllowed === false ? (
+        <p className="press-publish-panel__note">
+          Live publishing is off on this CMS, so these buttons use the staging
+          site.
+        </p>
       ) : null}
       {confirming ? (
         <div className="press-publish-panel__confirm" role="alertdialog">
-          <p>{CONFIRM[confirming]}</p>
+          <p>{pressPublishConfirm(confirming, isAdmin)}</p>
           <div className="press-publish-panel__actions">
             <Button
               buttonStyle="primary"
