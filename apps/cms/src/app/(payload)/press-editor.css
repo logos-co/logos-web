@@ -20,32 +20,10 @@
   min-height: 17rem;
 }
 
-.document-fields__edit:has(> .document-fields__fields > .press-form-row) {
-  --press-line: #dcdce4;
-  --press-surface: #f6f6f9;
-  --press-ink: #32324d;
-  --press-accent: #4945ff;
-  background: var(--press-surface);
-  color: var(--press-ink);
-  padding: clamp(16px, 2.5vw, 36px);
-}
-[data-theme='dark']
-  .document-fields__edit:has(> .document-fields__fields > .press-form-row) {
-  --press-line: #4a4a61;
-  --press-surface: #23232e;
-  --press-ink: #efeff4;
-  --press-accent: #b9b7ff;
-}
 .document-fields__fields:has(> .press-form-row) {
   display: grid;
-  gap: 24px;
+  gap: calc(var(--base) * 1.5);
   max-width: 1000px;
-  margin-inline: auto;
-  padding: clamp(16px, 2.3vw, 28px);
-  background: var(--theme-bg);
-  border: 1px solid var(--press-line);
-  border-radius: 5px;
-  box-shadow: 0 1px 5px #21213412;
 }
 .document-fields__fields:has(> .press-form-row) > * {
   min-width: 0;
@@ -54,7 +32,7 @@
 .press-form-row > .row__fields.row__fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--base);
   margin: 0;
 }
 .press-form-row > .row__fields.row__fields > * {
@@ -67,9 +45,9 @@
   padding-bottom: 5px;
 }
 .press-featured button {
-  border: 1px solid var(--press-line);
-  background: var(--press-surface);
-  border-radius: 4px;
+  border: 1px solid var(--theme-border-color);
+  background: var(--theme-elevation-50);
+  border-radius: var(--style-radius-s);
 }
 .press-featured button {
   display: flex;
@@ -89,16 +67,16 @@
   text-transform: uppercase;
 }
 .press-featured [data-selected='true'] {
-  color: var(--press-accent);
+  color: var(--theme-text);
   background: var(--theme-bg);
-  border-radius: 3px;
-  box-shadow: 0 0 0 1px var(--press-line);
+  border-radius: var(--style-radius-s);
+  box-shadow: 0 0 0 1px var(--theme-border-color);
 }
 .press-cover .upload-field-card {
   justify-content: center;
   padding: 10px;
-  border-color: var(--press-line);
-  background: var(--press-surface);
+  border-color: var(--theme-border-color);
+  background: var(--theme-elevation-50);
 }
 .press-cover .upload-relationship-details,
 .press-cover .upload-relationship-details__imageAndDetails {
@@ -127,7 +105,7 @@
 .press-cover .upload-relationship-details__actions {
   position: absolute;
   top: 92px;
-  border-radius: 3px;
+  border-radius: var(--style-radius-s);
   background: var(--theme-bg);
 }
 .press-count {
@@ -153,13 +131,6 @@
 .press-writing-field .fixed-toolbar {
   flex-wrap: wrap;
 }
-.press-relations .rs__multi-value {
-  flex-basis: 100%;
-  justify-content: space-between;
-  border: 1px solid var(--press-line);
-  background: var(--theme-bg);
-  padding: 6px 8px;
-}
 @media (max-width: 650px) {
   .press-form-row > .row__fields.row__fields {
     grid-template-columns: minmax(0, 1fr);
@@ -172,7 +143,7 @@
   flex-wrap: wrap;
   gap: 2px;
   padding: 4px 6px;
-  border-bottom: 1px solid var(--press-line, var(--theme-border-color));
+  border-bottom: 1px solid var(--theme-border-color);
   color: var(--theme-text);
 }
 .press-toolbar button,
@@ -180,7 +151,7 @@
   background: transparent;
   color: inherit;
   border: 0;
-  border-radius: 2px;
+  border-radius: var(--style-radius-s);
   min-height: 31px;
   min-width: 30px;
   padding: 3px 6px;
@@ -215,84 +186,13 @@
   width: 100%;
   min-height: 130px;
   margin: 0;
-  border: 1px solid var(--press-line);
-  border-radius: 4px;
-  background: var(--press-surface);
-  color: var(--press-accent);
+  border: 1px solid var(--theme-border-color);
+  border-radius: var(--style-radius-s);
+  background: var(--theme-elevation-50);
+  color: var(--theme-text);
 }
 .press-channels .array-field__header h3 {
   font-size: inherit;
-}
-.press-relations .relationship__wrap {
-  position: relative;
-}
-.press-relations .react-select-container,
-.press-relations .value-container {
-  width: 100%;
-}
-.press-relations .rs__control {
-  position: relative;
-  border: 0;
-  box-shadow: none;
-  align-items: flex-start;
-}
-.press-relations .rs__value-container {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 5px;
-  padding: 0;
-}
-.press-relations .rs__value-container--has-value .rs__input-container {
-  order: -1;
-  align-self: stretch;
-  min-height: 40px;
-  border: 1px solid var(--press-line);
-  border-radius: 4px;
-  margin: 0 0 6px;
-  padding: 0 80px 0 14px;
-  align-items: center;
-}
-.press-relations .rs__input-container[data-value='']::before {
-  content: 'Add relation';
-  grid-area: 1/2;
-  color: var(--theme-elevation-600);
-  pointer-events: none;
-}
-.press-relations
-  .rs__value-container:not(.rs__value-container--has-value)
-  .rs__input-container::before,
-.press-relations .rs__input-container:focus-within::before {
-  content: none;
-}
-.press-relations .rs__indicators {
-  position: absolute;
-  top: 0;
-  right: 38px;
-  height: 40px;
-}
-.press-relations .relationship-add-new {
-  position: absolute;
-  top: 0;
-  right: 0;
-  height: 40px;
-}
-.press-relations .rs__multi-value {
-  width: 100%;
-  margin: 0;
-  min-height: 44px;
-  align-items: center;
-}
-.press-relations .relationship--multi-value-label {
-  max-width: calc(100% - 32px);
-  color: var(--press-accent);
-}
-.press-relations .relationship--multi-value-label__text {
-  max-width: none;
-  white-space: normal;
-}
-.press-relations .rs__menu {
-  top: 40px;
 }
 
 .press-toolbar {
@@ -303,21 +203,8 @@
   max-width: 100%;
   height: 124px;
 }
-.press-relations .rs__input-container::before {
-  white-space: nowrap;
-}
-.press-relations .relationship--multi-value-label__content {
-  max-width: none;
-}
-.press-relations .rs__control .rs__value-container--has-value {
-  padding-inline: 0;
-}
-.press-relations .react-select {
-  border: 0;
-  box-shadow: none;
-}
 .press-channels > .array-field__add-row .btn__content {
-  color: var(--press-accent);
+  color: var(--theme-text);
 }
 .press-slug {
   position: relative;
@@ -334,7 +221,7 @@
   cursor: pointer;
   border: none;
   background: var(--theme-bg);
-  color: var(--press-accent);
+  color: var(--theme-text);
   font: inherit;
   font-size: 12px;
 }
@@ -347,4 +234,12 @@
   background: var(--theme-warning-50);
   color: var(--theme-elevation-800);
   line-height: 1.5;
+}
+.press-thumbnail {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--style-radius-s);
+  object-fit: cover;
+  background: var(--theme-elevation-100);
 }

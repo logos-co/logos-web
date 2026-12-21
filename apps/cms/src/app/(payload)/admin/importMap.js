@@ -5,6 +5,7 @@ import { TimezoneField as TimezoneField_675c144de479f7a98214bb815213c778 } from 
 import { PressPublishPanel as PressPublishPanel_3b2c8c997da0032b6195f1fee76e8671 } from '@/components/admin/press-publish-panel.tsx'
 import { PressSlug as PressSlug_6b96a7d57cc854177c6365a217dc3d18 } from '@/components/admin/press-fields'
 import { FeaturedSwitch as FeaturedSwitch_6b96a7d57cc854177c6365a217dc3d18 } from '@/components/admin/press-fields'
+import { PressThumbnailCell as PressThumbnailCell_46f71b66d40da37d6c09e0101d675411 } from '@/components/admin/press-thumbnail-cell'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { LexicalDiffComponent as LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -49,6 +50,7 @@ export const importMap = {
   "@/components/admin/press-publish-panel.tsx#PressPublishPanel": PressPublishPanel_3b2c8c997da0032b6195f1fee76e8671,
   "@/components/admin/press-fields#PressSlug": PressSlug_6b96a7d57cc854177c6365a217dc3d18,
   "@/components/admin/press-fields#FeaturedSwitch": FeaturedSwitch_6b96a7d57cc854177c6365a217dc3d18,
+  "@/components/admin/press-thumbnail-cell#PressThumbnailCell": PressThumbnailCell_46f71b66d40da37d6c09e0101d675411,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#LexicalDiffComponent": LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e,

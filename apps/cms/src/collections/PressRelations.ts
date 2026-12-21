@@ -37,6 +37,8 @@ import {
   pressRelationAdminComponents,
 } from './shared-fields'
 
+const showDescription = writingField('description')
+
 const unpublishShow = createUnpublishPullRequestHooks<PressShowDocLike>({
   collection: 'press-shows',
   save: deletePressShowAsPullRequest,
@@ -48,9 +50,9 @@ export const PressShows: CollectionConfig = {
   admin: {
     group: 'Press',
     useAsTitle: 'title',
-    defaultColumns: ['title', 'slug', '_status', 'updatedAt'],
+    defaultColumns: ['title', 'logo', '_status', 'updatedAt'],
     description:
-      'Publishing writes content/press/shows/<slug>.json. Renaming a show moves its episodes.',
+      'Podcast shows group episodes on the site. Renaming a show moves its episodes to the new address.',
     components: pressAdminComponents,
   },
   access: authenticatedCollectionAccess,
@@ -73,18 +75,45 @@ export const PressShows: CollectionConfig = {
   fields: [
     pressPublishField(),
     pressRow(
-      { name: 'title', type: 'text', required: true },
-      pressSlugField('title')
+      {
+        name: 'title',
+        type: 'text',
+        required: true,
+        admin: { description: 'Show name, as listeners see it.' },
+      },
+      pressSlugField('title', {
+        description:
+          'Part of the show address. Changing it moves every episode of the show.',
+      })
     ),
-    ...pressImageField('logo', 'Logo'),
-    writingField('description'),
-    pressRelations('hosts', 'Hosts', 'press-authors'),
+    ...pressImageField(
+      'logo',
+      'Logo',
+      'Square artwork shown on the show page and its episodes.'
+    ),
+    {
+      ...showDescription,
+      admin: {
+        ...showDescription.admin,
+        description: 'Short introduction shown on the show page.',
+      },
+    },
+    pressRelations(
+      'hosts',
+      'Hosts',
+      'press-authors',
+      'People who present the show. Pick existing authors or add a new one.'
+    ),
     {
       name: 'episodes',
       type: 'join',
       collection: 'press-episodes',
       on: 'show',
       defaultSort: '-publishedAt',
+      admin: {
+        description: 'Episodes of this show. Edit them under Episodes.',
+        defaultColumns: ['title', 'episodeNumber', 'publishedAt', '_status'],
+      },
     },
     pressLegacyIdField(),
     pressHtmlSourcesField(),
@@ -111,9 +140,9 @@ export const PressAuthors: CollectionConfig = {
   admin: {
     group: 'Press',
     useAsTitle: 'name',
-    defaultColumns: ['name', 'slug', 'updatedAt'],
+    defaultColumns: ['name', 'avatar', 'updatedAt'],
     description:
-      'Saving opens a PR that updates content/press/authors/en.json.',
+      'People credited on articles and episodes. Changes go live with the next article, episode or show that uses them.',
     components: pressRelationAdminComponents,
   },
   access: authenticatedCollectionAccess,
@@ -123,11 +152,22 @@ export const PressAuthors: CollectionConfig = {
     deletePressAuthorAsPullRequest
   ),
   fields: [
-    pressRow(
-      { name: 'name', type: 'text', required: true },
-      pressSlugField('name')
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      admin: { description: 'Full name, as shown in bylines.' },
+    },
+    pressSlugField('name', {
+      sidebar: true,
+      description:
+        'Short ID that links articles and episodes to this author. Rarely needs changing.',
+    }),
+    ...pressImageField(
+      'avatar',
+      'Avatar',
+      'Square photo shown next to the name.'
     ),
-    ...pressImageField('avatar', 'Avatar'),
     pressLegacyIdField(),
   ],
   timestamps: true,
@@ -139,8 +179,9 @@ export const PressTags: CollectionConfig = {
   admin: {
     group: 'Press',
     useAsTitle: 'name',
-    defaultColumns: ['name', 'slug', 'updatedAt'],
-    description: 'Saving opens a PR that updates content/press/tags/en.json.',
+    defaultColumns: ['name', 'updatedAt'],
+    description:
+      'Topics used to group articles and episodes. Changes go live with the next article, episode or show that uses them.',
     components: pressRelationAdminComponents,
   },
   access: authenticatedCollectionAccess,
@@ -150,10 +191,17 @@ export const PressTags: CollectionConfig = {
     deletePressTagAsPullRequest
   ),
   fields: [
-    pressRow(
-      { name: 'name', type: 'text', required: true },
-      pressSlugField('name')
-    ),
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+      admin: { description: 'Tag name, as shown on the site.' },
+    },
+    pressSlugField('name', {
+      sidebar: true,
+      description:
+        'Short ID that links articles and episodes to this tag. Rarely needs changing.',
+    }),
     pressLegacyIdField(),
   ],
   timestamps: true,
