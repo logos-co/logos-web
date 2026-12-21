@@ -152,6 +152,9 @@ export const pressAdminComponents = {
   edit: {
     PublishButton:
       '@/components/admin/content-pr-save-button.tsx#HiddenPublishButton',
+    editMenuItems: [
+      '@/components/admin/press-view-in-production.tsx#PressViewInProduction',
+    ],
   },
 }
 

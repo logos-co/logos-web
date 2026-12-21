@@ -1,3 +1,5 @@
+export const PRESS_PUBLISH_DONE_EVENT = 'press-publish:done'
+
 export type PressPublishTarget = 'staging' | 'live'
 export type PressPublishAction = 'publish' | 'retract'
 export type PressPublishRun = `${PressPublishAction}-${PressPublishTarget}`

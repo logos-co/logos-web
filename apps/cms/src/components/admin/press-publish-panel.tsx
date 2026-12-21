@@ -13,6 +13,7 @@ import { useEffect, useState } from 'react'
 import type { RecordState } from '@/services/content-workflow/record-state'
 
 import {
+  PRESS_PUBLISH_DONE_EVENT,
   pressPublishButtons,
   pressPublishConfirm,
   type PressPublishAction as Action,
@@ -277,6 +278,7 @@ export const PressPublishPanel = () => {
       await refreshDocument().catch(() => undefined)
       setRunning(false)
       setRefreshKey((key) => key + 1)
+      window.dispatchEvent(new Event(PRESS_PUBLISH_DONE_EVENT))
     }
   }
 

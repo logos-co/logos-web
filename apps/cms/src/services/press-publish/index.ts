@@ -99,12 +99,16 @@ export const loadPressRecordState = async (
     ),
     findOpenChangeRequest(payload, record.targetPath),
   ])
-  return pressRecordState({
-    stagingSha: combinedFileSha(stagingShas),
-    productionSha: combinedFileSha(productionShas),
-    openChange: open !== null,
-    cmsStatus: (latest as { _status?: string | null })._status,
-  })
+  const productionSha = combinedFileSha(productionShas)
+  return {
+    state: pressRecordState({
+      stagingSha: combinedFileSha(stagingShas),
+      productionSha,
+      openChange: open !== null,
+      cmsStatus: (latest as { _status?: string | null })._status,
+    }),
+    liveUrl: productionSha ? record.liveUrl : null,
+  }
 }
 
 export const publishPressRecord = createPressPublish({

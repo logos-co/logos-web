@@ -130,7 +130,7 @@ describe('press publish route', () => {
 })
 
 describe('press record state route', () => {
-  const get = (url: string, fail = false) =>
+  const get = (url: string, fail = false, live = true) =>
     createPressPublishGetHandler({
       getPayload: async () =>
         ({ auth: async () => ({ user: { id: 1 } }) }) as unknown as Payload,
@@ -140,15 +140,35 @@ describe('press record state route', () => {
         if (fail) throw new Error('GitHub is down')
         assert.equal(collection, 'press-articles')
         assert.equal(id, 7)
-        return { stage: 'on-staging', unpublishedChanges: true }
+        return {
+          state: { stage: 'on-staging', unpublishedChanges: true },
+          liveUrl: live ? 'https://logos.co/media/article/hello' : null,
+        }
       },
     })(new NextRequest(url))
 
-  it('returns the state of the requested record', async () => {
+  it('returns the state and production link of the requested record', async () => {
     assert.deepEqual(
       await (
         await get(
           'https://cms.example.com/api/press-publish?collection=press-articles&id=7'
+        )
+      ).json(),
+      {
+        liveAllowed: true,
+        state: { stage: 'on-staging', unpublishedChanges: true },
+        liveUrl: 'https://logos.co/media/article/hello',
+      }
+    )
+  })
+
+  it('leaves out the production link when the record is not live', async () => {
+    assert.deepEqual(
+      await (
+        await get(
+          'https://cms.example.com/api/press-publish?collection=press-articles&id=7',
+          false,
+          false
         )
       ).json(),
       {
