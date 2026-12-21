@@ -84,6 +84,7 @@ export const PressShows: CollectionConfig = {
       type: 'join',
       collection: 'press-episodes',
       on: 'show',
+      defaultSort: '-publishedAt',
     },
     pressLegacyIdField(),
     pressHtmlSourcesField(),

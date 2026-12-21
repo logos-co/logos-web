@@ -332,6 +332,7 @@ const unpublishArticle = createUnpublishPullRequestHooks<PressArticleDocLike>({
 export const PressArticles: CollectionConfig = {
   slug: 'press-articles',
   labels: { singular: 'Article', plural: 'Articles' },
+  defaultSort: '-publishedAt',
   admin: {
     group: 'Press',
     useAsTitle: 'title',
@@ -370,10 +371,18 @@ const unpublishEpisode = createUnpublishPullRequestHooks<PressEpisodeDocLike>({
 export const PressEpisodes: CollectionConfig = {
   slug: 'press-episodes',
   labels: { singular: 'Episode', plural: 'Episodes' },
+  defaultSort: '-publishedAt',
   admin: {
     group: 'Press',
     useAsTitle: 'title',
-    defaultColumns: ['title', 'show', 'episodeNumber', '_status', 'updatedAt'],
+    defaultColumns: [
+      'title',
+      'show',
+      'episodeNumber',
+      'publishedAt',
+      '_status',
+      'updatedAt',
+    ],
     description:
       'Saving keeps a draft. Publishing opens a PR that writes content/press/podcasts/<show>/<slug>/.',
     components: pressAdminComponents,
