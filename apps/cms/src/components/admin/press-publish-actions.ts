@@ -40,14 +40,14 @@ export const pressPublishButtons = ({
   return [
     {
       run: `publish-${target}`,
-      label: 'Publish',
+      label: liveAllowed ? 'Publish to production' : 'Publish to staging',
       danger: false,
       primary: true,
       needsLive: false,
     },
     {
       run: `retract-${target}`,
-      label: 'Retract',
+      label: liveAllowed ? 'Retract from production' : 'Retract from staging',
       danger: true,
       primary: false,
       needsLive: false,
@@ -68,11 +68,12 @@ const ADMIN_CONFIRM: Record<PressPublishRun, string> = {
 const EDITOR_CONFIRM: Record<PressPublishRun, string> = {
   'publish-staging':
     'Publish this record to the staging site? Live publishing is off on this CMS.',
-  'publish-live': 'Publish this record to logos.co?',
+  'publish-live':
+    'Publish this record to production? It goes live on logos.co.',
   'retract-staging':
     'Remove this record from the staging site? It stays in the CMS as a draft.',
   'retract-live':
-    'Remove this record from logos.co? It stays in the CMS as a draft.',
+    'Remove this record from production? It comes off logos.co and stays in the CMS as a draft.',
 }
 
 export const pressPublishConfirm = (

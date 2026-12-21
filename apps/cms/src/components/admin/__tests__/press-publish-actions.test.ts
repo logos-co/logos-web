@@ -13,17 +13,17 @@ const runs = (isAdmin: boolean, liveAllowed: boolean) =>
   ])
 
 describe('press publish buttons', () => {
-  it('gives editors one publish and one retract button that go live', () => {
+  it('gives editors one publish and one retract button for production', () => {
     assert.deepEqual(runs(false, true), [
-      ['publish-live', 'Publish'],
-      ['retract-live', 'Retract'],
+      ['publish-live', 'Publish to production'],
+      ['retract-live', 'Retract from production'],
     ])
   })
 
   it('points the editor buttons at staging where live publishing is off', () => {
     assert.deepEqual(runs(false, false), [
-      ['publish-staging', 'Publish'],
-      ['retract-staging', 'Retract'],
+      ['publish-staging', 'Publish to staging'],
+      ['retract-staging', 'Retract from staging'],
     ])
   })
 

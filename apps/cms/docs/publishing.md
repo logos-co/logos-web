@@ -124,9 +124,9 @@ not recorded there.
 ## Publishing a press record
 
 Press articles, episodes and shows can go all the way to the site from their record page, without
-the dashboard. Editors get two buttons in the sidebar, **Publish** and **Retract**, which run the
-live publish and the live retraction below (or the staging ones on a CMS where live publishing is
-off). Admins get **Publish to staging**, **Publish to live**, **Retract from staging** and
+the dashboard. Editors get two buttons in the sidebar, **Publish to production** and **Retract from
+production**, which run the live publish and the live retraction below (on a CMS where live
+publishing is off they become **Publish to staging** and **Retract from staging**). Admins get **Publish to staging**, **Publish to live**, **Retract from staging** and
 **Retract from live**. The API accepts every target from any signed-in user; the button set is a UI
 choice. The CMS merges its own PR, as **Add to staging** already does. These records have no Merge, Sync production or
 header publish button. The editor workflow is in [press.md](press.md#publishing-from-the-record).
