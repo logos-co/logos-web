@@ -297,7 +297,7 @@ export const PressPublishPanel = () => {
           disabled={running}
           margin={false}
           onClick={() => setConfirming('publish-staging')}
-          size="small"
+          size="medium"
         >
           Publish to staging
         </Button>
@@ -306,7 +306,7 @@ export const PressPublishPanel = () => {
           disabled={running || Boolean(liveBlockedReason)}
           margin={false}
           onClick={() => setConfirming('publish-live')}
-          size="small"
+          size="medium"
           tooltip={liveBlockedReason ?? undefined}
         >
           Publish to live
@@ -317,7 +317,7 @@ export const PressPublishPanel = () => {
           disabled={running}
           margin={false}
           onClick={() => setConfirming('retract-staging')}
-          size="small"
+          size="medium"
         >
           Retract from staging
         </Button>
@@ -327,7 +327,7 @@ export const PressPublishPanel = () => {
           disabled={running || Boolean(liveBlockedReason)}
           margin={false}
           onClick={() => setConfirming('retract-live')}
-          size="small"
+          size="medium"
           tooltip={liveBlockedReason ?? undefined}
         >
           Retract from live
@@ -350,7 +350,7 @@ export const PressPublishPanel = () => {
                 ]
                 void run(target, action)
               }}
-              size="small"
+              size="medium"
             >
               Confirm
             </Button>
@@ -358,7 +358,7 @@ export const PressPublishPanel = () => {
               buttonStyle="secondary"
               margin={false}
               onClick={() => setConfirming(null)}
-              size="small"
+              size="medium"
             >
               Cancel
             </Button>
