@@ -218,7 +218,7 @@ export interface Media {
   focalY?: number | null;
 }
 /**
- * Repo-backed page metadata and sections. Saving validates and writes content/pages/en/<slug>.json through a GitHub pull request.
+ * Page metadata and sections. Publishing checks the page and keeps it for review until you add it to staging.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
@@ -251,7 +251,7 @@ export interface Page {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Raw Builders Hub page settings. Saving validates and writes content/builders-hub/settings/en.json through a GitHub pull request.
+ * Raw Builders Hub page settings. Saving checks the settings and keeps them for review until you add them to staging.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "builder-hub-settings".
@@ -278,7 +278,7 @@ export interface BuilderHubSetting {
   createdAt: string;
 }
 /**
- * Settings for /builders-hub/ideas and /builders-hub/rfps listing pages. Saving writes the matching content/builders-hub/listings file through a GitHub pull request.
+ * Settings for the /builders-hub/ideas and /builders-hub/rfps listing pages. Saving keeps the change for review until you add it to staging.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "builder-listing-settings".
@@ -304,7 +304,7 @@ export interface BuilderListingSetting {
   createdAt: string;
 }
 /**
- * Repo-backed site settings. Saving validates and writes content/site/en/settings.json through a GitHub pull request.
+ * Site settings. Saving checks the settings and keeps the change for review until you add it to staging.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings-content".
@@ -331,7 +331,7 @@ export interface SiteSettingsContent {
   createdAt: string;
 }
 /**
- * Repo-backed site navigation. Saving validates and writes content/site/en/navigation.json through a GitHub pull request.
+ * Site navigation. Saving checks the navigation and keeps the change for review until you add it to staging.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-navigation-content".
@@ -358,7 +358,7 @@ export interface SiteNavigationContent {
   createdAt: string;
 }
 /**
- * Repo-backed site footer. Saving validates and writes content/site/en/footer.json through a GitHub pull request.
+ * Site footer. Saving checks the footer and keeps the change for review until you add it to staging.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-footer-content".
@@ -385,7 +385,7 @@ export interface SiteFooterContent {
   createdAt: string;
 }
 /**
- * Funded calls for builders to ship Logos-powered applications. Saving creates a GitHub pull request for review.
+ * Funded calls for builders to ship Logos-powered applications. Saving keeps the change for review until you add it to staging.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "rfps".
@@ -448,7 +448,7 @@ export interface Rfp {
   createdAt: string;
 }
 /**
- * Community-submitted concepts driving sovereignty forward. Saving creates a GitHub pull request for review.
+ * Community-submitted concepts driving sovereignty forward. Saving keeps the change for review until you add it to staging.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ideas".
@@ -631,7 +631,7 @@ export interface CircleResource {
   createdAt: string;
 }
 /**
- * Saving keeps a draft. Publishing opens a PR that writes content/press/articles/<slug>/.
+ * Save Draft keeps your work in the CMS. Use the Site panel to publish the article to staging or live.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "press-articles".
@@ -795,7 +795,7 @@ export interface PressTag {
   createdAt: string;
 }
 /**
- * Saving keeps a draft. Publishing opens a PR that writes content/press/podcasts/<show>/<slug>/.
+ * Save Draft keeps your work in the CMS. Use the Site panel to publish the episode to staging or live.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "press-episodes".

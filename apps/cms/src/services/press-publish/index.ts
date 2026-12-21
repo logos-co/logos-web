@@ -1,12 +1,13 @@
 import {
   compareProductionToStaging,
   getGithubConfig,
+  getOctokit,
   verifyContentDiff,
   loadGithubConfigFromEnv,
   readContentText,
   setGithubConfig,
 } from '@repo/content/github'
-import { getPayload } from 'payload'
+import { getPayload, type Payload } from 'payload'
 
 import {
   UNPUBLISH_RECEIPT_CONTEXT,
@@ -21,6 +22,10 @@ import {
   recordPromotion,
 } from '../content-workflow/record-release'
 import { syncProductionToStaging } from '../content-workflow/sync-production'
+import {
+  combinedFileSha,
+  pressRecordState,
+} from '../content-workflow/record-state'
 import { logWorkflowError } from '../github-errors'
 import { isProductionActionsAllowed } from '../production-access'
 import { triggerPublish } from '../site-publish'
@@ -31,7 +36,76 @@ import {
   createPressPublishPostHandler,
 } from './handlers'
 import { createPressPublish } from './publish-record'
-import { loadPressRecord } from './records'
+import { loadPressRecord, type PressPublishCollection } from './records'
+
+const findOpenChangeRequest = async (payload: Payload, targetPath: string) => {
+  const {
+    docs: [open],
+  } = await payload.find({
+    collection: 'content-change-requests',
+    depth: 0,
+    limit: 1,
+    sort: '-updatedAt',
+    where: {
+      targetPath: { equals: targetPath },
+      status: { equals: 'open' },
+    },
+  })
+  return open?.pullRequestNumber && open.commitSha
+    ? { pullRequestNumber: open.pullRequestNumber, commitSha: open.commitSha }
+    : null
+}
+
+const fileBlobSha = async (
+  path: string,
+  ref: string
+): Promise<string | null> => {
+  const { owner, repo } = getGithubConfig()
+  try {
+    const { data } = await getOctokit().repos.getContent({
+      owner,
+      repo,
+      path,
+      ref,
+    })
+    return Array.isArray(data) ? null : data.sha
+  } catch (error) {
+    if (error instanceof Error && 'status' in error && error.status === 404)
+      return null
+    throw error
+  }
+}
+
+export const loadPressRecordState = async (
+  payload: Payload,
+  collection: PressPublishCollection,
+  id: number
+) => {
+  const { stagingBranch, productionBranch } = getGithubConfig()
+  const [record, latest] = await Promise.all([
+    loadPressRecord(payload, collection, id),
+    payload.findByID({
+      collection,
+      id,
+      depth: 0,
+      draft: true,
+      overrideAccess: true,
+    }),
+  ])
+  const [stagingShas, productionShas, open] = await Promise.all([
+    Promise.all(record.files.map((path) => fileBlobSha(path, stagingBranch))),
+    Promise.all(
+      record.files.map((path) => fileBlobSha(path, productionBranch))
+    ),
+    findOpenChangeRequest(payload, record.targetPath),
+  ])
+  return pressRecordState({
+    stagingSha: combinedFileSha(stagingShas),
+    productionSha: combinedFileSha(productionShas),
+    openChange: open !== null,
+    cmsStatus: (latest as { _status?: string | null })._status,
+  })
+}
 
 export const publishPressRecord = createPressPublish({
   provider: SITE_PUBLISH_PROVIDER,
@@ -57,23 +131,7 @@ export const publishPressRecord = createPressPublish({
       )
     return receipt.pullRequest
   },
-  findOpenChangeRequest: async (payload, targetPath) => {
-    const {
-      docs: [open],
-    } = await payload.find({
-      collection: 'content-change-requests',
-      depth: 0,
-      limit: 1,
-      sort: '-updatedAt',
-      where: {
-        targetPath: { equals: targetPath },
-        status: { equals: 'open' },
-      },
-    })
-    return open?.pullRequestNumber && open.commitSha
-      ? { pullRequestNumber: open.pullRequestNumber, commitSha: open.commitSha }
-      : null
-  },
+  findOpenChangeRequest,
   awaitingLiveBuild: async (payload, targetPath) => {
     const { totalDocs } = await payload.count({
       collection: 'content-change-requests',
@@ -127,6 +185,7 @@ const routeDependencies = {
   configureGithub: () => setGithubConfig(loadGithubConfigFromEnv()),
   publish: publishPressRecord,
   productionAllowed: () => isProductionActionsAllowed(),
+  recordState: loadPressRecordState,
 }
 
 export const pressPublishGet = createPressPublishGetHandler(routeDependencies)

@@ -43,7 +43,7 @@ export const Ideas: CollectionConfig = {
     useAsTitle: 'title',
     description:
       'Community-submitted concepts driving sovereignty forward. ' +
-      'Saving creates a GitHub pull request for review.',
+      'Saving keeps the change for review until you add it to staging.',
   },
   access: authenticatedCollectionAccess,
   hooks: {

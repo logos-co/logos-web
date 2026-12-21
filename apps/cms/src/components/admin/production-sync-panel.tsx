@@ -1,6 +1,9 @@
 'use client'
 
+import { Button } from '@payloadcms/ui'
 import { useCallback, useEffect, useState } from 'react'
+
+import { DetailsLink, DetailsText, RecordDetails } from './record-state'
 
 type BranchSyncDecision =
   | {
@@ -150,59 +153,52 @@ export const ProductionSyncPanel = () => {
       ? response.promotion
       : null
 
+  const releaseStatus = !response
+    ? 'Checking status...'
+    : response.error
+      ? 'Release status unavailable.'
+      : response.updated ||
+          response.decision?.kind === 'already-synced' ||
+          response.promotion?.kind === 'release-pr-fast-forward'
+        ? 'Live matches staging.'
+        : response.decision?.kind === 'fast-forward' &&
+            response.canSync === false
+          ? 'Staging has changes that are not live yet. Only an admin can release them.'
+          : response.decision?.kind === 'fast-forward'
+            ? 'Staging has changes that are not live yet.'
+            : 'Staging has changes that need a maintainer before they go live.'
+
   return (
-    <div
-      style={{
-        alignItems: 'center',
-        background: 'var(--theme-elevation-50, #f7f7f7)',
-        border: '1px solid var(--theme-elevation-150, #dcdcdc)',
-        borderRadius: 6,
-        display: 'flex',
-        gap: 12,
-        justifyContent: 'space-between',
-        marginBottom: 'var(--base, 16px)',
-        padding: '12px 16px',
-      }}
-    >
-      <div style={{ fontSize: 13 }}>
-        <strong>Production branch sync</strong>
-        <div style={{ marginTop: 4, opacity: 0.78 }}>
-          {getStatusText(response)}
-        </div>
-        {response?.canSync === false && response.blockedReason && (
-          <div style={{ marginTop: 4, opacity: 0.78 }}>
-            {response.blockedReason}
-          </div>
-        )}
-        {releasePullRequest && (
-          <a
-            href={releasePullRequest.pullRequestUrl}
-            rel="noreferrer"
-            target="_blank"
-            style={{ cursor: 'pointer', display: 'inline-block', marginTop: 4 }}
-          >
-            Open release PR #{releasePullRequest.pullRequestNumber}
-          </a>
-        )}
+    <div className="record-banner">
+      <div className="record-banner__header">
+        <span>
+          <strong>Release to live</strong> {releaseStatus}
+        </span>
+        <Button
+          buttonStyle="secondary"
+          disabled={!canSync || pending}
+          margin={false}
+          onClick={() => void onSync()}
+          size="small"
+        >
+          {pending ? 'Releasing...' : 'Release to live'}
+        </Button>
       </div>
-      <button
-        type="button"
-        disabled={!canSync || pending}
-        onClick={() => void onSync()}
-        style={{
-          border: '1px solid var(--theme-elevation-300, #b8b8b8)',
-          borderRadius: 4,
-          background: 'var(--theme-bg, #fff)',
-          color: 'inherit',
-          cursor: !canSync || pending ? 'not-allowed' : 'pointer',
-          flexShrink: 0,
-          fontSize: 13,
-          fontWeight: 700,
-          padding: '8px 12px',
-        }}
-      >
-        {pending ? 'Syncing...' : 'Sync production'}
-      </button>
+      {response ? (
+        <RecordDetails hasError={Boolean(response.error)}>
+          <DetailsText tone={response.error ? 'error' : 'neutral'}>
+            {getStatusText(response)}
+          </DetailsText>
+          {response.canSync === false && response.blockedReason ? (
+            <DetailsText>{response.blockedReason}</DetailsText>
+          ) : null}
+          {releasePullRequest ? (
+            <DetailsLink href={releasePullRequest.pullRequestUrl}>
+              Release request #{releasePullRequest.pullRequestNumber}
+            </DetailsLink>
+          ) : null}
+        </RecordDetails>
+      ) : null}
     </div>
   )
 }

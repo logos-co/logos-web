@@ -1,16 +1,24 @@
 'use client'
 
 import {
+  Button,
+  useAuth,
   useDocumentInfo,
   useForm,
   useFormFields,
   useFormModified,
 } from '@payloadcms/ui'
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useState } from 'react'
+
+import type { RecordState } from '@/services/content-workflow/record-state'
 
 import { publicationState } from './press-publish-state'
-
-export const PRESS_PUBLISH_DONE_EVENT = 'press-publish:done'
+import {
+  DetailsLink,
+  DetailsText,
+  RecordDetails,
+  RecordStatePills,
+} from './record-state'
 
 type Target = 'staging' | 'live'
 type Action = 'publish' | 'retract'
@@ -26,7 +34,7 @@ type StepKey =
   | 'notify'
 
 type Step = {
-  key: StepKey
+  key: string
   status: 'pending' | 'done' | 'skipped' | 'failed'
   message: string
   url?: string
@@ -39,16 +47,25 @@ type PublishResponse = {
   error?: string
 }
 
-const STEP_LABELS: Record<StepKey, string> = {
-  save: 'Save and open the PR',
-  unpublish: 'Move to draft and open a removal PR',
-  relations: 'Publish linked authors and tags',
-  merge: 'Merge into staging',
-  'staging-build': 'Build staging',
-  promote: 'Move production up to staging',
-  'live-build': 'Build logos.co',
-  notify: 'Tell Discord',
+type Failure = {
+  run: `${Action}-${Target}`
+  message: string
+  at: string
 }
+
+const STEP_LABELS: Record<StepKey, string> = {
+  save: 'Save the changes',
+  unpublish: 'Move back to draft',
+  relations: 'Publish linked authors and tags',
+  merge: 'Add to staging',
+  'staging-build': 'Rebuild the staging site',
+  promote: 'Release staging to live',
+  'live-build': 'Rebuild logos.co',
+  notify: 'Announce on Discord',
+}
+
+const stepLabel = (key: string): string =>
+  key in STEP_LABELS ? STEP_LABELS[key as StepKey] : key
 
 const plannedSteps = (
   target: Target,
@@ -69,25 +86,26 @@ const plannedSteps = (
 const CONFIRM: Record<`${Action}-${Target}`, string> = {
   'publish-staging': 'Publish this record to staging?',
   'publish-live':
-    'Publish to logos.co? For an admin this also releases every other change already merged into staging.',
+    'Publish to logos.co? For an admin this also releases every other change already on staging.',
   'retract-staging':
     'Remove this record from staging? It stays in the CMS as a draft.',
   'retract-live':
-    'Remove this record from logos.co? It stays in the CMS as a draft. For an admin this also releases every other change already merged into staging.',
+    'Remove this record from logos.co? It stays in the CMS as a draft. For an admin this also releases every other change already on staging.',
 }
 
-const buttonStyle = (disabled: boolean, tone: 'neutral' | 'danger') =>
-  ({
-    border: `1px solid ${tone === 'danger' ? 'var(--theme-error-400, #e0707a)' : 'var(--theme-elevation-300, #b8b8b8)'}`,
-    borderRadius: 4,
-    background: 'var(--theme-bg, #fff)',
-    color: tone === 'danger' ? 'var(--theme-error-700, #b00020)' : 'inherit',
-    cursor: disabled ? 'not-allowed' : 'pointer',
-    fontSize: 13,
-    fontWeight: 700,
-    opacity: disabled ? 0.5 : 1,
-    padding: '6px 10px',
-  }) satisfies CSSProperties
+const FAILED: Record<`${Action}-${Target}`, string> = {
+  'publish-staging': 'Publishing to staging failed.',
+  'publish-live': 'Publishing to logos.co failed.',
+  'retract-staging': 'Removing from staging failed.',
+  'retract-live': 'Removing from logos.co failed.',
+}
+
+type PanelStatus = {
+  liveAllowed?: boolean
+  liveBlockedReason?: string
+  state?: RecordState
+  stateError?: string
+}
 
 const statusMark: Record<Step['status'], string> = {
   pending: '…',
@@ -96,18 +114,12 @@ const statusMark: Record<Step['status'], string> = {
   failed: '✗',
 }
 
-const statusColour: Record<Step['status'], string> = {
-  pending: 'var(--theme-elevation-650, #555)',
-  done: 'var(--theme-success-700, #1e6b3a)',
-  skipped: 'var(--theme-elevation-650, #555)',
-  failed: 'var(--theme-error-700, #b00020)',
-}
-
 export const PressPublishPanel = () => {
   const {
     collectionSlug,
     id,
     incrementVersionCount,
+    lastUpdateTime,
     setHasPublishedDoc,
     setUnpublishedVersionCount,
     unpublishedVersionCount,
@@ -117,35 +129,66 @@ export const PressPublishPanel = () => {
   const status = useFormFields(([fields]) => fields._status?.value)
   const [running, setRunning] = useState(false)
   const [steps, setSteps] = useState<Step[]>([])
-  const [error, setError] = useState<string | null>(null)
+  const { user } = useAuth()
+  const isAdmin = (user as { role?: string } | null)?.role === 'admin'
+  const [failure, setFailure] = useState<Failure | null>(null)
+  const [copied, setCopied] = useState(false)
   const [confirming, setConfirming] = useState<`${Action}-${Target}` | null>(
     null
   )
   const [alreadyLive, setAlreadyLive] = useState<Action | null>(null)
-  const [liveBlockedReason, setLiveBlockedReason] = useState<string | null>(
-    null
-  )
+  const [panelStatus, setPanelStatus] = useState<PanelStatus | null>(null)
+  const [refreshKey, setRefreshKey] = useState(0)
 
   useEffect(() => {
+    if (!collectionSlug || id === undefined || id === null) return
     let cancelled = false
-    void fetch('/api/press-publish', { credentials: 'same-origin' })
+    const params = new URLSearchParams({
+      collection: collectionSlug,
+      id: String(id),
+    })
+    void fetch(`/api/press-publish?${params.toString()}`, {
+      credentials: 'same-origin',
+    })
       .then(async (response) => {
-        const json = (await response.json()) as {
-          liveAllowed?: boolean
-          liveBlockedReason?: string
+        const json = (await response.json()) as PanelStatus & {
+          error?: string
         }
-        if (!cancelled && response.ok && json.liveAllowed === false)
-          setLiveBlockedReason(
-            json.liveBlockedReason ?? 'Live publishing is disabled.'
-          )
+        if (cancelled) return
+        setPanelStatus(
+          response.ok
+            ? json
+            : {
+                stateError:
+                  json.error ?? `The request failed (${response.status}).`,
+              }
+        )
       })
-      .catch(() => undefined)
+      .catch((caught: unknown) => {
+        if (!cancelled)
+          setPanelStatus({
+            stateError:
+              caught instanceof Error ? caught.message : String(caught),
+          })
+      })
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [collectionSlug, id, lastUpdateTime, refreshKey])
+
+  useEffect(() => {
+    if (!modified || running) return
+    setSteps([])
+    setFailure(null)
+    setAlreadyLive(null)
+  }, [modified, running])
 
   if (!collectionSlug || id === undefined || id === null) return null
+
+  const liveBlockedReason =
+    panelStatus?.liveAllowed === false
+      ? (panelStatus.liveBlockedReason ?? 'Live publishing is disabled.')
+      : null
 
   const refreshDocument = async () => {
     const response = await fetch(
@@ -165,7 +208,8 @@ export const PressPublishPanel = () => {
 
   const run = async (target: Target, action: Action) => {
     setConfirming(null)
-    setError(null)
+    setFailure(null)
+    setCopied(false)
     setAlreadyLive(null)
     setRunning(true)
     const needsSave =
@@ -188,7 +232,7 @@ export const PressPublishPanel = () => {
         planned[0] = {
           key: 'save',
           status: 'done',
-          message: 'Saved and opened the PR.',
+          message: 'Saved.',
         }
         setSteps([...planned])
       }
@@ -225,7 +269,11 @@ export const PressPublishPanel = () => {
         )
       setAlreadyLive(json.alreadyLive === true ? action : null)
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : String(caught))
+      setFailure({
+        run: `${action}-${target}`,
+        message: caught instanceof Error ? caught.message : String(caught),
+        at: new Date().toISOString(),
+      })
       setSteps((current) =>
         current.map((step) =>
           step.status === 'pending'
@@ -236,73 +284,110 @@ export const PressPublishPanel = () => {
     } finally {
       await refreshDocument().catch(() => undefined)
       setRunning(false)
-      window.dispatchEvent(new Event(PRESS_PUBLISH_DONE_EVENT))
+      setRefreshKey((key) => key + 1)
     }
   }
 
-  const ask = (action: Action, target: Target) => {
-    setConfirming(`${action}-${target}`)
+  const stepDetails = steps.filter((step) => step.message || step.url)
+
+  const copyFailure = async (current: Failure) => {
+    const [action, target] = current.run.split('-')
+    const report = [
+      'Press publish error',
+      `Record: ${collectionSlug} ${id}`,
+      `Action: ${action} ${target}`,
+      `Time: ${current.at}`,
+      `Page: ${window.location.href}`,
+      `Error: ${current.message}`,
+      'Steps:',
+      ...steps.map(
+        (step) =>
+          `- ${stepLabel(step.key)}: ${step.status}${step.message ? `, ${step.message}` : ''}${step.url ? ` (${step.url})` : ''}`
+      ),
+    ].join('\n')
+    try {
+      await navigator.clipboard.writeText(report)
+      setCopied(true)
+    } catch {
+      setCopied(false)
+    }
   }
+  const stepList = (
+    <ol aria-live="polite" className="press-publish-panel__steps">
+      {steps.map((step, index) => (
+        <li
+          className={`press-publish-panel__step press-publish-panel__step--${step.status}`}
+          key={`${index}-${step.key}`}
+        >
+          {statusMark[step.status]} {stepLabel(step.key)}
+        </li>
+      ))}
+    </ol>
+  )
 
   return (
-    <div className="press-publish-panel" style={{ marginBottom: 24 }}>
-      <div className="field-label" style={{ marginBottom: 8 }}>
-        Site
+    <div className="press-publish-panel">
+      <div className="press-publish-panel__header">
+        <span className="field-label">Site</span>
+        <RecordStatePills state={panelStatus?.state ?? null} />
       </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-        <button
-          type="button"
+      {panelStatus?.stateError ? (
+        <p className="press-publish-panel__note">
+          The site status is unavailable right now.
+        </p>
+      ) : null}
+      <div className="press-publish-panel__actions">
+        <Button
+          buttonStyle="secondary"
           disabled={running}
-          onClick={() => ask('publish', 'staging')}
-          style={buttonStyle(running, 'neutral')}
+          margin={false}
+          onClick={() => setConfirming('publish-staging')}
+          size="medium"
         >
           Publish to staging
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          buttonStyle="secondary"
           disabled={running || Boolean(liveBlockedReason)}
-          title={liveBlockedReason ?? undefined}
-          onClick={() => ask('publish', 'live')}
-          style={buttonStyle(running || Boolean(liveBlockedReason), 'neutral')}
+          margin={false}
+          onClick={() => setConfirming('publish-live')}
+          size="medium"
+          tooltip={liveBlockedReason ?? undefined}
         >
           Publish to live
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          buttonStyle="secondary"
+          className="press-publish-panel__danger"
           disabled={running}
-          onClick={() => ask('retract', 'staging')}
-          style={buttonStyle(running, 'danger')}
+          margin={false}
+          onClick={() => setConfirming('retract-staging')}
+          size="medium"
         >
           Retract from staging
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          buttonStyle="secondary"
+          className="press-publish-panel__danger"
           disabled={running || Boolean(liveBlockedReason)}
-          title={liveBlockedReason ?? undefined}
-          onClick={() => ask('retract', 'live')}
-          style={buttonStyle(running || Boolean(liveBlockedReason), 'danger')}
+          margin={false}
+          onClick={() => setConfirming('retract-live')}
+          size="medium"
+          tooltip={liveBlockedReason ?? undefined}
         >
           Retract from live
-        </button>
+        </Button>
       </div>
       {liveBlockedReason ? (
-        <p style={{ fontSize: 13, margin: '8px 0 0' }}>{liveBlockedReason}</p>
+        <p className="press-publish-panel__note">{liveBlockedReason}</p>
       ) : null}
       {confirming ? (
-        <div
-          role="alertdialog"
-          style={{
-            border: '1px solid var(--theme-elevation-150, #dcdcdc)',
-            borderRadius: 4,
-            fontSize: 13,
-            marginTop: 8,
-            padding: 8,
-          }}
-        >
-          <p style={{ margin: '0 0 8px' }}>{CONFIRM[confirming]}</p>
-          <div style={{ display: 'flex', gap: 8 }}>
-            <button
-              type="button"
+        <div className="press-publish-panel__confirm" role="alertdialog">
+          <p>{CONFIRM[confirming]}</p>
+          <div className="press-publish-panel__actions">
+            <Button
+              buttonStyle="primary"
+              margin={false}
               onClick={() => {
                 const [action, target] = confirming.split('-') as [
                   Action,
@@ -310,78 +395,75 @@ export const PressPublishPanel = () => {
                 ]
                 void run(target, action)
               }}
-              style={buttonStyle(false, 'neutral')}
+              size="medium"
             >
               Confirm
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
+              buttonStyle="secondary"
+              margin={false}
               onClick={() => setConfirming(null)}
-              style={buttonStyle(false, 'neutral')}
+              size="medium"
             >
               Cancel
-            </button>
+            </Button>
           </div>
         </div>
       ) : null}
-      {steps.length > 0 ? (
-        <ol
-          aria-live="polite"
-          style={{
-            fontSize: 13,
-            listStyle: 'none',
-            margin: '8px 0 0',
-            padding: 0,
-          }}
-        >
-          {steps.map((step, index) => (
-            <li key={`${index}-${step.key}`} style={{ marginBottom: 4 }}>
-              <span
-                style={{ color: statusColour[step.status], fontWeight: 700 }}
-              >
-                {statusMark[step.status]} {STEP_LABELS[step.key]}
-              </span>
-              {step.message ? (
-                <div style={{ color: 'var(--theme-elevation-650, #555)' }}>
-                  {step.message}{' '}
-                  {step.url ? (
-                    <a
-                      href={step.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Open
-                    </a>
-                  ) : null}
-                </div>
-              ) : null}
-            </li>
-          ))}
-        </ol>
-      ) : null}
+      {running ? stepList : null}
       {running ? (
-        <p style={{ fontSize: 13, margin: '8px 0 0' }}>
+        <p className="press-publish-panel__note">
           Working on it. This can take a minute.
         </p>
       ) : null}
-      {error ? (
-        <p
-          role="alert"
-          style={{
-            color: 'var(--theme-error-700, #b00020)',
-            fontSize: 13,
-            margin: '8px 0 0',
-          }}
-        >
-          {error}
-        </p>
+      {failure ? (
+        <div className="press-publish-panel__failure" role="alert">
+          <p className="press-publish-panel__error">
+            {FAILED[failure.run]} {failure.message}
+          </p>
+          <p className="press-publish-panel__note">
+            If you need help, copy the error and send it to the web team.
+          </p>
+          <div className="press-publish-panel__copy">
+            <Button
+              buttonStyle="secondary"
+              margin={false}
+              onClick={() => void copyFailure(failure)}
+              size="medium"
+            >
+              Copy error
+            </Button>
+            {copied ? (
+              <span className="press-publish-panel__note">Copied.</span>
+            ) : null}
+          </div>
+        </div>
       ) : null}
       {alreadyLive ? (
-        <p style={{ fontSize: 13, fontWeight: 700, margin: '8px 0 0' }}>
+        <p className="press-publish-panel__note">
           {alreadyLive === 'retract'
-            ? 'Already removed from live. Nothing to promote, so no build or Discord message.'
-            : 'Already live. Nothing to promote, so no build or Discord message.'}
+            ? 'Already removed from live. Nothing to release, so no rebuild or Discord message.'
+            : 'Already live. Nothing to release, so no rebuild or Discord message.'}
         </p>
+      ) : null}
+      {isAdmin && !running && steps.length > 0 ? (
+        <RecordDetails
+          hasError={steps.some((step) => step.status === 'failed')}
+        >
+          {stepList}
+          {stepDetails.map((step, index) => (
+            <span key={`${index}-${step.key}`}>
+              <DetailsText
+                tone={step.status === 'failed' ? 'error' : 'neutral'}
+              >
+                {stepLabel(step.key)}: {step.message}
+              </DetailsText>{' '}
+              {step.url ? (
+                <DetailsLink href={step.url}>Open</DetailsLink>
+              ) : null}
+            </span>
+          ))}
+        </RecordDetails>
       ) : null}
     </div>
   )
