@@ -198,6 +198,18 @@
   color: var(--theme-error-500);
 }
 
+.press-publish-panel__failure {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) / 2);
+}
+
+.press-publish-panel__copy {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--base) / 2);
+}
+
 .press-publish-panel__confirm {
   display: flex;
   flex-direction: column;

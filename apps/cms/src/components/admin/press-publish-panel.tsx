@@ -2,6 +2,7 @@
 
 import {
   Button,
+  useAuth,
   useDocumentInfo,
   useForm,
   useFormFields,
@@ -46,6 +47,12 @@ type PublishResponse = {
   error?: string
 }
 
+type Failure = {
+  run: `${Action}-${Target}`
+  message: string
+  at: string
+}
+
 const STEP_LABELS: Record<StepKey, string> = {
   save: 'Save the changes',
   unpublish: 'Move back to draft',
@@ -86,6 +93,13 @@ const CONFIRM: Record<`${Action}-${Target}`, string> = {
     'Remove this record from logos.co? It stays in the CMS as a draft. For an admin this also releases every other change already on staging.',
 }
 
+const FAILED: Record<`${Action}-${Target}`, string> = {
+  'publish-staging': 'Publishing to staging failed.',
+  'publish-live': 'Publishing to logos.co failed.',
+  'retract-staging': 'Removing from staging failed.',
+  'retract-live': 'Removing from logos.co failed.',
+}
+
 type PanelStatus = {
   liveAllowed?: boolean
   liveBlockedReason?: string
@@ -115,7 +129,10 @@ export const PressPublishPanel = () => {
   const status = useFormFields(([fields]) => fields._status?.value)
   const [running, setRunning] = useState(false)
   const [steps, setSteps] = useState<Step[]>([])
-  const [error, setError] = useState<string | null>(null)
+  const { user } = useAuth()
+  const isAdmin = (user as { role?: string } | null)?.role === 'admin'
+  const [failure, setFailure] = useState<Failure | null>(null)
+  const [copied, setCopied] = useState(false)
   const [confirming, setConfirming] = useState<`${Action}-${Target}` | null>(
     null
   )
@@ -162,7 +179,7 @@ export const PressPublishPanel = () => {
   useEffect(() => {
     if (!modified || running) return
     setSteps([])
-    setError(null)
+    setFailure(null)
     setAlreadyLive(null)
   }, [modified, running])
 
@@ -191,7 +208,8 @@ export const PressPublishPanel = () => {
 
   const run = async (target: Target, action: Action) => {
     setConfirming(null)
-    setError(null)
+    setFailure(null)
+    setCopied(false)
     setAlreadyLive(null)
     setRunning(true)
     const needsSave =
@@ -251,7 +269,11 @@ export const PressPublishPanel = () => {
         )
       setAlreadyLive(json.alreadyLive === true ? action : null)
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : String(caught))
+      setFailure({
+        run: `${action}-${target}`,
+        message: caught instanceof Error ? caught.message : String(caught),
+        at: new Date().toISOString(),
+      })
       setSteps((current) =>
         current.map((step) =>
           step.status === 'pending'
@@ -267,6 +289,29 @@ export const PressPublishPanel = () => {
   }
 
   const stepDetails = steps.filter((step) => step.message || step.url)
+
+  const copyFailure = async (current: Failure) => {
+    const [action, target] = current.run.split('-')
+    const report = [
+      'Press publish error',
+      `Record: ${collectionSlug} ${id}`,
+      `Action: ${action} ${target}`,
+      `Time: ${current.at}`,
+      `Page: ${window.location.href}`,
+      `Error: ${current.message}`,
+      'Steps:',
+      ...steps.map(
+        (step) =>
+          `- ${stepLabel(step.key)}: ${step.status}${step.message ? `, ${step.message}` : ''}${step.url ? ` (${step.url})` : ''}`
+      ),
+    ].join('\n')
+    try {
+      await navigator.clipboard.writeText(report)
+      setCopied(true)
+    } catch {
+      setCopied(false)
+    }
+  }
   const stepList = (
     <ol aria-live="polite" className="press-publish-panel__steps">
       {steps.map((step, index) => (
@@ -371,10 +416,28 @@ export const PressPublishPanel = () => {
           Working on it. This can take a minute.
         </p>
       ) : null}
-      {error ? (
-        <p className="press-publish-panel__error" role="alert">
-          {error}
-        </p>
+      {failure ? (
+        <div className="press-publish-panel__failure" role="alert">
+          <p className="press-publish-panel__error">
+            {FAILED[failure.run]} {failure.message}
+          </p>
+          <p className="press-publish-panel__note">
+            If you need help, copy the error and send it to the web team.
+          </p>
+          <div className="press-publish-panel__copy">
+            <Button
+              buttonStyle="secondary"
+              margin={false}
+              onClick={() => void copyFailure(failure)}
+              size="medium"
+            >
+              Copy error
+            </Button>
+            {copied ? (
+              <span className="press-publish-panel__note">Copied.</span>
+            ) : null}
+          </div>
+        </div>
       ) : null}
       {alreadyLive ? (
         <p className="press-publish-panel__note">
@@ -383,7 +446,7 @@ export const PressPublishPanel = () => {
             : 'Already live. Nothing to release, so no rebuild or Discord message.'}
         </p>
       ) : null}
-      {!running && steps.length > 0 ? (
+      {isAdmin && !running && steps.length > 0 ? (
         <RecordDetails
           hasError={steps.some((step) => step.status === 'failed')}
         >

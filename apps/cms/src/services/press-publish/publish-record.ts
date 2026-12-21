@@ -101,7 +101,7 @@ export interface PressPublishDependencies {
 export const LIVE_DISABLED_MESSAGE =
   'Live publishing is disabled on this CMS instance.'
 export const OTHER_CHANGES_MESSAGE =
-  'Production is also behind on changes from other records. Ask an admin to click Sync production, then try again.'
+  'Other changes are waiting on staging, and only an admin can release them to live. Ask an admin to finish this for you.'
 const CMS_UPLOAD_DIR = 'apps/web/public/cms/uploads/'
 
 class StepFailure extends Error {}
