@@ -190,7 +190,8 @@
         "rows": [
           {
             "label": "How you start",
-            "value": "Source"
+            "value": "Source",
+            "href": "https://www.youtube.com/watch?v=v_l67Z4MQ5U"
           },
           {
             "label": "Who gets selected",
@@ -198,7 +199,8 @@
           },
           {
             "label": "When you get Rewarded",
-            "value": "Evidence log"
+            "value": "Evidence log",
+            "href": "https://www.linkedin.com/posts/privacybydesign-digitalsovereignty-blockchain-ugcPost-7530605116727529472-iD5J/"
           },
           {
             "label": "What's judged",

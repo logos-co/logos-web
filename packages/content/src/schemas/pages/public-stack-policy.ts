@@ -60,7 +60,11 @@ export const publicStackPolicyCopySectionSchema = z.object({
   }),
   library: z.object({
     heading: text,
-    rows: z.array(z.object({ label: text, value: text })).min(1),
+    rows: z
+      .array(
+        z.object({ label: text, value: text, href: linkHrefSchema.optional() })
+      )
+      .min(1),
   }),
 })
 

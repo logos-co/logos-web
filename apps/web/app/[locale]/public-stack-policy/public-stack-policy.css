@@ -390,6 +390,7 @@
   padding: calc(100 * var(--psp-u)) var(--psp-gutter) calc(56 * var(--psp-u));
 }
 .psp-library-row {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: calc(8 * var(--psp-u));
@@ -402,4 +403,26 @@
 }
 .psp-library-row dd {
   margin: 0;
+}
+/* The whole row is the tap target. */
+.psp-library-link {
+  text-decoration-color: rgb(21 37 33 / 50%);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.psp-library-link::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+@media (hover: hover) {
+  .psp-library-link:hover {
+    text-decoration-line: underline;
+  }
+}
+/* Touch screens have no hover, so links stay underlined. */
+@media (hover: none) {
+  .psp-library-link {
+    text-decoration-line: underline;
+  }
 }
