@@ -4,6 +4,7 @@
 // The build is skipped when nothing the app builds from changed since the last
 // deployment of the branch: the app, the workspace packages it depends on,
 // packages/config and the root build files. Docs and tests are left out.
+// The site always builds on the branches the CMS publishes.
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
@@ -22,6 +23,11 @@ const rootFiles = [
 ]
 const ignored =
   /^((apps|packages)\/[^/]+\/)?docs\/|(^|\/)__tests__\/|(^|\/)(AGENTS|CHANGELOG|README)\.md$|\.test\.[cm]?[jt]sx?$/
+
+// The CMS publishes by calling a Deploy Hook for these branches, and the build
+// fetches the press content. A hook build looks like a push here, often of a
+// commit already skipped, so the git diff cannot tell whether it is needed.
+const rebuiltOnRequest = { 'apps/web': ['develop', 'master'] }
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'))
 const git = (...args) =>
@@ -91,6 +97,12 @@ const findBase = () => {
     owner && slug ? `https://github.com/${owner}/${slug}.git` : 'origin'
   git('fetch', '--quiet', '--depth=1', remote, previous || 'develop')
   return git('rev-parse', 'FETCH_HEAD')
+}
+
+const branch = process.env.VERCEL_GIT_COMMIT_REF
+if (rebuiltOnRequest[app]?.includes(branch)) {
+  console.log(`Building: ${branch} is rebuilt whenever the CMS publishes`)
+  process.exit(1)
 }
 
 try {
