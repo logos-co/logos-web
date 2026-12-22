@@ -17,9 +17,11 @@
   .psp-hero-intro,
   .psp .psp-body-l {
     line-height: 1.1;
+    text-wrap: pretty;
   }
   .psp-hero-intro {
     max-width: 715px;
+    text-wrap: balance;
   }
   .psp-focus-body {
     line-height: 1.2;
@@ -68,6 +70,34 @@
   .psp-do-image {
     aspect-ratio: 4 / 3;
   }
+
+  /* Figma's 10px labels are too small to read on a handheld screen. */
+  .psp .psp-eyebrow,
+  .psp .psp-cta > span,
+  .psp .psp-cta > span > span:first-child,
+  .psp-subnav-tab,
+  .psp-article-meta,
+  .psp-article-summary,
+  .psp-article-cta {
+    font-size: 12px;
+  }
+
+  /* Tabs fill the bar's height, so the whole bar is tappable. */
+  .psp-subnav-tabs {
+    padding-block: 0;
+  }
+  .psp-subnav-tab {
+    padding-block: 12px;
+  }
+
+  .psp-article-title {
+    max-width: 440px;
+    text-wrap: balance;
+  }
+
+  .psp-library-rows {
+    margin-top: 16px !important;
+  }
 }
 
 /* Tablet */
@@ -94,21 +124,33 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .psp-focus-card {
-    min-height: 200px;
+    min-height: 0;
+    padding-top: 48px;
   }
 
+  /* The summary moves under the title. */
   .psp-article-row {
     grid-template-columns: 107px minmax(0, 1fr) auto;
   }
+  .psp-article-thumb {
+    grid-row: 1 / span 2;
+    align-self: start;
+    margin-top: 12px;
+  }
   .psp-article-summary {
-    display: none;
+    grid-area: 2 / 2;
+    max-width: 560px;
+    padding-top: 0;
+  }
+  .psp-article-cta {
+    grid-area: 1 / 3;
   }
 }
 
 /* Large phone */
 @media (width < 768px) {
   .psp-hero-photo {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1;
   }
   .psp-hero-image {
     object-position: 67% center;
@@ -150,14 +192,22 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .psp-focus-card {
-    min-height: 0;
-    padding-top: 48px;
+    padding-top: 24px;
   }
 
+  .psp-article-rows {
+    margin-top: 24px !important;
+  }
   .psp-article-row {
     grid-template-columns: 107px minmax(0, 1fr);
     align-items: center;
   }
+  .psp-article-thumb {
+    grid-row: auto;
+    align-self: center;
+    margin-top: 0;
+  }
+  .psp-article-summary,
   .psp-article-cta {
     display: none;
   }
@@ -168,8 +218,15 @@
   .psp .psp-heading {
     font-size: 32px;
   }
+  .psp-hero-photo {
+    aspect-ratio: 4 / 5;
+  }
+  /* All four tabs fit from 360px. */
   .psp-subnav-tabs {
-    gap: 24px;
+    gap: 14px;
+  }
+  .psp-subnav-tab {
+    font-size: 11px;
   }
   .psp-do-grid {
     grid-template-columns: minmax(0, 1fr);
