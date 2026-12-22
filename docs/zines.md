@@ -25,7 +25,7 @@ An edition with `reader: true` links to its reader. Without a reader it links to
 
 ## Issue files
 
-Each readable edition has `content/zines/<locale>/<slug>.json`, and its PDF is committed under `apps/web/public/zine/`.
+Each readable edition has `content/zines/<locale>/<slug>.json`, and its PDF is committed under `apps/web/public/zine/`. Other sites can link to the PDFs but cannot fetch, embed or frame them; see [deployment](deployment.md#static-site-appsweb).
 
 ```ts
 interface ZineIssue {

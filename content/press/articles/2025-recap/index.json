@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 97,
+  "slug": "2025-recap",
+  "title": "State of the Logos Network: 2025 Recap",
+  "subtitle": "Your roundup of the last 12 months for the Logos movement",
+  "summary": "<p>Logos unifies, node programme announced, Circles multiply, Parallel Society awakens, and \"Farewell to Westphalia\" hits bookstores. Logos Press Engine rounds up the major developments from the Logos ecosystem in 2025.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-01-13T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos",
+    "logos-stack",
+    "parallel-society",
+    "circles"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_2025_new_identity_2fa76b2959.png",
+    "alt": "",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [],
+  "blocks": []
+}

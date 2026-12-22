@@ -10,6 +10,8 @@ import type { PublishEnvironment } from './environments'
 import type { PublishRun } from './publish-status'
 import { SITE_PUBLISH_PROVIDER, type PublishProvider } from './provider'
 import { DispatchUncertainError } from './dispatch-error'
+import { createSimulatedPublishApi } from './simulated-runs'
+import { readCmsRuntimeEnv } from '@/config/env'
 
 export interface GithubWorkflowRun {
   id: number
@@ -117,6 +119,11 @@ export const getGithubPublishClient = (): ReturnType<
   typeof createGithubPublishClient
 > => {
   const { owner, repo, stagingBranch } = getGithubConfig()
+  if (readCmsRuntimeEnv().siteBuildDispatchStubbed)
+    return createGithubPublishClient(
+      createSimulatedPublishApi(stagingBranch),
+      stagingBranch
+    )
   const octokit = getOctokit()
   return createGithubPublishClient(
     {

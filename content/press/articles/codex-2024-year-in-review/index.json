@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 253,
+  "slug": "codex-2024-year-in-review",
+  "title": "Codex 2024 Year in Review",
+  "summary": "As 2024 draws to a close, we at Codex are proud to reflect on the milestones, challenges, and breakthroughs that defined our journey this past year.",
+  "publishedAt": "2024-12-20T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "codex",
+    "codex-storage"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/507b60f96424b34a_codex_blog_181224_115d93a78c.png",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

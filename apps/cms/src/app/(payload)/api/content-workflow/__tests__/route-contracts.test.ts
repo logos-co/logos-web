@@ -19,6 +19,7 @@ const createPayload = ({ user = { id: 1 } }: { user?: unknown } = {}) =>
   ({
     auth: async () => ({ user }),
     find: async () => ({ docs: [] }),
+    count: async () => ({ totalDocs: 0 }),
   }) as never
 
 describe('content workflow route contracts', () => {
@@ -124,6 +125,7 @@ describe('content workflow route contracts', () => {
       pullRequestUrl: 'https://example.invalid/',
     }
     const handler = createRecentPrGetHandler({
+      readContentText: async () => '{}',
       listManagedPullRequests: async () => [live],
       getPayload: async () =>
         ({
@@ -135,6 +137,7 @@ describe('content workflow route contracts', () => {
               { ...row, pullRequestNumber: 5 },
             ],
           }),
+          count: async () => ({ totalDocs: 1 }),
         }) as never,
       loadGithubConfigFromEnv: () => ({}) as never,
       setGithubConfig: () => undefined,
@@ -144,7 +147,11 @@ describe('content workflow route contracts', () => {
         'http://localhost/api/content-workflow/recent-pr?collection=pages&slug=home'
       )
     )
-    const { pullRequests } = await response.json()
+    const { pullRequests, awaitingRelease, onStaging, pendingChange } =
+      await response.json()
+    assert.equal(awaitingRelease, true)
+    assert.equal(pendingChange, true)
+    assert.equal(onStaging, true)
     assert.equal(pullRequests.length, 1)
     assert.equal(pullRequests[0].pullRequestUrl, live.htmlUrl)
     assert.equal(pullRequests[0].headSha, live.headSha)
@@ -152,6 +159,7 @@ describe('content workflow route contracts', () => {
 
   it('rejects unauthenticated recent PR lookups', async () => {
     const handler = createRecentPrGetHandler({
+      readContentText: async () => '{}',
       listManagedPullRequests: async () => [],
       getPayload: async () => createPayload({ user: null }),
       loadGithubConfigFromEnv: () => ({ owner: 'logos-co' }) as never,
@@ -169,6 +177,7 @@ describe('content workflow route contracts', () => {
 
   it('rejects unsupported recent PR collections', async () => {
     const handler = createRecentPrGetHandler({
+      readContentText: async () => '{}',
       listManagedPullRequests: async () => [],
       getPayload: async () => createPayload(),
       loadGithubConfigFromEnv: () => ({ owner: 'logos-co' }) as never,
@@ -186,6 +195,7 @@ describe('content workflow route contracts', () => {
 
   it('returns 500 when recent PR GitHub config cannot load', async () => {
     const handler = createRecentPrGetHandler({
+      readContentText: async () => '{}',
       listManagedPullRequests: async () => [],
       getPayload: async () => createPayload(),
       loadGithubConfigFromEnv: () => {
@@ -443,6 +453,7 @@ describe('content workflow route contracts', () => {
   for (const [kind, pattern] of [
     ['release-pr-pending', /waiting for an approval/i],
     ['release-pr-refused', /ask an admin to enable content promotion/i],
+    ['release-pr-blocked', /ask a maintainer to close it/i],
   ] as const) {
     it(`explains a ${kind} result without recording a promotion`, async () => {
       const { POST } = syncHandlers({

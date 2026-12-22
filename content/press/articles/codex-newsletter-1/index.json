@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 262,
+  "slug": "codex-newsletter-1",
+  "title": "Codex July Updates",
+  "summary": "#Issue 01 – July 2024",
+  "publishedAt": "2024-08-02T00:00:00.000Z",
+  "authors": [
+    "sterlin-lujan"
+  ],
+  "tags": [
+    "codex",
+    "newsletter",
+    "data"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/390d581b4296ad6e_Codex_July_Banner_fea2fc1df9.png",
+    "alt": "",
+    "width": 2000,
+    "height": 1126,
+    "caption": "codex.storage"
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

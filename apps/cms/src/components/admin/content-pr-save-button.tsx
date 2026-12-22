@@ -1,6 +1,7 @@
 'use client'
 
 import {
+  Button,
   FormSubmit,
   toast,
   useDocumentInfo,
@@ -13,22 +14,29 @@ import {
   useOperation,
   useTranslation,
 } from '@payloadcms/ui'
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { getContentWorkflowCollection } from '@/services/content-workflow/collection-metadata'
+import {
+  contentRecordState,
+  stagingComparisonFor,
+  type RecordState,
+} from '@/services/content-workflow/record-state'
+
+import { openPullRequestsOnly } from './press-publish-state'
+import {
+  DetailsLink,
+  DetailsText,
+  RecordDetails,
+  RecordStatePills,
+} from './record-state'
 
 const toastId = 'content-pr-save-in-progress'
 const savedToastId = 'content-pr-save-created'
 
 type RecentPullRequest = {
   headSha: string
+  status?: string | null
   branchName?: string | null
   draft?: boolean | null
   pullRequestNumber?: number | null
@@ -36,6 +44,9 @@ type RecentPullRequest = {
 }
 
 type RecentPrResult = {
+  awaitingRelease?: boolean
+  pendingChange?: boolean
+  onStaging?: boolean
   pullRequests?: RecentPullRequest[]
   error?: string
 }
@@ -71,6 +82,8 @@ type BranchSyncLinks = {
 }
 
 type BranchSyncResponse = {
+  blockedReason?: string
+  canSync?: boolean
   decision?: BranchSyncDecision
   error?: string
   links?: BranchSyncLinks
@@ -80,6 +93,7 @@ type BranchSyncResponse = {
     | {
         kind:
           | 'release-pr'
+          | 'release-pr-blocked'
           | 'release-pr-fast-forward'
           | 'release-pr-pending'
           | 'release-pr-refused'
@@ -110,12 +124,6 @@ const getSyncStatusMessage = (
   return null
 }
 
-const useCollectionSlug = (): string | null => {
-  if (typeof window === 'undefined') return null
-  const match = window.location.pathname.match(/\/collections\/([^/]+)/)
-  return match?.[1] ? decodeURIComponent(match[1]) : null
-}
-
 const useFormSlug = (): string | undefined =>
   useFormFields(([fields]) => {
     const field = fields?.['slug']
@@ -143,133 +151,23 @@ const buildRecentPrHref = ({
   return `/api/content-workflow/recent-pr?${params.toString()}`
 }
 
-const actionButtonStyle = ({
-  disabled,
+const RELEASE_BLOCKED =
+  'Only an admin can release to live, from here or the Content Change Requests dashboard.'
+
+export const HiddenPublishButton = () => null
+
+export const ContentPrSaveButton = ({
+  saveButton = true,
+  variant = 'content',
 }: {
-  disabled?: boolean
-}): CSSProperties => ({
-  border: '1px solid var(--theme-elevation-300, #b8b8b8)',
-  borderRadius: 4,
-  background: 'var(--theme-bg, #fff)',
-  color: 'inherit',
-  cursor: disabled ? 'not-allowed' : 'pointer',
-  fontSize: 13,
-  fontWeight: 700,
-  opacity: disabled ? 0.5 : 1,
-  padding: '8px 12px',
-})
-
-const statusLinkStyle = ({
-  tone = 'neutral',
-}: {
-  tone?: 'neutral' | 'success'
-}): CSSProperties => ({
-  color:
-    tone === 'success'
-      ? 'var(--theme-success-700, #1e6b3a)'
-      : 'var(--theme-elevation-800, #333)',
-  fontSize: 12,
-  fontWeight: 700,
-  textDecoration: 'underline',
-  whiteSpace: 'nowrap',
-})
-
-const statusTextStyle = ({
-  tone = 'neutral',
-}: {
-  tone?: 'error' | 'neutral' | 'success' | 'warning'
-}): CSSProperties => ({
-  color:
-    tone === 'error'
-      ? 'var(--theme-error-700, #b00020)'
-      : tone === 'success'
-        ? 'var(--theme-success-700, #1e6b3a)'
-        : tone === 'warning'
-          ? 'var(--theme-warning-700, #8a5a00)'
-          : 'var(--theme-elevation-650, #555)',
-  fontSize: 12,
-  fontWeight: tone === 'neutral' ? 500 : 700,
-  whiteSpace: 'nowrap',
-})
-
-const toastContentStyle: CSSProperties = {
-  alignItems: 'center',
-  display: 'inline-flex',
-  flexWrap: 'wrap',
-  gap: 6,
-}
-
-const toastLinkStyle: CSSProperties = {
-  color: 'inherit',
-  cursor: 'pointer',
-  fontWeight: 700,
-  textDecoration: 'underline',
-}
-
-const getPullRequestLabel = (pullRequest: RecentPullRequest): string =>
-  `PR #${pullRequest.pullRequestNumber ?? '?'}`
-
-const getPullRequestToastContent = (
-  pullRequest: RecentPullRequest
-): ReactNode => {
-  if (!pullRequest.pullRequestUrl) return 'Pull request created.'
-
-  return (
-    <span style={toastContentStyle}>
-      <span>Pull request ready:</span>
-      <a
-        href={pullRequest.pullRequestUrl}
-        rel="noopener noreferrer"
-        style={toastLinkStyle}
-        target="_blank"
-      >
-        {getPullRequestLabel(pullRequest)}
-      </a>
-    </span>
-  )
-}
-
-const LoadingIcon = () => (
-  <svg
-    aria-hidden="true"
-    focusable="false"
-    height="14"
-    viewBox="0 0 16 16"
-    width="14"
-  >
-    <circle
-      cx="8"
-      cy="8"
-      fill="none"
-      opacity="0.3"
-      r="6"
-      stroke="currentColor"
-      strokeWidth="2"
-    />
-    <path
-      d="M14 8a6 6 0 0 0-6-6"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeWidth="2"
-    >
-      <animateTransform
-        attributeName="transform"
-        dur="0.8s"
-        from="0 8 8"
-        repeatCount="indefinite"
-        to="360 8 8"
-        type="rotate"
-      />
-    </path>
-  </svg>
-)
-
-export const ContentPrSaveButton = () => {
-  const { uploadStatus } = useDocumentInfo()
+  saveButton?: boolean
+  variant?: 'content' | 'press-relation'
+}) => {
+  const { collectionSlug, lastUpdateTime, uploadStatus } = useDocumentInfo()
+  const refreshAfter = saveButton ? 0 : lastUpdateTime
   const { submit } = useForm()
   const { t } = useTranslation()
-  const collection = useCollectionSlug()
+  const collection = collectionSlug ?? null
   const listingPage = useFormListingPage()
   const slug = useFormSlug()
   const modified = useFormModified()
@@ -280,6 +178,10 @@ export const ContentPrSaveButton = () => {
   const sawProcessingRef = useRef(false)
   const [showFeedback, setShowFeedback] = useState(false)
   const [recentPr, setRecentPr] = useState<RecentPullRequest | null>(null)
+  const [awaitingRelease, setAwaitingRelease] = useState(false)
+  const [pendingChange, setPendingChange] = useState(false)
+  const [onStaging, setOnStaging] = useState(true)
+  const [recentPrLoaded, setRecentPrLoaded] = useState(false)
   const [recentPrError, setRecentPrError] = useState<string | null>(null)
   const [mergeResult, setMergeResult] = useState<MergePrResult | null>(null)
   const [merging, setMerging] = useState(false)
@@ -287,16 +189,16 @@ export const ContentPrSaveButton = () => {
     null
   )
   const [syncing, setSyncing] = useState(false)
-  const [statusPanelDismissed, setStatusPanelDismissed] = useState(false)
 
   const disabled =
     (operation === 'update' && !modified) || uploadStatus === 'uploading'
   const pending = showFeedback || processing
+  const showStagingActions = variant === 'content'
 
   const startFeedback = () => {
     setShowFeedback(true)
     sawProcessingRef.current = false
-    toast.loading('Creating pull request...', { id: toastId })
+    toast.loading('Saving...', { id: toastId })
   }
 
   const loadSyncStatus = useCallback(async () => {
@@ -333,11 +235,15 @@ export const ContentPrSaveButton = () => {
           throw new Error(json.error ?? `request failed (${response.status})`)
         }
 
-        const pullRequest = json.pullRequests?.[0] ?? null
+        const pullRequest =
+          openPullRequestsOnly(json.pullRequests ?? [])[0] ?? null
         setRecentPr(pullRequest)
+        setAwaitingRelease(json.awaitingRelease === true)
+        setPendingChange(json.pendingChange === true)
+        setOnStaging(json.onStaging !== false)
         setRecentPrError(null)
         if (notify && pullRequest) {
-          toast.success(getPullRequestToastContent(pullRequest), {
+          toast.success('Saved.', {
             duration: 10000,
             id: savedToastId,
           })
@@ -345,6 +251,8 @@ export const ContentPrSaveButton = () => {
       } catch (error) {
         setRecentPr(null)
         setRecentPrError(error instanceof Error ? error.message : String(error))
+      } finally {
+        setRecentPrLoaded(true)
       }
     },
     [collection, listingPage, slug]
@@ -379,11 +287,7 @@ export const ContentPrSaveButton = () => {
   useEffect(() => {
     void loadRecentPullRequest()
     void loadSyncStatus()
-  }, [loadRecentPullRequest, loadSyncStatus])
-
-  useEffect(() => {
-    setStatusPanelDismissed(false)
-  }, [collection, listingPage, slug])
+  }, [refreshAfter, loadRecentPullRequest, loadSyncStatus])
 
   useHotkey(
     {
@@ -392,6 +296,7 @@ export const ContentPrSaveButton = () => {
       keyCodes: ['s'],
     },
     (event) => {
+      if (!saveButton) return
       event.preventDefault()
       event.stopPropagation()
 
@@ -404,18 +309,15 @@ export const ContentPrSaveButton = () => {
   const handleSubmit = () => {
     if (uploadStatus === 'uploading') return
 
-    setStatusPanelDismissed(false)
-    setRecentPr(null)
     setRecentPrError(null)
     setMergeResult(null)
     startFeedback()
-    return void submit()
+    void submit()
   }
 
   const onMerge = async () => {
     if (!recentPr?.pullRequestNumber) return
 
-    setStatusPanelDismissed(false)
     setMerging(true)
     setMergeResult(null)
     try {
@@ -437,6 +339,8 @@ export const ContentPrSaveButton = () => {
 
       setMergeResult(json)
       setRecentPr(null)
+      setPendingChange(false)
+      setAwaitingRelease(true)
       await loadSyncStatus()
     } catch (error) {
       setMergeResult({
@@ -448,7 +352,6 @@ export const ContentPrSaveButton = () => {
   }
 
   const onSync = async () => {
-    setStatusPanelDismissed(false)
     setSyncing(true)
     try {
       const response = await fetch('/api/content-workflow/sync-production', {
@@ -466,6 +369,7 @@ export const ContentPrSaveButton = () => {
               error: json.error ?? `request failed (${response.status})`,
             }
       )
+      if (response.ok && json.updated) setAwaitingRelease(false)
     } catch (error) {
       setSyncResponse({
         error: error instanceof Error ? error.message : String(error),
@@ -480,7 +384,11 @@ export const ContentPrSaveButton = () => {
     : false
   const canMerge = supportedCollection && Boolean(recentPr?.pullRequestNumber)
   const syncStatusMessage = getSyncStatusMessage(syncResponse)
+  const releaseBlocked =
+    syncResponse?.canSync === false &&
+    syncResponse.decision?.kind === 'fast-forward'
   const canSync =
+    syncResponse?.canSync !== false &&
     syncResponse?.decision?.kind === 'fast-forward' &&
     syncResponse.updated !== true &&
     !syncResponse.promotion
@@ -488,214 +396,132 @@ export const ContentPrSaveButton = () => {
     syncResponse?.promotion && syncResponse.promotion.kind !== 'fast-forward'
       ? syncResponse.promotion
       : null
-  const hasStatusDetails =
-    !statusPanelDismissed &&
-    Boolean(
-      recentPr?.pullRequestUrl ||
-      recentPr?.draft ||
-      mergeResult?.pullRequestUrl ||
-      syncResponse?.links?.productionBranchUrl ||
-      syncResponse?.links?.compareUrl ||
-      syncStatusMessage ||
-      recentPrError ||
-      mergeResult?.error ||
-      syncResponse?.error
-    )
+  const state: RecordState | null =
+    recentPrLoaded && syncResponse
+      ? contentRecordState({
+          openChange: Boolean(recentPr) || pendingChange,
+          awaitingRelease,
+          onStaging,
+          staging: syncResponse.updated
+            ? 'identical'
+            : stagingComparisonFor(syncResponse.decision?.kind),
+        })
+      : null
+  const errors = [
+    recentPrError ? `Change request lookup failed: ${recentPrError}` : null,
+    mergeResult?.error ? `Add to staging failed: ${mergeResult.error}` : null,
+    showStagingActions && syncResponse?.error
+      ? `Release status unavailable: ${syncResponse.error}`
+      : null,
+  ].filter((error): error is string => Boolean(error))
+  const showDetails = showStagingActions
+    ? Boolean(
+        recentPr?.pullRequestUrl ||
+        mergeResult?.pullRequestUrl ||
+        releasePullRequest ||
+        syncResponse?.links?.compareUrl ||
+        syncStatusMessage ||
+        releaseBlocked ||
+        errors.length > 0
+      )
+    : Boolean(recentPr?.pullRequestUrl || errors.length > 0)
 
   return (
-    <div
-      style={{
-        alignItems: 'flex-end',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 6,
-        position: 'relative',
-      }}
-    >
-      <div
-        style={{
-          alignItems: 'center',
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: 12,
-          justifyContent: 'flex-end',
-        }}
-      >
-        <FormSubmit
-          buttonId="action-save"
-          disabled={disabled}
-          extraButtonProps={{ style: { minWidth: 120 } }}
-          onClick={handleSubmit}
-          ref={ref}
-          size="medium"
-          type="button"
-        >
-          <span
-            style={{
-              alignItems: 'center',
-              display: 'inline-flex',
-              gap: 8,
-              justifyContent: 'center',
-            }}
+    <div className="record-bar">
+      <div className="record-bar__row">
+        {supportedCollection ? <RecordStatePills state={state} /> : null}
+        {saveButton ? (
+          <FormSubmit
+            buttonId="action-save"
+            disabled={disabled}
+            onClick={handleSubmit}
+            ref={ref}
+            size="medium"
+            type="button"
           >
-            {pending ? <LoadingIcon /> : null}
-            <span>{pending ? 'Creating PR...' : t('general:save')}</span>
-          </span>
-        </FormSubmit>
-        <button
-          type="button"
-          disabled={!canMerge || merging}
-          onClick={() => void onMerge()}
-          style={actionButtonStyle({ disabled: !canMerge || merging })}
-        >
-          {merging ? 'Merging...' : 'Merge'}
-        </button>
-        <button
-          type="button"
-          disabled={!canSync || syncing}
-          onClick={() => void onSync()}
-          style={actionButtonStyle({ disabled: !canSync || syncing })}
-        >
-          {syncing ? 'Syncing...' : 'Sync production'}
-        </button>
+            {pending ? 'Saving...' : t('general:save')}
+          </FormSubmit>
+        ) : null}
+        {showStagingActions ? (
+          <>
+            <Button
+              buttonStyle="secondary"
+              disabled={!canMerge || merging}
+              margin={false}
+              onClick={() => void onMerge()}
+              size="medium"
+            >
+              {merging ? 'Adding...' : 'Add to staging'}
+            </Button>
+            <Button
+              buttonStyle="secondary"
+              disabled={!canSync || syncing}
+              margin={false}
+              onClick={() => void onSync()}
+              size="medium"
+              tooltip={
+                releaseBlocked
+                  ? (syncResponse?.blockedReason ?? RELEASE_BLOCKED)
+                  : undefined
+              }
+            >
+              {syncing ? 'Releasing...' : 'Release to live'}
+            </Button>
+          </>
+        ) : null}
       </div>
-      {hasStatusDetails ? (
-        <div
-          style={{
-            alignItems: 'center',
-            background: 'var(--theme-bg, #fff)',
-            border: '1px solid var(--theme-elevation-150, #dcdcdc)',
-            borderRadius: 4,
-            boxShadow: '0 1px 2px rgba(0, 0, 0, 0.04)',
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '6px 12px',
-            justifyContent: 'flex-end',
-            maxWidth: 'min(920px, calc(100vw - 96px))',
-            padding: '6px 6px 6px 8px',
-            position: 'absolute',
-            right: 0,
-            top: 'calc(100% + 8px)',
-            zIndex: 2,
-          }}
-        >
+      {variant === 'press-relation' && state?.unpublishedChanges ? (
+        <p className="record-bar__note">
+          These changes go out with the next article, episode or show that uses
+          them.
+        </p>
+      ) : null}
+      {showDetails ? (
+        <RecordDetails hasError={errors.length > 0}>
           {recentPr?.pullRequestUrl ? (
-            <a
-              href={recentPr.pullRequestUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={statusLinkStyle({ tone: 'success' })}
-            >
-              PR #{recentPr.pullRequestNumber ?? '?'}
-            </a>
+            <DetailsLink href={recentPr.pullRequestUrl}>
+              Change request #{recentPr.pullRequestNumber ?? '?'}
+            </DetailsLink>
           ) : null}
-          {recentPr?.draft ? (
-            <span style={statusTextStyle({ tone: 'warning' })}>Draft PR</span>
+          {recentPr?.draft && showStagingActions ? (
+            <DetailsText>
+              The change request is a draft. Add to staging marks it ready for
+              review first.
+            </DetailsText>
           ) : null}
-          {mergeResult?.pullRequestUrl ? (
-            <a
-              href={mergeResult.pullRequestUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={statusLinkStyle({ tone: 'success' })}
-            >
-              Merged PR #{mergeResult.pullRequestNumber ?? '?'}
-            </a>
+          {showStagingActions && mergeResult?.pullRequestUrl ? (
+            <DetailsLink href={mergeResult.pullRequestUrl}>
+              Added change request #{mergeResult.pullRequestNumber ?? '?'}
+            </DetailsLink>
           ) : null}
-          {releasePullRequest ? (
-            <a
-              href={releasePullRequest.pullRequestUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={statusLinkStyle({})}
-            >
-              Release PR #{releasePullRequest.pullRequestNumber}
-            </a>
+          {showStagingActions && syncResponse?.links?.compareUrl ? (
+            <DetailsLink href={syncResponse.links.compareUrl}>
+              Compare staging and live
+            </DetailsLink>
           ) : null}
-          {syncResponse?.links?.productionBranchUrl ? (
-            <a
-              href={syncResponse.links.productionBranchUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={statusLinkStyle({})}
-            >
-              Production branch
-            </a>
+          {showStagingActions && releasePullRequest ? (
+            <DetailsLink href={releasePullRequest.pullRequestUrl}>
+              Release request #{releasePullRequest.pullRequestNumber}
+            </DetailsLink>
           ) : null}
-          {syncResponse?.links?.compareUrl ? (
-            <a
-              href={syncResponse.links.compareUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={statusLinkStyle({})}
-            >
-              Compare
-            </a>
+          {showStagingActions && releaseBlocked ? (
+            <DetailsText>{RELEASE_BLOCKED}</DetailsText>
           ) : null}
-          {syncStatusMessage ? (
-            <span
-              style={statusTextStyle({
-                tone:
-                  syncResponse?.decision?.kind === 'blocked'
-                    ? 'error'
-                    : 'success',
-              })}
+          {showStagingActions && syncStatusMessage ? (
+            <DetailsText
+              tone={
+                syncResponse?.decision?.kind === 'blocked' ? 'error' : 'neutral'
+              }
             >
               {syncStatusMessage}
-            </span>
+            </DetailsText>
           ) : null}
-          {recentPrError ? (
-            <span
-              style={statusTextStyle({ tone: 'error' })}
-              title={recentPrError}
-            >
-              PR lookup failed: {recentPrError}
-            </span>
-          ) : null}
-          {mergeResult?.error ? (
-            <span
-              style={statusTextStyle({ tone: 'error' })}
-              title={mergeResult.error}
-            >
-              Merge failed: {mergeResult.error}
-            </span>
-          ) : null}
-          {recentPr?.draft ? (
-            <span style={statusTextStyle({ tone: 'warning' })}>
-              Merge will mark it ready for review first.
-            </span>
-          ) : null}
-          {syncResponse?.error ? (
-            <span
-              style={statusTextStyle({ tone: 'error' })}
-              title={syncResponse.error}
-            >
-              Sync unavailable: {syncResponse.error}
-            </span>
-          ) : null}
-          <button
-            type="button"
-            aria-label="Hide status panel"
-            onClick={() => setStatusPanelDismissed(true)}
-            style={{
-              alignItems: 'center',
-              background: 'transparent',
-              border: 0,
-              borderRadius: 3,
-              color: 'var(--theme-elevation-650, #555)',
-              cursor: 'pointer',
-              display: 'inline-flex',
-              fontSize: 16,
-              height: 22,
-              justifyContent: 'center',
-              lineHeight: 1,
-              padding: 0,
-              width: 22,
-            }}
-          >
-            ×
-          </button>
-        </div>
+          {errors.map((error) => (
+            <DetailsText key={error} tone="error">
+              {error}
+            </DetailsText>
+          ))}
+        </RecordDetails>
       ) : null}
     </div>
   )

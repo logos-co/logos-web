@@ -79,7 +79,7 @@
                   {
                     "label": "Docs",
                     "variant": "secondary",
-                    "href": "https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network"
+                    "href": "https://docs.logos.co/mixnet/get-started/run-mix-network-of-storage-nodes"
                   },
                   {
                     "label": "Spec",
@@ -199,7 +199,7 @@
                   {
                     "label": "Docs",
                     "variant": "secondary",
-                    "href": "https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network"
+                    "href": "https://docs.logos.co/mixnet/get-started/run-mix-network-of-storage-nodes"
                   },
                   {
                     "label": "Spec",
@@ -319,7 +319,7 @@
                   {
                     "label": "Docs",
                     "variant": "secondary",
-                    "href": "https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network"
+                    "href": "https://docs.logos.co/mixnet/get-started/run-mix-network-of-storage-nodes"
                   },
                   {
                     "label": "Spec",
@@ -408,7 +408,7 @@
             "objective": "Developer Foundations",
             "releaseNotes": {
               "label": "Release Notes:",
-              "href": "https://roadmap.logos.co/testnets/v04"
+              "href": "https://roadmap.logos.co/testnets/v04-release"
             },
             "body": [
               "Testnet v0.4 introduces a transactional actor model for the Logos Execution Zone. It's a breaking change that sets the programming model developers can reliably build on going forward.",
@@ -439,7 +439,7 @@
                   {
                     "label": "Docs",
                     "variant": "secondary",
-                    "href": "https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network"
+                    "href": "https://docs.logos.co/mixnet/get-started/run-mix-network-of-storage-nodes"
                   },
                   {
                     "label": "Spec",
@@ -554,7 +554,7 @@
                   {
                     "label": "Docs",
                     "variant": "secondary",
-                    "href": "https://docs.logos.co/mixnet/get-started/send-anonymised-messages-over-the-mix-network"
+                    "href": "https://docs.logos.co/mixnet/get-started/run-mix-network-of-storage-nodes"
                   },
                   {
                     "label": "Spec",
@@ -755,7 +755,7 @@
                 "text": "If you are running a node, you will need to update your node to the latest version when a new release is published. Node operators will be informed when they need to update their software."
               },
               {
-                "text": "Normally, if you are running Basecamp or using a Logos-based application, you should not need to do anything when new releases are published. If there is a breaking change, we will announce when a manual update is required."
+                "text": "Basecamp doesn't update itself yet. Check the latest release when a testnet version ships, and update your apps from Basecamp."
               }
             ]
           },

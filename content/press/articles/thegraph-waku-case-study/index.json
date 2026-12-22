@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 178,
+  "slug": "thegraph-waku-case-study",
+  "title": "Deep Dive Into The Graph: Powered by Waku",
+  "summary": "Learn more about how The Graph uses Waku to build a decentralised data querying layer for blockchains",
+  "publishedAt": "2024-05-13T00:00:00.000Z",
+  "authors": [
+    "guru"
+  ],
+  "tags": [
+    "waku"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/waku_0e5db3f443c9_thegraph_7fe6f53112.png",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

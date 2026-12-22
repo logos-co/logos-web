@@ -73,26 +73,22 @@ export const findPullRequestByBranch = async (
   return data[0] ? toSummary(data[0]) : null
 }
 
-/**
- * Create a PR from a branch into `base`, by default the configured PR base
- * branch. Idempotent: if a PR already exists for the source branch, returns it.
- */
-export const createOrGetPullRequest = async ({
-  branchName,
-  base,
-  title,
-  body,
-  draft,
-}: {
+interface CreatePullRequestInput {
   branchName: string
   base?: string
   title: string
   body?: string
   draft?: boolean
-}): Promise<PullRequestSummary> => {
-  const existing = await findPullRequestByBranch(branchName, base)
-  if (existing) return existing
+}
 
+/** Create a PR from a branch into `base`, by default the configured PR base. */
+export const createPullRequest = async ({
+  branchName,
+  base,
+  title,
+  body,
+  draft,
+}: CreatePullRequestInput): Promise<PullRequestSummary> => {
   const octokit = getOctokit()
   const { owner, repo, prBaseBranch } = getGithubConfig()
   const { data } = await octokit.pulls.create({
@@ -109,6 +105,16 @@ export const createOrGetPullRequest = async ({
     changed_files: data.changed_files,
   })
 }
+
+/**
+ * Like `createPullRequest`, but returns the open PR for the source branch when
+ * one already exists.
+ */
+export const createOrGetPullRequest = async (
+  input: CreatePullRequestInput
+): Promise<PullRequestSummary> =>
+  (await findPullRequestByBranch(input.branchName, input.base)) ??
+  createPullRequest(input)
 
 export const getPullRequest = async (
   number: number

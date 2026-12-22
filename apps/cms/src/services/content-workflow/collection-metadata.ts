@@ -88,6 +88,31 @@ const CONTENT_WORKFLOW_COLLECTIONS = {
     label: 'RFP',
     targetPath: slugPath('content/builders-hub/rfps'),
   },
+  'press-articles': {
+    contentTypes: ['press-article'],
+    label: 'Press article',
+    targetPath: slugPath('content/press/articles'),
+  },
+  'press-episodes': {
+    contentTypes: ['press-episode'],
+    label: 'Press episode',
+    targetPath: () => null,
+  },
+  'press-shows': {
+    contentTypes: ['press-show'],
+    label: 'Press show',
+    targetPath: slugPath('content/press/shows', '.json'),
+  },
+  'press-authors': {
+    contentTypes: ['press-author'],
+    label: 'Press author',
+    targetPath: fixedPath('content/press/authors/en.json'),
+  },
+  'press-tags': {
+    contentTypes: ['press-tag'],
+    label: 'Press tag',
+    targetPath: fixedPath('content/press/tags/en.json'),
+  },
 } as const satisfies Record<string, ContentWorkflowCollection>
 
 export type ContentWorkflowCollectionSlug =

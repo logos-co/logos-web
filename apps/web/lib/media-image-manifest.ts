@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-import type { BlogArticleDetail, BlogPodcastDetail } from '@/lib/blog-content'
+import type { BlogArticleDetail, BlogPodcastDetail } from '@repo/media/content'
 import { env } from '@/lib/env'
 import {
   MEDIA_IMAGE_DIR,

@@ -27,7 +27,7 @@ export const SiteSettingsContent: CollectionConfig = {
     defaultColumns: ['slug', 'updatedAt'],
     useAsTitle: 'slug',
     description:
-      'Repo-backed site settings. Saving validates and writes content/site/en/settings.json through a GitHub pull request.',
+      'Site settings. Saving checks the settings and keeps the change for review until you add it to staging.',
   },
   access: noDeleteAccess,
   hooks: {
@@ -56,7 +56,7 @@ export const SiteNavigationContent: CollectionConfig = {
     defaultColumns: ['slug', 'updatedAt'],
     useAsTitle: 'slug',
     description:
-      'Repo-backed site navigation. Saving validates and writes content/site/en/navigation.json through a GitHub pull request.',
+      'Site navigation. Saving checks the navigation and keeps the change for review until you add it to staging.',
   },
   access: noDeleteAccess,
   hooks: {
@@ -85,7 +85,7 @@ export const SiteFooterContent: CollectionConfig = {
     defaultColumns: ['slug', 'updatedAt'],
     useAsTitle: 'slug',
     description:
-      'Repo-backed site footer. Saving validates and writes content/site/en/footer.json through a GitHub pull request.',
+      'Site footer. Saving checks the footer and keeps the change for review until you add it to staging.',
   },
   access: noDeleteAccess,
   hooks: {

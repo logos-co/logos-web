@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 11,
+  "slug": "state-of-the-logos-network-october-2023",
+  "title": "State of the Logos Network: October 2023",
+  "subtitle": "Logos mobilises, Waku scales, Codex at Stanford, Nomos explores design choices, and Vac publishes zkVM paper",
+  "summary": "<p>Logos recently stepped into the public eye, embarking on the path toward a network-state future. Our ecosystem is a hive of activity, building, refining, and broadcasting the network state thesis and the tech to actualise it. Logos Press Engine rounds up the major developments of recent months in this inaugural edition of State of the Logos Network.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2023-11-01T00:00:00.000Z",
+  "authors": [
+    "bathang"
+  ],
+  "tags": [
+    "logos",
+    "messaging",
+    "blockchain",
+    "storage",
+    "vac"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/ea570218_11b3_5d39_ba65_8005c69b2f05_7406b51979.png",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    },
+    {
+      "type": "article",
+      "slug": "logos-a-declaration-of-independence-in-cyberspace"
+    },
+    {
+      "type": "article",
+      "slug": "how-to-ethically-build-public-goods-infrastructure"
+    }
+  ],
+  "blocks": []
+}

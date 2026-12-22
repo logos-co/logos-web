@@ -50,7 +50,9 @@ In infrastructure mode, successful staging builds save the media and calendar th
 
 [apps/web/vercel.json](../apps/web/vercel.json) sets the build command for Vercel preview deployments.
 
-The web, API and CMS `vercel.json` files use [`scripts/vercel-ignore-build.mjs`](../scripts/vercel-ignore-build.mjs) as the ignored build step. It skips the build when nothing the app builds from changed since the last deployment of the branch, or since `develop` for a new branch. That covers the app, its workspace dependencies, `packages/config`, `content/` for apps using `@repo/content` and the root build files. Changes to docs folders, READMEs and tests are not counted. A redeploy, or a commit equal to the one it is compared with, always builds.
+It also sets response headers on the large static files under `/zine/`, `/brand-kit/` and `/videos/`. Vercel answers every static file with `Access-Control-Allow-Origin: *` by default, so another site could load the 100 MB zine PDF in its own viewer and bill the transfer to us. For those folders `Access-Control-Allow-Origin: https://logos.co` allows cross-origin `fetch` only from `https://logos.co`, `Cross-Origin-Resource-Policy: same-site` blocks `<video>`, `<img>` and `<embed>` from other sites while keeping `*.logos.co` working, and `Content-Security-Policy: frame-ancestors 'self'` blocks iframes. Links, downloads and new tabs still work. Jenkins hosting ignores `vercel.json`, so these headers only apply on Vercel.
+
+The web, API and CMS `vercel.json` files use [`scripts/vercel-ignore-build.mjs`](../scripts/vercel-ignore-build.mjs) as the ignored build step. It skips the build when nothing the app builds from changed since the last deployment of the branch, or since `develop` for a new branch. That covers the app, its workspace dependencies, `packages/config`, `content/` for apps using `@repo/content`, the `apps/web` copy, CSS and fonts the CMS press preview renders with, and the root build files. Changes to docs folders, READMEs and tests are not counted. A redeploy, or a commit equal to the one it is compared with, always builds.
 
 ### Content sync
 

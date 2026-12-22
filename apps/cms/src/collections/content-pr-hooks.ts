@@ -40,6 +40,13 @@ const getEditor = (user: User): SavePrEditor => ({
 const shouldSkipContentPr = (context: Record<string, unknown>): boolean =>
   context[SKIP_CONTENT_PR_CONTEXT] === true
 
+export const isPublishedContent = (doc: unknown): boolean => {
+  if (typeof doc !== 'object' || doc === null || !('_status' in doc))
+    return true
+  const status = (doc as { _status: unknown })._status
+  return status === undefined || status === null || status === 'published'
+}
+
 // Take the same record lock before an update locks the row or a deletion locks the list.
 export const lockResourceBeforeChange: CollectionBeforeChangeHook = async ({
   collection,
@@ -82,7 +89,8 @@ export const createChangePullRequestHook =
     save,
   }: CreateChangePullRequestHookInput<TDoc>): CollectionAfterChangeHook =>
   async ({ context, doc, previousDoc, req }) => {
-    if (shouldSkipContentPr(context) || !req.user) return doc
+    if (shouldSkipContentPr(context) || !req.user || !isPublishedContent(doc))
+      return doc
 
     const result = await save({
       doc: doc as TDoc,
@@ -123,6 +131,80 @@ export function createResourceChangePullRequestHook<TDoc>(
   }
 }
 
+const hasStatus = (doc: unknown, status: 'draft' | 'published'): boolean =>
+  typeof doc === 'object' &&
+  doc !== null &&
+  '_status' in doc &&
+  (doc as { _status: unknown })._status === status
+
+export const UNPUBLISH_RECEIPT_CONTEXT = 'unpublishReceipt'
+
+export interface UnpublishReceipt {
+  pullRequest?: { pullRequestNumber: number; commitSha: string } | null
+}
+
+const isUnpublishReceipt = (value: unknown): value is UnpublishReceipt =>
+  typeof value === 'object' && value !== null
+
+const publishedRowKey = (collection: string, id: unknown): string =>
+  `publishedRow:${collection}:${String(id)}`
+
+export const createUnpublishPullRequestHooks = <TDoc>({
+  collection,
+  save,
+}: CreateDeletePullRequestHookInput<TDoc>): {
+  beforeChange: CollectionBeforeChangeHook
+  afterChange: CollectionAfterChangeHook
+} => ({
+  beforeChange: async ({ context, data, operation, originalDoc, req }) => {
+    if (
+      operation !== 'update' ||
+      shouldSkipContentPr(context) ||
+      !req.user ||
+      !originalDoc ||
+      data._status !== 'draft'
+    )
+      return data
+    const stored: unknown = await req.payload.db.findOne({
+      collection,
+      where: { id: { equals: originalDoc.id } },
+      req,
+    })
+    if (hasStatus(stored, 'published'))
+      context[publishedRowKey(collection, originalDoc.id)] = stored
+    return data
+  },
+  afterChange: async ({ context, doc, req }) => {
+    const key = publishedRowKey(collection, (doc as { id: unknown }).id)
+    const published = context[key]
+    if (!published || !req.user) return doc
+    delete context[key]
+    const stored = await req.payload.db.findOne({
+      collection,
+      where: { id: { equals: (doc as { id: string | number }).id } },
+      select: { _status: true },
+      req,
+    })
+    if (!hasStatus(stored, 'draft')) return doc
+
+    const result = await save({
+      doc: published as TDoc,
+      payload: req.payload,
+      req,
+      editor: getEditor(req.user),
+    })
+    const receipt = context[UNPUBLISH_RECEIPT_CONTEXT]
+    if (isUnpublishReceipt(receipt))
+      receipt.pullRequest = result.unchanged
+        ? null
+        : {
+            pullRequestNumber: result.pullRequestNumber,
+            commitSha: result.commitSha,
+          }
+    return doc
+  },
+})
+
 export const createDeletePullRequestHook =
   <TDoc>({
     collection,
@@ -137,6 +219,7 @@ export const createDeletePullRequestHook =
       req,
       depth: 0,
     })) as TDoc
+    if (!isPublishedContent(doc)) return
 
     await save({
       doc,

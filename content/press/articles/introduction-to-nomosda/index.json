@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 215,
+  "slug": "introduction-to-nomosda",
+  "title": "Introduction to NomosDA",
+  "summary": "NomosDA provides a mechanism that guarantees that all data from Nomos zones are accessible and verifiable by every network participant.",
+  "publishedAt": "2024-12-20T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "data-availability",
+    "nomosda"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/38e84db71690e14c_nomos_blog_nomos_DA_cf9845f226.png",
+    "alt": "",
+    "width": 1200,
+    "height": 800
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

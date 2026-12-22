@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 194,
+  "slug": "participating-in-nomos-bedrock-services",
+  "title": "Participating in Nomos Bedrock Services",
+  "summary": "Participating in Nomos Bedrock Services allows node operators to contribute to Nomos while earning rewards.",
+  "publishedAt": "2025-10-06T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "bedrock-services"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/d0ee0a4903bd49a5_Frame_32_min_7e9c3af229.png",
+    "alt": "",
+    "width": 1440,
+    "height": 960
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

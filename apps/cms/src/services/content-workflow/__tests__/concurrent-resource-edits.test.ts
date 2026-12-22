@@ -125,6 +125,16 @@ async function resourceGitFixture(
     readContentJson: async (file, ref) =>
       JSON.parse(git('show', `${ref}:${file}`)),
     getBranchSha: async () => base,
+    getFileBlobShas: async (files, ref) =>
+      new Map(
+        files.flatMap((file) => {
+          try {
+            return [[file, git('rev-parse', `${ref}:${file}`)] as const]
+          } catch {
+            return []
+          }
+        })
+      ),
     createBranchAtSha: async ({ newBranch }) => {
       assert.equal(branch, '')
       branch = newBranch

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 160,
+  "slug": "prifi-hazards",
+  "title": "Mitigating Hazards from Inside and Outside Transactions with PriFi",
+  "subtitle": "Two hazard classes threaten transactions: those inside the deal and (potentially) everyone else",
+  "summary": "<p><a href=\"https://logos.co/prifi\">PriFi</a>, or private finance, is not about absolute secrecy, and it’s not about evading regulations. It’s about user-operated financial infrastructure, purpose-built to shield sensitive information from adversaries positioned to exploit it.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-10-08T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "prifi",
+    "tech",
+    "privacy"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/Pri_Fi_Blog_11_49a1bceb79.png",
+    "alt": "",
+    "width": 1800,
+    "height": 945
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_prifi_hazards_073fde7392.jpg",
+    "alt": "og-prifi-hazards.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "september-2026"
+    },
+    {
+      "type": "article",
+      "slug": "logos-testnet-v03-live"
+    }
+  ],
+  "blocks": []
+}

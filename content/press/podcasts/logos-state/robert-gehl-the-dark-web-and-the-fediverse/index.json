@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 39,
+  "slug": "robert-gehl-the-dark-web-and-the-fediverse",
+  "title": "Robert Gehl: The Dark Web & the Fediverse",
+  "summary": "<p>Robert Gehl and Jarrad Hope discussed the misconceptions and societal impacts of dark web technologies, emphasizing how they're often unfairly characterized by their negative uses, overshadowing their potential for positive, discreet communication and community building.&nbsp;</p><p>Gehl shares his exploration into alternative social media and encryption technologies' ethical implications, particularly focusing on anonymity's role in protecting users' identities and enabling free speech. Through their dialogue, they touch on the challenges of decentralization and the struggle against the centralization tendencies of large tech companies, highlighting the importance of maintaining small, interconnected communities over large, dominant networks.&nbsp;</p><p>The conversation also explores the idea of creating a cyber-state or virtual space that respects privacy and freedom, underscoring the necessity of encrypted communication as a fundamental right and safeguard against tyranny.</p><p>RESOURCES:</p><p>Jarrad Hope X -&nbsp;<a href=\"https://twitter.com/jarradhope_\">https://twitter.com/jarradhope_</a></p><p>Robert Gehl:&nbsp;<a href=\"https://www.robertwgehl.org/\">https://www.robertwgehl.org/</a></p><p><i>Move Slowly and Building Bridges: Mastodon, the Fediverse, and the Struggle for Democratic Social Media</i>:&nbsp;<a href=\"https://fossacademic.tech/2023/08/17/OxfordUP.html\">https://fossacademic.tech/2023/08/17/OxfordUP.html</a></p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2024-04-24T00:00:00.000Z",
+  "authors": [],
+  "tags": [
+    "dark-web",
+    "decentralised",
+    "social-media",
+    "encryption"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/LSP_Robert_Gehl_0009_1_faa6312e55.png",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": [],
+  "show": "logos-state",
+  "episodeNumber": 9,
+  "channels": [
+    {
+      "name": "Youtube",
+      "url": "https://youtu.be/0I7ZVi16x2o"
+    },
+    {
+      "name": "Spotify",
+      "url": "https://open.spotify.com/episode/4YvU3IbMEadLyMep6CvDCS?si=D8KrquDdSWmYhbrdCu14_w"
+    },
+    {
+      "name": "Apple_Podcasts",
+      "url": "https://podcasts.apple.com/us/podcast/logos-podcast-with-jarrad-hope/id1000457699?i=1000653468559"
+    },
+    {
+      "name": "Simplecast",
+      "url": "https://the-bitcoin-podcast-network.simplecast.com/episodes/robert-gehl-the-dark-web-the-fediverse-logos-podcast-with-jarrad-hope"
+    }
+  ],
+  "credits": "<p>Episode host - Jarrad Hope</p><p>Produced by - Christian Noguera&nbsp;</p><p>Edited by - Christian Noguera</p><section class=\"footnotes-container\">&nbsp;</section>"
+}

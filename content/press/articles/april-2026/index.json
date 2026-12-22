@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 125,
+  "slug": "april-2026",
+  "title": "State of the Logos Network: April 2026",
+  "subtitle": "Your roundup of recent developments from the Logos social movement and tech stack",
+  "summary": "<p>Logos Testnet v0.1.2 now live, Testnet v0.1 stats show stability, λPrize rewarding developers, Privacy Builders Bootcamp online and IRL. Logos Press Engine recaps the movement’s progress during April 2026.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-05-04T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "movement",
+    "logos-stack",
+    "circles"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_update_movement_april_26_eb6b9ef7e9.jpg",
+    "alt": "",
+    "width": 2000,
+    "height": 1050
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_april_2026_f0a8153b91.jpg",
+    "alt": "og-april-2026.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "march-2026"
+    },
+    {
+      "type": "article",
+      "slug": "developer-update-mar-2026"
+    },
+    {
+      "type": "article",
+      "slug": "exit-as-survival"
+    }
+  ],
+  "blocks": []
+}

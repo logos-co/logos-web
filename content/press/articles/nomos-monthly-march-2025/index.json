@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 205,
+  "slug": "nomos-monthly-march-2025",
+  "title": "Nomos Monthly March 2025",
+  "summary": "From refining Cryptarchia research to implementing key network optimisations, we push the boundaries of decentralized infrastructure.",
+  "publishedAt": "2025-04-03T00:00:00.000Z",
+  "authors": [
+    "logos-team"
+  ],
+  "tags": [
+    "news"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/e5b976e5cad2a2bb_nomos_blog_020425_38cdbfa310.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 106,
+  "slug": "metadata-ai-inference",
+  "title": "Metadata in the Age of AI Inference ",
+  "subtitle": "Reclaiming agency in the digital panopticon",
+  "summary": "<p>Even when content is encrypted, metadata reveals who we are, how we live, and how we behave. As artificial intelligence automates the analysis of these signals, freedom is constrained at scale.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-02-16T00:00:00.000Z",
+  "authors": [
+    "bathang"
+  ],
+  "tags": [
+    "surveillance",
+    "privacy",
+    "logos"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_metadata_featured_1fdbd85bc5.jpg",
+    "alt": "",
+    "width": 1280,
+    "height": 853
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    },
+    {
+      "type": "article",
+      "slug": "how-to-ethically-build-public-goods-infrastructure"
+    },
+    {
+      "type": "article",
+      "slug": "circles-lisbon-to-berlin"
+    }
+  ],
+  "blocks": []
+}

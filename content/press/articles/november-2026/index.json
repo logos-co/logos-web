@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 276,
+  "slug": "november-2026",
+  "title": "State of the Logos Network: November 2026",
+  "subtitle": "Your roundup of recent developments from the Logos social movement and tech stack",
+  "summary": "<p>Testnet v0.4 released, TomorrowMart opens for business, Paul Walsh talks Chat Control, case studies show Logos possibilities, Freequencies part two in Lisbon, and more. Logos Blog recalls the biggest Logos movement news from November 2026.</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-12-03T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "circles",
+    "movement",
+    "activism"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/November_movement_update_logos_6c25cc136e.jpg",
+    "alt": "",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "testnet-v04-live"
+    },
+    {
+      "type": "article",
+      "slug": "dev-update-oct-2026"
+    },
+    {
+      "type": "article",
+      "slug": "why-proposer-anonymity"
+    }
+  ],
+  "blocks": []
+}

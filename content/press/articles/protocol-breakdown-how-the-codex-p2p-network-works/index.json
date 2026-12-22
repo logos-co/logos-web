@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 239,
+  "slug": "protocol-breakdown-how-the-codex-p2p-network-works",
+  "title": "Demystifying Codex Protocol: How the P2P Network Works",
+  "summary": "Decentralised storage networks (DSNs) offer a more durable, censorship-resistant way to store large amounts of data without relying on centralised parties. Protocols like Codex facilitate a peer-to-peer data storage network that is designed to persist data on decentralised infrastructure without being managed by any one party.",
+  "publishedAt": "2025-05-21T00:00:00.000Z",
+  "authors": [
+    "nasrudin"
+  ],
+  "tags": [
+    "codex"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/52dd30e6ed63f819_Black_and_white_schematic_cc709f88f4.png",
+    "alt": "",
+    "width": 1456,
+    "height": 816
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

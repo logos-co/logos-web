@@ -1,9 +1,12 @@
 'use client'
 
-import { useFormFields } from '@payloadcms/ui'
+import { Button } from '@payloadcms/ui'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { getContentWorkflowCollectionLabel } from '@/services/content-workflow/collection-metadata'
+
+import { openPullRequestsOnly } from './press-publish-state'
+import { DetailsLink, DetailsText, RecordDetails } from './record-state'
 
 type RecentPullRequest = {
   headSha: string
@@ -14,8 +17,12 @@ type RecentPullRequest = {
   pullRequestNumber?: number | null
   pullRequestUrl?: string | null
   status?: string | null
+  targetPath?: string | null
   updatedAt?: string | null
 }
+
+const targetName = (targetPath?: string | null): string =>
+  targetPath?.split('/').slice(-2).join('/') ?? 'Saved change'
 
 type RecentPrResult = {
   pullRequests: RecentPullRequest[]
@@ -39,59 +46,13 @@ const useCollectionSlug = (): string | null =>
     return match?.[1] ? decodeURIComponent(match[1]) : null
   }, [])
 
-const useFormSlug = (): string | undefined =>
-  useFormFields(([fields]) => {
-    const field = fields?.['slug']
-    return typeof field?.value === 'string' ? field.value : undefined
-  })
-
-const useFormListingPage = (): string | undefined =>
-  useFormFields(([fields]) => {
-    const field = fields?.['page']
-    return typeof field?.value === 'string' ? field.value : undefined
-  })
-
-const buildHref = ({
-  collection,
-  page,
-  slug,
-}: {
-  collection: string
-  page?: string
-  slug?: string
-}): string => {
-  const params = new URLSearchParams({ collection })
-  if (slug) params.set('slug', slug)
-  if (page) params.set('page', page)
-  return `/api/content-workflow/recent-pr?${params.toString()}`
-}
-
-const buildDismissKey = ({
-  collection,
-  page,
-  pullRequests,
-  scope,
-  slug,
-}: {
-  collection: string
-  page?: string
+const buildDismissKey = (
+  collection: string,
   pullRequests: RecentPullRequest[]
-  scope: 'document' | 'list'
-  slug?: string
-}): string => {
-  const ids = pullRequests.map((pr) => pr.id).join(',')
-  return `recent-pr-banner:${collection}:${scope}:${page ?? slug ?? 'list'}:${ids}`
-}
+): string =>
+  `recent-pr-banner:${collection}:list:${pullRequests.map((pr) => pr.id).join(',')}`
 
-const RecentPrBannerInner = ({
-  page,
-  scope,
-  slug,
-}: {
-  page?: string
-  scope: 'document' | 'list'
-  slug?: string
-}) => {
+export const RecentCollectionPrBanner = () => {
   const collection = useCollectionSlug()
   const [result, setResult] = useState<RecentPrResult | null>(null)
   const [pending, setPending] = useState(false)
@@ -102,14 +63,8 @@ const RecentPrBannerInner = ({
 
   const dismissKey = useMemo(() => {
     if (!collection || !result || result.pullRequests.length === 0) return null
-    return buildDismissKey({
-      collection,
-      page,
-      pullRequests: result.pullRequests,
-      scope,
-      slug,
-    })
-  }, [collection, page, result, scope, slug])
+    return buildDismissKey(collection, result.pullRequests)
+  }, [collection, result])
 
   useEffect(() => {
     if (!collection || !getContentWorkflowCollectionLabel(collection)) return
@@ -117,15 +72,21 @@ const RecentPrBannerInner = ({
     let cancelled = false
     setPending(true)
     setDismissed(false)
-    void fetch(buildHref({ collection, page, slug }), {
-      credentials: 'same-origin',
-    })
+    void fetch(
+      `/api/content-workflow/recent-pr?${new URLSearchParams({ collection }).toString()}`,
+      {
+        credentials: 'same-origin',
+      }
+    )
       .then(async (res) => {
         const json = (await res.json()) as RecentPrResult
         if (cancelled) return
         setResult(
           res.ok
-            ? json
+            ? {
+                ...json,
+                pullRequests: openPullRequestsOnly(json.pullRequests),
+              }
             : {
                 pullRequests: [],
                 error: json.error ?? `request failed (${res.status})`,
@@ -147,7 +108,7 @@ const RecentPrBannerInner = ({
     return () => {
       cancelled = true
     }
-  }, [collection, page, slug])
+  }, [collection])
 
   useEffect(() => {
     if (!dismissKey) return
@@ -207,139 +168,78 @@ const RecentPrBannerInner = ({
     : null
   if (!collection || !label) return null
   if (pending || !result) return null
-  if (result.pullRequests.length === 0 && !mergedPr) return null
+  if (result.pullRequests.length === 0 && !mergedPr && !result.error)
+    return null
   if (dismissed) return null
 
+  const count = result.pullRequests.length
+
   return (
-    <div
-      style={{
-        marginBottom: 'var(--base, 16px)',
-        padding: '12px 52px 12px 16px',
-        position: 'relative',
-        borderRadius: 6,
-        border: '1px solid var(--theme-success-300, #88d39f)',
-        background: 'var(--theme-success-50, #e6f4ea)',
-        color: 'var(--theme-success-800, #155724)',
-        fontSize: 13,
-      }}
-    >
-      <strong>
-        {scope === 'document' ? `Latest ${label} PR` : `Recent ${label} PRs`}
-      </strong>
-      <button
-        type="button"
-        aria-label="Dismiss recent PR banner"
-        onClick={onDismiss}
-        style={{
-          position: 'absolute',
-          top: 10,
-          right: 10,
-          width: 28,
-          height: 28,
-          border: '1px solid var(--theme-success-300, #88d39f)',
-          borderRadius: '50%',
-          background: 'var(--theme-bg, #fff)',
-          color: 'var(--theme-success-800, #155724)',
-          cursor: 'pointer',
-          fontSize: 18,
-          lineHeight: '24px',
-          padding: 0,
-        }}
-      >
-        ×
-      </button>
-      {result.error ? (
-        <div style={{ marginTop: 6 }}>PR lookup failed: {result.error}</div>
-      ) : null}
-      {mergeError ? (
-        <div style={{ marginTop: 6 }}>PR merge failed: {mergeError}</div>
-      ) : null}
-      {mergedPr?.pullRequestUrl ? (
-        <div style={{ marginTop: 8 }}>
-          Merged:{' '}
-          <a
-            href={mergedPr.pullRequestUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ fontWeight: 700 }}
-          >
-            PR #{mergedPr.pullRequestNumber ?? '?'}
-          </a>
-        </div>
-      ) : null}
-      {result.pullRequests.length > 0 ? (
-        <ul style={{ margin: '8px 0 0 0', paddingLeft: 18 }}>
+    <div className="record-banner">
+      <div className="record-banner__header">
+        <strong>
+          {count === 0
+            ? `${label}: nothing waiting for staging`
+            : `${label}: ${count} saved ${count === 1 ? 'change' : 'changes'} waiting for staging`}
+        </strong>
+        <Button
+          aria-label="Dismiss"
+          buttonStyle="icon-label"
+          icon={['x']}
+          margin={false}
+          onClick={onDismiss}
+          size="small"
+        />
+      </div>
+      {count > 0 ? (
+        <ul className="record-banner__list">
           {result.pullRequests.map((pr) => (
-            <li key={pr.id} style={{ marginBottom: 4 }}>
-              <span
-                style={{
-                  alignItems: 'center',
-                  display: 'inline-flex',
-                  flexWrap: 'wrap',
-                  gap: 8,
-                }}
-              >
-                <a
-                  href={pr.pullRequestUrl ?? '#'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ fontWeight: 700 }}
-                >
-                  PR #{pr.pullRequestNumber ?? '?'}
-                </a>
-                <span style={{ opacity: 0.78 }}>
-                  <code>{pr.branchName}</code>
-                </span>
-                {pr.draft ? (
-                  <span style={{ fontWeight: 700 }}>Draft PR</span>
-                ) : null}
-                <button
-                  type="button"
-                  disabled={
-                    !pr.pullRequestNumber || mergingPr === pr.pullRequestNumber
-                  }
-                  onClick={() => void onMerge(pr)}
-                  style={{
-                    border: '1px solid var(--theme-success-300, #88d39f)',
-                    borderRadius: 4,
-                    background: 'var(--theme-bg, #fff)',
-                    color: 'var(--theme-success-800, #155724)',
-                    cursor:
-                      !pr.pullRequestNumber ||
-                      mergingPr === pr.pullRequestNumber
-                        ? 'not-allowed'
-                        : 'pointer',
-                    fontSize: 12,
-                    fontWeight: 700,
-                    padding: '4px 8px',
-                  }}
-                >
-                  {mergingPr === pr.pullRequestNumber
-                    ? 'Merging...'
-                    : 'Merge to develop'}
-                </button>
-                {pr.draft ? (
-                  <span style={{ opacity: 0.78 }}>
-                    Merge will mark it ready for review first.
-                  </span>
-                ) : null}
+            <li className="record-banner__item" key={pr.id}>
+              <span className="record-banner__target">
+                {targetName(pr.targetPath)}
               </span>
+              <Button
+                buttonStyle="secondary"
+                disabled={
+                  !pr.pullRequestNumber || mergingPr === pr.pullRequestNumber
+                }
+                margin={false}
+                onClick={() => void onMerge(pr)}
+                size="small"
+              >
+                {mergingPr === pr.pullRequestNumber
+                  ? 'Adding...'
+                  : 'Add to staging'}
+              </Button>
             </li>
           ))}
         </ul>
       ) : null}
+      <RecordDetails hasError={Boolean(result.error || mergeError)}>
+        {result.pullRequests.map((pr) =>
+          pr.pullRequestUrl ? (
+            <DetailsLink href={pr.pullRequestUrl} key={pr.id}>
+              Change request #{pr.pullRequestNumber ?? '?'}
+              {pr.draft ? ' (draft, marked ready before it is added)' : ''}
+            </DetailsLink>
+          ) : null
+        )}
+        {mergedPr?.pullRequestUrl ? (
+          <DetailsLink href={mergedPr.pullRequestUrl}>
+            Added change request #{mergedPr.pullRequestNumber ?? '?'} to staging
+          </DetailsLink>
+        ) : null}
+        {result.error ? (
+          <DetailsText tone="error">
+            Change request lookup failed: {result.error}
+          </DetailsText>
+        ) : null}
+        {mergeError ? (
+          <DetailsText tone="error">
+            Add to staging failed: {mergeError}
+          </DetailsText>
+        ) : null}
+      </RecordDetails>
     </div>
   )
 }
-
-export const RecentDocumentPrBanner = () => {
-  const page = useFormListingPage()
-  const slug = useFormSlug()
-  return <RecentPrBannerInner page={page} scope="document" slug={slug} />
-}
-
-export const RecentCollectionPrBanner = () => (
-  <RecentPrBannerInner scope="list" />
-)
-
-export default RecentDocumentPrBanner

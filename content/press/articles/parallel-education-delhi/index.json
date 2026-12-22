@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 151,
+  "slug": "parallel-education-delhi",
+  "title": "Parallel Education and Effective Community Action in Delhi",
+  "subtitle": "Taking grassroots action to fill gaps in Delhi’s education system with Logos Circle / Delhi",
+  "summary": "<p>Logos Circle / Delhi didn’t spend weeks debating what issue to tackle first. During their first meetup, they found a local initiative already doing important work, went to see it for themselves and listen to the challenges faced, and asked: How can we help?</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-08-17T00:00:00.000Z",
+  "authors": [
+    "bathang"
+  ],
+  "tags": [
+    "circles",
+    "activism",
+    "movement"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_circle_delhi_featured_image_e751fa37ba.jpg",
+    "alt": "",
+    "width": 1672,
+    "height": 941
+  },
+  "ogImage": {
+    "src": "/cms/uploads/og_parallel_education_delhi_f128973ea0.jpg",
+    "alt": "og-parallel-education-delhi.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "circles-liberland-cleanup"
+    },
+    {
+      "type": "article",
+      "slug": "bota-jardemalie-interview"
+    },
+    {
+      "type": "article",
+      "slug": "upskilling-support-abeokuta-enugu"
+    }
+  ],
+  "blocks": []
+}

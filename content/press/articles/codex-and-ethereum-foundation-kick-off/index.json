@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 270,
+  "slug": "codex-and-ethereum-foundation-kick-off",
+  "title": "Codex and Ethereum Foundation kick-off!",
+  "summary": "One small step for Ethereum's roadmap, one grand step for Codex",
+  "publishedAt": "2023-06-06T00:00:00.000Z",
+  "authors": [
+    "michiel-mf"
+  ],
+  "tags": [
+    "codex"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/5bff356bd0abd7f5_Frame_7_ca19da6704.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1280
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

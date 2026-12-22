@@ -1,5 +1,5 @@
 import { ROUTES } from '@/constants/routes'
-import type { BlogArticleDetail, BlogPodcastDetail } from '@/lib/blog-content'
+import type { BlogArticleDetail, BlogPodcastDetail } from '@repo/media/content'
 
 type FeedPost = BlogArticleDetail | BlogPodcastDetail
 

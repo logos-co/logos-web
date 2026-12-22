@@ -4,6 +4,7 @@ import { getPayload } from 'payload'
 import {
   listManagedPullRequests,
   loadGithubConfigFromEnv,
+  readContentText,
   setGithubConfig,
 } from '@repo/content/github'
 
@@ -21,6 +22,7 @@ export interface RecentPrRouteDependencies {
   getPayload: () => Promise<PayloadClient>
   loadGithubConfigFromEnv: typeof loadGithubConfigFromEnv
   setGithubConfig: typeof setGithubConfig
+  readContentText: typeof readContentText
 }
 
 type ChangeRequestDoc = {
@@ -41,6 +43,7 @@ export const createRecentPrGetHandler =
     getPayload,
     loadGithubConfigFromEnv,
     setGithubConfig,
+    readContentText,
   }: RecentPrRouteDependencies) =>
   async (req: NextRequest): Promise<NextResponse> => {
     const payload = await getPayload()
@@ -70,6 +73,8 @@ export const createRecentPrGetHandler =
     })
     let result: Awaited<ReturnType<typeof payload.find>>
     let livePullRequests: Awaited<ReturnType<typeof listManagedPullRequests>>
+    let awaitingRelease: boolean
+    let onStaging: boolean
     try {
       const lookupResults = await Promise.all([
         payload.find({
@@ -86,12 +91,30 @@ export const createRecentPrGetHandler =
           },
         }),
         (async () => {
-          setGithubConfig(loadGithubConfigFromEnv())
-          return listManagedPullRequests()
+          const config = loadGithubConfigFromEnv()
+          setGithubConfig(config)
+          const [pullRequests, stagingText] = await Promise.all([
+            listManagedPullRequests(),
+            targetPath
+              ? readContentText(targetPath, config.stagingBranch)
+              : Promise.resolve(''),
+          ])
+          return { pullRequests, onStaging: stagingText !== null }
         })(),
+        payload.count({
+          collection: 'content-change-requests',
+          where: {
+            contentType: { in: [...contentTypes] },
+            ...(targetPath && { targetPath: { equals: targetPath } }),
+            status: { equals: 'merged' },
+            promotedAt: { exists: false },
+          },
+        }),
       ])
       result = lookupResults[0]
-      livePullRequests = lookupResults[1]
+      livePullRequests = lookupResults[1].pullRequests
+      onStaging = lookupResults[1].onStaging
+      awaitingRelease = lookupResults[2].totalDocs > 0
     } catch (error) {
       logWorkflowError('recent-pr', error)
       return NextResponse.json(
@@ -101,7 +124,7 @@ export const createRecentPrGetHandler =
     }
 
     const live = new Map(livePullRequests.map((pr) => [pr.number, pr]))
-    const pullRequests = (result.docs as unknown as ChangeRequestDoc[])
+    const scoped = (result.docs as unknown as ChangeRequestDoc[])
       .filter((doc) => contentTypes.has(doc.contentType ?? ''))
       .filter((doc) =>
         matchesRecentPullRequestScope(doc, {
@@ -109,6 +132,7 @@ export const createRecentPrGetHandler =
           targetPath,
         })
       )
+    const pullRequests = scoped
       .flatMap((doc) => {
         const pr = doc.pullRequestNumber && live.get(doc.pullRequestNumber)
         if (
@@ -134,7 +158,12 @@ export const createRecentPrGetHandler =
       })
       .slice(0, 3)
 
-    return NextResponse.json({ pullRequests })
+    return NextResponse.json({
+      pullRequests,
+      pendingChange: scoped.length > 0,
+      awaitingRelease,
+      onStaging,
+    })
   }
 
 export const GET = createRecentPrGetHandler({
@@ -145,4 +174,5 @@ export const GET = createRecentPrGetHandler({
   },
   loadGithubConfigFromEnv,
   setGithubConfig,
+  readContentText,
 })

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 20,
+  "slug": "how-to-ethically-build-public-goods-infrastructure",
+  "title": "How To Ethically Build Public Goods Infrastructure",
+  "subtitle": "Adhering to our principles is not an easy route, but it is necessary for ethically building public goods",
+  "summary": "<p>We are building infrastructure that optimises non-zero-sum interactions, aiming to disempower bad actors without compromising on our principles. For example, censorship may be an effective solution, but it results in capture and other consequences we oppose. In this article, I’ll outline how messages sent on the blockchain can be interpreted and censored, identifying the need for censorship resistance to be built into the very bottom of the technology stack. I’ll also discuss our transformation of the original Whisper protocol into the public good Waku, and how we infuse ethics into the open source protocols we develop.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2023-11-03T00:00:00.000Z",
+  "authors": [
+    "dr-corey-petty"
+  ],
+  "tags": [
+    "messaging",
+    "censorship-resistance",
+    "technology"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/ce02ff46_ac36_5834_9865_a72eb1e78b61_5fbdb19fd7.png",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "logos-a-declaration-of-independence-in-cyberspace"
+    },
+    {
+      "type": "article",
+      "slug": "state-of-the-logos-network-october-2023"
+    },
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    }
+  ],
+  "blocks": []
+}

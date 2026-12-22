@@ -1,0 +1,58 @@
+<p><strong>Part 2 of a Series on Polynomial Commitment Schemes for NomosDA. Read Part 1 </strong><a href="/media/article/commitment-schemes-for-data-availability" rel="noreferrer"><strong>here</strong></a><strong>.</strong></p>
+<hr>
+<p>The <em>KZG (Kate-Zaverucha-Goldberg)</em> commitment scheme is the original polynomial commitment scheme (PCS), introduced in a <a href="https://cacr.uwaterloo.ca/techreports/2010/cacr2010-10.pdf">paper</a> published in 2010. A major principle of this design, according to the co-authors, is to reduce communication costs; therefore, unlike previous homomorphic commitment schemes, KZG commitments and proofs are of a constant size. Since its introduction, this scheme has enjoyed great popularity in a variety of blockchain projects, especially for use in data availability layers. We will describe how the scheme works, followed by an analysis based on our criteria from <a href="/media/article/commitment-schemes-for-data-availability" rel="noreferrer">Part 1</a>.</p>
+<h2 id="how-it-works">How it Works</h2>
+<p>The KZG commitment scheme relies on a trusted pair setup that uses <a href="https://vitalik.eth.limo/general/2017/01/14/exploring_ecp.html">elliptic curve pairings</a>, where several parties use multiparty computation to generate a secret scalar \(\tau\). This secret is used to calculate the following set of elliptic curve points, which are then made public:</p>
+<p>$$ \{\tau^iG_1, \tau G_2 |\forall i \in \{0,...,d\}\} $$</p>
+<p>where \(d\) is the degree of the polynomials to be committed to, \(G_1\) is the generator of a cyclic subgroup of the elliptic curve \(\mathbb{G}_1\) and \(G_2\) is the generator of a cyclic subgroup of the elliptic curve \(\mathbb{G}_2\), whose elements are in the extension field relative to the elements of \(\mathbb{G}_1\). After this initial stage, \(\tau\) is discarded and, due to the difficulty of the generalised discrete logarithm problem for elliptic curves, cannot be easily calculated from the publicly available points.</p>
+<p>After the trusted setup, the KZG process can proceed as shown in the following diagram:</p>
+<figure class="kg-card kg-image-card"><img src="/cms/uploads/99d6cc0ea2638b03_nomos_diagram_trusted_setup_01_b84cf192be.png" class="kg-image" alt="" loading="lazy" width="2000" height="1313"></figure>
+<p>In <strong>Step 1</strong>, the prover calculates the commitment to some polynomial \(f(x)\) with coefficients \(f_i\) as follows:</p>
+<p>$$ C=f(\tau)G_1=\sum_{i=0}^df_i\tau^iG_1 $$</p>
+<p>Note that, while the prover does not know \(f(\tau)\), it knows the public points \(\tau^iG_1\) and can therefore calculate the commitment and send it to the verifier.</p>
+<p>In <strong>Step 2</strong>, the verifier sends their desired input \(u\), and in <strong>Step 3</strong> the prover can proceed to generate a proof \(\pi\) for their assertion that \(f(u)=v\) as follows:</p>
+<p>$$ \pi=q(\tau)G_1 =\frac{f(\tau)-v}{\tau-u}G_1 $$</p>
+<p>where \(q(x)=\frac{f(x)-v}{x-u}\) is known as the <em>quotient polynomial</em>. Intuitively, the quotient polynomial can only exist if \(f(u)=v\), in which case \(x-u\) will be a factor of \(f(x)-v\). The calculation of the proof \(\pi\) is accomplished using the public curve points, in the same manner as the calculation of the commitment. The prover finishes by sending \(\pi\) and \(v\) to the verifier.</p>
+<p>Finally, in <strong>Step 4</strong>, the verifier is ready to check whether the prover’s claims about the evaluation of the polynomial are correct. At this point, they have received the commitment, claimed evaluation, and proof from the prover, and will seek to verify whether \(q(x)\) exists at any point. This is equivalent to checking the following equation at the particular point \(\tau\):</p>
+<p>$$ q(\tau)(\tau-u)=f(\tau)-v $$</p>
+<p>Verifying this equation is equivalent to verifying</p>
+<p>$$ q(\tau)(\tau-u)e(G_1,G_2)=(f(\tau)-v)e(G_1,G_2) $$</p>
+<p>where \(e()\) is an elliptic curve pairing defined over \(\mathbb{G}_1\) and \(\mathbb{G}_2\). Because of the bilinear property of elliptic curve pairings, this equation is equivalent to</p>
+<p>$$ e(q(\tau)G_1, \tau G_2-uG_2)=e(f(\tau)G_1-vG_1,G_2) $$</p>
+<p>Conveniently, the verifier knows most of these values from the prover’s calculations and can easily calculate the rest. The equation can therefore be rewritten as follows:</p>
+<p>$$ e(\pi, \tau G_2-uG_2)=e(C-vG_1, G_2) $$</p>
+<p>With all the values required to calculate the results of these two elliptic curve pairings, the verifier can easily see whether they are equal.</p>
+<h3 id="proofs-of-multiple-evaluations">Proofs of Multiple Evaluations</h3>
+<p>An important property of the KZG scheme is its ability to create one constant-sized proof for any number of evaluations, not just one as above. Therefore, several evaluation proofs can be “batched” into the same size as a single evaluation proof, greatly reducing communication costs.</p>
+<p>Creating a batched proof \(\pi'\) for \(k\) evaluations is very similar to the process for a single evaluation, albeit with more elliptic curve points generated in the trusted setup phase:</p>
+<p>$$ \{\tau^iG_1, \tau^kG_2 |\forall i \in \{0,...,d\}, \forall k \text{ where } 0\leq k\lt d\} $$</p>
+<p>In this case, \(k\) represents the maximum number of proofs to be batched together. The process also uses a slightly different quotient polynomial:</p>
+<p>$$ \pi'=q'(\tau)G_1=\frac{f(\tau)-i(\tau)}{\prod_{j=0 }^{k-1}(\tau-u_j)}G_1 $$</p>
+<p>where \((u_j,f(u_j))\) are the evaluation points and \(i(\tau)\) is a polynomial of degree \(k-1\) that is satisfied for all these points. Since this polynomial is derived via Lagrange interpolation, it is known as the <em>interpolation polynomial</em>.</p>
+<p>Checking this proof is also a bit different. In this case, the verifier checks</p>
+<p>$$ q'(\tau)(\prod_{j=0 }^{k-1}(\tau-u_j))e(G_1,G_2)=(f(\tau)-i(\tau))e(G_1,G_2) $$</p>
+<p>This is equivalent to:</p>
+<p>$$ e(\pi', (\prod_{j=0 }^{k-1}(\tau-u_j))G_2)=e(C-i(\tau)G_1, G_2) $$</p>
+<p>As in the single evaluation case, the verifier knows or can calculate all of the values necessary to verify the proof.</p>
+<h3 id="feist-khovratovich-algorithm">Feist-Khovratovich Algorithm</h3>
+<p>Calculating a batched proof takes \(\mathcal{O}(n\log^2(n))\) time, which beats creating all the proofs individually in \(\mathcal{O}(nm)\) time. However, there is a way to create multiple individual proofs in \(\mathcal{O}(n\log(n))\) time, with some restrictions. This is method is known as the <a href="https://github.com/khovratovich/Kate/blob/master/Kate_amortized.pdf"><em>Feist-Khovratovich algorithm</em></a>, and it only works if the \(k\) evaluations are powers of the \(k\)th root of unity (i.e. an element \(w\) such that \(\omega^k=1\)) of the scalar field associated with \(\mathbb{G}_1\) and \(\mathbb{G}_2\). Note also that \(k\) must be a power of \(2\) for the FK algorithm to work.</p>
+<p>When calculating a quotient polynomial \(q(x)=\frac{f(x)-f(w^i)}{x-w^i}\), the coinventors of the FK algorithm noticed that its coefficients \(q_j\) can be derived recursively using the coefficients \(f_j\) of \(f(x)\), as follows:</p>
+<p>$$ q_{d-1}=f_{d} \\ q_j=f_{j+1}+\omega^iq_{j+1}, \forall j\in[0,d-1) $$</p>
+<p>If we expand each \(q_{j+1}\) term based on its definition in terms of the coefficients \(f_j\), we get the following:</p>
+<p>$$ q_{d-1}=f_{d} \\ q_{d-2}=f_{d-1}+\omega^if_d \\ q_{d-3}=f_{d-2}+\omega^if_{d-1}+\omega^{2i}f_d \\ \vdots \\ q_0=f_1 + \omega^if_2 + \omega^{2i} f_3 + \dots + \omega^{(d-1)i} f_d $$</p>
+<p>This allows us to simplify \(q(x)\) by grouping together all the terms with a common \((\omega^i)^j\) factor, as follows:</p>
+<p>$$ q(x)=(f_dx^{d-1}+f_{d-1}x^{d-2}+\dots+f_1) \\ +(f_dx^{d-2}+f_{d-1}x^{d-3}+\dots+f_2)\omega^i \\ +(f_dx^{d-3}+f_{d-1}x^{d-4}+\dots+f_3)\omega^{2i} \\ \vdots \\ +f_d\omega^{(d-1)i} $$</p>
+<p>Let’s call the polynomials multiplied by each power of \(\omega^i\) “\(h_j(x)\)”, ranging from \(j=0\) to \(d-1\). Now, observe that these polynomials can be represented as a result of a <a href="https://alinush.github.io/2020/03/19/multiplying-a-vector-by-a-toeplitz-matrix.html">Toeplitz matrix product</a>:</p>
+<p>$$\begin{bmatrix}h_0 \\h_1 \\ \vdots \\h_{d-1}\end{bmatrix}= \begin{bmatrix} f_d &#x26; f_{d-1} &#x26; f_{d-2} &#x26; \dots &#x26; f_1 \\ 0 &#x26; f_d &#x26; f_{d-1} &#x26; \dots &#x26; f_2 \\ \vdots &#x26; \vdots &#x26; \vdots &#x26; \ddots &#x26;  \vdots \\ 0 &#x26; 0 &#x26; 0 &#x26; \dots &#x26; f_d \end{bmatrix} \begin{bmatrix} x^{d-1} \\ x^{d-2} \\ \vdots \\ 1\end{bmatrix} $$</p>
+<p>Calculating this matrix product takes \(\mathcal{O}(n\log(n))\) time.</p>
+<p>Now, we can represent \(q(x)\) as a sum of \(h_j(x)\omega^{ij}\), and therefore the proof for our evaluation \(\pi_i\) will be</p>
+<p>$$ \pi_i=q(\tau)G_1=\sum_{j=0}^{d-1}h_j(\tau)w^{ij}G_1 $$</p>
+<p>The main insight of the coinventors of the FK algorithm is that, if we put all the \(h_j(\tau)G_1\) proofs into a vector \(H=\begin{bmatrix} h_0(\tau)G_1 &#x26; h_1(\tau)G_1 &#x26;\dots &#x26; h_{k-1}(\tau)G_1 \end{bmatrix}\), then we can use the <a href="https://en.wikipedia.org/wiki/Discrete_Fourier_transform">Discrete Fourier Transform</a> to transform \(H\) into a vector of our desired evaluation proofs. Since, for some vector \(A=\begin{bmatrix} a_0 &#x26; a_1 &#x26;\dots &#x26; a_{2^n-1} \end{bmatrix}\),</p>
+<p>$$ DFT(A)=\begin{bmatrix} \sum_{i=0}^{2^n-1}a_i &#x26; \sum_{i=0}^{2^n-1}a_i\omega^i &#x26; \sum_{i=0}^{2^n-1}a_i\omega^{2i} &#x26;\dots &#x26; \sum_{i=0}^{2^n-1}a_i\omega^{(2^n-1)i} \end{bmatrix} $$</p>
+<p>Therefore, since \(k\) is a power of \(2\), we can calculate the Discrete Fourier Transform of \(H\), which is the same as calculating all \(k\) proofs.</p>
+<p>$$ DFT(H)=\begin{bmatrix} \sum_{j=0}^{d-1}h_j(\tau)G_1 &#x26; \sum_{j=0}^{d-1}h_j(\tau)\omega^{j}G_1 &#x26;\dots &#x26; \sum_{j=0}^{d-1}h_j(\tau)\omega^{(k-1)j}G_1 \end{bmatrix} \\ = \begin{bmatrix} \pi_0 &#x26; \pi_1 &#x26;\dots &#x26; \pi_{k-1} \end{bmatrix} $$</p>
+<p>Calculating the DFT of a vector takes \(\mathcal{O}(n\log(n))\) time. Therefore, the whole FK algorithm can calculate all \(k\) proofs in just \(\mathcal{O}(n\log(n))\) time.</p>
+<h2 id="analysis">Analysis</h2>
+<p>The KZG scheme is among the most popular commitment schemes, to the extent of being integrated into Ethereum ever since Proto-Danksharding was introduced. This makes it extremely simple to implement, given the wide variety of existing libraries and implementations available. KZG commitments and proofs are of a constant size \(\mathcal{O}(1)\), and verification time is also \(\mathcal{O}(1)\). Proving an evaluation can be done in \(\mathcal{O}(n)\) time, and calculating proofs for all the evaluations in the dataset takes \(\mathcal{O}(n\log(n))\) time using the Feist-Khovratovich algorithm. However, the KZG scheme relies on an initial trusted setup to calculate the initial set of elliptic curve points, and is not post-quantum secure.</p>
+<h2 id="sources-and-further-reading">Sources and Further Reading</h2>
+<ul><li><a href="https://cacr.uwaterloo.ca/techreports/2010/cacr2010-10.pdf">Polynomial Commitments (2010)</a></li><li><a href="https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html">KZG polynomial commitments</a></li><li><a href="https://alinush.github.io/2021/06/17/Feist-Khovratovich-technique-for-computing-KZG-proofs-fast.html">Feist-Khovratovich technique for computing KZG proofs fast</a></li><li><a href="https://github.com/khovratovich/Kate/blob/master/Kate_amortized.pdf">Fast amortized Kate proofs</a></li></ul>

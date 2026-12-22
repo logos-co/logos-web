@@ -17,7 +17,7 @@ interface GithubPullRequest {
   base: { ref: string; sha: string }
 }
 
-const appLogin = async () => {
+export const getAppLogin = async (): Promise<string> => {
   const { data: app } = await getOctokit().apps.getAuthenticated()
   if (!app?.slug) throw new Error('Could not identify the CMS GitHub App')
   return `${app.slug}[bot]`
@@ -59,7 +59,7 @@ export const listManagedPullRequests = async () => {
       base: prBaseBranch,
       per_page: 100,
     }),
-    appLogin(),
+    getAppLogin(),
   ])
   return prs.map((pr) => managedPr(pr, login)).filter((pr) => pr !== null)
 }
@@ -68,7 +68,7 @@ export const getManagedPullRequest = async (number: number) => {
   const { owner, repo } = getGithubConfig()
   const [{ data }, login] = await Promise.all([
     getOctokit().pulls.get({ owner, repo, pull_number: number }),
-    appLogin(),
+    getAppLogin(),
   ])
   const pr = managedPr(data, login)
   if (!pr)
@@ -80,6 +80,7 @@ export const getManagedPullRequest = async (number: number) => {
 
 const isContentPath = (path: string) => {
   if (path.startsWith('content/') && path.endsWith('.json')) return true
+  if (path.startsWith('content/press/') && path.endsWith('.html')) return true
   const upload =
     /^apps\/web\/public\/cms\/uploads\/[^/]+\.([a-zA-Z0-9]+)$/.exec(path)
   const mime = upload && lookup(upload[1]!)
@@ -128,7 +129,7 @@ export const verifyContentDiff = async (
     )
   )
     throw new Error(
-      'The complete PR diff must contain only content JSON and CMS uploads'
+      'The complete PR diff must contain only content JSON, press HTML and CMS uploads'
     )
   if (
     !allowLegacyUploads &&

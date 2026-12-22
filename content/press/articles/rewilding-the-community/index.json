@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 72,
+  "slug": "rewilding-the-community",
+  "title": "Rewilding the Community ",
+  "subtitle": "Building Parallel Societies and Preferable Futures for Humans",
+  "summary": "<p>Building parallel societies is not just about embracing exit ideology and <i>bon voyage</i> mantras. It is about rewilding and reawakening the essence of our communities. This ambition signifies that we must rekindle the human spirit and encourage deep connections with all members. Relationships and community must take centre stage.&nbsp;</p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2025-01-29T00:00:00.000Z",
+  "authors": [
+    "sterlin-lujan"
+  ],
+  "tags": [
+    "governance",
+    "network-state",
+    "logos",
+    "community"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/LPE_cover_Rewilding_the_Community_80af71b21b.jpg",
+    "alt": "",
+    "width": 1920,
+    "height": 1080
+  },
+  "featured": false,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "logos-a-declaration-of-independence-in-cyberspace"
+    },
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    }
+  ],
+  "blocks": []
+}

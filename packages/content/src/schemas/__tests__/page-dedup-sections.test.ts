@@ -11,7 +11,7 @@ test('getStartedCopy parses a minimal valid value and routes through the union',
     intro: 'x',
     sections: {
       install: { number: '01', heading: 'h', cardTitle: 'c', body: 'b', cta: 'i', imageAlt: 'a' },
-      docs: { number: '02', heading: 'h', items: { docs: { title: 't', body: 'b' } }, viewDocsCta: 'v', learnMoreCta: 'l', atomicSwapsCta: 'a', multisigCta: 'm' },
+      docs: { number: '02', heading: 'h', items: { docs: { title: 't', body: 'b' } }, viewDocsCta: 'v', learnMoreCta: 'l', multisigCta: 'm' },
       community: { number: '04', heading: 'h', cta: 'c', items: { forum: 'f' } },
       build: { number: '04', heading: 'h', cta: 'c', nodeCta: 'n', messagingCta: 'm', deployCta: 'd', tryItOutCta: 't', scaffoldCta: 's', items: { node: { title: 't', body: 'b' } } },
     },

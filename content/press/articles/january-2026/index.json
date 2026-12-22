@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 105,
+  "slug": "january-2026",
+  "title": "State of the Logos Network: January 2026",
+  "subtitle": "Your roundup of recent developments for the Logos social movement",
+  "summary": "<p><i>Parallel Society tickets go live, Logos Broadcast Network hits the airwaves, Logos Circles reach new territories, and&nbsp;Logos Testnet v0.1 preps for launch. Logos Press Engine recaps the movement’s progress during January 2026.&nbsp;</i></p><section class=\"footnotes-container\">&nbsp;</section>",
+  "publishedAt": "2026-02-09T00:00:00.000Z",
+  "authors": [
+    "logos"
+  ],
+  "tags": [
+    "logos",
+    "movement",
+    "circles"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/logos_january_update_lambda_62e6bb6b3d.png",
+    "alt": "",
+    "width": 1280,
+    "height": 854
+  },
+  "featured": true,
+  "relatedPosts": [
+    {
+      "type": "article",
+      "slug": "developer-update-jan-2026"
+    },
+    {
+      "type": "article",
+      "slug": "2025-recap"
+    },
+    {
+      "type": "article",
+      "slug": "a-genealogy-of-logos"
+    }
+  ],
+  "blocks": []
+}

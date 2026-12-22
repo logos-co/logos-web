@@ -50,7 +50,7 @@ export const Rfps: CollectionConfig = {
     useAsTitle: 'title',
     description:
       'Funded calls for builders to ship Logos-powered applications. ' +
-      'Saving creates a GitHub pull request for review.',
+      'Saving keeps the change for review until you add it to staging.',
   },
   access: authenticatedCollectionAccess,
   hooks: {

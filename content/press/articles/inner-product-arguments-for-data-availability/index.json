@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 219,
+  "slug": "inner-product-arguments-for-data-availability",
+  "title": "Inner Product Arguments for Data Availability",
+  "summary": "IPAs have been proposed for use in data availability sampling due to several key advantages over the more popular KZG scheme.",
+  "publishedAt": "2024-11-22T00:00:00.000Z",
+  "authors": [
+    "daniel-kashepava"
+  ],
+  "tags": [
+    "nomosda",
+    "data-availability",
+    "polynomial-commitment-scheme"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/c9b719d3367971ef_Nomos_Blog_Banner_1803e953e1.png",
+    "alt": "",
+    "width": 1000,
+    "height": 563
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}

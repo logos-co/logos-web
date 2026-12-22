@@ -1,0 +1,43 @@
+<p>Logos Testnet v0.2 is now available, bringing a host of improvements to the developer experience and the usability of the stack as a whole.</p>
+<p>This major update to the testnet is focused on unifying the node operator experience, as well as making more modules accessible to developers and improving the capabilities they expose through Basecamp.</p>
+<p>With the release of Logos Testnet v0.2, nodes can easily run all core capabilities: blockchain, messaging, and storage.</p>
+<p>This allows for node operators to play a more active role in the Logos ecosystem by plugging into Blockchain, Messaging, and Storage infrastructure through a single interface – whether that’s Basecamp or a headless CLI deployment.</p>
+<p>Now the Logos node supports additional modules, operators can contribute to the privacy of the blockchain’s consensus mechanism by running the Blend protocol directly from their node.</p>
+<p>Below is a brief look at the new functionality introduced in Logos Testnet v0.2. You can&nbsp;<a href="https://roadmap.logos.co/testnets/v02-release">find the full release notes on GitHub</a>.</p>
+<h2>Basecamp improvements</h2>
+<p>Basecamp is the user-facing, unified surface for applications running on the Logos stack. The latest version of the Logos testnet brings a range of improvements to the user and developer experiences when interacting with Basecamp.</p>
+<p>A new App Manager makes it easier for users to discover, install, and run core apps, and improvements to the Package Manager UI make it cleaner and more accessible.</p>
+<p>A more intuitive design has been adopted to give both users and developers a clearer picture of how apps, plugins, and modules interact.</p>
+<p>There is now an OpenMetrics module available that exposes module metrics to Prometheus -compatible systems, and several improvements have been made that make Basecamp itself and the process of loading and managing plugins or applications more responsive.</p>
+<h2>Blockchain</h2>
+<p>The LEZ module is now available through Logos Core, allowing other modules to prove and sign LEZ transactions. A new LEZ indexer module allows other applications to track the LEZ’s state without relying on centralised sequencers, and a new LEZ explorer module is now available through Basecamp.</p>
+<p>Bridging capability has been added, allowing funds to be moved between the base layer and LEZ. Multi-owner accounts and private transfers have been enabled on the LEZ.</p>
+<p>The Blend Network is now deployed, marking a key step towards the implementation of Private Proof-of-Stake (PPoS), and decentralised sequencing has been implemented.</p>
+<h2>Messaging</h2>
+<p>Testnet v0.2 brings a unified library for Delivery, complete with a tiered API. This includes a new Reliable Channel API, currently in a developer preview stage, which has been integrated with SDS and a persistence layer.</p>
+<p>Decentralised group chats are now enabled through de-MLS integration, and one-to-one chats have been rebuilt to use this implementation to provide multi-device support.</p>
+<p>Identity and conversation states now persist, and reliability has been improved due to better synchronisation.</p>
+<p>The Logos Chat and Delivery modules have been integrated and deployed to testnet, available through Logos Core and Basecamp.</p>
+<h2>Storage</h2>
+<p>The Storage module has been deployed to testnet and is available to developers and other modules.</p>
+<p>The module features OpenMetrics support, as well as anonymity-preserving DHT queries over mixnet, and a more efficient block protocol.</p>
+<h2>Logos Core and P2P</h2>
+<p>The Logos Core CLI is now a daemon/client split with remote communication over TCP, and a python wrapper is available.&nbsp;</p>
+<p>Module and UI developers have type-safe access to module APIs and generated boilerplate code. There is also now a standard for building and publishing modules and UI plugins for Basecamp.</p>
+<p>Peerstore management and capability discovery have been exposed, and modules can now be notified when data is available on custom protocol streams.</p>
+<h2>What we’re still working on</h2>
+<p>The Logos stack is constantly evolving, and being clear about the challenges we are working on both aligns with our ethos of open-source transparency and gives contributors an opportunity to share their expertise and participate in building Logos.</p>
+<p>Work is still in the early stages on anonymous downloads over mixnet. Private retrieval is one of the hardest problems in decentralised storage, and we're still in the research phase.</p>
+<p>LEZ programs are functional, but Basecamp interfaces for this functionality will be provided after the launch of Testnet v0.2.</p>
+<p>As this is still an early testnet for a blockchain under active development, the LEZ sequencer is not yet decentralised, but the infrastructure allowing it to run this way is implemented.</p>
+<h2>What you need to do next</h2>
+<p><strong>If you're already running a node (from v0.1):</strong> Your old setup won't carry over. As testnet v0.2 runs the blockchain as a Logos Core module, this requires a clean install. Retire your old node and follow the&nbsp;<a href="https://roadmap.logos.co/testnets/logos-node-operator-guide">Node Operator Guide</a>.</p>
+<p><strong>If you'd like to start running a node:</strong> Follow the Node Operator Guide, run it headless on a server (or load the same modules in Basecamp), choose the capabilities you want to host, and join the Blend Network.&nbsp;</p>
+<p>Get started with the&nbsp;<a href="https://roadmap.logos.co/testnets/logos-node-operator-guide">Node Operator Guide</a>.</p>
+<p><strong>If you built something on Testnet v0.1:</strong> Expect breaking changes. The Execution Zone is now a module you call through, and the messaging layer has been rebuilt — point your app at the new module APIs and re-test on v0.2.&nbsp;</p>
+<p><a href="https://docs.logos.co/">Read the builder documentation</a>.</p>
+<p><strong>If you're new and want to build:</strong> Start with&nbsp;<a href="https://logos.co/basecamp">Basecamp</a> and the&nbsp;<a href="https://roadmap.logos.co/testnets/logos-node-operator-guide">Node Operator Guide</a>, then build on the Execution Zone through the LEZ module.</p>
+<p>It’s important to note that following this release, a further upgrade is planned at the end of July which will require you to reload the blockchain module and restart your node. We will send out an announcement before this upgrade takes place.</p>
+<p>Logos is currently a testnet, and things will move, break, and improve in the open. Any kind of feedback is always highly appreciated.</p>
+<p><strong>Build the parallel. Prove it in practice. Keep it human.</strong></p>
+<section class="footnotes-container">&nbsp;</section>

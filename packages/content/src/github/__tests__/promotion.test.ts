@@ -6,6 +6,7 @@ import {
   createSyncProductionBranchToStaging,
   getBranchSyncLinks,
   getBranchSyncDecision,
+  isTrustedReleasePullRequestAuthor,
   type BranchComparisonStatus,
   type SyncProductionDependencies,
 } from '../promotion'
@@ -74,6 +75,43 @@ describe('getBranchSyncLinks', () => {
   })
 })
 
+describe('isTrustedReleasePullRequestAuthor', () => {
+  const appLogin = 'logos-cms[bot]'
+
+  it('trusts the CMS GitHub App', () => {
+    assert.equal(
+      isTrustedReleasePullRequestAuthor(
+        { authorAssociation: 'NONE', login: appLogin, type: 'Bot' },
+        appLogin
+      ),
+      true
+    )
+  })
+
+  it('trusts an author with write access', () => {
+    for (const authorAssociation of ['OWNER', 'MEMBER', 'COLLABORATOR']) {
+      assert.equal(
+        isTrustedReleasePullRequestAuthor(
+          { authorAssociation, login: 'alice', type: 'User' },
+          appLogin
+        ),
+        true
+      )
+    }
+  })
+
+  it('does not trust an outsider or another bot', () => {
+    for (const author of [
+      { authorAssociation: 'NONE', login: 'mallory', type: 'User' },
+      { authorAssociation: 'CONTRIBUTOR', login: 'mallory', type: 'User' },
+      { authorAssociation: 'NONE', login: 'other-app[bot]', type: 'Bot' },
+      { authorAssociation: 'NONE', login: appLogin, type: 'User' },
+    ]) {
+      assert.equal(isTrustedReleasePullRequestAuthor(author, appLogin), false)
+    }
+  })
+})
+
 describe('syncProductionBranchToStaging', () => {
   setGithubConfig({
     owner: 'logos-co',
@@ -116,6 +154,22 @@ describe('syncProductionBranchToStaging', () => {
     assert.deepEqual(calls, ['fast-forward master develop-sha'])
     assert.deepEqual(result.promotion, { kind: 'fast-forward' })
     assert.equal(result.updated, true)
+  })
+
+  it('refuses to promote a different staging commit than the one checked', async () => {
+    const { calls, sync } = createSync()
+    const result = await sync({ expectedStagingSha: 'older-sha' })
+    assert.deepEqual(calls, [])
+    assert.deepEqual(result.decision, {
+      kind: 'blocked',
+      reason: 'develop moved since it was checked. Try again.',
+    })
+    assert.deepEqual(
+      (await sync({ expectedStagingSha: 'develop-sha' })).promotion,
+      {
+        kind: 'fast-forward',
+      }
+    )
   })
 
   it('opens a release PR instead of fast-forwarding code', async () => {
@@ -176,6 +230,7 @@ describe('syncProductionBranchToStaging', () => {
     const releasePullRequest = {
       headSha: 'develop-sha',
       htmlUrl: 'https://github.com/pr/9',
+      isTrusted: true,
       number: 9,
     }
     const ref = {
@@ -324,6 +379,69 @@ describe('syncProductionBranchToStaging', () => {
       assert.equal(result.decision.kind, 'blocked')
       assert.equal(result.promotion, undefined)
       assert.equal(result.updated, false)
+    })
+
+    it('fast-forwards a content-only diff without waiting for the PR', async () => {
+      const { calls, sync } = withReleasePr({
+        isContentOnly: async () => undefined,
+        listReviews: async () => [],
+      })
+      const result = await sync()
+      assert.deepEqual(calls, ['fast-forward master develop-sha'])
+      assert.deepEqual(result.promotion, { kind: 'fast-forward' })
+    })
+
+    it('still waits for approval when a content-only fast-forward is refused', async () => {
+      const { calls, sync } = withReleasePr({
+        isContentOnly: async () => undefined,
+        listReviews: async () => [],
+        fastForward: async () => {
+          throw new Error('Protected branch')
+        },
+      })
+      const result = await sync()
+      assert.deepEqual(calls, [])
+      assert.deepEqual(result.promotion, { kind: 'release-pr-pending', ...ref })
+    })
+
+    describe('opened by someone the CMS does not trust', () => {
+      const foreign = { ...releasePullRequest, isTrusted: false }
+
+      it('still fast-forwards a content-only diff', async () => {
+        const { calls, sync } = withReleasePr({
+          findReleasePullRequest: async () => foreign,
+          isContentOnly: async () => undefined,
+        })
+        const result = await sync()
+        assert.deepEqual(calls, ['fast-forward master develop-sha'])
+        assert.deepEqual(result.promotion, { kind: 'fast-forward' })
+      })
+
+      it('reports a code release as blocked, even when approved', async () => {
+        const { calls, sync } = withReleasePr({
+          findReleasePullRequest: async () => foreign,
+        })
+        const result = await sync()
+        assert.deepEqual(calls, [])
+        assert.deepEqual(result.promotion, {
+          kind: 'release-pr-blocked',
+          ...ref,
+        })
+        assert.equal(result.updated, false)
+      })
+
+      it('reports a refused content-only fast-forward as blocked', async () => {
+        const { calls, sync } = withReleasePr({
+          findReleasePullRequest: async () => foreign,
+          isContentOnly: async () => undefined,
+          fastForward: async () => {
+            throw new Error('Protected branch')
+          },
+        })
+        const result = await sync()
+        assert.deepEqual(calls, [])
+        assert.equal(result.promotion?.kind, 'release-pr-blocked')
+      })
     })
 
     it('reports a refused fast-forward without opening another PR', async () => {

@@ -1,0 +1,80 @@
+<p>An introduction to message reliability and the role of Waku protocols in ensuring it.</p>
+<p>Waku provides a suite of protocols to enable Denial-of-Service (DoS) protected, peer-to-peer message routing and access to said peer-to-peer network for resource-restricted devices.</p>
+<p>Those protocols have been designed to solve message routing, focusing on privacy and censorship resistance, hence implementing a peer-to-peer decentralised topology.</p>
+<p>While libp2p gossipsub and Waku relay are <a href="https://docs.google.com/document/d/1vK1OxI-YYqYWRYpb3imENcsUvFXBOzTkT6xnfUNA0yM/edit?usp=sharing">reliable</a> in a well-connected environment, those protocols remain only as reliable as their underlying transport (TCP, WebSocket).</p>
+<p>Building <a href="/media/article/railgun-waku-case-study">working</a> <a href="/media/article/thegraph-waku-case-study">applications</a> over Waku is possible, but end-to-end reliability is up to the application developer. Those strategies can be heavy on resource consumption. Moreover, the redundancy, dynamic mesh of peers, and gossiping that provide Waku Relay with its reliability are not present out of the box for light client protocols.</p>
+<p>These are overheads for application developers who would rather focus on application logic than connection management for Waku.</p>
+<h2 id="definition">Definition</h2>
+<p>We define reliability as:</p>
+<ul>
+<li>There is a high likelihood of messages being sent and received by a node in a timely fashion</li>
+<li>Awareness of liveness state:
+<ul>
+<li>Was a message sent or not sent, or do we not know (yet)?</li>
+<li>Can I receive messages at the moment?</li>
+</ul>
+</li>
+</ul>
+<p>In the context of Waku, there are three layers to reliability, from lowest to highest in the stack:</p>
+<ol>
+<li>Transport: Reliability within the libp2p layer, constituent transports, and protocol stack, including peer discovery.</li>
+<li>Peer-to-peer: Reliability within the Waku message routing and discovery layers between a local node and its direct connections to remote peers; said peers may have no functional relevance to the application.</li>
+<li>End-to-end: Reliability within the application layer, on top of the Waku message routing and discovery layer. This layer is used primarily for the application to know whether the intended recipients received messages or whether incoming messages are missed, regardless of the number of hops away.</li>
+</ol>
+<h2 id="transport-level-reliability">Transport-level reliability</h2>
+<p>Apart from setting the correct parameters for TCP usage, we can do little to improve its reliability beyond what can be done in the underlying libp2p library. However, new transports, such as QUIC and WebTransport, can be introduced to improve on TCP/WebSocket.</p>
+<p>Libp2p-gossipsub usage is a similar case. We can tune some parameters at Waku level. We are also reviewing go-libp2p-gossipsub and nim-libp2p-gossipsub behaviour in desktop and mobile environments to answer questions such as: can disconnection detection in gossipsub be improved?</p>
+<p>No major changes are expected at this layer, but understanding the inner workings will enable a more efficient strategy at the next layer.</p>
+<h2 id="peer-to-peer-reliability">Peer-to-peer reliability</h2>
+<p>By peer-to-peer reliability, we mean message reliability between reachable nodes in the network. At this level, we can better understand the connectivity state, whether outgoing messages are propagated across part of the network, and whether we are receiving messages from the network. With every peer implementing peer-to-peer reliability strategies, heuristics of end-to-end reliability will increase but cannot be guaranteed.</p>
+<p>Filter and light push protocols already have baked-in reliability mechanisms such as filter ping and light push ack messages. However, this is not sufficient. Relay redundancy must be replicated in light client protocols, especially in a decentralised topology.</p>
+<p>Moreover, while gossipsub is very reliable on a stable connection, its mechanism to detect disconnection has practical limitations.</p>
+<p>Strategies to increase peer-to-peer reliability heavily depend on the new store v3 protocol. This protocol enables store responses to only contain message IDs and is more cost-savvy than store v2, which replies with the full message payload. A mix of regular store queries, libp2p ping, filter ping, and enhanced peer management will increase p2p reliability. Our RFCs will also define this. However, these strategies are likely to be at the cost of increased bandwidth usage and high connections requirements.</p>
+<h2 id="end-to-end-reliability">End-to-end reliability</h2>
+<p>In the user&#x27;s eyes, meaningful reliability means ascertaining whether the intended recipient of their messages has received them and ensuring that, as a recipient, they do not miss messages.</p>
+<p>End-to-end reliability is the way that specific users can communicate reliably across the network, in contrast with peer-to-peer reliability, which is focused on reliability between somewhat random reachable nodes in the network. It also ensures that nodes that are multiple hops away from each other are able to exchange messages reliably.</p>
+<p><a href="https://rfc.vac.dev/vac/2/mvds">MVDS</a> is an end-to-end reliability protocol. It is used in the Status application. The main caveat is that it only handles communication between two people and cannot be scaled without drastically increasing bandwidth usage.</p>
+<p>With Status Communities, we want to enable thousands of users in a given community, so a new protocol is needed to enable end-to-end reliability among community participants.</p>
+<h2 id="encryption">Encryption</h2>
+<p>A protocol that enables users to know what message they missed or need to resend is likely to leak information about their social graph, even if the message content is encrypted. This is why it is essential for the metadata generated by an e2e reliability protocol to be encrypted and only accessible to the intended participants.</p>
+<p>For 1:1 chats, <a href="https://rfc.vac.dev/waku/standards/application/53/x3dh">Status&#x27; encryption</a> provides confidentiality, integrity, authenticity, and forward secrecy. It adapts <a href="https://signal.org/docs/specifications/doubleratchet/">Signal&#x27;s double ratchet algorithm</a> to a decentralised topology. Unfortunately, this scheme does not scale to large groups as it only enables 1:1 scenarios. It can be used in small groups by setting up encrypted channels for each participant, but this strategy creates overhead that becomes impractical for larger groups.</p>
+<p>Large groups (communities) currently use symmetric encryption. While it includes end-to-end encryption of data and metadata, it does not provide forward secrecy. An encryption scheme such as <a href="https://messaginglayersecurity.rocks/">MLS</a> should be used to set up a secure channel between hundreds or thousands of participants. MLS provides native group encryption that can be <a href="https://datatracker.ietf.org/doc/html/draft-ietf-mls-architecture-01#section-3.1">scaled to approximately 50,000 clients</a>.</p>
+<p>Unfortunately, MLS does assume the use of some central<a href="https://datatracker.ietf.org/doc/html/draft-ietf-mls-architecture-01#section-2.2">services</a>, so further research is needed to design a secure group encryption algorithm that works in a decentralised topology.</p>
+<h2 id="apis-and-timeline">APIs and Timeline</h2>
+<p><img src="/cms/uploads/waku_de2ed74ef529_waku_stack_overview_cf72577861.jpg" alt="Waku Stack Overview"/></p>
+<p>The Waku team is currently focusing on providing the reliability layers outlined above. We will deliver this work through new APIs for application developers that abstract complexity and use the existing Waku protocols with new reliability guarantees and heuristics.</p>
+<h3 id="core-protocols-api"><strong>Core protocols API</strong></h3>
+<p>The API currently available to developers provides direct access to the Waku core protocols. While it is functioning, it has several caveats:</p>
+<ol>
+<li><strong>Reliability:</strong> As discussed, these protocols are as reliable as their underlying transport.</li>
+<li><strong>Protocol knowledge:</strong> Developers need to understand each protocol API and its behaviour.</li>
+<li><strong>Encryption:</strong> Encryption is provided in the library, but its application is left to the developer.</li>
+</ol>
+<p>As part of the work outlined below, the core protocols API will be improved to ensure that reliability concerns are isolated in a different layer (separation of concerns principle). The first iterations of Waku Store improvements (v3) have recently been delivered, and further work on the peer manager is expected to enable peer-to-peer reliability.</p>
+<h3 id="messaging-api"><strong>Messaging API</strong></h3>
+<p>We are currently working across Waku implementations to abstract peer-to-peer reliability strategies to provide them in a new, simpler API. Ideally, an app developer wants to <em>send</em>, <em>receive</em> and _retrieve _messages with fair reliability. They should not be concerned by the underlying protocols and how Waku handles this.</p>
+<p>This is the most basic API. It should improve the_ status quo _and be used by developers when higher APIs do not fit the purpose (e.g., broadcast messages, ephemeral messages).</p>
+<p>Developers can use this API without any application context, and it enables them to solve some of the previously stated caveats:</p>
+<ol>
+<li><strong>Reliability:</strong> Improved disconnection identification and handling, using store queries to check for sent and missed messages, using multiple connections for resource-restricted protocols (light push, filter).</li>
+<li><strong>Protocol knowledge:</strong> Core protocols are abstracted to provide simple verbs such as <em>relay</em> versus <em>light client</em> mode, <em>send message, receive messages, and retrieve past messages.</em></li>
+<li><strong>Encryption:</strong> same as core protocols API.</li>
+</ol>
+<p>We aim to deliver this API and integrate it in Status applications by the end of Q3 2024, with earlier commitments on specific deliverables.</p>
+<h3 id="reliable-communication-api"><strong>Reliable Communication API</strong></h3>
+<p>With this API, the user gains more certainty on message delivery. However, it does imply several assumptions, such as knowing the number of recipients and their identifiers.</p>
+<p>Such API would resolve most, but not all, caveats:</p>
+<ol>
+<li><strong>Reliability:</strong> Waku uses a new end-to-end reliability protocol to provide better feedback about the status of a given sent message or messages for which the user is the intended recipient. While transient <em>unknown</em> states may still occur, Waku software will clarify whether the application or user should retry.</li>
+<li><strong>Protocol knowledge:</strong> The set of _verbs _from the messaging API still applies. However, the API will need more application context to be passed (e.g., some identifier for the message recipients) to enable the developer and user to be more certain about the message status.</li>
+<li><strong>Encryption:</strong> same as core protocols API.</li>
+</ol>
+<p>Research on this <a href="https://forum.vac.dev/t/end-to-end-reliability-for-scalable-distributed-logs/293">has started</a>. While we expect delivery to be iterative through Proof of Concepts, we committed to delivering a working protocol and integrating it into the Status application by the end of 2024.</p>
+<h3 id="encryption-api"><strong>Encryption API</strong></h3>
+<p>With the reliability API, developers still need to reason about encryption. Waku should provide a scheme that enables encryption with forward secrecy, plausible deniability, and scalability for large groups in a decentralised topology out of the box.</p>
+<p>Developers should then only need to pass the public keys (or other cryptographic artefacts) of group members for Waku to negotiate a secure channel and provide end-to-end encryption. This would allow the end-to-end reliability protocol to operate without leaking metadata.</p>
+<p>In this context, content topics are also likely to be handled by Waku software to ensure developers do not inadvertently leak metadata.</p>
+<p>The Vac cryptography team is already conducting research on this topic. The timeline for integrating the result in Waku currently needs to be defined.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Users and developers expect high reliability from the communication systems they use. When operating in a peer-to-peer domain, developers cannot always apply the traditional strategies used in centralised architecture.</p>
+<p>While the margin to make the existing Waku protocols more reliable is thin, it is possible to build new layers on top of them to achieve higher reliability. For the next six months, the Waku team will focus on designing the said layers, which will then be integrated into the Status applications and included by default in the Waku SDKs.</p>

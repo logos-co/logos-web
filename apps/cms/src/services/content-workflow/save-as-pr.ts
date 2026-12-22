@@ -8,10 +8,11 @@ import {
   verifyContentDiff,
   compareContentFiles,
   readContentJson,
+  readContentText,
   getFileBlobShas,
   getGithubConfig,
 } from '@repo/content/github'
-import type { BuilderResourceLocale } from '@repo/content/schemas'
+import { createHash } from 'node:crypto'
 import type { Payload, PayloadRequest } from 'payload'
 
 import { buildContentBranchName, contentBranchStem } from './branch-naming'
@@ -26,6 +27,7 @@ export class PublishedResourceMirrorError extends Error {}
 export interface SaveAsPullRequestDependencies {
   withContentPathLock: typeof withContentPathLock
   readContentJson: typeof readContentJson
+  readContentText: typeof readContentText
   getFileBlobShas: typeof getFileBlobShas
   compareContentFiles: typeof compareContentFiles
   recordContentChangeRequest: typeof recordContentChangeRequest
@@ -111,7 +113,7 @@ export type SaveAsPullRequestInput = (
           req: PayloadRequest
         ) => Promise<{
           change: FileChange
-          resource: BuilderResourceLocale
+          resource: SavedResource
           clearRename: () => Promise<void>
         }>
       }
@@ -126,6 +128,11 @@ export type SaveAsPullRequestInput = (
   prTitle: string
   /** PR body (markdown). The submitter line is appended automatically. */
   prBody?: string
+  /**
+   * Drop deletions of files that do not exist on the commit the save builds
+   * on, so a record can delete every path it may have written before.
+   */
+  pruneMissingDeletions?: boolean
   /** Open the PR as a draft (recommended for first-cut wiring). */
   draft?: boolean
   /**
@@ -142,14 +149,21 @@ export type SaveAsPullRequestInput = (
   payload: Payload
 }
 
-export type SaveAsPullRequestResult = {
+export type SaveAsPullRequestResult =
+  | SavedPullRequestResult
+  | { unchanged: true; resource?: SavedResource }
+
+export type SavedPullRequestResult = {
+  unchanged?: undefined
   branchName: string
   pullRequestNumber: number
   pullRequestUrl: string
   commitSha: string
   contentChangeRequestId: string | number
-  resource?: BuilderResourceLocale
+  resource?: SavedResource
 }
+
+export type SavedResource = Record<string, unknown> & { slug: string }
 
 const defaults = {
   withContentPathLock,
@@ -164,8 +178,54 @@ const defaults = {
   verifyContentDiff,
   compareContentFiles,
   readContentJson,
+  readContentText,
   getFileBlobShas,
   getGithubConfig,
+}
+
+const pruneMissingDeletions = async (
+  changes: FileChange[],
+  parent: string,
+  getFileBlobShas: SaveAsPullRequestDependencies['getFileBlobShas']
+): Promise<FileChange[]> => {
+  const deletions = changes
+    .filter((change) => 'deleted' in change)
+    .map((change) => change.path)
+  if (deletions.length === 0) return changes
+  const existing = await getFileBlobShas(deletions, parent)
+  const kept = changes.filter(
+    (change) => !('deleted' in change) || existing.has(change.path)
+  )
+  if (kept.length === 0)
+    throw new Error('None of the files this save deletes exist any more')
+  return kept
+}
+
+const gitBlobSha = (content: string | Uint8Array): string => {
+  const body =
+    typeof content === 'string'
+      ? Buffer.from(content, 'utf-8')
+      : Buffer.from(content)
+  return createHash('sha1')
+    .update(Buffer.concat([Buffer.from(`blob ${body.length}\0`), body]))
+    .digest('hex')
+}
+
+const changesNothing = async (
+  changes: FileChange[],
+  parent: string,
+  getFileBlobShas: SaveAsPullRequestDependencies['getFileBlobShas']
+): Promise<boolean> => {
+  const current = await getFileBlobShas(
+    changes.map((change) => change.path),
+    parent
+  )
+  return changes.every((change) => {
+    const existing = current.get(change.path)
+    if ('deleted' in change) return existing === undefined
+    if ('blobSha' in change) return existing === change.blobSha
+    return existing === gitBlobSha(change.content)
+  })
 }
 
 /**
@@ -256,7 +316,15 @@ export const createSaveAsPullRequest =
             req
           )
         : undefined
-      const contentChanges = prepared ? [prepared.change] : input.changes!
+      const contentChanges = prepared
+        ? [prepared.change]
+        : input.pruneMissingDeletions
+          ? await pruneMissingDeletions(
+              input.changes!,
+              parent,
+              dependencies.getFileBlobShas
+            )
+          : input.changes!
       const mediaChanges = await collectReferencedCmsUploadChanges({
         changes: contentChanges,
       })
@@ -276,13 +344,27 @@ export const createSaveAsPullRequest =
           ))
         )
       }
-      if (!livePr) await createBranchAtSha({ newBranch: branch, sha: parent })
-      const { commitSha } = await commitFiles({
-        branch,
-        expectedHeadSha: parent,
-        message: input.commitMessage,
+      const unchanged = await changesNothing(
         changes,
-      })
+        parent,
+        dependencies.getFileBlobShas
+      )
+      if (unchanged && !livePr) {
+        await prepared?.clearRename()
+        return {
+          unchanged: true as const,
+          ...(prepared && { resource: prepared.resource }),
+        }
+      }
+      if (!livePr) await createBranchAtSha({ newBranch: branch, sha: parent })
+      const { commitSha } = unchanged
+        ? { commitSha: parent }
+        : await commitFiles({
+            branch,
+            expectedHeadSha: parent,
+            message: input.commitMessage,
+            changes,
+          })
 
       // PR body intentionally omits editor identity. The internal CCR row
       // (created below) records `createdBy` for audit; surfacing the editor's

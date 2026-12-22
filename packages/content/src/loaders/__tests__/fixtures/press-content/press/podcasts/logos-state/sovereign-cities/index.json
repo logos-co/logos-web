@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "legacyId": 201,
+  "slug": "sovereign-cities",
+  "title": "Sovereign cities",
+  "summary": "<p>A conversation about charter cities.</p>",
+  "publishedAt": "2026-09-01T00:00:00.000Z",
+  "authors": ["jarrad-hope"],
+  "tags": ["logos-stack"],
+  "show": "logos-state",
+  "episodeNumber": 14,
+  "channels": [
+    { "name": "Youtube", "url": "https://www.youtube.com/watch?v=yxdZWtd3epE" },
+    {
+      "name": "Apple_Podcasts",
+      "url": "https://podcasts.apple.com/us/podcast/id1000457699"
+    }
+  ],
+  "credits": "<p>Produced by Logos.</p>",
+  "relatedPosts": [{ "type": "article", "slug": "private-by-default" }]
+}

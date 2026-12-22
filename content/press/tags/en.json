@@ -1,0 +1,721 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "items": [
+    {
+      "slug": "activism",
+      "name": "Activism",
+      "legacyId": 85
+    },
+    {
+      "slug": "application",
+      "name": "application",
+      "legacyId": 51
+    },
+    {
+      "slug": "application-infrastructure",
+      "name": "application_infrastructure",
+      "legacyId": 19
+    },
+    {
+      "slug": "archival-data",
+      "name": "Archival_Data",
+      "legacyId": 137
+    },
+    {
+      "slug": "archive",
+      "name": "Archive",
+      "legacyId": 58
+    },
+    {
+      "slug": "artificial-intelligence",
+      "name": "artificial_intelligence",
+      "legacyId": 69
+    },
+    {
+      "slug": "async",
+      "name": "async",
+      "legacyId": 43
+    },
+    {
+      "slug": "availability",
+      "name": "availability",
+      "legacyId": 72
+    },
+    {
+      "slug": "bedrock",
+      "name": "Bedrock",
+      "legacyId": 115
+    },
+    {
+      "slug": "bedrock-services",
+      "name": "Bedrock_Services",
+      "legacyId": 112
+    },
+    {
+      "slug": "biotech",
+      "name": "biotech",
+      "legacyId": 77
+    },
+    {
+      "slug": "bitcoin",
+      "name": "bitcoin",
+      "legacyId": 22
+    },
+    {
+      "slug": "blend",
+      "name": "Blend",
+      "legacyId": 111
+    },
+    {
+      "slug": "blockchain",
+      "name": "Blockchain",
+      "legacyId": 8
+    },
+    {
+      "slug": "blockchain-44",
+      "name": "blockchain",
+      "legacyId": 44
+    },
+    {
+      "slug": "censorship",
+      "name": "censorship",
+      "legacyId": 13
+    },
+    {
+      "slug": "censorship-resistance",
+      "name": "censorship_resistance",
+      "legacyId": 28
+    },
+    {
+      "slug": "charter-cities",
+      "name": "charter_cities",
+      "legacyId": 41
+    },
+    {
+      "slug": "circles",
+      "name": "Circles",
+      "legacyId": 86
+    },
+    {
+      "slug": "civil-liberties",
+      "name": "civil_liberties",
+      "legacyId": 37
+    },
+    {
+      "slug": "codex",
+      "name": "Codex",
+      "legacyId": 129
+    },
+    {
+      "slug": "codex-storage",
+      "name": "Codex_Storage",
+      "legacyId": 131
+    },
+    {
+      "slug": "community",
+      "name": "community",
+      "legacyId": 17
+    },
+    {
+      "slug": "community-84",
+      "name": "Community",
+      "legacyId": 84
+    },
+    {
+      "slug": "consensus",
+      "name": "Consensus",
+      "legacyId": 109
+    },
+    {
+      "slug": "coordination",
+      "name": "coordination",
+      "legacyId": 45
+    },
+    {
+      "slug": "coordination-layer",
+      "name": "Coordination_Layer",
+      "legacyId": 122
+    },
+    {
+      "slug": "copyright",
+      "name": "copyright",
+      "legacyId": 61
+    },
+    {
+      "slug": "corruption",
+      "name": "Corruption",
+      "legacyId": 73
+    },
+    {
+      "slug": "cryptarchia",
+      "name": "Cryptarchia",
+      "legacyId": 110
+    },
+    {
+      "slug": "crypto",
+      "name": "crypto",
+      "legacyId": 1
+    },
+    {
+      "slug": "crypto-anarchy",
+      "name": "crypto_anarchy",
+      "legacyId": 32
+    },
+    {
+      "slug": "cryptography",
+      "name": "cryptography",
+      "legacyId": 75
+    },
+    {
+      "slug": "cyber-security",
+      "name": "cyber_security",
+      "legacyId": 39
+    },
+    {
+      "slug": "cyberstates",
+      "name": "Cyberstates",
+      "legacyId": 33
+    },
+    {
+      "slug": "cypherpunk",
+      "name": "cypherpunk",
+      "legacyId": 5
+    },
+    {
+      "slug": "da-problem",
+      "name": "DA_Problem",
+      "legacyId": 145
+    },
+    {
+      "slug": "dappnode",
+      "name": "dappnode",
+      "legacyId": 53
+    },
+    {
+      "slug": "dark-web",
+      "name": "dark_web",
+      "legacyId": 64
+    },
+    {
+      "slug": "data",
+      "name": "data",
+      "legacyId": 141
+    },
+    {
+      "slug": "data-availability",
+      "name": "Data_Availability",
+      "legacyId": 120
+    },
+    {
+      "slug": "data-censorship",
+      "name": "data_censorship",
+      "legacyId": 139
+    },
+    {
+      "slug": "data-colonialism",
+      "name": "data_colonialism",
+      "legacyId": 148
+    },
+    {
+      "slug": "data-persistence",
+      "name": "Data_Persistence",
+      "legacyId": 138
+    },
+    {
+      "slug": "data-sovereignty",
+      "name": "data_sovereignty",
+      "legacyId": 147
+    },
+    {
+      "slug": "data-storage",
+      "name": "Data_storage",
+      "legacyId": 132
+    },
+    {
+      "slug": "debt",
+      "name": "Debt",
+      "legacyId": 93
+    },
+    {
+      "slug": "decentralised",
+      "name": "decentralised",
+      "legacyId": 55
+    },
+    {
+      "slug": "decentralised-data-storage",
+      "name": "decentralised_data_storage",
+      "legacyId": 136
+    },
+    {
+      "slug": "decentralised-messaging",
+      "name": "decentralised_messaging",
+      "legacyId": 14
+    },
+    {
+      "slug": "defi",
+      "name": "DeFi",
+      "legacyId": 10
+    },
+    {
+      "slug": "depin",
+      "name": "DePIN",
+      "legacyId": 140
+    },
+    {
+      "slug": "development",
+      "name": "development",
+      "legacyId": 80
+    },
+    {
+      "slug": "digitisation",
+      "name": "digitisation",
+      "legacyId": 57
+    },
+    {
+      "slug": "drivechains",
+      "name": "drivechains",
+      "legacyId": 25
+    },
+    {
+      "slug": "drn",
+      "name": "DRN",
+      "legacyId": 143
+    },
+    {
+      "slug": "encryption",
+      "name": "encryption",
+      "legacyId": 67
+    },
+    {
+      "slug": "ethereum",
+      "name": "ethereum",
+      "legacyId": 15
+    },
+    {
+      "slug": "fediverse",
+      "name": "fediverse",
+      "legacyId": 65
+    },
+    {
+      "slug": "finance",
+      "name": "finance",
+      "legacyId": 76
+    },
+    {
+      "slug": "flash-hash",
+      "name": "flash_hash",
+      "legacyId": 18
+    },
+    {
+      "slug": "free-speech",
+      "name": "free_speech",
+      "legacyId": 38
+    },
+    {
+      "slug": "governance",
+      "name": "Governance",
+      "legacyId": 63
+    },
+    {
+      "slug": "hardware",
+      "name": "hardware",
+      "legacyId": 54
+    },
+    {
+      "slug": "ideas",
+      "name": "ideas",
+      "legacyId": 104
+    },
+    {
+      "slug": "illicit-financial-flows",
+      "name": "Illicit_financial_flows",
+      "legacyId": 74
+    },
+    {
+      "slug": "internet-law",
+      "name": "internet_law",
+      "legacyId": 60
+    },
+    {
+      "slug": "keycard",
+      "name": "Keycard",
+      "legacyId": 83
+    },
+    {
+      "slug": "kzg",
+      "name": "KZG",
+      "legacyId": 125
+    },
+    {
+      "slug": "l2",
+      "name": "L2",
+      "legacyId": 26
+    },
+    {
+      "slug": "learn",
+      "name": "Learn",
+      "legacyId": 82
+    },
+    {
+      "slug": "logos",
+      "name": "Logos",
+      "legacyId": 6
+    },
+    {
+      "slug": "logos-stack",
+      "name": "Logos_stack",
+      "legacyId": 88
+    },
+    {
+      "slug": "long-term-data-storage",
+      "name": "long_term_data_storage",
+      "legacyId": 135
+    },
+    {
+      "slug": "long-term-storage",
+      "name": "long_term_storage",
+      "legacyId": 133
+    },
+    {
+      "slug": "messaging",
+      "name": "Messaging",
+      "legacyId": 7
+    },
+    {
+      "slug": "milestones",
+      "name": "milestones",
+      "legacyId": 101
+    },
+    {
+      "slug": "movement",
+      "name": "Movement",
+      "legacyId": 92
+    },
+    {
+      "slug": "network",
+      "name": "network",
+      "legacyId": 98
+    },
+    {
+      "slug": "network-state",
+      "name": "network_state",
+      "legacyId": 30
+    },
+    {
+      "slug": "network-states",
+      "name": "Network_States",
+      "legacyId": 107
+    },
+    {
+      "slug": "neutrality",
+      "name": "neutrality",
+      "legacyId": 49
+    },
+    {
+      "slug": "news",
+      "name": "News",
+      "legacyId": 108
+    },
+    {
+      "slug": "newsletter",
+      "name": "newsletter",
+      "legacyId": 134
+    },
+    {
+      "slug": "node",
+      "name": "node",
+      "legacyId": 52
+    },
+    {
+      "slug": "nomos",
+      "name": "Nomos",
+      "legacyId": 121
+    },
+    {
+      "slug": "nomosda",
+      "name": "NomosDA",
+      "legacyId": 119
+    },
+    {
+      "slug": "notes",
+      "name": "Notes",
+      "legacyId": 116
+    },
+    {
+      "slug": "nsa",
+      "name": "NSA",
+      "legacyId": 3
+    },
+    {
+      "slug": "nullifiers",
+      "name": "Nullifiers",
+      "legacyId": 117
+    },
+    {
+      "slug": "offsite",
+      "name": "Offsite",
+      "legacyId": 114
+    },
+    {
+      "slug": "operator",
+      "name": "operator",
+      "legacyId": 97
+    },
+    {
+      "slug": "ouroboros",
+      "name": "Ouroboros",
+      "legacyId": 118
+    },
+    {
+      "slug": "p2p",
+      "name": "P2P",
+      "legacyId": 34
+    },
+    {
+      "slug": "parallel-societies",
+      "name": "Parallel_Societies",
+      "legacyId": 106
+    },
+    {
+      "slug": "parallel-society",
+      "name": "Parallel_Society",
+      "legacyId": 89
+    },
+    {
+      "slug": "peer-to-peer",
+      "name": "Peer_to_Peer",
+      "legacyId": 35
+    },
+    {
+      "slug": "personals",
+      "name": "personals",
+      "legacyId": 12
+    },
+    {
+      "slug": "philosophy",
+      "name": "Philosophy",
+      "legacyId": 90
+    },
+    {
+      "slug": "platform",
+      "name": "platform",
+      "legacyId": 96
+    },
+    {
+      "slug": "polis",
+      "name": "polis",
+      "legacyId": 126
+    },
+    {
+      "slug": "politics",
+      "name": "politics",
+      "legacyId": 50
+    },
+    {
+      "slug": "polycentric-law",
+      "name": "Polycentric_law",
+      "legacyId": 81
+    },
+    {
+      "slug": "polynomial-commitment-scheme",
+      "name": "Polynomial_Commitment_Scheme",
+      "legacyId": 124
+    },
+    {
+      "slug": "pos",
+      "name": "PoS",
+      "legacyId": 127
+    },
+    {
+      "slug": "pow",
+      "name": "PoW",
+      "legacyId": 128
+    },
+    {
+      "slug": "prifi",
+      "name": "PriFi",
+      "legacyId": 94
+    },
+    {
+      "slug": "privacy",
+      "name": "privacy",
+      "legacyId": 2
+    },
+    {
+      "slug": "prn",
+      "name": "PRN",
+      "legacyId": 142
+    },
+    {
+      "slug": "progress",
+      "name": "progress",
+      "legacyId": 100
+    },
+    {
+      "slug": "pronomos-capital",
+      "name": "pronomos_capital",
+      "legacyId": 42
+    },
+    {
+      "slug": "proof-systems",
+      "name": "proof_systems",
+      "legacyId": 21
+    },
+    {
+      "slug": "rachel-botsman",
+      "name": "Rachel_Botsman",
+      "legacyId": 144
+    },
+    {
+      "slug": "radicle",
+      "name": "Radicle",
+      "legacyId": 70
+    },
+    {
+      "slug": "regulation",
+      "name": "regulation",
+      "legacyId": 79
+    },
+    {
+      "slug": "research",
+      "name": "research",
+      "legacyId": 46
+    },
+    {
+      "slug": "roadmap",
+      "name": "roadmap",
+      "legacyId": 102
+    },
+    {
+      "slug": "rollups",
+      "name": "Rollups",
+      "legacyId": 113
+    },
+    {
+      "slug": "scaling",
+      "name": "scaling",
+      "legacyId": 99
+    },
+    {
+      "slug": "scaling-bitcoin",
+      "name": "Scaling_Bitcoin",
+      "legacyId": 24
+    },
+    {
+      "slug": "seasteading",
+      "name": "seasteading",
+      "legacyId": 40
+    },
+    {
+      "slug": "security",
+      "name": "security",
+      "legacyId": 11
+    },
+    {
+      "slug": "smart-contracts",
+      "name": "Smart_contracts",
+      "legacyId": 62
+    },
+    {
+      "slug": "social-media",
+      "name": "social_media",
+      "legacyId": 66
+    },
+    {
+      "slug": "special-economic-zones",
+      "name": "special_economic_zones",
+      "legacyId": 78
+    },
+    {
+      "slug": "special-jurisdiction",
+      "name": "special_jurisdiction",
+      "legacyId": 59
+    },
+    {
+      "slug": "status",
+      "name": "status",
+      "legacyId": 16
+    },
+    {
+      "slug": "storage",
+      "name": "Storage",
+      "legacyId": 9
+    },
+    {
+      "slug": "surveillance",
+      "name": "surveillance",
+      "legacyId": 4
+    },
+    {
+      "slug": "taco",
+      "name": "TACo",
+      "legacyId": 130
+    },
+    {
+      "slug": "tech",
+      "name": "Tech",
+      "legacyId": 91
+    },
+    {
+      "slug": "technical",
+      "name": "technical",
+      "legacyId": 105
+    },
+    {
+      "slug": "technology",
+      "name": "technology",
+      "legacyId": 29
+    },
+    {
+      "slug": "tokenisation",
+      "name": "tokenisation",
+      "legacyId": 56
+    },
+    {
+      "slug": "truthcoin",
+      "name": "truthcoin",
+      "legacyId": 27
+    },
+    {
+      "slug": "tutorials",
+      "name": "tutorials",
+      "legacyId": 103
+    },
+    {
+      "slug": "vac",
+      "name": "Vac",
+      "legacyId": 31
+    },
+    {
+      "slug": "virtual-territory",
+      "name": "virtual_territory",
+      "legacyId": 146
+    },
+    {
+      "slug": "voluntaryism",
+      "name": "voluntaryism",
+      "legacyId": 36
+    },
+    {
+      "slug": "waku",
+      "name": "waku",
+      "legacyId": 95
+    },
+    {
+      "slug": "zama",
+      "name": "zama",
+      "legacyId": 68
+    },
+    {
+      "slug": "zero-knowledge",
+      "name": "zero_knowledge",
+      "legacyId": 23
+    },
+    {
+      "slug": "zkvm",
+      "name": "zkVM",
+      "legacyId": 123
+    }
+  ]
+}
