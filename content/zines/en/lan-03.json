@@ -7,7 +7,7 @@
   "edition": "Issue 03, December 2026",
   "description": "A record of the parallel society, published by Logos. Read, search and explore the December 2026 issue of Local Area Network.",
   "pdf": "/zine/lan-issue-03.pdf",
-  "trim": 9,
+  "trim": 0,
   "pageCount": 24,
   "pageNumberOffset": 1,
   "sections": [
@@ -109,7 +109,7 @@
         {
           "page": 15,
           "title": "Meaningful Connections: Redesigning Career Talks in Schools",
-          "startWord": 278
+          "startWord": 266
         },
         {
           "page": 16,
