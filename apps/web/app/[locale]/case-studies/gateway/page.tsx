@@ -4,6 +4,7 @@ import { isActiveLocale } from '@repo/content/locales'
 import { CaseStudyMotion } from '@/components/case-study-motion'
 import { ROUTES } from '@/constants/routes'
 import { createPageMetadata } from '@/lib/page-metadata'
+import { CaseStudyBreadcrumb } from '../_shared/case-study-breadcrumb'
 import { rhymesText } from './_sections/fonts'
 
 import { Cover } from './_sections/cover'
@@ -40,20 +41,33 @@ export default async function GatewayCaseStudyPage({
   if (!copy) throw new Error('Missing Gateway case study copy')
 
   return (
-    <CaseStudyMotion className={`gateway ${rhymesText.variable}`} revealContent>
-      <div className="gateway-opening">
-        <Cover copy={copy.cover} allCaseStudies={copy.closing.allCaseStudies} />
-        <Intro copy={copy.intro} />
-      </div>
-      <Apps copy={copy.apps} />
-      <Swap copy={copy.swap} phases={copy.cryptography.phases} />
-      <Witness copy={copy.witness} />
-      <Stack copy={copy.stack} />
-      <Cryptography copy={copy.cryptography} />
-      <Comparison copy={copy.comparison} />
-      <Prifi copy={copy.prifi} />
-      <Build copy={copy.build} />
-      <Closing copy={copy.closing} />
-    </CaseStudyMotion>
+    <>
+      <CaseStudyBreadcrumb
+        locale={locale}
+        path={ROUTES.gateway}
+        fallbackName={page.title}
+      />
+      <CaseStudyMotion
+        className={`gateway ${rhymesText.variable}`}
+        revealContent
+      >
+        <div className="gateway-opening">
+          <Cover
+            copy={copy.cover}
+            allCaseStudies={copy.closing.allCaseStudies}
+          />
+          <Intro copy={copy.intro} />
+        </div>
+        <Apps copy={copy.apps} />
+        <Swap copy={copy.swap} phases={copy.cryptography.phases} />
+        <Witness copy={copy.witness} />
+        <Stack copy={copy.stack} />
+        <Cryptography copy={copy.cryptography} />
+        <Comparison copy={copy.comparison} />
+        <Prifi copy={copy.prifi} />
+        <Build copy={copy.build} />
+        <Closing copy={copy.closing} />
+      </CaseStudyMotion>
+    </>
   )
 }

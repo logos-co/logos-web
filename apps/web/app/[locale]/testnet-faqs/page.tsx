@@ -5,6 +5,7 @@ const { generateMetadata, Page } = createDocsPage({
   slug: 'testnet-faqs',
   path: ROUTES.testnetFaqs,
   activeKey: 'testnetFaqs',
+  isFaq: true,
 })
 
 export { generateMetadata }

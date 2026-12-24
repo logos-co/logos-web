@@ -5,6 +5,7 @@ import { isActiveLocale } from '@repo/content/locales'
 import { ROUTES } from '@/constants/routes'
 import { createPageMetadata } from '@/lib/page-metadata'
 
+import { CaseStudyBreadcrumb } from '../_shared/case-study-breadcrumb'
 import { RailgunMotion } from './_motion/railgun-motion'
 import { Basics } from './_sections/basics'
 import { Build } from './_sections/build'
@@ -44,19 +45,26 @@ export default async function RailgunPage({
   if (!copy) throw new Error('Missing Railgun case study copy')
 
   return (
-    <RailgunMotion className={newsreader.variable}>
-      <Hero copy={copy.hero} allCaseStudies={copy.closing.allCaseStudies} />
-      <div className="sheet">
-        <Intro copy={copy.intro} />
-        <Basics copy={copy.basics} />
-        <Privacy copy={copy.privacy} />
-        <Transaction copy={copy.transaction} />
-        <Stack copy={copy.stack} />
-        <Production copy={copy.production} />
-        <Prifi copy={copy.prifi} />
-        <Build copy={copy.build} />
-        <Closing copy={copy.closing} />
-      </div>
-    </RailgunMotion>
+    <>
+      <CaseStudyBreadcrumb
+        locale={locale}
+        path={ROUTES.railgun}
+        fallbackName={page.title}
+      />
+      <RailgunMotion className={newsreader.variable}>
+        <Hero copy={copy.hero} allCaseStudies={copy.closing.allCaseStudies} />
+        <div className="sheet">
+          <Intro copy={copy.intro} />
+          <Basics copy={copy.basics} />
+          <Privacy copy={copy.privacy} />
+          <Transaction copy={copy.transaction} />
+          <Stack copy={copy.stack} />
+          <Production copy={copy.production} />
+          <Prifi copy={copy.prifi} />
+          <Build copy={copy.build} />
+          <Closing copy={copy.closing} />
+        </div>
+      </RailgunMotion>
+    </>
   )
 }

@@ -5,6 +5,7 @@ import { ROUTES } from '@/constants/routes'
 import { CaseStudyMotion } from '@/components/case-study-motion'
 import { createPageMetadata } from '@/lib/page-metadata'
 
+import { CaseStudyBreadcrumb } from '../_shared/case-study-breadcrumb'
 import { Cover } from './_sections/cover'
 import { Story } from './_sections/story'
 import { Projects } from './_sections/projects'
@@ -32,24 +33,31 @@ export default async function FieldStationCaseStudyPage({
   if (!copy) throw new Error('Missing Field Station case study copy')
 
   return (
-    <CaseStudyMotion className="field-case" revealContent>
-      <Cover
-        hero={copy.hero}
-        intro={copy.intro}
-        allCaseStudies={copy.closing.allCaseStudies}
+    <>
+      <CaseStudyBreadcrumb
+        locale={locale}
+        path={ROUTES.fieldStationCaseStudy}
+        fallbackName={page.title}
       />
-      <Story basics={copy.basics} community={copy.community} />
-      <Projects
-        copy={copy.projects}
-        testimonial={copy.testimonial}
-        next={copy.next}
-      />
-      <Technology modules={copy.modules} architecture={copy.architecture} />
-      <BuildAndClosing
-        build={copy.build}
-        closing={copy.closing}
-        fieldStationCta={copy.intro.fieldStationCta}
-      />
-    </CaseStudyMotion>
+      <CaseStudyMotion className="field-case" revealContent>
+        <Cover
+          hero={copy.hero}
+          intro={copy.intro}
+          allCaseStudies={copy.closing.allCaseStudies}
+        />
+        <Story basics={copy.basics} community={copy.community} />
+        <Projects
+          copy={copy.projects}
+          testimonial={copy.testimonial}
+          next={copy.next}
+        />
+        <Technology modules={copy.modules} architecture={copy.architecture} />
+        <BuildAndClosing
+          build={copy.build}
+          closing={copy.closing}
+          fieldStationCta={copy.intro.fieldStationCta}
+        />
+      </CaseStudyMotion>
+    </>
   )
 }

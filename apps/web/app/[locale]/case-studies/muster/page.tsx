@@ -5,6 +5,7 @@ import { ROUTES } from '@/constants/routes'
 import { createPageMetadata } from '@/lib/page-metadata'
 
 import { CaseStudyMotion } from '@/components/case-study-motion'
+import { CaseStudyBreadcrumb } from '../_shared/case-study-breadcrumb'
 import { Architecture } from './_sections/architecture'
 import { Basics } from './_sections/basics'
 import { Build } from './_sections/build'
@@ -42,23 +43,30 @@ export default async function MusterPage({
   )
 
   return (
-    <CaseStudyMotion className="muster">
-      <Cover
-        hero={copy.hero}
-        intro={copy.intro}
-        allCaseStudies={copy.closing.allCaseStudies}
+    <>
+      <CaseStudyBreadcrumb
+        locale={locale}
+        path={ROUTES.muster}
+        fallbackName={page.title}
       />
-      <Basics
-        copy={copy.basics}
-        brand={copy.hero.brand}
-        project={copy.hero.project}
-      />
-      <Architecture copy={copy.architecture} />
-      <Modules copy={copy.modules} />
-      <Rooms copy={copy.rooms} />
-      <Prifi copy={copy.prifi} />
-      <Build copy={copy.build} />
-      <Closing copy={copy.closing} nextAvailable={nextCase !== null} />
-    </CaseStudyMotion>
+      <CaseStudyMotion className="muster">
+        <Cover
+          hero={copy.hero}
+          intro={copy.intro}
+          allCaseStudies={copy.closing.allCaseStudies}
+        />
+        <Basics
+          copy={copy.basics}
+          brand={copy.hero.brand}
+          project={copy.hero.project}
+        />
+        <Architecture copy={copy.architecture} />
+        <Modules copy={copy.modules} />
+        <Rooms copy={copy.rooms} />
+        <Prifi copy={copy.prifi} />
+        <Build copy={copy.build} />
+        <Closing copy={copy.closing} nextAvailable={nextCase !== null} />
+      </CaseStudyMotion>
+    </>
   )
 }

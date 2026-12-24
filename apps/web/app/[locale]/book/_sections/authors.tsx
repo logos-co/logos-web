@@ -4,7 +4,7 @@ import ContentWidth from '@/components/layout/content-width'
 
 import type { BookAuthor } from './types'
 
-const authors: readonly BookAuthor[] = [
+export const BOOK_AUTHORS: readonly BookAuthor[] = [
   {
     name: 'Jarrad Hope',
     image: '/book/jarrad-hope.webp',
@@ -26,7 +26,7 @@ const authors: readonly BookAuthor[] = [
 export function Authors() {
   return (
     <section className="border-t border-brand-dark-green/10">
-      {authors.map((author, index) => (
+      {BOOK_AUTHORS.map((author, index) => (
         <div
           key={author.name}
           className="border-b border-brand-dark-green/10 px-3 py-16 md:py-24"
