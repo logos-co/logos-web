@@ -3,6 +3,8 @@ import { env } from '@/lib/env'
 import { faviconIcons } from '@/lib/favicon'
 import type { Metadata } from 'next'
 
+import siteSettings from '../../../content/site/en/settings.json'
+
 type DefaultMetadataProps = {
   locale: string
   noindex?: boolean
@@ -21,6 +23,21 @@ type DefaultMetadataProps = {
   modifiedTime?: string | null
   authors?: string[]
 }
+
+/** Open Graph locales are `language_TERRITORY`; the site writes British English. */
+const OPEN_GRAPH_LOCALES: Readonly<Record<string, string>> = { en: 'en_GB' }
+
+/** Search results cut a description off at about this many characters. */
+const META_DESCRIPTION_MAX_LENGTH = 160
+const ELLIPSIS = '…'
+
+const TITLE_SEPARATOR = ' | '
+
+// The profile is optional in site settings, so the card tags are too.
+const twitterProfile: string | undefined = siteSettings.social.twitter
+const twitterHandle = twitterProfile
+  ? `@${new URL(twitterProfile).pathname.replace(/^\/+|\/+$/g, '')}`
+  : undefined
 
 const baseUrl = siteConfig.url.replace(/\/+$/, '')
 const canonicalOrigin = new URL(baseUrl).origin
@@ -43,6 +60,40 @@ export function socialCardUrl(url: string) {
   return previewOrigin && resolved.origin === canonicalOrigin
     ? `${previewOrigin}${resolved.pathname}${resolved.search}${resolved.hash}`
     : resolved.href
+}
+
+/**
+ * Names the site in a title that does not already do so. For titles that come
+ * from data (an idea, an RFP, a zine); a page's authored SEO title ships as
+ * written.
+ */
+export function brandTitle(title: string): string {
+  return title.toLowerCase().includes(siteConfig.name.toLowerCase())
+    ? title
+    : `${title}${TITLE_SEPARATOR}${siteConfig.name}`
+}
+
+/**
+ * Collapses whitespace and cuts at a word, so a long CMS summary or a set of
+ * show notes does not end mid-word wherever the search result runs out.
+ */
+export function truncateDescription(
+  text: string,
+  maxLength: number = META_DESCRIPTION_MAX_LENGTH
+): string {
+  const clean = text.replace(/\s+/g, ' ').trim()
+  if (clean.length <= maxLength) return clean
+
+  const room = maxLength - ELLIPSIS.length
+  const lastSpace = clean.lastIndexOf(' ', room)
+  // A cut that would keep under half the text (one long URL, or a script
+  // written without spaces) falls back to a plain cut, taken by code point so
+  // it cannot split a character.
+  const cut =
+    lastSpace >= room / 2
+      ? clean.slice(0, lastSpace)
+      : Array.from(clean).slice(0, room).join('')
+  return `${cut.replace(/[\s.,;:!?–—-]+$/, '')}${ELLIPSIS}`
 }
 
 export async function createDefaultMetadata({
@@ -93,7 +144,7 @@ export async function createDefaultMetadata({
       description: _description,
       url: socialCardUrl(fullUrl),
       type: openGraphType,
-      locale,
+      locale: OPEN_GRAPH_LOCALES[locale] ?? locale,
       siteName: siteConfig.name,
       images: [socialImage],
       ...(openGraphType === 'article'
@@ -109,6 +160,8 @@ export async function createDefaultMetadata({
     // tags and an empty OG image alt.
     twitter: {
       card: 'summary_large_image',
+      site: twitterHandle,
+      creator: twitterHandle,
       title: _title,
       description: _description,
       images: [socialImage.url],
