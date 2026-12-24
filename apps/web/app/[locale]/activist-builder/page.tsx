@@ -45,6 +45,7 @@ export default async function ActivistBuilderPage({
 
   return (
     <ConnectPageLayout
+      accessibleHeading={copy.heading}
       intro={
         copy.intro ? (
           <AfformPageIntro text={copy.intro} />

@@ -300,6 +300,12 @@ export const fetchGithubRfpBySlug = async (
   return rfps.find((rfp) => rfp.slug === slug) ?? null
 }
 
-/** Strips the leading `# …` heading so the detail header isn't duplicated. */
+/**
+ * Strips the leading `# …` heading so the detail header isn't duplicated.
+ * Editor notes above it (`<!-- … -->`) go too: the Markdown renderer would
+ * print them as text, and they hide the heading from the match.
+ */
 export const stripLeadingHeading = (raw: string): string =>
-  raw.replace(/^\s*#\s+.+(\r?\n)+/, '')
+  raw
+    .replace(/^(?:\s*<!--[\s\S]*?-->)+\s*/, '')
+    .replace(/^\s*#\s+.+(\r?\n)+/, '')
