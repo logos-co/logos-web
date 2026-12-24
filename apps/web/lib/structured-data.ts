@@ -122,6 +122,10 @@ export function createBreadcrumbListJsonLd(
   }
 }
 
+/** CMS text that is empty or only whitespace is left out, not emitted as "". */
+const textOrUndefined = (value: string): string | undefined =>
+  value.trim() || undefined
+
 /**
  * Google wants full ISO 8601 datetimes, but the CMS stores some dates as a
  * bare `YYYY-MM-DD`. Unreadable values are left out rather than emitted.
@@ -161,7 +165,7 @@ export function createArticleJsonLd(input: ArticleJsonLdInput): JsonLdObject {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: input.headline,
-    description: input.description,
+    description: textOrUndefined(input.description),
     url: pageUrl,
     image: input.image ?? undefined,
     datePublished: toIsoDateTime(input.datePublished),
@@ -221,7 +225,7 @@ export function createPodcastEpisodeJsonLd(
     '@context': SCHEMA_CONTEXT,
     '@type': 'PodcastEpisode',
     name: input.name,
-    description: input.description,
+    description: textOrUndefined(input.description),
     url: absoluteUrl(input.path),
     image: input.image ?? undefined,
     inLanguage: siteConfig.defaultLocale,

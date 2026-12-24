@@ -424,6 +424,41 @@ describe('structured data', () => {
     expect(JSON.stringify(episode)).not.toContain('datePublished')
   })
 
+  it('leaves out a description the CMS holds no text for', () => {
+    // An empty string is still a claim about the page; search engines read it
+    // as a description that says nothing.
+    const article = createArticleJsonLd({
+      path: '/media/article/browser-betrayed-you',
+      headline: 'Your Browser Betrayed You',
+      description: ' \u00A0 ',
+      datePublished: null,
+      dateModified: null,
+      authors: [],
+    })
+    const episode = createPodcastEpisodeJsonLd({
+      path: '/media/podcasts/logos-state/episode',
+      name: 'Episode',
+      description: '',
+      datePublished: null,
+    })
+
+    expect(JSON.stringify(article)).not.toContain('"description"')
+    expect(JSON.stringify(episode)).not.toContain('"description"')
+  })
+
+  it('keeps a description that has text, trimmed', () => {
+    const article = createArticleJsonLd({
+      path: '/media/article/june-2026',
+      headline: 'June 2026',
+      description: ' Monthly roundup ',
+      datePublished: null,
+      dateModified: null,
+      authors: [],
+    })
+
+    expect(article.description).toBe('Monthly roundup')
+  })
+
   it('escapes markup that could terminate the JSON-LD script', () => {
     const html = renderToStaticMarkup(
       <JsonLd
