@@ -36,8 +36,18 @@ const AUDIO_TYPES: Readonly<Record<string, string>> = {
  */
 const UNKNOWN_ENCLOSURE_LENGTH = 0
 
+/**
+ * Everything outside the XML 1.0 character range: control characters other
+ * than tab, line feed and carriage return, unpaired surrogates, and U+FFFE and
+ * U+FFFF. No escape can represent them, and a parser rejects the whole
+ * document when it meets one.
+ */
+const XML_INVALID_CHARACTERS =
+  /[^\t\n\r\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu
+
 const escapeXml = (value: string): string =>
   value
+    .replace(XML_INVALID_CHARACTERS, '')
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')

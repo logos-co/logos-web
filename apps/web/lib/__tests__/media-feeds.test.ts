@@ -195,6 +195,24 @@ describe('buildRssDocument', () => {
     expect(xml).toContain('<pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate>')
     expect(xml).toMatch(/^<\?xml[^>]*\?><rss /)
   })
+
+  it('drops characters XML cannot carry, which would break the whole feed', () => {
+    const xml = rss([
+      article({
+        title: 'Bell\u0007 and backspace\u0008',
+        summary: 'Line one\nLine\ttwo \uFFFE\uD800 caf\u00E9 \u{1F512}',
+        authors: [{ id: '1', name: 'Ada\u000B Lovelace' }],
+        tags: [{ id: '7', name: 'priv\u001Facy' }],
+      }),
+    ])
+
+    expect(xml).toContain('<title>Bell and backspace</title>')
+    expect(xml).toContain(
+      '<description>Line one\nLine\ttwo  caf\u00E9 \u{1F512}</description>'
+    )
+    expect(xml).toContain('<dc:creator>Ada Lovelace</dc:creator>')
+    expect(xml).toContain('<category>privacy</category>')
+  })
 })
 
 describe('buildAtomDocument', () => {
@@ -272,5 +290,14 @@ describe('buildAtomDocument', () => {
     expect(xml).toContain('<published>2026-09-14T00:00:00.000Z</published>')
     expect(xml).toContain('<author><name>Hope &amp; Sons</name></author>')
     expect(xml).toContain('<category term="Privacy &amp; Law"/>')
+  })
+
+  it('drops characters XML cannot carry from entries too', () => {
+    const xml = buildAtomDocument([
+      article({ title: 'Form\u000C feed', summary: 'Null\u0000 byte' }),
+    ])
+
+    expect(xml).toContain('<title>Form feed</title>')
+    expect(xml).toContain('<summary>Null byte</summary>')
   })
 })
