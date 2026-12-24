@@ -39,8 +39,8 @@ const staticRoutes = [
 
 /**
  * apps/past-present-future is a separate SvelteKit app copied into the export
- * by scripts/copy-past-present-future.sh. The sitemap only lists its landing
- * page, so check its inner pages made it into `out/` too.
+ * by scripts/copy-past-present-future.sh. The sitemap lists its landing page
+ * and two chapters, so check its other inner pages made it into `out/` too.
  */
 const pastPresentFutureRoutes = [
   ROUTES.pastPresentFuture,
@@ -141,6 +141,10 @@ const assertSeoFiles = (expectedRoutes: readonly string[]): string[] => {
     if (!existsSync(join(outDir, feedPath))) {
       failures.push(`${feedPath} is missing from the static export`)
     }
+  }
+
+  if (!existsSync(join(outDir, 'llms.txt'))) {
+    failures.push('llms.txt is missing from the static export root')
   }
 
   if (!existsSync(robotsPath)) {

@@ -18,7 +18,8 @@
 					: '/past-present-future/og.jpg')
 	);
 	const ogSize = $derived(isChoices ? { w: '1200', h: '630', type: 'image/png' } : { w: '2400', h: '1260', type: 'image/jpeg' });
-	const canonical = $derived(siteOrigin + page.url.pathname);
+	// The landing page is prerendered at `/past-present-future/`, but the site links and lists it without the slash.
+	const canonical = $derived(siteOrigin + page.url.pathname.replace(/\/$/, ''));
 
 	const ogTitle = $derived(isChoices ? 'Life’s Choices · Experience the Present' : 'Past. Present. Future.');
 	const ogDesc = $derived(

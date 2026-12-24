@@ -20,6 +20,15 @@ import { fetchGithubRfps } from '@/lib/rfps-github'
 
 export const dynamic = 'force-static'
 
+/**
+ * Chapters of the separate SvelteKit app copied in under
+ * `/past-present-future`. They are not Next routes, so nothing else lists them.
+ */
+const PAST_PRESENT_FUTURE_CHAPTERS = [
+  `${ROUTES.pastPresentFuture}/choices`,
+  `${ROUTES.pastPresentFuture}/museum-of-civil-liberties`,
+] as const
+
 const staticIndexableRoutes = [
   ROUTES.home,
   ROUTES.activeCircles,
@@ -43,6 +52,7 @@ const staticIndexableRoutes = [
   ROUTES.prifi,
   ROUTES.railgun,
   ROUTES.pastPresentFuture,
+  ...PAST_PRESENT_FUTURE_CHAPTERS,
   ROUTES.nodeProgramme,
   ROUTES.operators,
   ROUTES.mediaPodcasts,
