@@ -1,6 +1,10 @@
 import { describe, expect, test } from 'vitest'
 
-import { firstHtmlParagraph, firstMarkdownParagraph } from '../text-excerpt'
+import {
+  firstHtmlParagraph,
+  firstMarkdownParagraph,
+  firstText,
+} from '../text-excerpt'
 
 describe('firstMarkdownParagraph', () => {
   test('skips the heading and the byline to reach the first prose', () => {
@@ -48,8 +52,29 @@ describe('firstHtmlParagraph', () => {
     expect(firstHtmlParagraph(html)).toBe('Proof of stake & anonymity.')
   })
 
+  test('skips a paragraph that holds only a non-breaking space', () => {
+    const html =
+      '<p>&nbsp;</p><p>&#160;<br></p><p>Surveillance begins here.</p>'
+
+    expect(firstHtmlParagraph(html)).toBe('Surveillance begins here.')
+    expect(firstHtmlParagraph('<p>&nbsp;</p>')).toBeNull()
+  })
+
   test('returns null without a paragraph', () => {
     expect(firstHtmlParagraph('<h2>Intro</h2>')).toBeNull()
     expect(firstHtmlParagraph(undefined)).toBeNull()
+  })
+})
+
+describe('firstText', () => {
+  test('passes over missing and whitespace-only candidates', () => {
+    expect(
+      firstText('', undefined, ' \u00A0 ', null, ' Subtitle ', 'Body')
+    ).toBe('Subtitle')
+  })
+
+  test('returns null when no candidate has text', () => {
+    expect(firstText('', '\u00A0', null)).toBeNull()
+    expect(firstText()).toBeNull()
   })
 })

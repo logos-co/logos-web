@@ -24,7 +24,7 @@ import {
   createArticleJsonLd,
   createBreadcrumbListJsonLd,
 } from '@/lib/structured-data'
-import { firstHtmlParagraph } from '@/lib/text-excerpt'
+import { firstHtmlParagraph, firstText } from '@/lib/text-excerpt'
 
 export const dynamicParams = false
 
@@ -54,8 +54,11 @@ function getSocialImage(article: BlogArticleDetail) {
  * site-wide description, the same words as the homepage.
  */
 function getMetaDescription(article: BlogArticleDetail) {
-  const description =
-    article.summary || article.subtitle || firstHtmlParagraph(article.bodyHtml)
+  const description = firstText(
+    article.summary,
+    article.subtitle,
+    firstHtmlParagraph(article.bodyHtml)
+  )
 
   return description ? truncateDescription(description) : undefined
 }

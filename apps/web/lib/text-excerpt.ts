@@ -42,9 +42,25 @@ export function firstHtmlParagraph(
   for (const [, inner] of html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
     // Inline tags sit inside words and before punctuation, so they are removed
     // outright rather than turned into the space stripBlogHtml would leave.
+    // stripBlogHtml trims before it decodes entities, so a paragraph holding
+    // only `&nbsp;` comes back as a lone space.
     const text = stripBlogHtml(
       (inner ?? '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, '')
-    )
+    ).trim()
+    if (text) return text
+  }
+  return null
+}
+
+/**
+ * The first candidate with visible text, trimmed. A CMS field that holds only
+ * whitespace, a decoded `&nbsp;` included, counts as empty.
+ */
+export function firstText(
+  ...candidates: ReadonlyArray<string | null | undefined>
+): string | null {
+  for (const candidate of candidates) {
+    const text = candidate?.trim()
     if (text) return text
   }
   return null
