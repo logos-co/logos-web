@@ -3,11 +3,14 @@ import { isActiveLocale } from '@repo/content/locales'
 import type { PodcastCopySection } from '@repo/content/schemas'
 
 import { ROUTES } from '@/constants/routes'
+import { DEFAULT_PODCAST_SHOW_SLUG } from '@/lib/blog-content'
 import { createPageMetadata } from '@/lib/page-metadata'
 import { createSectionFinder } from '@/lib/page-sections'
 import { getLatestBlogPodcasts } from '@/lib/blog-engine'
+import { createPodcastSeriesJsonLd } from '@/lib/structured-data'
 
 import { MediaListingIntro } from '@/components/sections/media/media-listing-intro'
+import { JsonLd } from '@/components/seo/json-ld'
 
 import { PodcastsSection } from '../_sections/podcasts'
 
@@ -44,6 +47,15 @@ export default async function LogosPodcastPage({
 
   return (
     <div className="overflow-hidden bg-accent-tan pb-10">
+      <JsonLd
+        data={createPodcastSeriesJsonLd({
+          path: ROUTE,
+          slug: DEFAULT_PODCAST_SHOW_SLUG,
+          name: data.heading,
+          description: data.intro.description,
+          feedPath: `/rss/${DEFAULT_PODCAST_SHOW_SLUG}.xml`,
+        })}
+      />
       <MediaListingIntro
         copy={{
           title: data.heading,
