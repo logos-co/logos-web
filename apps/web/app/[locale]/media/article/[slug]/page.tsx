@@ -139,6 +139,8 @@ export default async function ArticlePage({
           datePublished: article.publishedAt,
           dateModified: article.modifiedAt,
           authors: article.authors.map((author) => author.name),
+          keywords: article.tags.map((tag) => tag.name),
+          readingTimeMinutes: article.readingTime,
         })}
       />
       <JsonLd

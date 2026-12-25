@@ -113,6 +113,9 @@ export default async function PodcastPage({
     { name: t('breadcrumbs.media'), path: ROUTES.media },
     { name: t('breadcrumbs.podcasts'), path: ROUTES.mediaPodcasts },
   ]
+  const audio = podcast.channels.find(
+    (channel) => channel.data?.audioFileUrl
+  )?.data
 
   return (
     <>
@@ -124,8 +127,16 @@ export default async function PodcastPage({
           image: podcast.ogImage?.url ?? podcast.coverImage?.url,
           datePublished: podcast.publishedAt,
           episodeNumber: podcast.episodeNumber,
+          audio: audio?.audioFileUrl
+            ? { url: audio.audioFileUrl, durationSeconds: audio.duration }
+            : null,
           series: podcast.show
-            ? { name: podcast.show.title, path: ROUTES.mediaPodcasts }
+            ? {
+                slug: podcast.showSlug,
+                name: podcast.show.title,
+                path: ROUTES.mediaPodcasts,
+                feedPath: `/rss/${podcast.showSlug}.xml`,
+              }
             : null,
         })}
       />

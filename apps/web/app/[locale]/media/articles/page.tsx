@@ -3,9 +3,11 @@ import { getPageCopy } from '@repo/content/loaders'
 import { isActiveLocale } from '@repo/content/locales'
 
 import { MediaListingIntro } from '@/components/sections/media/media-listing-intro'
+import { JsonLd } from '@/components/seo/json-ld'
 import { ROUTES } from '@/constants/routes'
 import { getBlogArticleListing } from '@/lib/blog-engine'
 import { createPageMetadata } from '@/lib/page-metadata'
+import { createCollectionPageJsonLd } from '@/lib/structured-data'
 import { ArticleSearch } from './_components/article-search'
 
 import {
@@ -39,6 +41,17 @@ export default async function ArticlesPage({
 
   return (
     <div className="overflow-hidden bg-accent-tan pb-10">
+      <JsonLd
+        data={createCollectionPageJsonLd({
+          path: ROUTES.articles,
+          name: page.heading ?? page.title,
+          description: page.description,
+          items: articles.map(({ title, href }) => ({
+            name: title,
+            path: href,
+          })),
+        })}
+      />
       <MediaListingIntro
         copy={{
           title: page.heading ?? page.title,

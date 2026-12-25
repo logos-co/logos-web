@@ -2,10 +2,12 @@ import { getPageCopy } from '@repo/content/loaders'
 import { isActiveLocale } from '@repo/content/locales'
 import type { MediaCopySection } from '@repo/content/schemas'
 
+import { JsonLd } from '@/components/seo/json-ld'
 import { ROUTES } from '@/constants/routes'
 import { getBlogPageData, repeatToLength } from '@/lib/blog-engine'
 import { createPageMetadata } from '@/lib/page-metadata'
 import { createSectionFinder } from '@/lib/page-sections'
+import { createCollectionPageJsonLd } from '@/lib/structured-data'
 
 import {
   ArticleEntry,
@@ -21,6 +23,9 @@ import { PodcastsSection } from './_sections/podcasts'
 const ROUTE = ROUTES.media
 
 const findSection = createSectionFinder('media')
+
+/** Articles named in the page's structured data; episodes fill the rest. */
+const LISTED_ARTICLE_COUNT = 12
 
 export const generateMetadata = createPageMetadata(ROUTE)
 
@@ -61,6 +66,19 @@ export default async function BlogPage({
 
   return (
     <div className="bg-accent-tan pt-10">
+      <JsonLd
+        data={createCollectionPageJsonLd({
+          path: ROUTE,
+          name: `${data.hero.line1} ${data.hero.line2}`,
+          description: page.description,
+          items: [...articles.slice(0, LISTED_ARTICLE_COUNT), ...podcasts].map(
+            ({ title, href }) => ({
+              name: title,
+              path: href,
+            })
+          ),
+        })}
+      />
       <BlogHero
         copy={{
           heroTagline: data.hero.tagline,
