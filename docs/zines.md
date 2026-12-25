@@ -53,6 +53,8 @@ interface ZineIssue {
 
 `getZineIssue` reads the file only when the slug belongs to a catalogue edition with `reader: true`. Any other slug, path traversal included, throws `ContentNotFoundError` and the route returns a 404. The file's `slug` and `language` must match the request.
 
+A reader page takes its metadata title from the catalogue edition's `title`, and falls back to the issue file's `title` only when no edition matches. Every issue of a series uses the series name as its issue `title`, so the catalogue title is the one that carries the issue number, for example `Local Area Network - Issue 03`. `brandTitle` in [`apps/web/lib/metadata.ts`](../apps/web/lib/metadata.ts) then appends ` | Logos` unless the title already contains the site name. The page description still comes from the issue file's `description`.
+
 Page `0` is the cover and the last page is the back cover, and contents entries must point to a page before the back cover. A page whose printed number would be `0` is labelled `Inside cover`. Search results and the guided view heading take a page's article title from `pageTitles` first, and otherwise from the last contents entry on or before that page. When two articles share a page, `startWord` on the second entry marks the word index where it begins.
 
 ## Reader
