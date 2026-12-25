@@ -50,6 +50,7 @@ export default async function ActivistLeaderStewardPage({
 
   return (
     <ConnectPageLayout
+      accessibleHeading={copy.heading}
       intro={
         copy.intro ? (
           <AfformPageIntro text={copy.intro} />

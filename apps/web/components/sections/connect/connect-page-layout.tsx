@@ -3,6 +3,11 @@ import type { ReactNode } from 'react'
 
 type Props = {
   heading?: string
+  /**
+   * Names the page for screen readers and crawlers when it shows no heading.
+   * Ignored when `heading` is set.
+   */
+  accessibleHeading?: string
   intro?: ReactNode
   children: ReactNode
   showMark?: boolean
@@ -10,6 +15,7 @@ type Props = {
 
 export function ConnectPageLayout({
   heading,
+  accessibleHeading,
   intro,
   children,
   showMark = true,
@@ -17,6 +23,9 @@ export function ConnectPageLayout({
   return (
     <div className="bg-brand-off-white px-3 pt-16 pb-20 text-brand-dark-green">
       <div className="mx-auto w-full max-w-[800px]">
+        {!heading && accessibleHeading ? (
+          <h1 className="sr-only">{accessibleHeading}</h1>
+        ) : null}
         {(heading || intro) && (
           <div className={`text-center${intro ? ' mb-12' : ' mb-6'}`}>
             {heading ? (
