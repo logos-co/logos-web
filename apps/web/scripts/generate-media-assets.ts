@@ -10,6 +10,7 @@ import {
   isCmsUnavailable,
   isUsingPressSnapshot,
 } from '../lib/blog-content'
+import { ROUTES } from '../constants/routes'
 import { recordContentSync } from '../lib/content-sync'
 import { env } from '../lib/env'
 import {
@@ -64,6 +65,8 @@ function showFeed(
   return buildRssDocument({
     title,
     description: show?.descriptionText || `${title} podcast episodes`,
+    feedPath: `/rss/${showSlug}.xml`,
+    sitePath: ROUTES.mediaPodcasts,
     posts: episodes,
   })
 }
@@ -108,11 +111,13 @@ async function writeMediaFeeds(
   const articlesRss = buildRssDocument({
     title: 'Logos Media',
     description: 'Articles from Logos',
+    feedPath: '/rss/main.xml',
     posts: newestFirst(publishedArticles),
   })
   const allPostsRss = buildRssDocument({
     title: 'Logos Media',
     description: 'Articles and podcasts from Logos',
+    feedPath: '/rss.xml',
     posts: allPosts,
   })
   const atom = buildAtomDocument(allPosts)

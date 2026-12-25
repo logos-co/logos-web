@@ -1,13 +1,21 @@
 import siteConfig from '@/constants/site-config'
 import { ROUTES } from '@/constants/routes'
 import { absoluteUrl } from '@/lib/metadata'
+import { createFaqPageJsonLd } from '@/lib/page-structured-data'
 import {
   createBreadcrumbListJsonLd,
   createEventJsonLd,
   type JsonLdObject,
 } from '@/lib/structured-data'
 
-import { EVENT_DETAILS, OG_IMAGE, SEO } from './_content'
+import {
+  EVENT_DETAILS,
+  FAQ,
+  OG_IMAGE,
+  SEO,
+  type FaqBlock,
+  type FaqLink,
+} from './_content'
 
 export function createFieldStationBreadcrumbJsonLd(
   locale: string
@@ -37,4 +45,23 @@ export function createFieldStationEventJsonLd(): JsonLdObject {
     },
     partners: [EVENT_DETAILS.partner],
   })
+}
+
+/** A link as text: its address, led by its label when the label is not the address. */
+function linkText({ label, href }: FaqLink): string {
+  const url = href.startsWith('/') ? absoluteUrl(href) : href
+  return label === href ? url : `${label}: ${url}`
+}
+
+const blockText = (block: FaqBlock): string =>
+  'links' in block ? block.links.map(linkText).join(', ') : block.text
+
+/** schema.org FAQPage for the questions the page answers. */
+export function createFieldStationFaqJsonLd(): JsonLdObject {
+  return createFaqPageJsonLd(
+    FAQ.items.map((item) => ({
+      question: item.title,
+      answer: item.answer.map(blockText).join(' '),
+    }))
+  )
 }
