@@ -2,10 +2,13 @@ import { getPageCopy } from '@repo/content/loaders'
 import { isActiveLocale } from '@repo/content/locales'
 import type { BookCopySection } from '@repo/content/schemas'
 
+import { JsonLd } from '@/components/seo/json-ld'
 import { ROUTES } from '@/constants/routes'
 import { createPageMetadata } from '@/lib/page-metadata'
 import { createSectionFinder } from '@/lib/page-sections'
+import { createBookJsonLd } from '@/lib/page-structured-data'
 
+import { BOOK_AUTHORS } from './_sections/authors'
 import { BookPage } from './_sections/book-page'
 
 const ROUTE = ROUTES.book
@@ -29,8 +32,20 @@ export default async function Page({
   const bookCopy = findSection<BookCopySection>(
     page.sections,
     'bookCopy',
-    'book.copy',
+    'book.copy'
   )
 
-  return <BookPage data={bookCopy} />
+  return (
+    <>
+      <JsonLd
+        data={createBookJsonLd({
+          path: ROUTE,
+          name: bookCopy.heading,
+          description: page.description,
+          authors: BOOK_AUTHORS.map((author) => author.name),
+        })}
+      />
+      <BookPage data={bookCopy} />
+    </>
+  )
 }

@@ -11,6 +11,7 @@ import { FieldStationPage } from './_sections/field-station-page'
 import {
   createFieldStationBreadcrumbJsonLd,
   createFieldStationEventJsonLd,
+  createFieldStationFaqJsonLd,
 } from './_structured-data'
 
 const ROUTE = ROUTES.fieldStation
@@ -53,6 +54,7 @@ export default async function Page({
     <>
       <JsonLd data={createFieldStationBreadcrumbJsonLd(locale)} />
       <JsonLd data={createFieldStationEventJsonLd()} />
+      <JsonLd data={createFieldStationFaqJsonLd()} />
       <FieldStationPage />
     </>
   )

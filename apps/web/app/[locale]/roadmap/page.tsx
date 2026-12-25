@@ -3,8 +3,10 @@ import { isActiveLocale } from '@repo/content/locales'
 import type { RoadmapCopySection } from '@repo/content/schemas'
 
 import { RoadmapPage } from '@/components/sections/roadmap'
+import { JsonLd } from '@/components/seo/json-ld'
 import { ROUTES } from '@/constants/routes'
 import { createPageMetadata } from '@/lib/page-metadata'
+import { createFaqPageJsonLd } from '@/lib/page-structured-data'
 import { createSectionFinder } from '@/lib/page-sections'
 
 const ROUTE = ROUTES.roadmap
@@ -30,5 +32,17 @@ export default async function RoadmapRoutePage({
     'roadmap.copy'
   )
 
-  return <RoadmapPage data={data} />
+  return (
+    <>
+      <JsonLd
+        data={createFaqPageJsonLd(
+          data.faqs.items.map((item) => ({
+            question: item.question,
+            answer: item.answer.map((paragraph) => paragraph.text).join(' '),
+          }))
+        )}
+      />
+      <RoadmapPage data={data} />
+    </>
+  )
 }

@@ -7,9 +7,13 @@ import {
 } from '@repo/content/loaders'
 import { isActiveLocale } from '@repo/content/locales'
 import { ZineReader } from '@/components/sections/zines/zine-reader'
+import { JsonLd } from '@/components/seo/json-ld'
 import { ROUTES } from '@/constants/routes'
+import siteConfig from '@/constants/site-config'
 import { routing } from '@/i18n/routing'
 import { createDefaultMetadata } from '@/lib/metadata'
+import { createZineJsonLd } from '@/lib/page-structured-data'
+import { createBreadcrumbListJsonLd } from '@/lib/structured-data'
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>
@@ -52,6 +56,38 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function ZineIssuePage({ params }: PageProps) {
   const { locale, issue } = await readIssue(params)
-  const printGuide = await getZinePrintGuide(locale)
-  return <ZineReader issue={issue} printGuide={printGuide} />
+  const [printGuide, catalogue] = await Promise.all([
+    getZinePrintGuide(locale),
+    getZineCatalogue(locale),
+  ])
+  // The catalogue tells issues of one zine apart ("Local Area Network - Issue
+  // 03"); the issue's own title is the zine's name alone.
+  const name =
+    catalogue.editions.find((edition) => edition.slug === issue.slug)?.title ??
+    issue.title
+  const path = ROUTES.zine(issue.slug)
+
+  return (
+    <>
+      <JsonLd
+        data={createBreadcrumbListJsonLd(
+          [
+            { name: siteConfig.name, path: ROUTES.home },
+            { name: catalogue.title, path: ROUTES.zines },
+            { name, path },
+          ],
+          locale
+        )}
+      />
+      <JsonLd
+        data={createZineJsonLd({
+          path,
+          name,
+          description: issue.description,
+          pdfPath: issue.pdf,
+        })}
+      />
+      <ZineReader issue={issue} printGuide={printGuide} />
+    </>
+  )
 }

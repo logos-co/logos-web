@@ -20,8 +20,13 @@
 import type { ReactNode } from 'react'
 import { setRequestLocale } from 'next-intl/server'
 
+import { JsonLd } from '@/components/seo/json-ld'
 import { getLegalDoc } from '@/lib/legal-content'
 import { createDefaultMetadata } from '@/lib/metadata'
+import {
+  createFaqPageJsonLd,
+  splitMarkdownSections,
+} from '@/lib/page-structured-data'
 
 import { DocsPageShell } from './docs-page-shell'
 import { DocsToc, type DocsTocKey } from './docs-toc'
@@ -29,11 +34,18 @@ import { LegalMarkdown } from './legal-markdown'
 
 type RouteParams = { params: Promise<{ locale: string }> }
 
+const FAQ_QUESTION_HEADING_LEVEL = 2
+
 type DocsPageConfig = {
   /** Markdown source basename under `content/legal/`, e.g. `security`. */
   slug: string
   /** Canonical route path from `ROUTES` — used for SEO metadata. */
   path: string
+  /**
+   * The document is a list of questions, one per `##` heading, each followed
+   * by its answer. Adds FAQPage structured data built from them.
+   */
+  isFaq?: boolean
 } & (
   | {
       /** Sidebar TOC entry to highlight as active. */
@@ -46,7 +58,7 @@ type DocsPageConfig = {
 )
 
 export function createDocsPage(config: DocsPageConfig) {
-  const { slug, path } = config
+  const { slug, path, isFaq = false } = config
   const nav =
     'nav' in config ? config.nav : <DocsToc activeKey={config.activeKey} />
 
@@ -63,10 +75,26 @@ export function createDocsPage(config: DocsPageConfig) {
     const { heading, body } = getLegalDoc(slug)
 
     return (
-      <DocsPageShell nav={nav}>
-        <h1 className="text-eyebrow w-full text-brand-dark-green">{heading}</h1>
-        <LegalMarkdown body={body} />
-      </DocsPageShell>
+      <>
+        {isFaq && (
+          <JsonLd
+            data={createFaqPageJsonLd(
+              splitMarkdownSections(body, FAQ_QUESTION_HEADING_LEVEL).map(
+                (section) => ({
+                  question: section.heading,
+                  answer: section.text,
+                })
+              )
+            )}
+          />
+        )}
+        <DocsPageShell nav={nav}>
+          <h1 className="text-eyebrow w-full text-brand-dark-green">
+            {heading}
+          </h1>
+          <LegalMarkdown body={body} />
+        </DocsPageShell>
+      </>
     )
   }
 

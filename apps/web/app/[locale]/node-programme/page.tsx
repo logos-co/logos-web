@@ -5,8 +5,10 @@ import { isActiveLocale } from '@repo/content/locales'
 import type { NodeReferralProgrammeCopySection } from '@repo/content/schemas'
 
 import { CaseStudyMotion } from '@/components/case-study-motion'
+import { JsonLd } from '@/components/seo/json-ld'
 import { ROUTES } from '@/constants/routes'
 import { createPageMetadata } from '@/lib/page-metadata'
+import { createFaqPageJsonLd } from '@/lib/page-structured-data'
 import { createSectionFinder } from '@/lib/page-sections'
 
 import { NodeProgrammeBasecamp } from './_sections/basecamp'
@@ -35,13 +37,23 @@ export default async function NodeProgrammePage({
   )
 
   return (
-    <CaseStudyMotion
-      className="node-referral-programme bg-brand-off-white text-brand-dark-green"
-      revealContent
-    >
-      <NodeProgrammeHero hero={data.hero} signup={data.signup} />
-      <NodeProgrammeBasecamp data={data.basecamp} />
-      <NodeProgrammeFaqs data={data.faqs} />
-    </CaseStudyMotion>
+    <>
+      <JsonLd
+        data={createFaqPageJsonLd(
+          data.faqs.items.map((item) => ({
+            question: item.question,
+            answer: item.answer.map((span) => span.text).join(''),
+          }))
+        )}
+      />
+      <CaseStudyMotion
+        className="node-referral-programme bg-brand-off-white text-brand-dark-green"
+        revealContent
+      >
+        <NodeProgrammeHero hero={data.hero} signup={data.signup} />
+        <NodeProgrammeBasecamp data={data.basecamp} />
+        <NodeProgrammeFaqs data={data.faqs} />
+      </CaseStudyMotion>
+    </>
   )
 }

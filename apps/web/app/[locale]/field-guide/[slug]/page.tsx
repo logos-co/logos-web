@@ -14,9 +14,17 @@ import { ROUTES } from '@/constants/routes'
 import siteConfig from '@/constants/site-config'
 import { routing } from '@/i18n/routing'
 import { createDefaultMetadata } from '@/lib/metadata'
+import {
+  createDefinedTermSetJsonLd,
+  splitMarkdownSections,
+} from '@/lib/page-structured-data'
 import { createBreadcrumbListJsonLd } from '@/lib/structured-data'
 
 const INDEX_SLUG = 'index'
+
+/** The chapter that defines one term under each heading of this level. */
+const GLOSSARY_SLUG = 'glossary'
+const GLOSSARY_TERM_HEADING_LEVEL = 3
 
 export const dynamicParams = false
 
@@ -93,6 +101,21 @@ export default async function FieldGuideChapterPage({
             locale
           )}
         />
+        {slug === GLOSSARY_SLUG && (
+          <JsonLd
+            data={createDefinedTermSetJsonLd({
+              path: ROUTES.fieldGuideChapter(slug),
+              name: `${manifest.title}: ${item.title}`,
+              terms: splitMarkdownSections(
+                body,
+                GLOSSARY_TERM_HEADING_LEVEL
+              ).map((section) => ({
+                name: section.heading,
+                description: section.text,
+              })),
+            })}
+          />
+        )}
         <FieldGuidePageView manifest={manifest} slug={slug} body={body} />
       </>
     )
