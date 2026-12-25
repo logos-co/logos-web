@@ -185,6 +185,8 @@ async function generateFamily(config: FamilyConfig): Promise<GeneratedFamily> {
           `    { path: '../public/fonts/${dir}/${fileFor(face)}', weight: '${face.weight}', style: 'normal' },`
       )
       .join('\n')
+    // Turbopack (`next dev`) names the variable after the loader, not the
+    // font-family declaration, so list the real family before the fallback.
     const loader = (exportName: string, variable: string | null): string =>
       `export const ${exportName} = localFont({
   src: [
@@ -198,7 +200,7 @@ ${src}
   adjustFontFallback: false,
 ${
   variable
-    ? `  fallback: [${quote(`'${config.family} Fallback'`)}],
+    ? `  fallback: [${quote(`'${config.family}'`)}, ${quote(`'${config.family} Fallback'`)}],
   variable: '${variable}',`
     : '  preload: false,'
 }
