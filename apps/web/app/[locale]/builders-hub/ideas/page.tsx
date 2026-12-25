@@ -9,7 +9,7 @@ import { BuildersHubListingClient } from '@/components/sections/builders-hub/bui
 import { JsonLd } from '@/components/seo/json-ld'
 import { ROUTES } from '@/constants/routes'
 import siteConfig from '@/constants/site-config'
-import { createDefaultMetadata } from '@/lib/metadata'
+import { brandTitle, createDefaultMetadata } from '@/lib/metadata'
 import { createBreadcrumbListJsonLd } from '@/lib/structured-data'
 
 const ROUTE = ROUTES.ideas
@@ -25,7 +25,7 @@ export async function generateMetadata({
   }
   const settings = await getBuilderHubListingSettings({ page: 'ideas', locale })
   return createDefaultMetadata({
-    title: settings.title,
+    title: brandTitle(settings.title),
     description: settings.description,
     locale,
     path: ROUTE,

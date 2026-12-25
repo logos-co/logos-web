@@ -15,11 +15,16 @@ import {
 } from '@/lib/blog-content'
 import { withLocalMediaImages } from '@/lib/media-image-manifest'
 import pressPreviewSlugs from '@/lib/press-preview-articles.json'
-import { absoluteUrl, createDefaultMetadata } from '@/lib/metadata'
+import {
+  absoluteUrl,
+  createDefaultMetadata,
+  truncateDescription,
+} from '@/lib/metadata'
 import {
   createArticleJsonLd,
   createBreadcrumbListJsonLd,
 } from '@/lib/structured-data'
+import { firstHtmlParagraph, firstText } from '@/lib/text-excerpt'
 
 export const dynamicParams = false
 
@@ -42,6 +47,20 @@ function getSocialImage(article: BlogArticleDetail) {
   return image && image.width > 0 && image.height > 0
     ? image
     : article.coverImage
+}
+
+/**
+ * An article the CMS holds no summary for would otherwise be described by the
+ * site-wide description, the same words as the homepage.
+ */
+function getMetaDescription(article: BlogArticleDetail) {
+  const description = firstText(
+    article.summary,
+    article.subtitle,
+    firstHtmlParagraph(article.bodyHtml)
+  )
+
+  return description ? truncateDescription(description) : undefined
 }
 
 export async function generateStaticParams() {
@@ -67,7 +86,7 @@ export async function generateMetadata({
   const article = await loadArticle(slug)
   return createDefaultMetadata({
     title: `${article.title} | Logos`,
-    description: article.summary,
+    description: getMetaDescription(article),
     locale,
     path: ROUTES.mediaArticle(article.slug),
     noindex: article.isDraft,

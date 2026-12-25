@@ -13,14 +13,25 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { ROUTES } from '@/constants/routes'
 import siteConfig from '@/constants/site-config'
 import { routing } from '@/i18n/routing'
-import { createDefaultMetadata } from '@/lib/metadata'
+import { createDefaultMetadata, truncateDescription } from '@/lib/metadata'
 import {
   createDefinedTermSetJsonLd,
   splitMarkdownSections,
 } from '@/lib/page-structured-data'
 import { createBreadcrumbListJsonLd } from '@/lib/structured-data'
+import { firstMarkdownParagraph } from '@/lib/text-excerpt'
 
 const INDEX_SLUG = 'index'
+
+/**
+ * The template alone gives every chapter the same sentence, so the chapter's
+ * opening follows it. The template stays in front because an opening often
+ * leans on the heading above it ("If you catch yourself drifting towards any
+ * of these...") and does not stand on its own.
+ */
+function chapterDescription(templated: string, opening: string | null) {
+  return opening ? `${templated} ${opening.replace(/:$/, '.')}` : templated
+}
 
 /** The chapter that defines one term under each heading of this level. */
 const GLOSSARY_SLUG = 'glossary'
@@ -56,9 +67,15 @@ export async function generateMetadata({
   const chapterTitle = item
     ? `${item.title} — ${manifest.title}`
     : manifest.title
-  const description = manifest.seo.chapterDescriptionTemplate
+  const templated = manifest.seo.chapterDescriptionTemplate
     .replace('{title}', item?.title ?? manifest.title)
     .replace('{guide}', manifest.title)
+  const opening = item
+    ? firstMarkdownParagraph(await getFieldGuideChapter(locale, slug))
+    : null
+  const description = truncateDescription(
+    chapterDescription(templated, opening)
+  )
   return createDefaultMetadata({
     title: chapterTitle,
     description,

@@ -17,7 +17,7 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { ROUTES } from '@/constants/routes'
 import siteConfig from '@/constants/site-config'
 import { formatDateLong } from '@/lib/dates'
-import { createDefaultMetadata } from '@/lib/metadata'
+import { brandTitle, createDefaultMetadata } from '@/lib/metadata'
 import { resolveLocale, type LocaleSlugParams } from '@/lib/route-params'
 import { formatReward } from '@/lib/reward'
 import { createBreadcrumbListJsonLd } from '@/lib/structured-data'
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: LocaleSlugParams) {
   try {
     const idea = await getIdeaBySlug(slug, locale)
     return createDefaultMetadata({
-      title: idea.title,
+      title: brandTitle(idea.title),
       description: idea.tagline ?? idea.summary,
       locale,
       path: `${ROUTES.ideas}/${slug}`,

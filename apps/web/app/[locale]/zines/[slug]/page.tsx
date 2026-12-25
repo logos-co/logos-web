@@ -11,7 +11,7 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { ROUTES } from '@/constants/routes'
 import siteConfig from '@/constants/site-config'
 import { routing } from '@/i18n/routing'
-import { createDefaultMetadata } from '@/lib/metadata'
+import { brandTitle, createDefaultMetadata } from '@/lib/metadata'
 import { createZineJsonLd } from '@/lib/page-structured-data'
 import { createBreadcrumbListJsonLd } from '@/lib/structured-data'
 
@@ -46,8 +46,12 @@ async function readIssue(params: PageProps['params']) {
 
 export async function generateMetadata({ params }: PageProps) {
   const { locale, issue } = await readIssue(params)
+  // Every issue of a series carries the series name as its title; the
+  // catalogue entry adds the issue number that tells them apart.
+  const catalogue = await getZineCatalogue(locale)
+  const edition = catalogue.editions.find(({ slug }) => slug === issue.slug)
   return createDefaultMetadata({
-    title: issue.title,
+    title: brandTitle(edition?.title ?? issue.title),
     description: issue.description,
     locale,
     path: ROUTES.zine(issue.slug),

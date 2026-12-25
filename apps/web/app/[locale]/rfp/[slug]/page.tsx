@@ -13,7 +13,7 @@ import { LegalMarkdown } from '@/components/sections/shared/legal-markdown'
 import { Button } from '@/components/ui'
 import { ROUTES } from '@/constants/routes'
 import siteConfig from '@/constants/site-config'
-import { createDefaultMetadata } from '@/lib/metadata'
+import { brandTitle, createDefaultMetadata } from '@/lib/metadata'
 import { resolveLocale, type LocaleSlugParams } from '@/lib/route-params'
 import {
   RFP_APPLY_URL,
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: LocaleSlugParams) {
     })
   }
   return createDefaultMetadata({
-    title: rfp.title,
+    title: brandTitle(rfp.title),
     description: rfp.summary,
     locale,
     path: `${ROUTES.rfps}/${slug}`,

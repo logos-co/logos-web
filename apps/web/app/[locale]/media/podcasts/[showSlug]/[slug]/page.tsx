@@ -13,7 +13,11 @@ import {
   PressPostUnavailableError,
 } from '@/lib/blog-content'
 import { withLocalMediaImages } from '@/lib/media-image-manifest'
-import { absoluteUrl, createDefaultMetadata } from '@/lib/metadata'
+import {
+  absoluteUrl,
+  createDefaultMetadata,
+  truncateDescription,
+} from '@/lib/metadata'
 import {
   createBreadcrumbListJsonLd,
   createPodcastEpisodeJsonLd,
@@ -59,7 +63,8 @@ export async function generateMetadata({
   const podcast = await loadPodcast(showSlug, slug)
   return createDefaultMetadata({
     title: `${podcast.title} | Logos`,
-    description: podcast.description,
+    // The description is the full show notes, several paragraphs long.
+    description: truncateDescription(podcast.description),
     locale,
     path: ROUTES.mediaPodcast(podcast.showSlug, podcast.slug),
     noindex: podcast.isDraft,
