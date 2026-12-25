@@ -7,6 +7,88 @@
   },
   "buildCommand": "pnpm turbo run build --filter=web",
   "ignoreCommand": "node ../../scripts/vercel-ignore-build.mjs",
+  "redirects": [
+    {
+      "source": "/article/:slug",
+      "destination": "/media/article/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/articles",
+      "destination": "/media/articles",
+      "permanent": true
+    },
+    {
+      "source": "/brand-kit",
+      "destination": "/design-guide",
+      "permanent": true
+    },
+    {
+      "source": "/builders-hub/rfps",
+      "destination": "/rfp",
+      "permanent": true
+    },
+    {
+      "source": "/builders-hub/rfps/:slug",
+      "destination": "/rfp/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/circles",
+      "destination": "/movement",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/farewell-to-westphalia",
+      "destination": "/book",
+      "permanent": true
+    },
+    {
+      "source": "/logos-node-referral-programme",
+      "destination": "/node-programme",
+      "permanent": true
+    },
+    {
+      "source": "/podcast",
+      "destination": "/media/podcasts",
+      "permanent": true
+    },
+    {
+      "source": "/podcasts",
+      "destination": "/media/podcasts",
+      "permanent": true
+    },
+    {
+      "source": "/podcasts/:showSlug",
+      "destination": "/media/podcasts",
+      "permanent": true
+    },
+    {
+      "source": "/podcasts/:showSlug/:slug",
+      "destination": "/media/podcasts/:showSlug/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/search",
+      "destination": "/media",
+      "permanent": true
+    },
+    {
+      "source": "/tech-stack",
+      "destination": "/technology-stack",
+      "permanent": true
+    },
+    {
+      "source": "/testnet-v01-faqs",
+      "destination": "/testnet-faqs",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/zine/(.*)",
