@@ -45,7 +45,7 @@ pnpm test:release    # the full release gate
 pnpm test:e2e        # Playwright against LOGOS_WEB_URL (default localhost:3000), see e2e/README.md
 ```
 
-`test:release` is what CI runs on every pull request: repo health checks, lint, types, tests, content validation, a clean web build, the full build, then static export and performance checks. Run it before you call release work done.
+`test:release` is what CI runs on every pull request, split into [parallel jobs](docs/deployment.md#ci): repo health checks, lint, types, tests, content validation, the build of every workspace, then static export and performance checks on a clean web build. Run it before you call release work done.
 
 ## Missing `dist/` folders
 
