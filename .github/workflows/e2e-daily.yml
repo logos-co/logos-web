@@ -42,18 +42,21 @@ jobs:
 
     steps:
       - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            e2e
+            packages
       - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-          cache: pnpm
 
       # The suite tests a deployed site, so only the e2e workspace is needed.
       - name: Install dependencies
         run: CI=true pnpm install --frozen-lockfile --filter e2e...
 
       - name: Install Playwright browsers
-        run: pnpm --filter e2e exec playwright install ${{ matrix.browser }} --with-deps
+        run: pnpm --filter e2e exec playwright install ${{ matrix.browser }} --only-shell
 
       - name: Run E2E tests
         run: pnpm test:e2e --project=${{ matrix.browser }}
