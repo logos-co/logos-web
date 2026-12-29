@@ -5,47 +5,35 @@ on:
   push:
     branches:
       - develop
-      - master
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: test-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+env:
+  NEXT_PUBLIC_API_MODE: production
+  NEXT_PUBLIC_SERVER_URL: http://localhost:3001
+  NEXT_PUBLIC_WEB_URL: http://localhost:3000
+
 jobs:
-  test:
+  web:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    services:
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_DB: logos_test
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_USER: postgres
-        options: >-
-          --health-cmd "pg_isready -U postgres -d logos_test"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-        ports:
-          - 5432:5432
+    timeout-minutes: 10
     env:
-      DATABASE_URL: postgres://postgres:postgres@localhost:5432/logos_test
-      CMS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/logos_test
       # Authenticates build-time GitHub API calls (RFP markdown is fetched from
       # logos-co/rfp during `next build`). Unauthenticated requests share a
       # 60 req/hr-per-IP limit across runners and intermittently 403, which fails
       # the static export. The Actions-provided token lifts this to 1,000/hr.
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      DEPLOYMENT_VERSION: ci
       # Use the committed circles snapshot if Hasura is unreachable.
       ALLOW_ACTIVE_CIRCLES_FETCH_FAILURE: '1'
       # Exercise the media export with committed data and images in CI.
       PRESS_CONTENT_SNAPSHOT: ${{ github.workspace }}/apps/web/lib/data/press.snapshot.json
       PRESS_MEDIA_IMAGE_FIXTURES_DIR: ${{ github.workspace }}/apps/web/test/fixtures/press-images
-      NEXT_PUBLIC_API_MODE: production
-      NEXT_PUBLIC_SERVER_URL: http://localhost:3001
-      NEXT_PUBLIC_WEB_URL: http://localhost:3000
-      PAYLOAD_SECRET: test-secret-at-least-32-characters
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v5
@@ -53,9 +41,8 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-      - run: echo "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
       - run: CI=true pnpm install --frozen-lockfile
-      - run: pnpm test:release
+      - run: pnpm test:release:web
       - name: Save the PR build content report
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         uses: actions/upload-artifact@v4
@@ -65,3 +52,55 @@ jobs:
           path: apps/web/out/content-sync.json
           if-no-files-found: warn
           retention-days: 7
+
+  cms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: logos_test
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_USER: postgres
+        options: >-
+          --health-cmd "pg_isready -U postgres -d logos_test"
+          --health-interval 1s
+          --health-timeout 5s
+          --health-retries 30
+        ports:
+          - 5432:5432
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/logos_test
+      CMS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/logos_test
+      PAYLOAD_SECRET: test-secret-at-least-32-characters
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            /*
+            !/apps/past-present-future/static/
+            !/apps/web/public/*
+            /apps/web/public/fonts/
+          sparse-checkout-cone-mode: false
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: CI=true pnpm install --frozen-lockfile
+      - run: echo "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+      - run: pnpm test:release:cms
+
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: CI=true pnpm install --frozen-lockfile
+      - run: pnpm test:release:checks

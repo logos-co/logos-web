@@ -19,7 +19,10 @@
     "test:perf": "pnpm --filter web test:perf",
     "test:repo-health": "node --test scripts/__tests__/repo-health.test.mjs && node --test scripts/site-publish/*.test.mts scripts/content-sync/*.test.mjs",
     "test:web-deploy-build": "rm -rf packages/*/dist && pnpm turbo run build --filter=web --force",
-    "test:release": "pnpm test:repo-health && pnpm lint && pnpm check-types && pnpm test && pnpm --filter @repo/content validate && pnpm test:web-deploy-build && pnpm build && pnpm test:static && pnpm test:perf",
+    "test:release": "pnpm test:release:checks && pnpm test:release:cms && pnpm test:release:web",
+    "test:release:checks": "pnpm test:repo-health && pnpm lint && pnpm check-types && pnpm turbo run test --filter=\"!cms\" && pnpm --filter @repo/content validate && pnpm turbo run build --filter=\"!web\" --filter=\"!cms\"",
+    "test:release:cms": "pnpm turbo run test --filter=cms && pnpm turbo run build --filter=cms",
+    "test:release:web": "pnpm test:web-deploy-build && pnpm test:static && pnpm test:perf",
     "generate-types": "turbo run generate-types --filter=cms"
   },
   "devDependencies": {
