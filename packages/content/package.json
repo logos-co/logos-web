@@ -27,7 +27,7 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
-    "@types/node": "^24.12.4",
+    "@types/node": "^26.6.12",
     "eslint": "^10.2.1",
     "tsx": "^4.20.0",
     "typescript": "^6.0.3"
