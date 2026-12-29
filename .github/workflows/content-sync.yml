@@ -22,6 +22,7 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
+          sparse-checkout: scripts
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -49,11 +50,29 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+          sparse-checkout: scripts
+      - name: Find the newest content report of the run
+        id: artifact
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
+              ...context.repo,
+              run_id: context.payload.workflow_run.id,
+              per_page: 100,
+            })
+            const attempt = ({ name }) => Number(name.match(/^content-sync-(\d+)$/)?.[1] ?? 0)
+            const [newest] = artifacts
+              .filter(artifact => !artifact.expired && attempt(artifact) > 0)
+              .sort((a, b) => attempt(b) - attempt(a))
+            if (newest) core.setOutput('id', newest.id)
       - uses: actions/download-artifact@v5
         id: report
+        if: steps.artifact.outputs.id
         continue-on-error: true
         with:
-          name: content-sync-${{ github.event.workflow_run.run_attempt }}
+          artifact-ids: ${{ steps.artifact.outputs.id }}
           path: ${{ runner.temp }}/pr-content-sync
           github-token: ${{ github.token }}
           run-id: ${{ github.event.workflow_run.id }}

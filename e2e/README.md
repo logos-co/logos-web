@@ -34,7 +34,7 @@ Every test also fails on an uncaught page error. On remote targets a `console.er
 
 ## Daily run
 
-[`e2e-daily.yml`](../.github/workflows/e2e-daily.yml) runs the suite every day at 05:47 UTC against dev.logos.co and logos.co, with the whole sitemap. A failure opens or comments on the issue labelled `e2e-daily`, and the next green run closes it. The report and traces are in the run artifacts for 14 days.
+[`e2e-daily.yml`](../.github/workflows/e2e-daily.yml) runs the suite every day at 05:47 UTC against dev.logos.co and logos.co, with the whole sitemap. It checks out only `e2e/` and `packages/`, so a test that reads a file from another folder needs that folder in the workflow's `sparse-checkout` list. A failure opens or comments on the issue labelled `e2e-daily`, and the next green run closes it. The report and traces are in the run artifacts for 14 days.
 
 Before the first test, [`global-setup.ts`](global-setup.ts) requests a deployed `LOGOS_WEB_URL` up to three times, 10 seconds each, with the `x-e2e-bypass` header when `E2E_BYPASS_TOKEN` is set. If the site sends no response at all, the run stops there with one error instead of every test waiting out its 45-second navigation timeout. Any HTTP status counts as an answer.
 

@@ -7,22 +7,22 @@ import { fileURLToPath } from 'node:url'
 
 const REPO_ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
-  '../..',
+  '../..'
 )
 
 function readRootPackageManager() {
   const pkg = JSON.parse(
-    readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'),
+    readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8')
   )
   assert.equal(
     typeof pkg.packageManager,
     'string',
-    'root package.json must declare a "packageManager" field',
+    'root package.json must declare a "packageManager" field'
   )
   const match = /^([^@]+)@(\d+\.\d+\.\d+)$/.exec(pkg.packageManager)
   assert.ok(
     match,
-    `packageManager must be "<name>@<semver>", got: ${pkg.packageManager}`,
+    `packageManager must be "<name>@<semver>", got: ${pkg.packageManager}`
   )
   return { name: match[1], version: match[2] }
 }
@@ -64,10 +64,64 @@ describe('repo health: pnpm version consistency', () => {
           declared,
           pm.version,
           `${name}: pnpm/action-setup pins pnpm@${declared} but root packageManager is pnpm@${pm.version}. ` +
-            `Either omit "version:" so the action reads packageManager, or align both.`,
+            `Either omit "version:" so the action reads packageManager, or align both.`
         )
       }
     })
+  }
+})
+
+function sparseJobs(yamlSource) {
+  return yamlSource
+    .split(/^ {2}(?=[\w-]+:$)/m)
+    .slice(1)
+    .flatMap((job) => {
+      const list = /sparse-checkout:(?: ([^\s|]+)| \|\n((?: {12}\S+\n)+))/.exec(
+        job
+      )
+      if (!list) return []
+      return {
+        name: job.slice(0, job.indexOf(':')),
+        folders: (list[1] ?? list[2]).trim().split(/\s+/),
+        scripts: job.match(/\bscripts\/[\w./-]+\.m[jt]s\b/g) ?? [],
+      }
+    })
+}
+
+function runtimeImports(file) {
+  const source = readFileSync(path.join(REPO_ROOT, file), 'utf8')
+  const imports =
+    /^(?:import|export)\s+(?!type\b)(?:[^'";=()]*\sfrom\s+)?['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]/gm
+  return [...source.matchAll(imports)].map((match) => match[1] ?? match[2])
+}
+
+describe('repo health: sparse checkouts', () => {
+  for (const workflow of ['content-sync.yml', 'site-publish.yml']) {
+    const source = readFileSync(
+      path.join(REPO_ROOT, '.github/workflows', workflow),
+      'utf8'
+    )
+    for (const { name, folders, scripts } of sparseJobs(source)) {
+      it(`${workflow} ${name} checks out every file its scripts import`, () => {
+        assert.ok(scripts.length > 0, `${name}: no script found in the job`)
+        const files = new Set(scripts)
+        for (const file of files) {
+          assert.ok(
+            folders.some((folder) => file.startsWith(`${folder}/`)),
+            `${name}: add the folder of ${file} to sparse-checkout in ${workflow}`
+          )
+          for (const specifier of runtimeImports(file)) {
+            if (specifier.startsWith('node:')) continue
+            assert.match(
+              specifier,
+              /^\./,
+              `${name}: ${file} imports ${specifier}, but the job installs no packages`
+            )
+            files.add(path.posix.join(path.posix.dirname(file), specifier))
+          }
+        }
+      })
+    }
   }
 })
 
@@ -77,7 +131,7 @@ describe('repo health: lockfile sync', () => {
       execFileSync(
         'pnpm',
         ['install', '--frozen-lockfile', '--lockfile-only', '--prefer-offline'],
-        { cwd: REPO_ROOT, stdio: 'pipe', encoding: 'utf8' },
+        { cwd: REPO_ROOT, stdio: 'pipe', encoding: 'utf8' }
       )
     } catch (error) {
       const stderr = error?.stderr?.toString?.() ?? ''
@@ -87,7 +141,7 @@ describe('repo health: lockfile sync', () => {
           'Run "pnpm install" and commit the regenerated pnpm-lock.yaml.\n\n' +
           stdout +
           '\n' +
-          stderr,
+          stderr
       )
     }
   })
