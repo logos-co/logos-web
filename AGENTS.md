@@ -4,7 +4,7 @@ Rules for AI coding agents working in this repo. Keep changes minimal.
 
 ## Repo shape
 
-pnpm + Turborepo monorepo. Node 24, pnpm 11.1.
+pnpm + Turborepo monorepo. Node 26, pnpm 11.1.
 
 | Path                       | Role                              |
 | -------------------------- | --------------------------------- |

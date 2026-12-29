@@ -25,7 +25,7 @@ jobs:
           sparse-checkout: scripts
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version-file: .node-version
       - name: Check the deployed content report
         run: node scripts/content-sync/check.mjs
         env:

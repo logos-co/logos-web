@@ -23,7 +23,7 @@ Page copy and structured data (pages, press, circles, builders-hub, zines, site)
 
 ## Run it
 
-You need Node 24 ([`.node-version`](.node-version)) and pnpm 11.1.0 (pinned in [`package.json`](package.json)).
+You need Node 26.15.1 ([`.node-version`](.node-version)) and pnpm 11.1.0 (pinned in [`package.json`](package.json)).
 
 ```bash
 pnpm install
