@@ -9,10 +9,11 @@ on:
     # 05:47 UTC. Off the hour, when GitHub delays scheduled runs the most.
     - cron: '47 5 * * *'
   workflow_dispatch:
-  # Playwright upgrades (Dependabot PRs) and changes to this workflow run the
-  # suite before merge. The report job skips them.
+  # Playwright upgrades (Dependabot PRs), Node updates and changes to this
+  # workflow run the suite before merge. The report job skips them.
   pull_request:
-    paths: ['e2e/package.json', '.github/workflows/e2e-daily.yml']
+    paths:
+      ['.node-version', 'e2e/package.json', '.github/workflows/e2e-daily.yml']
 
 permissions:
   contents: read
@@ -49,7 +50,7 @@ jobs:
       - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version-file: .node-version
 
       # The suite tests a deployed site, so only the e2e workspace is needed.
       - name: Install dependencies

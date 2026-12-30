@@ -33,7 +33,7 @@
   },
   "devDependencies": {
     "@types/katex": "^0.16.8",
-    "@types/node": "^24.12.4",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.2.14",
     "@types/react-dom": "19.2.3",
     "eslint": "^10.2.1",

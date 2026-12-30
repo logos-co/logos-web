@@ -14,10 +14,10 @@
 # they must be the real public origins here — not at runtime.
 # =============================================================================
 
-FROM node:24-bookworm-slim AS base
+FROM node:26.15.1-bookworm-slim AS base
 ENV PNPM_HOME=/pnpm
 ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable
+RUN npm install --global corepack@0.37.0 && corepack enable
 WORKDIR /app
 
 # -----------------------------------------------------------------------------

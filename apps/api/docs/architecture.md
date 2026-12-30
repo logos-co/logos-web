@@ -4,7 +4,7 @@ How `apps/api` handles a funnel submission: the order its checks
 run in, the Notion and n8n writers, CORS and the env vars behind them. The forms
 and the Notion schema are in [docs/funnel/README.md](../../../docs/funnel/README.md);
 this page stops at the endpoint. The app is a Next.js 16 route handler with no
-pages and no database, and the dev server listens on port 3003. It needs Node 24
+pages and no database, and the dev server listens on port 3003. It needs Node 26
 and pnpm 11.1, like the rest of the repo.
 
 ## Layout

@@ -48,7 +48,7 @@ jobs:
             apps/cms/src/services
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version-file: .node-version
       - name: Validate the publication request
         id: publication
         run: node scripts/site-publish/prepare.mts
@@ -71,7 +71,7 @@ jobs:
           sparse-checkout: scripts
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version-file: workflow-tools/.node-version
       - name: Check out the site source
         uses: actions/checkout@v5
         with:
@@ -84,7 +84,7 @@ jobs:
           version: 11.1.0
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version-file: site/.node-version
           cache: pnpm
           cache-dependency-path: site/pnpm-lock.yaml
       - run: CI=true pnpm install --frozen-lockfile
@@ -161,7 +161,7 @@ jobs:
             apps/cms/src/services
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version-file: .node-version
       - name: Deploy develop on Vercel
         if: needs.prepare.outputs.environment == 'dev'
         run: node scripts/site-publish/deploy-vercel.mts dev
