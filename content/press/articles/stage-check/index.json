@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "slug": "stage-check",
+  "title": "Stage check",
+  "publishedAt": "2026-12-30T12:00:00.000Z",
+  "authors": [],
+  "tags": [],
+  "coverImage": {
+    "src": "/cms/uploads/stage-check.jpg",
+    "alt": "Stage check cover",
+    "width": 512,
+    "height": 305
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}
