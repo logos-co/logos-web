@@ -10,6 +10,8 @@ const workspaceRoot = fileURLToPath(new URL('../..', import.meta.url))
 
 const nextConfig = {
   reactStrictMode: true,
+  devIndicators: false,
+  allowedDevOrigins: ['cms.logos.co'],
   images: { unoptimized: true },
   outputFileTracingRoot: workspaceRoot,
   turbopack: {
