@@ -4,6 +4,8 @@ How the CMS is built and run in production: the image in [`apps/cms/Dockerfile`]
 
 The image contains the built monorepo and runs `next start` on port 3000. Always build it with the repo root as the context, because pnpm has to resolve the workspace packages.
 
+The image builds on `node:26.15.1-bookworm-slim`, the same exact Node version as `.node-version`. Node 26 images no longer ship Corepack, so the Dockerfile installs `corepack@0.37.0` with npm and then runs `corepack enable`.
+
 ## Docker Compose (recommended)
 
 The compose file runs the CMS next to its own Postgres on an internal network. From the repo root:
