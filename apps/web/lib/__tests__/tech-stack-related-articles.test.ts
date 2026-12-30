@@ -36,11 +36,11 @@ const latestArticle: BlogArticleRow = {
   galleryDate: '06.04.26',
   author: 'Logos',
   description: 'Latest article',
-  image: 'https://cms-press.logos.co/uploads/large-latest.jpg',
-  thumbnailImage: 'https://cms-press.logos.co/uploads/thumbnail-latest.jpg',
-  galleryImage: 'https://cms-press.logos.co/uploads/small-latest.jpg',
-  cardImage: 'https://cms-press.logos.co/uploads/large-latest.jpg',
-  featuredImage: 'https://cms-press.logos.co/uploads/latest.jpg',
+  image: '/cms/uploads/large-latest.jpg',
+  thumbnailImage: '/cms/uploads/thumbnail-latest.jpg',
+  galleryImage: '/cms/uploads/small-latest.jpg',
+  cardImage: '/cms/uploads/large-latest.jpg',
+  featuredImage: '/cms/uploads/latest.jpg',
   href: '/media/article/latest-logos-network-update',
   readingTime: 4,
 }
@@ -59,7 +59,7 @@ describe('tech-stack related articles', () => {
     expect(getTechStackRelatedArticleCards(section, [latestArticle])).toEqual([
       {
         title: 'Latest Logos Network Update',
-        imageSrc: 'https://cms-press.logos.co/uploads/large-latest.jpg',
+        imageSrc: '/cms/uploads/large-latest.jpg',
         imageAlt: 'Latest Logos Network Update',
         date: '06.04.26',
         author: 'Logos',

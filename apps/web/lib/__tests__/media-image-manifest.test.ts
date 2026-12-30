@@ -20,7 +20,7 @@ describe('readMediaImageManifest', () => {
   it('reads the manifest the asset script wrote', async () => {
     const path = join(root, 'manifest.json')
     const manifest = {
-      'https://cms-press.logos.co/uploads/a.png': {
+      '/cms/uploads/a.png': {
         width: 800,
         height: 600,
         variants: [{ width: 750, file: 'a-1234abcd-750.webp' }],
