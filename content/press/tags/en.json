@@ -293,6 +293,10 @@
       "legacyId": 15
     },
     {
+      "slug": "exploration-tag",
+      "name": "Exploration tag"
+    },
+    {
       "slug": "fediverse",
       "name": "fediverse",
       "legacyId": 65
