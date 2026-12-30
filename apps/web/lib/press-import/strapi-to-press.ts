@@ -19,6 +19,7 @@ import {
 
 import { stripBlogHtml } from '@repo/media/content'
 import { toHtmlFile } from './html-blocks'
+import { WAKU_BLOG_ARTICLES } from './waku-blog-articles'
 
 export const STRAPI_ORIGIN = 'https://cms-press.logos.co'
 export const STRAPI_UPLOAD_URL =
@@ -354,7 +355,10 @@ export const strapiToPress = (
       const dir = pressArticleDir(ref.slug)
       json(
         `${dir}/${PRESS_POST_FILES.index}`,
-        pressArticleIndexSchema.parse(base)
+        pressArticleIndexSchema.parse({
+          ...base,
+          ...(WAKU_BLOG_ARTICLES.has(ref.slug) && { fromWakuBlog: true }),
+        })
       )
       if (body) files.set(`${dir}/${PRESS_POST_FILES.body}`, toHtmlFile(body))
       continue

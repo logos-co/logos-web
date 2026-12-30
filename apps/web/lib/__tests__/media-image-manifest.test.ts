@@ -31,7 +31,7 @@ describe('readMediaImageManifest', () => {
     expect(readMediaImageManifest(path)).toEqual(manifest)
   })
 
-  it('falls back to CMS images when no manifest was generated', () => {
+  it('keeps the original uploads when no manifest was generated', () => {
     expect(readMediaImageManifest(join(root, 'missing.json'))).toEqual({})
   })
 

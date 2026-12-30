@@ -11,23 +11,20 @@ describe('GitHub Actions publish status', () => {
   })
   it('allows Vercel live publishing even if staging has failed', () => {
     const status = buildPublishStatus(
-      { dev: [run({ succeeded: false, hasSnapshot: false })], production: [] },
+      { dev: [run({ succeeded: false })], production: [] },
       'vercel'
     )
     assert.equal(status.production.canPublish, true)
     assert.equal(status.production.reviewedStagingBuild, undefined)
   })
-  it('requires a successful latest preview with a snapshot', () => {
-    for (const dev of [
-      run({ succeeded: false }),
-      run({ hasSnapshot: false }),
-    ]) {
-      assert.equal(
-        buildPublishStatus({ dev: [dev, run()], production: [] }).production
-          .canPublish,
-        false
-      )
-    }
+  it('requires a successful latest preview', () => {
+    assert.equal(
+      buildPublishStatus({
+        dev: [run({ succeeded: false }), run()],
+        production: [],
+      }).production.canPublish,
+      false
+    )
     assert.equal(
       buildPublishStatus({ dev: [run()], production: [] }).production
         .canPublish,

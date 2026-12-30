@@ -18,5 +18,6 @@
   },
   "featured": false,
   "relatedPosts": [],
-  "blocks": []
+  "blocks": [],
+  "fromWakuBlog": true
 }

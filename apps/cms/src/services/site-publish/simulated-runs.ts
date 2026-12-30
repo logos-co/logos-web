@@ -20,7 +20,6 @@ export const createSimulatedPublishApi = (
   now: () => Date = () => new Date()
 ): GithubPublishApi => ({
   listRuns: async () => [...store.runs],
-  listArtifacts: async () => [],
   dispatch: async ({ environment }) => {
     const started = now()
     const id = Math.max(store.lastId + 1, started.getTime())

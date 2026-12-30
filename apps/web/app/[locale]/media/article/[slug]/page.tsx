@@ -1,4 +1,3 @@
-import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 
 import { isActiveLocale } from '@repo/content/locales'
@@ -10,11 +9,11 @@ import { ROUTES } from '@/constants/routes'
 import { routing } from '@/i18n/routing'
 import {
   getBlogArticleDetail,
-  PressPostUnavailableError,
   getBlogArticleSlugs,
+  getBlogSocialImage,
+  isWakuBlogArticle,
 } from '@/lib/blog-content'
 import { withLocalMediaImages } from '@/lib/media-image-manifest'
-import pressPreviewSlugs from '@/lib/press-preview-articles.json'
 import {
   absoluteUrl,
   createDefaultMetadata,
@@ -28,26 +27,8 @@ import { firstHtmlParagraph, firstText } from '@/lib/text-excerpt'
 
 export const dynamicParams = false
 
-/**
- * A post the CMS listed but that is unreadable during an outage, with
- * ALLOW_CONTENT_FETCH_FAILURE=1, renders the 404 page instead of stopping the
- * export. Every other failure still stops it.
- */
-async function loadArticle(slug: string) {
-  try {
-    return await getBlogArticleDetail(slug)
-  } catch (error) {
-    if (error instanceof PressPostUnavailableError) notFound()
-    throw error
-  }
-}
-
-function getSocialImage(article: BlogArticleDetail) {
-  const image = article.ogImage
-  return image && image.width > 0 && image.height > 0
-    ? image
-    : article.coverImage
-}
+const socialImage = (slug: string) =>
+  getBlogSocialImage({ type: 'article', slug })
 
 /**
  * An article the CMS holds no summary for would otherwise be described by the
@@ -83,14 +64,17 @@ export async function generateMetadata({
     throw new Error(`generateMetadata received non-active locale "${locale}"`)
   }
 
-  const article = await loadArticle(slug)
+  const [article, image] = await Promise.all([
+    getBlogArticleDetail(slug),
+    socialImage(slug),
+  ])
   return createDefaultMetadata({
     title: `${article.title} | Logos`,
     description: getMetaDescription(article),
     locale,
     path: ROUTES.mediaArticle(article.slug),
     noindex: article.isDraft,
-    image: getSocialImage(article),
+    image,
     openGraphType: 'article',
     publishedTime: article.publishedAt,
     modifiedTime: article.modifiedAt,
@@ -108,12 +92,10 @@ export default async function ArticlePage({
     throw new Error(`ArticlePage received non-active locale "${locale}"`)
   }
 
-  // The slug came from generateStaticParams, so a failure here means the CMS
-  // is down or the content is malformed, and the export should stop rather
-  // than publish a 404 in place of a real page (loadArticle has the one outage
-  // exception).
-  const [article, t] = await Promise.all([
-    loadArticle(slug),
+  const [article, image, hideDuplicateHero, t] = await Promise.all([
+    getBlogArticleDetail(slug),
+    socialImage(slug),
+    isWakuBlogArticle(slug),
     getTranslations('mediaDetail'),
   ])
 
@@ -154,7 +136,7 @@ export default async function ArticlePage({
           path: articlePath,
           headline: article.title,
           description: article.summary,
-          image: getSocialImage(article)?.url,
+          image: image && absoluteUrl(image.url),
           datePublished: article.publishedAt,
           dateModified: article.modifiedAt,
           authors: article.authors.map((author) => author.name),
@@ -173,7 +155,7 @@ export default async function ArticlePage({
         breadcrumbs={parentCrumbs}
         copy={copy}
         canonicalUrl={canonicalUrl}
-        hideDuplicateHero={pressPreviewSlugs.includes(article.slug)}
+        hideDuplicateHero={hideDuplicateHero}
         resolveImages={withLocalMediaImages}
       />
     </>

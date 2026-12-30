@@ -9,7 +9,7 @@ import type {
   BlogImage,
   BlogPodcastDetail,
 } from '@repo/media/content'
-import { sanitiseMediaArticle, sanitiseMediaPodcast } from '@/lib/media-html'
+import { siteMediaHtmlSanitiser } from '@/lib/media-html'
 import {
   collectMediaImageUrls,
   optimizeHtmlImages,
@@ -18,7 +18,11 @@ import {
   type MediaImageManifest,
 } from '@/lib/media-images'
 
-const CMS = 'https://cms-press.logos.co/uploads'
+const { sanitiseMediaArticle, sanitiseMediaPodcast } = siteMediaHtmlSanitiser(
+  []
+)
+
+const CMS = '/cms/uploads'
 const COVER = `${CMS}/cover_abc.png`
 const PHOTO = `${CMS}/photo_def.png`
 const SMALL = `${CMS}/small_ghi.png`
@@ -105,21 +109,11 @@ describe('optimizeHtmlImages', () => {
     )
   })
 
-  it('matches uploads saved under another CMS host', () => {
-    const html = `<img src='https://lpe-cms-production.up.railway.app/uploads/photo_def.png' alt="Photo" />`
-
-    expect(optimizeHtmlImages(html, manifest)).toContain(
-      'src="/media-images/photo_def-5e6f7a8b-750.webp"'
-    )
-  })
-
-  it('points relative and stale-host uploads without variants at the CMS', () => {
+  it('leaves uploads without variants as they are', () => {
     const html =
-      '<img src="/uploads/diagram.svg" alt="Diagram"><img src="http://localhost:1337/uploads/chart.gif">'
+      '<img src="/cms/uploads/diagram.svg" alt="Diagram"><img src="/uploads/chart.gif">'
 
-    expect(optimizeHtmlImages(html, manifest)).toBe(
-      `<img src="${CMS}/diagram.svg" alt="Diagram"><img src="${CMS}/chart.gif">`
-    )
+    expect(optimizeHtmlImages(html, manifest)).toBe(html)
   })
 
   it('keeps images from other sites as they are', () => {
@@ -131,8 +125,8 @@ describe('optimizeHtmlImages', () => {
   it.each(['alt', 'title'])(
     'preserves angle brackets in image %s text',
     (attribute) => {
-      const description = 'Chart > table <img src=/uploads/annotation.png>'
-      const html = `<img src="/uploads/photo_def.png" ${attribute}="${description}">`
+      const description = 'Chart > table <img src=/cms/uploads/annotation.png>'
+      const html = `<img src="/cms/uploads/photo_def.png" ${attribute}="${description}">`
 
       for (const images of [{}, manifest]) {
         const output = htmlParser.parse(
@@ -167,7 +161,7 @@ describe('optimizeHtmlImages', () => {
 
   it('leaves image descriptions on other elements unchanged', () => {
     const html =
-      '<p title="Diagram: <img src=/uploads/annotation.png >">Text</p>'
+      '<p title="Diagram: <img src=/cms/uploads/annotation.png >">Text</p>'
 
     expect(optimizeHtmlImages(html, manifest)).toBe(html)
   })
@@ -182,7 +176,7 @@ describe('collectMediaImageUrls', () => {
           type: 'text',
           order: 2,
           tagName: 'p',
-          html: `<img src="/uploads/small_ghi.png">`,
+          html: `<img src="${SMALL}">`,
           text: '',
           labels: [],
         },
@@ -215,7 +209,7 @@ describe('collectMediaImageUrls', () => {
     const post = article({
       coverImage: null,
       bodyHtml:
-        '<p title="<img src=/uploads/annotation.png >">Text</p><img src="/uploads/photo&#95;def.png" alt="<img src=/uploads/other.png >">',
+        '<p title="<img src=/cms/uploads/annotation.png >">Text</p><img src="/cms/uploads/photo&#95;def.png" alt="<img src=/cms/uploads/other.png >">',
     })
 
     expect(collectMediaImageUrls(post)).toEqual([PHOTO])
@@ -226,8 +220,9 @@ describe('withOptimizedMediaImages', () => {
   it.each(['article', 'podcast'] as const)(
     'renders %s rich content with inert descriptions and no script or event attributes',
     (type) => {
-      const description = 'Photo > diagram <img src=/uploads/annotation.png>'
-      const html = `<img src="/uploads/photo_def.png" alt="${description}" onload=""><script type="application/json">{}</script>`
+      const description =
+        'Photo > diagram <img src=/cms/uploads/annotation.png>'
+      const html = `<img src="/cms/uploads/photo_def.png" alt="${description}" onload=""><script type="application/json">{}</script>`
       const original = {
         ...article(),
         type,

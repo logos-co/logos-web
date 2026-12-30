@@ -6,6 +6,8 @@ const TARGET_ATTR = /(?:^|\s)target\s*=/i
 const REL_ATTR = /(^|\s)rel\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i
 /** In-page anchors, other pages of the site and mail/phone links stay put. */
 const SAME_TAB_HREF = /^(#|\/(?!\/)|mailto:|tel:)/i
+/** Uploaded documents such as PDFs open in a new tab, like external links. */
+const UPLOAD_HREF = /^\/cms\/uploads\//i
 const NEW_TAB_REL = ['noopener', 'noreferrer']
 /** The old blog and press.logos.co, the older name that forwards to it. */
 const LEGACY_BLOG_HOSTS = new Set(['blog.logos.co', 'press.logos.co'])
@@ -69,7 +71,11 @@ export function prepareCmsLinks(html: string, routes: MediaRoutes): string {
       return `<a${rewritten}>`
     }
 
-    if (SAME_TAB_HREF.test(href) || TARGET_ATTR.test(attrs)) return tag
+    if (
+      (SAME_TAB_HREF.test(href) && !UPLOAD_HREF.test(href)) ||
+      TARGET_ATTR.test(attrs)
+    )
+      return tag
     return `<a target="_blank"${withNewTabRel(attrs)}>`
   })
 }

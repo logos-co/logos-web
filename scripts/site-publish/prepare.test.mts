@@ -12,7 +12,6 @@ const liveSha = 'b'.repeat(40)
 const prepare = (
   environment: string,
   markerRun = 42,
-  expired = false,
   provider: 'infra' | 'vercel' = 'infra'
 ) => {
   const directory = mkdtempSync(resolve(tmpdir(), 'logos-prepare-test-'))
@@ -34,11 +33,6 @@ const prepare = (
     'actions/runs/42': run,
     'actions/workflows/site-publish.yml/runs?branch=develop&per_page=100': {
       workflow_runs: [run],
-    },
-    'actions/runs/42/artifacts?per_page=100': {
-      artifacts: [
-        { name: 'press-snapshot', expired, expires_at: '2099-01-01' },
-      ],
     },
     [`contents/site-publish.json?ref=${stagingSha}`]: {
       content: Buffer.from(JSON.stringify({ runId: markerRun })).toString(
@@ -104,13 +98,10 @@ it('uses master source and freezes the reviewed staging deployment for live', ()
   assert.match(values, /preview_build=42\n/)
 })
 
-it('rejects a replaced staging deployment or expired snapshot before building live', () => {
-  const replaced = prepare('production', 43).result
-  assert.match(replaced.stderr, /Staging has changed/)
-  assert.notEqual(replaced.status, 0)
-  const { result } = prepare('production', 42, true)
+it('rejects a replaced staging deployment before building live', () => {
+  const { result } = prepare('production', 43)
+  assert.match(result.stderr, /Staging has changed/)
   assert.notEqual(result.status, 0)
-  assert.match(result.stderr, /snapshot has expired/)
 })
 
 it('prepares both Vercel targets without accessing the infrastructure deployment branches', () => {
@@ -118,7 +109,7 @@ it('prepares both Vercel targets without accessing the infrastructure deployment
     ['dev', 'develop'],
     ['production', 'master'],
   ]) {
-    const { result, output } = prepare(environment, 42, false, 'vercel')
+    const { result, output } = prepare(environment, 42, 'vercel')
     assert.equal(result.status, 0, result.stderr)
     const values = readFileSync(output, 'utf8')
     assert.equal(
