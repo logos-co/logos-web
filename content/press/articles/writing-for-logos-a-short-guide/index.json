@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "slug": "writing-for-logos-a-short-guide",
+  "title": "Writing for Logos: a short guide",
+  "subtitle": "How to plan and check an article",
+  "publishedAt": "2026-12-31T12:00:00.000Z",
+  "authors": [],
+  "tags": [
+    "writing"
+  ],
+  "coverImage": {
+    "src": "/cms/uploads/writing-guide-cover.png",
+    "alt": "A page of text and a yellow pencil",
+    "width": 1200,
+    "height": 630
+  },
+  "featured": false,
+  "relatedPosts": [],
+  "blocks": []
+}
