@@ -358,5 +358,27 @@
     "downloadImposed": "Download A3 print layout",
     "imposedNote": "This file is already arranged for A3 booklet printing. Print at actual size, on both sides, flipping on the short edge. Do not select booklet mode again. Print one copy first to check the page order and orientation.",
     "insideCover": "Inside cover"
+  },
+  "basecampDownload": {
+    "title": "Your Basecamp download has started",
+    "retry": "Download didn't start? <link>Try again</link>",
+    "nextSteps": "Next steps",
+    "linux": {
+      "step1": "Open a terminal in the folder where {file} was saved.",
+      "step2": "Make the file executable, then start it:",
+      "note": "Started straight from the browser, the file only shows \"Permission denied\" until it is made executable."
+    },
+    "macos": {
+      "step1": "Open {file} from your Downloads folder.",
+      "step2": "Drag Logos Basecamp into the Applications folder.",
+      "step3": "Open Logos Basecamp from Applications."
+    },
+    "windows": {
+      "step1": "If your browser holds {file} as unconfirmed or unsafe, choose Keep.",
+      "step2": "Open the installer. If Windows SmartScreen warns you, select More info, then Run anyway.",
+      "step3": "The first start can take a few minutes before a window appears."
+    },
+    "release": "Check the file's SHA-256 checksum and see what's new on the <link>release page</link>.",
+    "close": "Close"
   }
 }

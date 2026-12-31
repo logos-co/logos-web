@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import BasecampDownloadGuide from '@/components/basecamp-download/basecamp-download-guide'
 import PageTransition from '@/components/page-transition'
 import { Providers } from '@/components/providers'
 import ScrollToTop from '@/components/scroll-to-top'
@@ -21,6 +22,7 @@ export default function SiteShell({ children, locale }: SiteShellProps) {
     <Providers>
       <PodcastPlayerProvider>
         <UmamiButtonTracker />
+        <BasecampDownloadGuide />
         <ScrollToTop />
         <ZineChromeGate>
           <SiteHeaderGate>
