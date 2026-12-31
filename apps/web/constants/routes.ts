@@ -91,6 +91,7 @@ export const ROUTES = {
 
   // Research
   research: '/research',
+  publicStackPolicy: '/public-stack-policy',
 
   // Info / Help
   testnetFaqs: '/testnet-faqs',
