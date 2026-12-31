@@ -103,7 +103,8 @@ not on staging, **On staging** when such a change exists and staging is ahead of
 
 Non-press records have **Save**, **Add to staging** (merges the open PR) and **Release to live**
 (runs Sync production, admin only as before). Pages keep Payload's **Save Draft** and **Publish
-changes**, with the same state and buttons beside them. PR links, the draft PR note, the compare
+changes**, with the same state and buttons beside them. Pages have no unpublish, since it never changed
+the site, and the Pages list has no bulk edit, publish or unpublish. PR links, the draft PR note, the compare
 link, release PR links and errors sit in a collapsed inline **Details** toggle. For an editor, **Release
 to live** stays disabled and Details says only an admin can release. The collection list banner lists
 open changes with an **Add to staging** button each. Non-press lists also show a **Release to live**
@@ -136,8 +137,8 @@ and `action` (`publish` or `retract`), a same-origin JSON request like the other
 ([`publish-record.ts`](../src/services/press-publish/publish-record.ts)). The route reuses the
 existing services and stops at the first step that fails:
 
-1. Retract only: if the record is published, it moves it back to draft. Unpublishing a published
-   press record opens a PR that deletes all of its files (the same PR an Unpublish click opens).
+1. Retract only: if the record is published, it moves it back to draft. Moving a published
+   press record back to draft opens a PR that deletes all of its files.
 2. Publish only, when the record links authors (article and episode `authors`, show `hosts`) or
    tags: for each linked list with an open CMS change on `content/press/authors/en.json` or
    `content/press/tags/en.json`, it merges that change through the same **Add to staging** path, pinned to its

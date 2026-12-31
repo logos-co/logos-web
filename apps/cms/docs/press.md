@@ -35,7 +35,7 @@ You do not need a second editor: any signed-in editor can publish and retract, a
 
 When the record is on logos.co, the three dots menu in the document header has **View in production**, which opens its page on logos.co in a new tab.
 
-**Unpublish** in the document header also opens the PR that deletes the record's files, but it stops there: use a Retract button to finish the job. **Save Draft** on a published record never touches the site.
+The Retract buttons are the only way to take a record off the site while keeping it in the CMS: the record pages have no Unpublish, and the Articles, Episodes and Podcast shows lists have no bulk edit, publish or unpublish. **Save Draft** on a published record never touches the site.
 
 The Discord message keeps the wording of the old Strapi notification ("Post published" with the logos.co link, or "Post unpublished") and needs `PRESS_DISCORD_WEBHOOK_URL`, see [environment.md](environment.md#press-publishing).
 

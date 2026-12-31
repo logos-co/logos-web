@@ -79,6 +79,8 @@ export const draftContentAdminComponents = {
         clientProps: { saveButton: false },
       },
     ],
+    UnpublishButton:
+      '@/components/admin/content-pr-save-button.tsx#HiddenButton',
   },
 } satisfies NonNullable<CollectionConfig['admin']>['components']
 
