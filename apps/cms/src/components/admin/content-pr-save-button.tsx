@@ -154,7 +154,7 @@ const buildRecentPrHref = ({
 const RELEASE_BLOCKED =
   'Only an admin can release to live, from here or the Content Change Requests dashboard.'
 
-export const HiddenPublishButton = () => null
+export const HiddenButton = () => null
 
 export const ContentPrSaveButton = ({
   saveButton = true,

@@ -174,8 +174,9 @@ export const pressAdminComponents = {
     '@/components/admin/recent-pr-banner.tsx#RecentCollectionPrBanner',
   ],
   edit: {
-    PublishButton:
-      '@/components/admin/content-pr-save-button.tsx#HiddenPublishButton',
+    PublishButton: '@/components/admin/content-pr-save-button.tsx#HiddenButton',
+    UnpublishButton:
+      '@/components/admin/content-pr-save-button.tsx#HiddenButton',
     editMenuItems: [
       '@/components/admin/press-view-in-production.tsx#PressViewInProduction',
     ],
@@ -364,6 +365,7 @@ export const PressArticles: CollectionConfig = {
     ...pressPreviewAdmin('article'),
   },
   access: authenticatedCollectionAccess,
+  disableBulkEdit: true,
   versions: { drafts: true },
   hooks: {
     beforeChange: [pruneEditedHtmlSources, unpublishArticle.beforeChange],
@@ -410,6 +412,7 @@ export const PressEpisodes: CollectionConfig = {
     ...pressPreviewAdmin('episode'),
   },
   access: authenticatedCollectionAccess,
+  disableBulkEdit: true,
   versions: { drafts: true },
   hooks: {
     beforeChange: [pruneEditedHtmlSources, unpublishEpisode.beforeChange],

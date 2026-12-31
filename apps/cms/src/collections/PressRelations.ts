@@ -56,6 +56,7 @@ export const PressShows: CollectionConfig = {
     components: pressAdminComponents,
   },
   access: authenticatedCollectionAccess,
+  disableBulkEdit: true,
   versions: { drafts: true },
   hooks: {
     beforeChange: [pruneEditedHtmlSources, unpublishShow.beforeChange],

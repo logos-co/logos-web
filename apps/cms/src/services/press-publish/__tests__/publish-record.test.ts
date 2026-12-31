@@ -403,6 +403,8 @@ describe('press one-click publish', () => {
     const result = await publish(input('staging', 'retract'))
     assert.equal(result.ok, false)
     assert.match(result.error!, /still has files/)
+    assert.match(result.error!, /Publish the record again, then retract it\./)
+    assert.doesNotMatch(result.error!, /Unpublish/)
     assert.ok(!calls.some(([name]) => name === 'build'))
   })
 

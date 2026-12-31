@@ -24,6 +24,7 @@ export const Pages: CollectionConfig = {
     ...authenticatedCollectionAccess,
     delete: () => false,
   },
+  disableBulkEdit: true,
   hooks: {
     afterChange: [
       createChangePullRequestHook<PageDocLike>({

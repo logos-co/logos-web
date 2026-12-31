@@ -176,7 +176,7 @@ export const createPressPublish =
         )
       if (retract && found.some((file) => file !== null))
         throw new StepFailure(
-          `The ${where} branch still has files for this record. Click Unpublish to open a PR that removes them, then try again.`
+          `The ${where} branch still has files for this record. Publish the record again, then retract it.`
         )
     }
     const checkRelations = async (
