@@ -21,7 +21,7 @@ Vercel deploys every pushed branch by default. Both publish jobs run [`scripts/s
 
 - `.nvmrc`, for nvm.
 - `engines.node` in the root `package.json` and in `apps/web`, `apps/api` and `apps/cms`. Vercel reads only the `package.json` in a project's root directory and takes the major version from it, ahead of the dashboard setting.
-- The base image in [`apps/cms/Dockerfile`](../apps/cms/Dockerfile).
+- The base image in [`apps/cms/Dockerfile`](../apps/cms/Dockerfile). Node 26 images no longer ship Corepack, so the Dockerfile installs a pinned `corepack` with npm before it runs `corepack enable`.
 - [`flake.nix`](../flake.nix) and [`flake.lock`](../flake.lock), which Jenkins uses for the web build. Check that the locked nixpkgs revision has the same Node release.
 
 The version is exact because every Node 26 release before 26.15.1 has a critical `JSON.parse` flaw, CVE-2026-143945.
